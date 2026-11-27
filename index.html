@@ -1110,14 +1110,9 @@ footer{position:relative;z-index:1;text-align:center;font:500 14px Inter,sans-se
 .walk-bezel{padding:10px 10px 8px;border:1px solid #09143d;border-radius:17px 17px 10px 10px;background:linear-gradient(145deg,#26356c,#101d53 65%,#202f68);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -4px 9px rgba(0,0,0,.24)}
 .walk-screen{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid #08123c;border-radius:7px;background:#f8f9fc}
 .walk-screen iframe{display:block;width:100%;height:100%;border:0;background:#fafbfd;pointer-events:none}
-.walk-loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#fafbfd,#f0f2fa);color:#4f5577;font:600 12px Inter,sans-serif;transition:opacity .35s ease}
-.walk-screen iframe.ready+.walk-loader{opacity:0;pointer-events:none}
-.walk-loader span{width:16px;height:16px;border:2px solid #d8dced;border-top-color:var(--navy);border-radius:50%;animation:walkSpin .8s linear infinite}
-@keyframes walkSpin{to{transform:rotate(360deg)}}
 .walk-base{position:relative;width:108%;height:18px;margin:0 0 0 -4%;border:1px solid #8793b2;border-top:2px solid #aeb8d1;border-radius:2px 2px 16px 16px;background:linear-gradient(180deg,#e4e8f3,#a6b0c9 55%,#74809f)}
 .walk-base span{position:absolute;left:41%;top:0;width:18%;height:5px;border-radius:0 0 8px 8px;background:#8a96b4}
 @media(max-width:720px){.chapter-walkthrough{margin:10px auto 42px;padding:0 15px}.walk-bezel{padding:7px 7px 6px;border-radius:13px 13px 8px 8px}.walk-screen{aspect-ratio:16/10;border-radius:5px}.walk-base{height:14px}.walk-base span{height:4px}.walk-intro h2{font-size:clamp(24px,7vw,32px)}}
-@media(prefers-reduced-motion:reduce){.walk-loader span{animation:none}}
 
 #overview .overview-chapters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 auto 16px}
 #overview .overview-chapters span{padding:6px 11px;border:1px solid #dce2fb;border-radius:999px;background:#fff;color:#303b75;font:600 12px/1.2 Inter,Arial,sans-serif;box-shadow:0 3px 9px rgba(31,40,89,.05)}
@@ -1164,8 +1159,7 @@ footer{position:relative;z-index:1;text-align:center;font:500 14px Inter,sans-se
   </div>
 <div class="walk-laptop" aria-label="Live preview of opening and reading a highlighted NCERT chapter">
     <div class="walk-bezel"><div class="walk-screen">
-      <iframe id="chapterWalkthrough" title="Live highlighted NCERT chapter walkthrough" src="highlights.html?uvea-demo=1&amp;v=10" loading="lazy" onload="this.classList.add('ready')"></iframe>
-      <div class="walk-loader" aria-hidden="true"><span></span>Preparing the live chapter walkthrough</div>
+      <iframe id="chapterWalkthrough" title="Live highlighted NCERT chapter walkthrough" src="highlights.html?uvea-demo=1&amp;v=10" loading="lazy"></iframe>
     </div></div>
     <div class="walk-base"><span></span></div>
   </div>
