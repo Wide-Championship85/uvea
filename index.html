@@ -1097,10 +1097,6 @@ footer{position:relative;z-index:1;text-align:center;font:500 14px Inter,sans-se
 @keyframes uin{from{opacity:0;transform:translateX(-10px)}}
 @media(max-width:420px){.uvea-word small{display:none}.uvea-word{font-size:26px}}
 
-.sound-btn { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; flex:none; border:1px solid var(--ln); border-radius:10px; background:#fff; color:var(--ink); cursor:pointer; box-shadow:var(--shadow); transition:transform .2s,border-color .2s,background .2s,color .2s; }
-.sound-btn svg { width:19px; height:19px; }
-.sound-btn:hover { transform:translateY(-1px); border-color:var(--navy); background:var(--navy); color:#fff; }
-.sound-btn:focus-visible { outline:2px solid var(--navy); outline-offset:2px; }
 .hbar > .abtn { margin-left:0; }
 </style><style id="front-page-overview">
 .chapter-walkthrough{max-width:980px;margin:12px auto 62px;padding:0 24px;text-align:center}
@@ -1120,7 +1116,7 @@ footer{position:relative;z-index:1;text-align:center;font:500 14px Inter,sans-se
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <header><div class="hbar"><a class="logo" href="#" id="logo" aria-label="Uvea home">
 <svg class="logo-mark" viewBox="0 0 64 48" aria-hidden="true"><path d="M5 6 24 39q4 8 8 0L49 6" fill="none" stroke="#16144a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g class="logo-sheet"><path d="M32 10 55 4 44 42q-2 4-7 4H30" fill="#fff" stroke="#16144a" stroke-width="3.5" stroke-linejoin="round"/><path d="m39 17 12-3M37 23l12-3M35 29l12-3" stroke="#16144a" stroke-width="1.8" stroke-linecap="round"/><path d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#ffe14d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-clip" d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#d0183c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-shine" d="m52 8 2-3" stroke="#ffe14d" stroke-width="2" stroke-linecap="round"/></g></svg><span class="uvea-word">Uvea</span>
-</a><button class="sound-btn" id="soundBtn" type="button" aria-label="Mute sound" title="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6l-5 4H4z"/><path class="sound-waves" d="M16 9a5 5 0 0 1 0 6m2.5-8.5a8.5 8.5 0 0 1 0 11"/><path class="sound-muted" d="m16 9 5 6m0-6-5 6" style="display:none"/></svg></button>
+</a>
 <a class="abtn" href="#about" id="aboutBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg>About</a><a class="abtn" href="#overview" id="overviewBtn">Overview</a></div></header>
 
 <main>
@@ -1164,6 +1160,17 @@ footer{position:relative;z-index:1;text-align:center;font:500 14px Inter,sans-se
     <div class="walk-base"><span></span></div>
   </div>
 </section>
+<script>
+(()=>{
+ const frame=document.getElementById('chapterWalkthrough');
+ const screen=frame&&frame.closest('.walk-screen');
+ const touch=matchMedia('(hover:none) and (pointer:coarse)').matches||(navigator.maxTouchPoints>1&&/Android|iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent));
+ if(!frame||!screen||!touch)return;
+ const width=980,height=551.25;
+ function fitSample(){const scale=screen.clientWidth/width;screen.style.aspectRatio='16 / 9';frame.style.width=width+'px';frame.style.height=height+'px';frame.style.maxWidth='none';frame.style.transformOrigin='top left';frame.style.transform='scale('+scale+')'}
+ fitSample();addEventListener('resize',fitSample,{passive:true});
+})();
+</script>
 <section class="about-sec" id="about" aria-labelledby="aboutTitle">
   <div class="about-card">
     <div class="about-copy">
@@ -1283,11 +1290,7 @@ const HIGHLIGHTED_URL='highlights.html'; /* ← set to your existing site's file
 const frontClickAudio=new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAJAAAIKAAzMzMzMzMzMzMzM0xMTExMTExMTExMZmZmZmZmZmZmZmZ/f39/f39/f39/f5mZmZmZmZmZmZmZs7Ozs7Ozs7Ozs7PMzMzMzMzMzMzMzObm5ubm5ubm5ubm//////////////8AAAAATGF2YzYwLjMxAAAAAAAAAAAAAAAAJAMdAAAAAAAACCih0+sWAAAAAAAAAAAAAAAAAAAAAP/7UGQAD/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABExBTUVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+1JkVg/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVU2nf+1GDIgNgr/sRhSMCf97OGX000zhV6aCCAhYNl9k8A8wFPCywCQfQ00wWAQDFyCABZ/et9IaYygzBHjn/7ZohJ83JxEnzEv///qL5cIoUSubEUJz/4NA4TCIA8YPv0/b+yhv+i/98FIv8hGPdXZDf/54Nwlf+/+iIchKf/9kb5xMGfttttkHVjrdiphxZvDlitDX/7KFAGtUtB/+pYXza+77KlVQP/7UmSpD/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABIMzJ//9WCbi7+RhaSmzOsdf//9jLDle3WqxlrscUG/+5fjhfw53/d4S/wQBPg0JTv/UDX/6vDEDHnpe5J0UsX1+ltKKv2/Z/4GVjt2+sk08AUEaYsWGnlCBCPKEpoUwbmbKGfVjpHJNfqcU1hOrZF/9L/2FUMe3r1EFMApK4U1tLFWpCz/////9n/9vTvuV5fqk2mlslWygdBUPC1aWSuJIknxklg0szYVZQq1Y//tSZKoP8AAAaQAAAAgAAA0gAAABADgCABWAACAAADSCgAAEVqlrzrUlRmYVGapyrnqq2NMwp3DrFuDuSnvt0a9jMto5//////+8t/7SDkUW10uWlRYZoABYE8mTwFuCoSlZ7la9YqjrA9ZoyXfrMS6mWGAnAf6q5wCM6oUTDx0lKuiWRgqMPJkSp1Qdv3IZFgqdPFgK5LRhWIuS++ql2mrU0yeqb+prBKzp8V6ehu68f/YkaCAMgBRQ2QBYxan//K////qAqu93/2/qAoCKkRH/+1Jk/4ACwj9LhmZAACmJZjHAiAAKzK1muCwAAFiAGsMAMABaD7lq/9YCK/6yxYkRJBwOt5UREiAiJFipVQFT2hVHCYSH8YBVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7UmTegOHIIllnJGAMDkAW4eAAAQeAh1mGJGpwQQAahACMAlVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tSZOsEwjgZyEnsGPAXwAZQAAAAA4gQzSMkwCCWAFbIAIgAVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+1JkqQ/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7UmSpD/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV');frontClickAudio.volume=.6;
 const frontTouchDevice=window.matchMedia('(hover: none) and (pointer: coarse)').matches || (navigator.maxTouchPoints>1 && /Android|iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent));
 const frontClickSoundAllowed=!frontTouchDevice;
-let frontSoundOn=true;try{frontSoundOn=localStorage.getItem('ncert-snd')!=='0'}catch(e){}
-const frontSoundButton=document.getElementById('soundBtn');
-function updateFrontSound(){frontSoundButton.setAttribute('aria-pressed',String(frontSoundOn));frontSoundButton.setAttribute('aria-label',frontSoundOn?'Mute sound':'Enable sound');frontSoundButton.title=frontSoundOn?'Mute sound':'Enable sound';frontSoundButton.querySelector('.sound-waves').style.display=frontSoundOn?'':'none';frontSoundButton.querySelector('.sound-muted').style.display=frontSoundOn?'none':''}
-function playFrontClick(){if(!frontSoundOn||!frontClickSoundAllowed)return;try{frontClickAudio.currentTime=0;const p=frontClickAudio.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
-updateFrontSound();frontSoundButton.addEventListener('click',()=>{frontSoundOn=!frontSoundOn;try{localStorage.setItem('ncert-snd',frontSoundOn?'1':'0')}catch(e){}updateFrontSound();playFrontClick()});
+function playFrontClick(){if(!frontClickSoundAllowed)return;try{frontClickAudio.currentTime=0;const p=frontClickAudio.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 document.addEventListener('pointerdown',e=>{if(e.target.closest('a,button,[role="button"],[tabindex]'))playFrontClick()},true);
 
 const RM=matchMedia('(prefers-reduced-motion:reduce)'),$=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
