@@ -48,13 +48,13 @@ h1 .scrib{font-size:1em}
 .go{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;background:var(--acc);color:#fff;border-radius:10px;padding:10px 18px;font:600 15px Inter,sans-serif}
 .go i{display:inline-block;animation:nudge 1.4s ease-in-out infinite}@keyframes nudge{50%{transform:translateX(6px)}}
 /* reference art */
-.spine{transform-box:fill-box;transform-origin:50% 100%;animation:pop 9s ease-in-out infinite}
-.s2{animation-delay:3s}.s3{animation-delay:6s}
+.spine{transform-box:fill-box;transform-origin:50% 100%;animation:pop 6s ease-in-out infinite}
+.s2{animation-delay:2s}.s3{animation-delay:4s}
 @keyframes pop{0%,4%{transform:translateY(0)}10%,28%{transform:translateY(-16px)}34%,100%{transform:translateY(0)}}
-.lbl{opacity:0;animation:lb 9s ease-in-out infinite;font:700 15px Inter,sans-serif}.l2{animation-delay:3s}.l3{animation-delay:6s}
+.lbl{opacity:0;animation:lb 6s ease-in-out infinite;font:700 15px Inter,sans-serif}.l2{animation-delay:2s}.l3{animation-delay:4s}
 @keyframes lb{0%,6%{opacity:0;transform:translateY(6px)}12%,28%{opacity:1;transform:none}34%,100%{opacity:0}}
-.ring{transform-box:fill-box;transform-origin:center;animation:rg 3s ease-out infinite}@keyframes rg{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.2);opacity:0}}
-.link{stroke-dasharray:6 6;animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}
+.ring{transform-box:fill-box;transform-origin:center;animation:rg 2s ease-out infinite}@keyframes rg{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.link{stroke-dasharray:6 6;animation:dash .8s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}
 footer{position:relative;z-index:1;text-align:center;font:500 14px Inter,sans-serif;color:var(--mut);padding:10px 24px 40px}
 .chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:26px 0 0}
 .chip{font:500 13px Inter,sans-serif;background:#fff;border:1px solid var(--ln);border-radius:99px;padding:6px 14px;animation:fl2 5s ease-in-out infinite}.chip:nth-child(2){animation-delay:.6s}.chip:nth-child(3){animation-delay:1.2s}.chip:nth-child(4){animation-delay:1.8s}
@@ -1114,9 +1114,8 @@ footer{position:relative;z-index:1;text-align:center;font:500 14px Inter,sans-se
 </style><style>.site-footer{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1100px;margin:0 auto;padding:20px 24px 32px;border-top:1px solid var(--ln);color:var(--mut);font:500 12px Inter,sans-serif}.site-footer nav{display:flex;gap:8px}.site-footer a{display:inline-block;border:1px solid var(--ln);border-radius:999px;background:#fff;color:var(--ink);padding:7px 12px;text-decoration:none;font:600 12px Inter,sans-serif;transition:transform .2s,border-color .2s}.site-footer a:hover{transform:translateY(-2px);border-color:#c5ccef}@media(max-width:600px){.site-footer{align-items:flex-start;flex-direction:column;padding-inline:16px}.site-footer nav{flex-wrap:wrap}}</style><style id="touch-animation-performance">
 @media (hover:none) and (pointer:coarse){
  .blob{animation:none!important;filter:none!important;opacity:.14}
- .chip,.go i,.spine,.ring,.link,.bx-art *,.bx-f i,.device{animation:none!important}
+ .chip,.go i,.bx-art *,.bx-f i,.device{animation:none!important}
  .device{filter:none!important}
- .lbl{animation:none!important;opacity:1!important;transform:none!important}
  .pick{transition:none}.pick:hover{transform:none;box-shadow:var(--shadow)}
 }
 </style>
@@ -1325,7 +1324,7 @@ addEventListener('pointermove',e=>{document.body.style.setProperty('--mx',e.clie
 /* pointing person: arm follows the three books */
 const sh=[84,218],T=[[196,112],[258,102],[320,118]];
 let refVisible=false,refTick=0;
-function tick(t){if(!refVisible||document.hidden){refTick=0;return}const c=(t/1000%9)/3,i=Math.floor(c),f=c-i,k=Math.min(1,f/.25),k2=k*k*(3-2*k);
+function tick(t){if(!refVisible||document.hidden){refTick=0;return}const c=(t/1000%6)/2,i=Math.floor(c),f=c-i,k=Math.min(1,f/.25),k2=k*k*(3-2*k);
  const a=T[(i+2)%3],b=T[i],x=a[0]+(b[0]-a[0])*k2,y=a[1]+(b[1]-a[1])*k2+22+Math.sin(t/260)*3;
  const dx=x-sh[0],dy=y-sh[1],L=Math.hypot(dx,dy),ex=sh[0]+dx*(1-14/L),ey=sh[1]+dy*(1-14/L),ang=Math.atan2(dy,dx)*180/Math.PI;
  document.querySelectorAll('.refsvg').forEach(sv=>{const arm=sv.querySelector('.arm'),fin=sv.querySelector('.fin'),fing=sv.querySelector('.fing');if(!arm)return;
