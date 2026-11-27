@@ -1105,7 +1105,9 @@ footer{position:relative;z-index:1;text-align:center;font:500 14px Inter,sans-se
 .walk-screen iframe{display:block;width:100%;height:100%;border:0;background:#fafbfd;pointer-events:none}
 .walk-base{position:relative;width:108%;height:18px;margin:0 0 0 -4%;border:1px solid #8793b2;border-top:2px solid #aeb8d1;border-radius:2px 2px 16px 16px;background:linear-gradient(180deg,#e4e8f3,#a6b0c9 55%,#74809f)}
 .walk-base span{position:absolute;left:41%;top:0;width:18%;height:5px;border-radius:0 0 8px 8px;background:#8a96b4}
-@media(max-width:720px){.chapter-walkthrough{margin:10px auto 42px;padding:0 15px}.walk-bezel{padding:7px 7px 6px;border-radius:13px 13px 8px 8px}.walk-screen{aspect-ratio:16/10;border-radius:5px}.walk-base{height:14px}.walk-base span{height:4px}.walk-intro h2{font-size:clamp(24px,7vw,32px)}}
+@media(max-width:720px){.chapter-walkthrough{max-width:780px;margin:8px auto 34px;padding:0 18px}.walk-intro{margin-bottom:12px}.walk-intro h2{font-size:clamp(20px,5.8vw,27px);margin:8px 0}.walk-laptop{width:94%;filter:drop-shadow(0 10px 14px rgba(16,29,83,.15))}.walk-bezel{padding:7px 7px 6px;border-radius:13px 13px 8px 8px}.walk-screen{aspect-ratio:16/9!important;border-radius:5px}.walk-base{height:12px}.walk-base span{height:4px}}
+@media(max-width:900px){.hbar{gap:clamp(12px,2vw,20px);padding-inline:18px}.hbar>.abtn{margin-left:0!important}}
+@media(max-width:600px){.hbar{gap:clamp(8px,2.5vw,12px);padding:6px 14px;justify-content:space-between}.logo{gap:6px;flex:none}.logo-mark{width:52px;height:40px}.uvea-word{font-size:23px}.hbar>.abtn{padding:7px 9px;font-size:12px;gap:5px;white-space:nowrap}.about-sec{padding:0 20px}.about-card{padding:21px 15px 18px;gap:14px}.about-showcase{max-width:400px;padding-top:18px}.device-scene{height:clamp(210px,60vw,260px)}}
 
 #overview .overview-chapters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 auto 16px}
 #overview .overview-chapters span{padding:6px 11px;border:1px solid #dce2fb;border-radius:999px;background:#fff;color:#303b75;font:600 12px/1.2 Inter,Arial,sans-serif;box-shadow:0 3px 9px rgba(31,40,89,.05)}
@@ -1170,11 +1172,11 @@ footer{position:relative;z-index:1;text-align:center;font:500 14px Inter,sans-se
 (()=>{
  const frame=document.getElementById('chapterWalkthrough');
  const screen=frame&&frame.closest('.walk-screen');
- const touch=matchMedia('(hover:none) and (pointer:coarse)').matches||(navigator.maxTouchPoints>1&&/Android|iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent));
- if(!frame||!screen||!touch)return;
- const width=980,height=551.25;
+ if(!frame||!screen)return;
+ const width=1120,height=630;
  function fitSample(){const scale=screen.clientWidth/width;screen.style.aspectRatio='16 / 9';frame.style.width=width+'px';frame.style.height=height+'px';frame.style.maxWidth='none';frame.style.transformOrigin='top left';frame.style.transform='scale('+scale+')'}
  fitSample();addEventListener('resize',fitSample,{passive:true});
+ if('ResizeObserver' in window)new ResizeObserver(fitSample).observe(screen);
 })();
 </script>
 <section class="about-sec" id="about" aria-labelledby="aboutTitle">

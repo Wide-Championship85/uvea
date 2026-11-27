@@ -2147,7 +2147,7 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
   const idx=Math.max(0,CH.findIndex(c=>/basic concepts of chemistry/i.test(c.name)));
   window.openChapter(idx,true).then(()=>{
    const stops=[0,.22,.46,.7,.92,0];let n=0;
-   const step=()=>{const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);window.scrollTo({top:max*stops[n%stops.length],behavior:'smooth'});n++;setTimeout(step,3200)};
+   const step=()=>{const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);window.scrollTo({top:max*stops[n%stops.length],behavior:'smooth'});n++;setTimeout(step,1850)};
    setTimeout(step,1200);
   });
  };
