@@ -1,9 +1,16 @@
 <!DOCTYPE html>
 <html lang="en" class="home"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(new URLSearchParams(location.search).get('uvea-demo')==='1')document.documentElement.classList.add('uvea-demo-mode')</script>
+<script>if(new URLSearchParams(location.search).get('uvea-demo')==='1'){document.documentElement.classList.add('uvea-demo-mode');const vp=document.querySelector('meta[name="viewport"]');if(vp)vp.setAttribute('content','width=1120, initial-scale=1')}</script>
 <title>UVEA</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23fafbfd%22/%3E%3Cpath d=%22M8 11 25 49q3 7 6 0L51 11%22 fill=%22none%22 stroke=%22%2316144a%22 stroke-width=%229%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M42 20l-7 21q-3 8 4 9 6 1 9-7l6-18%22 fill=%22none%22 stroke=%22%23ffe14d%22 stroke-width=%229%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M42 20l-7 21q-3 8 4 9 6 1 9-7l6-18%22 fill=%22none%22 stroke=%22%23d0183c%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+<style id="overview-demo-fixed-canvas">
+html.uvea-demo-mode,html.uvea-demo-mode body{width:1120px!important;min-width:1120px!important;max-width:none!important}
+html.uvea-demo-mode .wrap{width:1120px!important;min-width:1120px!important;max-width:none!important;grid-template-columns:250px minmax(0,1fr)!important;gap:40px!important;padding-left:28px!important;padding-right:28px!important}
+html.uvea-demo-mode .rail{display:block!important}
+html.uvea-demo-mode .solo .pt{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;column-gap:28px!important}
+html.uvea-demo-mode .solo .pt.noaside{display:block!important}
+</style>
 <style>
 :root{
  --paper:#fafbfd;--grid:#e9ecf6;--card:#ffffff;--ink:#16144a;--mut:#565a7c;--ln:#dde1ee;
