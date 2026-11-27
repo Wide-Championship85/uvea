@@ -1094,6 +1094,7 @@ footer{position:relative;z-index:1;text-align:center;font:500 14px Inter,sans-se
 @keyframes uin{from{opacity:0;transform:translateX(-10px)}}
 @media(max-width:420px){.uvea-word small{display:none}.uvea-word{font-size:26px}}
 
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:12px;flex:none}.header-actions .abtn{margin-left:0}
 .hbar > .abtn { margin-left:0; }
 </style><style id="front-page-overview">
 .chapter-walkthrough{max-width:980px;margin:12px auto 62px;padding:0 24px;text-align:center}
@@ -1106,8 +1107,8 @@ footer{position:relative;z-index:1;text-align:center;font:500 14px Inter,sans-se
 .walk-base{position:relative;width:108%;height:18px;margin:0 0 0 -4%;border:1px solid #8793b2;border-top:2px solid #aeb8d1;border-radius:2px 2px 16px 16px;background:linear-gradient(180deg,#e4e8f3,#a6b0c9 55%,#74809f)}
 .walk-base span{position:absolute;left:41%;top:0;width:18%;height:5px;border-radius:0 0 8px 8px;background:#8a96b4}
 @media(max-width:720px){.chapter-walkthrough{max-width:780px;margin:8px auto 34px;padding:0 18px}.walk-intro{margin-bottom:12px}.walk-intro h2{font-size:clamp(20px,5.8vw,27px);margin:8px 0}.walk-laptop{width:94%;filter:drop-shadow(0 10px 14px rgba(16,29,83,.15))}.walk-bezel{padding:7px 7px 6px;border-radius:13px 13px 8px 8px}.walk-screen{aspect-ratio:16/9!important;border-radius:5px}.walk-base{height:12px}.walk-base span{height:4px}}
-@media(max-width:900px){.hbar{gap:clamp(12px,2vw,20px);padding-inline:18px}.hbar>.abtn{margin-left:0!important}}
-@media(max-width:600px){.hbar{gap:clamp(8px,2.5vw,12px);padding:6px 14px;justify-content:space-between}.logo{gap:6px;flex:none}.logo-mark{width:52px;height:40px}.uvea-word{font-size:23px}.hbar>.abtn{padding:7px 9px;font-size:12px;gap:5px;white-space:nowrap}.about-sec{padding:0 20px}.about-card{padding:21px 15px 18px;gap:14px}.about-showcase{max-width:400px;padding-top:18px}.device-scene{height:clamp(210px,60vw,260px)}}
+@media(max-width:900px){.hbar{gap:clamp(12px,2vw,20px);padding-inline:18px}.header-actions{gap:12px}}
+@media(max-width:600px){.hbar{gap:10px;padding:6px 14px;justify-content:space-between;flex-wrap:nowrap}.logo{gap:6px;flex:none}.logo-mark{width:52px;height:40px}.uvea-word{font-size:23px}.header-actions{gap:8px;margin-left:auto}.header-actions .abtn{padding:7px 9px;font-size:12px;gap:5px;white-space:nowrap}.about-sec{padding:0 20px}.about-card{padding:21px 15px 18px;gap:14px}.about-showcase{max-width:400px;padding-top:18px}.device-scene{height:clamp(210px,60vw,260px)}}
 
 #overview .overview-chapters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 auto 16px}
 #overview .overview-chapters span{padding:6px 11px;border:1px solid #dce2fb;border-radius:999px;background:#fff;color:#303b75;font:600 12px/1.2 Inter,Arial,sans-serif;box-shadow:0 3px 9px rgba(31,40,89,.05)}
@@ -1124,7 +1125,7 @@ footer{position:relative;z-index:1;text-align:center;font:500 14px Inter,sans-se
 <header><div class="hbar"><a class="logo" href="#" id="logo" aria-label="Uvea home">
 <svg class="logo-mark" viewBox="0 0 64 48" aria-hidden="true"><path d="M5 6 24 39q4 8 8 0L49 6" fill="none" stroke="#16144a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g class="logo-sheet"><path d="M32 10 55 4 44 42q-2 4-7 4H30" fill="#fff" stroke="#16144a" stroke-width="3.5" stroke-linejoin="round"/><path d="m39 17 12-3M37 23l12-3M35 29l12-3" stroke="#16144a" stroke-width="1.8" stroke-linecap="round"/><path d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#ffe14d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-clip" d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#d0183c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-shine" d="m52 8 2-3" stroke="#ffe14d" stroke-width="2" stroke-linecap="round"/></g></svg><span class="uvea-word">Uvea</span>
 </a>
-<a class="abtn" href="#about" id="aboutBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg>About</a><a class="abtn" href="#overview" id="overviewBtn">Overview</a></div></header>
+<nav class="header-actions" aria-label="Page sections"><a class="abtn" href="#about" id="aboutBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg>About</a><a class="abtn" href="#overview" id="overviewBtn">Overview</a></nav></div></header>
 
 <main>
 <div class="top"><h1>Study <span id="h1s"></span><br>the smart way</h1>
