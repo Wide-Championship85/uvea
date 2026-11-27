@@ -1109,7 +1109,16 @@ footer{position:relative;z-index:1;text-align:center;font:500 14px Inter,sans-se
 
 #overview .overview-chapters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 auto 16px}
 #overview .overview-chapters span{padding:6px 11px;border:1px solid #dce2fb;border-radius:999px;background:#fff;color:#303b75;font:600 12px/1.2 Inter,Arial,sans-serif;box-shadow:0 3px 9px rgba(31,40,89,.05)}
-</style><style>.site-footer{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1100px;margin:0 auto;padding:20px 24px 32px;border-top:1px solid var(--ln);color:var(--mut);font:500 12px Inter,sans-serif}.site-footer nav{display:flex;gap:8px}.site-footer a{display:inline-block;border:1px solid var(--ln);border-radius:999px;background:#fff;color:var(--ink);padding:7px 12px;text-decoration:none;font:600 12px Inter,sans-serif;transition:transform .2s,border-color .2s}.site-footer a:hover{transform:translateY(-2px);border-color:#c5ccef}@media(max-width:600px){.site-footer{align-items:flex-start;flex-direction:column;padding-inline:16px}.site-footer nav{flex-wrap:wrap}}</style></head><body>
+</style><style>.site-footer{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1100px;margin:0 auto;padding:20px 24px 32px;border-top:1px solid var(--ln);color:var(--mut);font:500 12px Inter,sans-serif}.site-footer nav{display:flex;gap:8px}.site-footer a{display:inline-block;border:1px solid var(--ln);border-radius:999px;background:#fff;color:var(--ink);padding:7px 12px;text-decoration:none;font:600 12px Inter,sans-serif;transition:transform .2s,border-color .2s}.site-footer a:hover{transform:translateY(-2px);border-color:#c5ccef}@media(max-width:600px){.site-footer{align-items:flex-start;flex-direction:column;padding-inline:16px}.site-footer nav{flex-wrap:wrap}}</style><style id="touch-animation-performance">
+@media (hover:none) and (pointer:coarse){
+ .blob{animation:none!important;filter:none!important;opacity:.14}
+ .chip,.go i,.spine,.ring,.link,.bx-art *,.bx-f i,.device{animation:none!important}
+ .device{filter:none!important}
+ .lbl{animation:none!important;opacity:1!important;transform:none!important}
+ .pick{transition:none}.pick:hover{transform:none;box-shadow:var(--shadow)}
+}
+</style>
+</head><body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <header><div class="hbar"><a class="logo" href="#" id="logo" aria-label="Uvea home">
 <svg class="logo-mark" viewBox="0 0 64 48" aria-hidden="true"><path d="M5 6 24 39q4 8 8 0L49 6" fill="none" stroke="#16144a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g class="logo-sheet"><path d="M32 10 55 4 44 42q-2 4-7 4H30" fill="#fff" stroke="#16144a" stroke-width="3.5" stroke-linejoin="round"/><path d="m39 17 12-3M37 23l12-3M35 29l12-3" stroke="#16144a" stroke-width="1.8" stroke-linecap="round"/><path d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#ffe14d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-clip" d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#d0183c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-shine" d="m52 8 2-3" stroke="#ffe14d" stroke-width="2" stroke-linecap="round"/></g></svg><span class="uvea-word">Uvea</span>
@@ -1313,13 +1322,15 @@ $('#logo').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})};
 addEventListener('pointermove',e=>{document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px')});
 /* pointing person: arm follows the three books */
 const sh=[84,218],T=[[196,112],[258,102],[320,118]];
-function tick(t){const c=(t/1000%9)/3,i=Math.floor(c),f=c-i,k=Math.min(1,f/.25),k2=k*k*(3-2*k);
+let refVisible=false,refTick=0;
+function tick(t){if(!refVisible||document.hidden){refTick=0;return}const c=(t/1000%9)/3,i=Math.floor(c),f=c-i,k=Math.min(1,f/.25),k2=k*k*(3-2*k);
  const a=T[(i+2)%3],b=T[i],x=a[0]+(b[0]-a[0])*k2,y=a[1]+(b[1]-a[1])*k2+22+Math.sin(t/260)*3;
  const dx=x-sh[0],dy=y-sh[1],L=Math.hypot(dx,dy),ex=sh[0]+dx*(1-14/L),ey=sh[1]+dy*(1-14/L),ang=Math.atan2(dy,dx)*180/Math.PI;
  document.querySelectorAll('.refsvg').forEach(sv=>{const arm=sv.querySelector('.arm'),fin=sv.querySelector('.fin'),fing=sv.querySelector('.fing');if(!arm)return;
   arm.setAttribute('d',`M${sh} L${ex} ${ey}`);fin.setAttribute('transform',`translate(${x} ${y}) rotate(${ang})`);fing.setAttribute('d','M0 0 L14 0')});
- requestAnimationFrame(tick)}
-requestAnimationFrame(tick);
+ refTick=requestAnimationFrame(tick)}
+if('IntersectionObserver' in window){const refMotionObserver=new IntersectionObserver(entries=>{refVisible=entries[0].isIntersecting&&!document.hidden;if(refVisible&&!refTick)refTick=requestAnimationFrame(tick);else if(!refVisible&&refTick){cancelAnimationFrame(refTick);refTick=0}});refMotionObserver.observe(document.getElementById('pRef'))}else{refVisible=true;refTick=requestAnimationFrame(tick)}
+document.addEventListener('visibilitychange',()=>{refVisible=!document.hidden&&document.getElementById('pRef').getBoundingClientRect().bottom>0&&document.getElementById('pRef').getBoundingClientRect().top<innerHeight;if(refVisible&&!refTick)refTick=requestAnimationFrame(tick);else if(!refVisible&&refTick){cancelAnimationFrame(refTick);refTick=0}});
 /* reference books */
 $('#pRef').onkeydown=$('#pHl').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.currentTarget.click()}};
 let soonBusy=false;

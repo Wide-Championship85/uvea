@@ -1689,7 +1689,7 @@ $('#nbg').addEventListener('change',async e=>{if(e.target.matches('.mt input')){
 (function(){const h=location.hash.slice(1),s=store.get('ncert-ch','');let i=CH.findIndex(c=>c.id==h);if(i<0)i=CH.findIndex(c=>c.id==s);cur=i<0?0:i})();
 render();ticker();nbAll().then(a=>$('#nbCnt').textContent=a.length?a.length:'');
 addEventListener('hashchange',()=>{const i=CH.findIndex(c=>c.id==location.hash.slice(1));if(i>=0&&i!=cur)openChapter(i)});
-fitAll();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>fitAll());if(document.documentElement.classList.contains('uvea-demo-mode'))setTimeout(async()=>{const demoChapters=['cp','ec','df','soa'];while(document.documentElement.classList.contains('uvea-demo-mode')){for(const id of demoChapters){const index=CH.findIndex(c=>c.id===id);if(index>=0)await openChapter(index,true);await new Promise(resolve=>setTimeout(resolve,6500));}}},450);
+fitAll();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>fitAll());
 </script>
 
 <div class="about-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" hidden>
@@ -2154,6 +2154,7 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
  setTimeout(start,350);
 })();
 </script>
+<style id="overview-demo-performance">html.uvea-demo-mode .blob{display:none!important}html.uvea-demo-mode .bx-art *,html.uvea-demo-mode .bx-f i{animation:none!important}</style>
 <style id="overview-yellow-bleed-fix">
 html.uvea-demo-mode header,html.uvea-demo-mode header .hbar{background:#fff!important;background-image:none!important;opacity:1!important;filter:none!important}
 html.uvea-demo-mode header .center-brand{display:inline-block!important;width:max-content!important;max-width:calc(100% - 130px)!important;flex:0 0 auto!important;background:transparent!important;overflow:visible!important}
