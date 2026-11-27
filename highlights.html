@@ -2206,4 +2206,10 @@ html.uvea-demo-mode header .logo,html.uvea-demo-mode header .logo-word,html.uvea
 </style>
 <style id="pblock-semantic-highlights">
 mark.hl-data{background:#fff0a8;color:#171451;border-radius:.16em;padding:0 .08em}mark.hl-exception{background:#ffe0e6;color:#851b3d;border-radius:.16em;padding:0 .08em}mark.hl-term{background:#dceeff;color:#123e75;border-radius:.16em;padding:0 .08em}mark.hl-name{background:#e8e0ff;color:#412b86;border-radius:.16em;padding:0 .08em}mark.hl-compare{background:#d9f4e7;color:#124d35;border-radius:.16em;padding:0 .08em}
-</style><footer id="legal-footer"><span>UVEA · Clear notes for focused revision.</span><nav aria-label="Footer navigation"><a href="privacy-policy.html">Privacy Policy</a><a href="contact.html">Contact Me</a><a href="index.html">UVEA Home</a></nav></footer></body></html>
+</style><footer id="legal-footer"><span>UVEA · Clear notes for focused revision.</span><nav aria-label="Footer navigation"><a href="privacy-policy.html">Privacy Policy</a><a href="contact.html">Contact Me</a><a href="index.html">UVEA Home</a></nav></footer><script id="overview-disable-responsive-breakpoints">
+(()=>{
+ if(!document.documentElement.classList.contains('uvea-demo-mode'))return;
+ const rewrite=rules=>{for(const rule of [...rules]){if(rule.type===CSSRule.MEDIA_RULE){if(/(?:max|min)-(?:device-)?width|(?:hover|pointer)\s*:/i.test(rule.conditionText)){try{rule.media.mediaText='not all'}catch(e){}}else if(rule.cssRules)rewrite(rule.cssRules)}else if(rule.cssRules)rewrite(rule.cssRules)}};
+ for(const sheet of document.styleSheets){try{rewrite(sheet.cssRules)}catch(e){}}
+})();
+</script></body></html>
