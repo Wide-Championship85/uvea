@@ -1543,8 +1543,13 @@ async function play(el,{write=1300,mark=650}={}){
  const a1=ink.animate([{clipPath:'inset(-30% 100% -30% -6%)'},{clipPath:'inset(-30% -6% -30% -6%)'}],{duration:write,easing:'cubic-bezier(.45,.05,.55,.95)',fill:'both'});
  pen.animate(wob,{duration:write,easing:'cubic-bezier(.45,.05,.55,.95)',fill:'none'});
  await a1.finished;await sleep(120);
+ /* Sound and sweep start together: the sound handler starts the audio and hands back a promise
+    that resolves at the instant it becomes audible (output latency + clip lead-in included),
+    and the sweep only begins then. */
+ const hlInfo={duration:mark,element:el,ready:null};
+ document.dispatchEvent(new CustomEvent('ncert:highlight-start',{detail:hlInfo}));
+ if(hlInfo.ready)await Promise.race([Promise.resolve(hlInfo.ready).catch(()=>{}),sleep(450)]);
  const a2=hl.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:mark,easing:'cubic-bezier(.3,.6,.3,1)',fill:'forwards'});
- document.dispatchEvent(new CustomEvent('ncert:highlight-start',{detail:{duration:mark,element:el}}));
  mk.animate([{transform:'translate(-4px,-2px) rotate(28deg)',opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.9},{transform:`translate(${W}px,-2px) rotate(28deg)`,opacity:0}],{duration:mark,easing:'cubic-bezier(.3,.6,.3,1)'});
  await a2.finished;hl.style.transform='scaleX(1)';
 }
@@ -2059,11 +2064,60 @@ var CK=new Audio('data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE
 var touchClickSoundDisabled=window.matchMedia('(hover: none) and (pointer: coarse)').matches || (navigator.maxTouchPoints>1 && /Android|iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent));
 function play(a){if(!on)return;try{a.currentTime=0;var p=a.play();p&&p.catch(function(){})}catch(e){}}
 function playClick(){if(!touchClickSoundDisabled)play(CK)}
-window.playTouchChapterOpeningSound=function(){if(!touchClickSoundDisabled||!on||document.documentElement.classList.contains('uvea-demo-mode'))return;try{var a=HL.cloneNode();a.volume=.85;a.preservesPitch=false;a.playbackRate=.8;var p=a.play();p&&p.catch(function(){})}catch(e){}};
+/* Kept for compatibility. The chapter-title sound is now played from the 'ncert:highlight-start' event
+   (below) so it lands exactly when the highlighter sweep starts, instead of at the moment of the tap. */
+window.playTouchChapterOpeningSound=function(){};
 var OPEN='.bx-card,.bxo-c,.cv,#openAboutBtn,#backBtn,#uHome,#bxHome,[data-pick],.hero .btn,#logoS,[data-go],.rail a';
 document.addEventListener('pointerdown',function(e){if(e.target.closest(OPEN))playClick()},true);
 sb.addEventListener('click',function(){on=!on;try{localStorage.setItem('ncert-snd',on?'1':'0')}catch(e){}up();playClick()});
-document.addEventListener('ncert:highlight-start',function(e){if(touchClickSoundDisabled||!on||!e.detail||!e.detail.element||e.detail.element.id!=='ldrNm')return;try{var a=HL.cloneNode();a.volume=.85;a.preservesPitch=false;var duration=Math.max(120,Number(e.detail&&e.detail.duration)||650);a.playbackRate=Math.min(1.6,Math.max(.5,.36/(duration/1000)));var p=a.play();p&&p.catch(function(){})}catch(e){}});
+/* ---- highlighter sound, synced to the sweep ----
+   The clip is decoded once into a Web Audio buffer, so playback starts immediately every time
+   (cloning an <audio> element re-decodes it and the delay varied from tap to tap).
+   - HL_LEN / HL_ONSET: clip length and the silent lead-in before the audible sound (measured).
+   - The lead-in is skipped and the playback rate is set so the sound ends with the sweep.
+   - The sweep waits for the returned promise, which resolves when the sound is actually audible. */
+var HL_LEN=.36,HL_ONSET=.07,HLB=null,HLP=null,ctx=null;
+function nap(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function ac(){if(ctx)return ctx;try{var C=window.AudioContext||window.webkitAudioContext;if(C)ctx=new C({latencyHint:'interactive'})}catch(e){ctx=null}return ctx}
+function prepHL(){
+ if(HLP)return HLP;var c=ac();if(!c)return null;
+ HLP=new Promise(function(res,rej){
+  try{
+   var b64=HL.src.slice(HL.src.indexOf(',')+1),bin=atob(b64),ab=new ArrayBuffer(bin.length),u=new Uint8Array(ab);
+   for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+   var p=c.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej)
+  }catch(err){rej(err)}
+ }).then(function(buf){HLB=buf;return buf}).catch(function(){HLP=null;return null});
+ return HLP;
+}
+function unlockAudio(){var c=ac();if(!c)return;try{if(c.state!=='running'){var p=c.resume();p&&p.catch(function(){})}}catch(e){}prepHL()}
+['pointerdown','touchend','click','keydown'].forEach(function(t){document.addEventListener(t,unlockAudio,{capture:true,passive:true})});
+prepHL();
+function startHL(ms){
+ var dur=Math.max(120,Number(ms)||650)/1000;
+ var rate=Math.min(1.6,Math.max(.5,(HL_LEN-HL_ONSET)/dur));
+ var c=ac();
+ if(c&&HLB&&c.state==='running'){
+  try{
+   var s=c.createBufferSource(),g=c.createGain();s.buffer=HLB;s.playbackRate.value=rate;g.gain.value=.85;s.connect(g);g.connect(c.destination);
+   s.start(0,HL_ONSET);
+   var lat=((c.outputLatency||0)+(c.baseLatency||0))*1000;
+   return nap(Math.min(250,Math.max(0,lat)));
+  }catch(err){}
+ }
+ /* fallback (audio not decoded or context blocked): plain <audio>, then wait until it is really playing */
+ try{
+  var a=HL.cloneNode();a.volume=.85;a.preservesPitch=false;a.playbackRate=Math.min(1.6,Math.max(.5,HL_LEN/dur));
+  var started=new Promise(function(res){a.addEventListener('playing',res,{once:true});setTimeout(res,350)});
+  var p=a.play();p&&p.catch(function(){});
+  return started.then(function(){return nap(HL_ONSET/a.playbackRate*1000)});
+ }catch(err){return null}
+}
+document.addEventListener('ncert:highlight-start',function(e){
+ var d=e.detail;if(!on||!d||!d.element||d.element.id!=='ldrNm')return;
+ if(document.documentElement.classList.contains('uvea-demo-mode'))return;
+ d.ready=startHL(d.duration);
+});
 
 })();</script><script>(function(){
 var lb=document.getElementById('lb'),im=document.getElementById('lbImg'),zl=document.getElementById('lbz');
