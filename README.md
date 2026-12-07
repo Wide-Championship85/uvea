@@ -1,7 +1,7 @@
 # UVEA
 
-Static chemistry revision website.
-
+LEARNING PLATFORM
+Current available features-:
 - `index.html` is the front page.
 - `highlights.html` is the highlighted NCERT notes page.
 - Images referenced by the notes page are served from the public Supabase Storage bucket.
