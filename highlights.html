@@ -1361,7 +1361,17 @@ html.home #branches{min-height:calc(100vh - 80px);display:flex;flex-direction:co
 .uvea-demo-mode .hbar .logo-word{font-size:13px}
 .uvea-demo-mode #pb{display:none!important}
 @media(max-width:520px){.uvea-demo-mode .hbar{gap:6px;padding:5px 8px}.uvea-demo-mode .hbar .logo-mark{width:36px;height:30px}.uvea-demo-mode .hbar .logo-word{font-size:12px}.uvea-demo-mode .hbar>.center-brand{max-width:calc(100% - 110px);font-size:14px}}
-</style><style>#legal-footer{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px auto 0;padding:16px clamp(14px,4vw,40px) 24px;border-top:1px solid var(--ln,#dde1ee);color:var(--mut,#565a7c);font:500 12px Inter,Arial,sans-serif}#legal-footer nav{display:flex;gap:8px;flex-wrap:wrap}#legal-footer a{display:inline-block;padding:7px 11px;border:1px solid var(--ln,#dde1ee);border-radius:999px;background:#fff;color:var(--ink,#16144a);text-decoration:none;font:600 12px Inter,Arial,sans-serif;transition:transform .2s,border-color .2s}#legal-footer a:hover{transform:translateY(-2px);border-color:#c5ccef}@media(max-width:560px){#legal-footer{align-items:flex-start;flex-direction:column}}</style><style id="index-matched-uvea-logo-size">#logoS .logo-mark{width:92px!important;height:69px!important}#logoS .logo-word.brand-uvea{font:800 30px/1 'Bricolage Grotesque',Inter,sans-serif!important;letter-spacing:-.04em!important}@media(max-width:720px){#logoS{max-width:none!important;flex:0 0 auto!important}}</style></head><body>
+</style><style>#legal-footer{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px auto 0;padding:16px clamp(14px,4vw,40px) 24px;border-top:1px solid var(--ln,#dde1ee);color:var(--mut,#565a7c);font:500 12px Inter,Arial,sans-serif}#legal-footer nav{display:flex;gap:8px;flex-wrap:wrap}#legal-footer a{display:inline-block;padding:7px 11px;border:1px solid var(--ln,#dde1ee);border-radius:999px;background:#fff;color:var(--ink,#16144a);text-decoration:none;font:600 12px Inter,Arial,sans-serif;transition:transform .2s,border-color .2s}#legal-footer a:hover{transform:translateY(-2px);border-color:#c5ccef}@media(max-width:560px){#legal-footer{align-items:flex-start;flex-direction:column}}</style><style id="index-matched-uvea-logo-size">#logoS .logo-mark{width:92px!important;height:69px!important}#logoS .logo-word.brand-uvea{font:800 30px/1 'Bricolage Grotesque',Inter,sans-serif!important;letter-spacing:-.04em!important}@media(max-width:720px){#logoS{max-width:none!important;flex:0 0 auto!important}}</style><style id="page-transitions">
+/* Calm cross-page fade: nothing slides or wipes, so every page stays exactly where it belongs */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:uveaOut .2s ease both}
+::view-transition-new(root){animation:uveaIn .3s ease both}
+@keyframes uveaOut{to{opacity:0}}
+@keyframes uveaIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+<script>if(window.top===window.self)document.documentElement.style.scrollbarGutter='stable';</script>
+</head><body>
 <div id="pb"></div>
 <header><div class="hbar">
 

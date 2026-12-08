@@ -1137,6 +1137,16 @@ footer{position:relative;z-index:1;text-align:center;font:500 14px Inter,sans-se
  .pick{transition:none}.pick:hover{transform:none;box-shadow:var(--shadow)}
 }
 </style>
+<style id="page-transitions">
+/* Calm cross-page fade: nothing slides or wipes, so every page stays exactly where it belongs */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:uveaOut .2s ease both}
+::view-transition-new(root){animation:uveaIn .3s ease both}
+@keyframes uveaOut{to{opacity:0}}
+@keyframes uveaIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+<script>if(window.top===window.self)document.documentElement.style.scrollbarGutter='stable';</script>
 </head><body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <header><div class="hbar"><a class="logo" href="#" id="logo" aria-label="Uvea home">
