@@ -1231,12 +1231,17 @@ footer{position:relative;z-index:1;text-align:center;font:500 14px Inter,sans-se
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){render(1);return}
 
  /* time-based tween: the page decides, not the scroll position */
- let p=0,target=0,raf=0;
+ let p=0,target=0,raf=0,zoom=null;
+ // Short camera push toward the screen once the lid is fully open.
+ function pushIn(){
+  cam.style.transformOrigin='50% 10%';
+  zoom=cam.animate([{scale:1},{scale:innerWidth>720?1.26:1.09}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+ }
  function go(to){
-  if(to===target)return;target=to;cancelAnimationFrame(raf);
-  const from=p,dur=Math.abs(to-from)*(to>from?3200:1900),t0=performance.now();
+  if(to===target)return;target=to;cancelAnimationFrame(raf);if(zoom){zoom.cancel();zoom=null}
+  const from=p,dur=Math.abs(to-from)*(to>from?1300:800),t0=performance.now();
   if(dur<30){p=to;render(p);return}
-  const step=now=>{const t=clamp((now-t0)/dur);p=from+(to-from)*t;render(p);if(t<1)raf=requestAnimationFrame(step)};
+  const step=now=>{const t=clamp((now-t0)/dur);p=from+(to-from)*t;render(p);if(t<1)raf=requestAnimationFrame(step);else if(to===1)pushIn()};
   raf=requestAnimationFrame(step);
  }
  let lastY=scrollY,dir=1;
