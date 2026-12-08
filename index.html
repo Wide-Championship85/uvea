@@ -11,7 +11,7 @@ html,body{min-height:100%}
 body{margin:0;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;font:17px/1.7 'Source Serif 4',Georgia,serif;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:60}
 body::after{content:"";position:fixed;inset:0;background:radial-gradient(600px 400px at var(--mx,70%) var(--my,20%),rgba(255,225,77,.22),transparent 70%);pointer-events:none;z-index:0;transition:background .3s}
-.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.35;z-index:0;pointer-events:none;animation:fl 14s ease-in-out infinite}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.35;z-index:0;pointer-events:none;}
 .b1{width:340px;height:340px;background:#c9ccff;left:-90px;top:30%}.b2{width:300px;height:300px;background:#ffe9a0;right:-80px;top:8%;animation-delay:-5s}.b3{width:260px;height:260px;background:#bfe5ee;right:20%;bottom:-100px;animation-delay:-9s}
 @keyframes fl{50%{transform:translate(40px,-50px) scale(1.12)}}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
@@ -1392,7 +1392,7 @@ document.fonts.ready.then(()=>{play(h1s,{write:1400,mark:700})});
 setInterval(()=>play(h1s,{write:1400,mark:700}),9000);
 $('#aboutBtn').onclick=e=>{e.preventDefault();const a=$('#about');a.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'center'});a.classList.remove('flash');void a.offsetWidth;a.classList.add('flash')};
 $('#logo').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})};
-addEventListener('pointermove',e=>{document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px')});
+
 /* pointing person: arm follows the three books */
 const sh=[84,218],T=[[196,112],[258,102],[320,118]];
 let refVisible=false,refTick=0;
@@ -1503,174 +1503,85 @@ addEventListener('pageshow',e=>{if(e.persisted){go=false;$('#tr').classList.remo
 })();
 </script>
 <style id="tt-cursor-css">
-/* Test-tube cursor + pouring drops on the main selection cards (fine pointers only) */
-html.tt .pick,html.tt .pick *{cursor:none!important}
-.tt-tube{position:fixed;left:0;top:0;width:28px;height:70px;margin:0;pointer-events:none;z-index:2147483000;opacity:0;transform-origin:14px 6px;will-change:transform;transition:opacity .07s linear}
-.tt-tube.on{opacity:1}
-.tt-tube svg{display:block;width:28px;height:70px;overflow:visible}
-.tt-fx{position:fixed;inset:0;pointer-events:none;z-index:2147482999;overflow:hidden}
-.tt-drop{position:absolute;left:0;top:0;width:10px;height:14px;margin:-7px 0 0 -5px;will-change:transform,opacity}
-.tt-layer{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:6;contain:layout paint style}
-.tt-layer i{position:absolute;display:block;border-radius:50%;pointer-events:none;will-change:transform,opacity}
-.tt-layer b{position:absolute;inset:0;pointer-events:none;will-change:opacity}
-@media (prefers-reduced-motion:reduce){.tt-tube,.tt-fx{display:none}}
+/* native cursor: no JavaScript trailing */
+@media (hover:hover) and (pointer:fine){.pick,.pick *{cursor:var(--ttcur,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2764%27%20height%3D%2764%27%3E%3Cg%20transform%3D%27translate%2814%208%29%20rotate%28-32%29%27%3E%3Cpath%20d%3D%27M-6%200V42a6%206%200%200%200%2012%200V0z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M-6%2020V42a6%206%200%200%200%2012%200V20z%27%20fill%3D%27%23ffd21f%27/%3E%3Cpath%20d%3D%27M-6%200V42a6%206%200%200%200%2012%200V0M-8%200H8%27%20fill%3D%27none%27%20stroke%3D%27%2316144a%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3C/svg%3E") 14 8, pointer)!important}}
+.tt-splash{position:fixed;left:0;top:0;width:100%;height:135vh;pointer-events:none;z-index:2147483000;will-change:transform,opacity}
 </style>
 <script id="tt-cursor-js">
 (()=>{
- const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
- const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
- if(!fine||RM||window.top!==window.self)return;
- const SEL='.pick';
- const root=document.documentElement;root.classList.add('tt');
- const NS='http://www.w3.org/2000/svg';
- /* liquid colour per card: marker yellow for the highlighted edition, teal for reference books */
- const TONE={pHl:{liq:'#ffd21f',ring:'#e9b800',glow:'#ffe14d'},pRef:{liq:'#0b6a84',ring:'#0b6a84',glow:'#0b6a84'}};
- /* anywhere else the liquid takes the card's own branch colour (--c / --h) */
- const tone=c=>{if(TONE[c.id])return TONE[c.id];const cs=getComputedStyle(c),a=cs.getPropertyValue('--c').trim()||'#1b1894',h=cs.getPropertyValue('--h').trim()||a;return{liq:a,ring:a,glow:a===h?a:a}};
- const live=c=>c&&c.isConnected&&!c.closest('.mock-page,.device-scene,[aria-hidden="true"]');
-
- const tube=document.createElement('div');tube.className='tt-tube';tube.setAttribute('aria-hidden','true');
- tube.innerHTML='<svg viewBox="0 0 28 70"><defs><clipPath id="ttc"><path d="M8 6V54a6 6 0 0 0 12 0V6z"/></clipPath></defs>'+
-  '<path d="M10 9V57a6 6 0 0 0 12 0V9z" fill="rgba(22,20,74,.12)"/><path d="M8 6V54a6 6 0 0 0 12 0V6z" fill="rgba(255,255,255,.62)"/>'+
-  '<g clip-path="url(#ttc)"><g id="ttl"><rect id="ttr" x="-40" y="0" width="108" height="120" fill="#ffd21f"/><rect id="tts" x="-40" y="0" width="108" height="2.2" fill="#fff" opacity=".55"/></g></g>'+
-  '<path d="M8 6V54a6 6 0 0 0 12 0V6" fill="none" stroke="#16144a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>'+
-  '<path d="M5.6 6H22.4" stroke="#16144a" stroke-width="2" stroke-linecap="round"/>'+
-  '<path d="M11 14V48" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg>';
- const fx=document.createElement('div');fx.className='tt-fx';
- document.body.append(tube,fx);
- const liq=tube.querySelector('#ttr'),surf=tube.querySelector('#tts'),lg=tube.querySelector('#ttl');
-
- const IDLE=-32,POUR=-168;               // tube angle (deg): mouth up-left at rest, mouth straight down while pouring
- let tx=-99,ty=-99,x=-99,y=-99,vx=0,ang=IDLE,fill=.62,scale=0,wantScale=0,card=null,busy=false,raf=0,lock=null,lq=null,lastAng=999,lastFill=999;
- const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
- function paintPos(){
-  const px=lock?lock.x:x,py=lock?lock.y:y;
-  tube.style.transform='translate3d('+(px-14)+'px,'+(py-6)+'px,0) rotate('+ang+'deg) scale('+scale+')';
+ if(window.top!==window.self)return;
+ const SEL='.pick',RM=matchMedia('(prefers-reduced-motion:reduce)');
+ let busy=false,pass=null;
+ const clear=()=>{busy=false;document.querySelectorAll('.tt-splash').forEach(n=>n.remove())};
+ function splash(x,y,color,run){
+  const d=document.createElement('div');d.className='tt-splash';
+  d.innerHTML='<svg viewBox="0 0 1000 1400" preserveAspectRatio="none" width="100%" height="100%"><path d="M0 0H1000V1130C985 1100 975 1210 945 1210S915 1120 885 1120S860 1290 820 1290S785 1110 755 1110S730 1250 695 1250S660 1120 625 1120S600 1230 570 1230S545 1130 515 1130S490 1390 430 1390S375 1120 340 1120S310 1220 275 1220S245 1130 215 1130S185 1310 140 1310S100 1150 70 1150S35 1320 0 1320Z"/></svg>';
+  const p=d.querySelector('path');p.style.fill=color;p.style.stroke='color-mix(in srgb,'+color+' 65%,#000)';p.style.strokeWidth='6px';p.setAttribute('vector-effect','non-scaling-stroke');
+  document.body.append(d);
+  d.animate([{transform:'translateY(-100%)'},{transform:'translateY(0)'}],{duration:550,easing:'cubic-bezier(.3,.1,.3,1)',fill:'forwards'}).finished.then(()=>{
+   try{run()}finally{
+    d.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).finished.then(clear);
+   }
+  }).catch(clear);
  }
- function paintLiquid(){
-  /* the liquid keeps a level surface: counter-rotate it, and move the level with the fill amount */
-  if(Math.abs(ang-lastAng)<.05&&Math.abs(fill-lastFill)<.002)return;lastAng=ang;lastFill=fill;
-  const level=33+(0.5-fill)*50;
-  lg.setAttribute('transform','rotate('+(-ang)+' 14 33)');
-  liq.setAttribute('y',level);surf.setAttribute('y',level);
- }
- function paint(){paintPos();paintLiquid()}
- function loop(){
-  raf=0;
-  if(!lock){vx*=.8;if(Math.abs(vx)<.06)vx=0;ang=IDLE+clamp(vx*1.1,-14,14)}
-  scale+=(wantScale-scale)*.55;if(Math.abs(wantScale-scale)<.02)scale=wantScale;
-  paint();
-  if(lock||vx!==0||scale!==wantScale)raf=requestAnimationFrame(loop);
- }
- const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
-
- function setCard(c){
-  if(c===card)return;card=c;
-  if(c){const k=tone(c);liq.setAttribute('fill',k.liq);tube.classList.add('on');wantScale=1;scale=Math.max(scale,.65);fill=.62;lastFill=999;x=tx;y=ty;paint()}
-  else{tube.classList.remove('on');wantScale=0}
-  kick();
- }
- document.addEventListener('pointermove',e=>{
-  if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
-  tx=e.clientX;ty=e.clientY;if(busy)return;
-  const hc=e.target.closest?e.target.closest(SEL):null;setCard(live(hc)?hc:null);
-  if(card){x=tx;y=ty;vx=vx*.6+(e.movementX||0)*.4;ang=IDLE+clamp(vx*1.1,-14,14);paint();kick()}
+ document.addEventListener('pointerover',e=>{
+  const c=e.target.closest&&e.target.closest(SEL);if(!c)return;
+  const col=c.id==='pHl'?'#ffd21f':c.id==='pRef'?'#0b6a84':getComputedStyle(c).getPropertyValue('--c').trim()||'#1b1894';
+  const m=[...document.querySelectorAll('#tt-cursor-css')][0].textContent.match(/url\("data:image\/svg\+xml,([^"]*)"\)/);
+  if(m)c.style.setProperty('--ttcur','url("data:image/svg+xml,'+m[1].replace('%23ffd21f',encodeURIComponent(col))+'") 14 8, pointer');
  },{passive:true});
- /* cards slide/fade in, scroll or open under a mouse that is standing still: look again so the tube is always there */
- function probe(){
-  if(busy||tx<0)return;
-  const el=document.elementFromPoint(tx,ty),hc=el&&el.closest?el.closest(SEL):null,ok=live(hc)?hc:null;
-  if(ok!==card)setCard(ok);
- }
- setInterval(probe,80);
- addEventListener('scroll',probe,{passive:true,capture:true});
- document.addEventListener('animationend',probe,true);document.addEventListener('transitionend',probe,true);
- document.documentElement.addEventListener('pointerleave',()=>{tx=-99;if(!busy)setCard(null)});
- addEventListener('blur',()=>{if(!busy)setCard(null)});
-
- /* tiny water "plink", synthesised (no file), only where the page's click sound is allowed */
- let ac=null;
- function plink(delay,pitch){
-  try{
-   if(typeof frontClickSoundAllowed!=='undefined'){if(!frontClickSoundAllowed)return}else{const sb=document.getElementById('sndBtn');if(sb&&sb.getAttribute('aria-pressed')==='false')return}
-   const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=ac||new C();if(ac.state==='suspended')ac.resume();
-   const t=ac.currentTime+Math.max(0,delay)/1000,o=ac.createOscillator(),g=ac.createGain();
-   o.type='sine';o.frequency.setValueAtTime(pitch*1.9,t);o.frequency.exponentialRampToValueAtTime(pitch,t+.07);
-   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.16);
-   o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.18);
-  }catch(e){}
- }
-
- const wait=ms=>new Promise(r=>setTimeout(r,ms));
- function layerOf(c){let l=c.querySelector(':scope>.tt-layer');if(!l){if(getComputedStyle(c).position==='static')c.style.position='relative';l=document.createElement('div');l.className='tt-layer';c.append(l)}return l}
- function dropAt(px,py,dist,k,c,big){
-  const d=document.createElement('div');d.className='tt-drop';
-  d.innerHTML='<svg viewBox="0 0 10 14" width="10" height="14"><path d="M5 0C5 0 .6 5.6 .6 9a4.4 4.4 0 0 0 8.8 0C9.4 5.6 5 0 5 0z" fill="'+k.liq+'" stroke="#16144a" stroke-width=".9"/><path d="M3 9.2a2.2 2.2 0 0 0 1.5 2" stroke="#fff" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
-  fx.append(d);
-  const fall=d.animate([{transform:'translate('+px+'px,'+py+'px) scale(.5,.5)',opacity:0},
-   {transform:'translate('+px+'px,'+(py+6)+'px) scale(1,1.15)',opacity:1,offset:.12},
-   {transform:'translate('+px+'px,'+(py+dist)+'px) scale(.85,1.35)',opacity:1}],{duration:165,easing:'cubic-bezier(.5,0,.9,.55)',fill:'forwards'});
-  return fall.finished.then(()=>{
-   d.remove();
-   const r=c.getBoundingClientRect(),lx=px-r.left,ly=py+dist-r.top,L=layerOf(c);
-   const mk=(css,kf,o)=>{const i=document.createElement('i');i.style.cssText=css;L.append(i);const a=i.animate(kf,o);a.onfinish=()=>i.remove();return i};
-   const S=big?150:92;
-   mk('left:'+(lx-S/2)+'px;top:'+(ly-S/2)+'px;width:'+S+'px;height:'+S+'px;border:2px solid '+k.ring,
-    [{transform:'scale(.05)',opacity:.85},{transform:'scale(1)',opacity:0}],{duration:520,easing:'cubic-bezier(.2,.7,.2,1)'});
-   mk('left:'+(lx-8)+'px;top:'+(ly-8)+'px;width:16px;height:16px;background:'+k.liq,
-    [{transform:'scale(.2)',opacity:.55},{transform:'scale(1)',opacity:.36,offset:.2},{transform:'scale(1.1)',opacity:0}],{duration:1100,easing:'ease-out'});
-   for(let n=0;n<(big?4:3);n++){const dx=Math.cos(-Math.PI*(.2+n*.2))*(14+Math.random()*14),dy=Math.sin(-Math.PI*(.2+n*.2))*(12+Math.random()*10);
-    mk('left:'+(lx-2)+'px;top:'+(ly-2)+'px;width:4px;height:4px;background:'+k.liq,
-     [{transform:'translate(0,0)',opacity:.9},{transform:'translate('+dx+'px,'+(dy+8)+'px)',opacity:0}],{duration:340+Math.random()*120,easing:'cubic-bezier(.2,.7,.4,1)'})}
-   return {lx,ly};
-  });
- }
- /* the soft colour wash that spreads over the card right before it opens */
- function bloom(c,k,lx,ly){
-  const L=layerOf(c),i=document.createElement('b');
-  i.style.cssText='background:radial-gradient(circle at '+lx+'px '+ly+'px,'+k.glow+' 0,'+k.glow+'00 72%);opacity:0';
-  L.append(i);i.animate([{opacity:0},{opacity:.2}],{duration:260,easing:'ease-out',fill:'forwards'});
-  setTimeout(()=>i.remove(),1600);
- }
- const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
- function swing(from,to,ms,fillFrom,fillTo){
-  return new Promise(res=>{const t0=performance.now();(function s(t){const p=clamp((t-t0)/ms,0,1),e=ease(p);ang=from+(to-from)*e;fill=fillFrom+(fillTo-fillFrom)*e;paint();p<1?requestAnimationFrame(s):res()})(t0)});
- }
- async function pour(c,cx,cy){
-  const k=tone(c);busy=true;lock={x:tx,y:ty};vx=0;x=tx;y=ty;ang=IDLE;kick();
-  const px=lock.x,py=lock.y+8;                 // drops leave from the tube mouth
-  const dist=clamp(58+Math.random()*10,52,70);
-  const sw=swing(IDLE,POUR,100,fill,.5);
-  const drops=[];let spot=null;
-  await wait(30);
-  for(let n=0;n<3;n++){
-   const dx=(n-1)*7,pitch=[760,640,540][n];
-   drops.push(dropAt(px+dx,py,dist,k,c,n===2).then(s=>{spot=s;}));
-   plink(161,pitch);                            // lands 165ms after release
-   fill=Math.max(.12,fill-.13);
-   if(n<2)await wait(50);
-  }
-  await Promise.all([sw,...drops]);
-  return ()=>{if(spot)bloom(c,k,spot.lx,spot.ly);return swing(POUR,IDLE,160,fill,.62)};   // run after the card has opened
- }
- /* intercept the card click: pour first, then run the card's own action */
  document.addEventListener('click',e=>{
-  const c=e.target.closest&&e.target.closest(SEL);if(!live(c))return;
-  const inner=e.target.closest('a,button,input,select,textarea,[data-go]');if(inner&&inner!==c&&c.contains(inner))return;
-  if(c._ttPass){c._ttPass=false;return}
-  if(e.detail===0)return;                        // keyboard activation: no animation
+  const c=e.target.closest&&e.target.closest(SEL);
+  if(!c||c===pass||c.closest('.mock-page,.device-scene,[aria-hidden="true"]'))return;
+  const inner=e.target.closest('a,button,input,select,textarea,[data-go]');
+  if(inner&&inner!==c&&c.contains(inner))return;
+  if(e.detail===0||RM.matches)return;
   e.stopImmediatePropagation();e.preventDefault();
-  if(busy)return;
-  pour(c,e.clientX,e.clientY).catch(()=>null).then(after=>{
-   c._ttPass=true;
-   try{c.click()}finally{c._ttPass=false}
-   const back=after?after():null;
-   setCard(null);
-   Promise.resolve(back).then(()=>{lock=null;busy=false;probe()});
-   setTimeout(()=>{const l=c.querySelector(':scope>.tt-layer');if(l&&!l.children.length)l.remove()},2200);
-  });
+  if(busy)return;busy=true;
+  const color=c.id==='pHl'?'#ffd21f':c.id==='pRef'?'#0b6a84':getComputedStyle(c).getPropertyValue('--c').trim()||'#1b1894';
+  splash(e.clientX,e.clientY,color,()=>{pass=c;try{c.click()}finally{pass=null}});
  },true);
- addEventListener('pageshow',e=>{if(e.persisted){lock=null;busy=false;tx=-99;setCard(null);fx.textContent='';document.querySelectorAll('.tt-layer').forEach(l=>l.remove())}});
+ addEventListener('pageshow',e=>{if(e.persisted)clear()});
+})();
+</script>
+<script id="book-sync">
+// One clock drives both the marker tip and the yellow stroke, so they cannot drift apart.
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const STROKE = 1.2, GAP = 0.6, HOLD = 1.5; // seconds
+  function frame(now) {
+    document.querySelectorAll("svg").forEach((svg) => {
+      const hand = svg.querySelector(".hand"), bars = svg.querySelectorAll(".bhl");
+      if (!hand || !bars.length) return;
+      const step = STROKE + GAP, t = (now / 1000) % (bars.length * step + HOLD);
+      const ends = [...bars].map((b) => {
+        const x = +b.getAttribute("x"), y = +b.getAttribute("y") + 10;
+        return { x, y, end: x + +b.getAttribute("width") };
+      });
+      let px = ends[ends.length - 1].end, py = ends[ends.length - 1].y;
+      bars.forEach((bar, i) => {
+        const local = t - i * step, p = Math.max(0, Math.min(1, (local - GAP) / STROKE));
+        bar.style.animation = "none";
+        bar.style.transform = "scaleX(" + p + ")";
+        bar.style.opacity = 1;
+        if (local < 0 || local >= step) return;
+        const to = ends[i], prev = ends[(i + ends.length - 1) % ends.length];
+        if (local < GAP) {
+          // travel to the start of the next line, lifted slightly off the page
+          const k = local / GAP, e = k * k * (3 - 2 * k);
+          px = prev.end + (to.x - prev.end) * e;
+          py = prev.y + (to.y - prev.y) * e - Math.sin(Math.PI * k) * 14;
+        } else {
+          px = to.x + (to.end - to.x) * p;
+          py = to.y;
+        }
+      });
+      hand.style.animation = "none";
+      hand.style.transform = "translate(" + px + "px," + py + "px)";
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 </body></html>
