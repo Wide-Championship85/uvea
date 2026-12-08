@@ -1696,7 +1696,7 @@ $('#nbg').addEventListener('change',async e=>{if(e.target.matches('.mt input')){
 
 /* ================= start ================= */
 (function(){const h=location.hash.slice(1),s=store.get('ncert-ch','');let i=CH.findIndex(c=>c.id==h);if(i<0)i=CH.findIndex(c=>c.id==s);cur=i<0?0:i})();
-render();ticker();nbAll().then(a=>$('#nbCnt').textContent=a.length?a.length:'');
+render();ticker();nbAll().then(a=>{const c=$('#nbCnt');if(c)c.textContent=a.length?a.length:''});
 addEventListener('hashchange',()=>{const i=CH.findIndex(c=>c.id==location.hash.slice(1));if(i>=0&&i!=cur)openChapter(i)});
 fitAll();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>fitAll());
 </script>
