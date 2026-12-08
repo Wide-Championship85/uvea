@@ -1502,4 +1502,165 @@ addEventListener('pageshow',e=>{if(e.persisted){go=false;$('#tr').classList.remo
  els.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.9)return;el.classList.add('rv');io.observe(el)});
 })();
 </script>
+<style id="tt-cursor-css">
+/* Test-tube cursor + pouring drops on the main selection cards (fine pointers only) */
+html.tt .pick,html.tt .pick *{cursor:none!important}
+.tt-tube{position:fixed;left:0;top:0;width:28px;height:70px;margin:0;pointer-events:none;z-index:2147483000;opacity:0;transform-origin:14px 6px;will-change:transform,opacity;filter:drop-shadow(0 5px 5px rgba(22,20,74,.28));transition:opacity .14s ease}
+.tt-tube.on{opacity:1}
+.tt-tube svg{display:block;width:28px;height:70px;overflow:visible}
+.tt-fx{position:fixed;inset:0;pointer-events:none;z-index:2147482999;overflow:hidden}
+.tt-drop{position:absolute;left:0;top:0;width:10px;height:14px;margin:-7px 0 0 -5px;will-change:transform,opacity}
+.tt-layer{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:6}
+.tt-layer i{position:absolute;display:block;border-radius:50%;pointer-events:none;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){.tt-tube,.tt-fx{display:none}}
+</style>
+<script id="tt-cursor-js">
+(()=>{
+ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(!fine||RM||window.top!==window.self)return;
+ const SEL='.pick';
+ const root=document.documentElement;root.classList.add('tt');
+ const NS='http://www.w3.org/2000/svg';
+ /* liquid colour per card: marker yellow for the highlighted edition, teal for reference books */
+ const TONE={pHl:{liq:'#ffd21f',ring:'#e9b800',glow:'#ffe14d'},pRef:{liq:'#0b6a84',ring:'#0b6a84',glow:'#0b6a84'}};
+ /* anywhere else the liquid takes the card's own branch colour (--c / --h) */
+ const tone=c=>{if(TONE[c.id])return TONE[c.id];const cs=getComputedStyle(c),a=cs.getPropertyValue('--c').trim()||'#1b1894',h=cs.getPropertyValue('--h').trim()||a;return{liq:a,ring:a,glow:a===h?a:a}};
+ const live=c=>c&&c.isConnected&&!c.closest('.mock-page,.device-scene,[aria-hidden="true"]');
+
+ const tube=document.createElement('div');tube.className='tt-tube';tube.setAttribute('aria-hidden','true');
+ tube.innerHTML='<svg viewBox="0 0 28 70"><defs><clipPath id="ttc"><path d="M8 6V54a6 6 0 0 0 12 0V6z"/></clipPath></defs>'+
+  '<path d="M8 6V54a6 6 0 0 0 12 0V6z" fill="rgba(255,255,255,.62)"/>'+
+  '<g clip-path="url(#ttc)"><g id="ttl"><rect id="ttr" x="-40" y="0" width="108" height="120" fill="#ffd21f"/><rect id="tts" x="-40" y="0" width="108" height="2.2" fill="#fff" opacity=".55"/></g></g>'+
+  '<path d="M8 6V54a6 6 0 0 0 12 0V6" fill="none" stroke="#16144a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>'+
+  '<path d="M5.6 6H22.4" stroke="#16144a" stroke-width="2" stroke-linecap="round"/>'+
+  '<path d="M11 14V48" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg>';
+ const fx=document.createElement('div');fx.className='tt-fx';
+ document.body.append(tube,fx);
+ const liq=tube.querySelector('#ttr'),surf=tube.querySelector('#tts'),lg=tube.querySelector('#ttl');
+
+ const IDLE=-32,POUR=-168;               // tube angle (deg): mouth up-left at rest, mouth straight down while pouring
+ let tx=-99,ty=-99,x=-99,y=-99,vx=0,ang=IDLE,fill=.62,scale=0,wantScale=0,card=null,busy=false,raf=0,lock=null,lastT=0;
+ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+ function paint(){
+  const px=lock?lock.x:x,py=lock?lock.y:y;
+  tube.style.transform='translate('+(px-14)+'px,'+(py-6)+'px) rotate('+ang+'deg) scale('+scale+')';
+  /* the liquid keeps a level surface: counter-rotate it, and move the level with the fill amount */
+  const level=33+(0.5-fill)*50;
+  lg.setAttribute('transform','rotate('+(-ang)+' 14 33)');
+  liq.setAttribute('y',level);surf.setAttribute('y',level);
+ }
+ function loop(t){
+  raf=0;const dt=Math.min(40,t-(lastT||t));lastT=t;
+  if(!lock){
+   const nx=x+(tx-x)*.38;vx+=((nx-x)-vx)*.3;x=nx;y+=(ty-y)*.38;
+   ang=IDLE+clamp(vx*1.1,-14,14);
+  }
+  scale+=(wantScale-scale)*.28;if(Math.abs(wantScale-scale)<.01)scale=wantScale;
+  paint();
+  if(wantScale>0||scale>0||lock)raf=requestAnimationFrame(loop);else lastT=0;
+ }
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+
+ function setCard(c){
+  if(c===card)return;card=c;
+  if(c){const k=tone(c);liq.setAttribute('fill',k.liq);tube.classList.add('on');wantScale=1;fill=.62;if(x<0){x=tx;y=ty}}
+  else{tube.classList.remove('on');wantScale=0}
+  kick();
+ }
+ document.addEventListener('pointermove',e=>{
+  if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+  tx=e.clientX;ty=e.clientY;if(busy)return;
+  const hc=e.target.closest?e.target.closest(SEL):null;setCard(live(hc)?hc:null);kick();
+ },{passive:true});
+ document.documentElement.addEventListener('pointerleave',()=>{if(!busy)setCard(null)});
+ addEventListener('blur',()=>{if(!busy)setCard(null)});
+
+ /* tiny water "plink", synthesised (no file), only where the page's click sound is allowed */
+ let ac=null;
+ function plink(delay,pitch){
+  try{
+   if(typeof frontClickSoundAllowed!=='undefined'){if(!frontClickSoundAllowed)return}else{const sb=document.getElementById('sndBtn');if(sb&&sb.getAttribute('aria-pressed')==='false')return}
+   const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=ac||new C();if(ac.state==='suspended')ac.resume();
+   const t=ac.currentTime+Math.max(0,delay)/1000,o=ac.createOscillator(),g=ac.createGain();
+   o.type='sine';o.frequency.setValueAtTime(pitch*1.9,t);o.frequency.exponentialRampToValueAtTime(pitch,t+.07);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.16);
+   o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.18);
+  }catch(e){}
+ }
+
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ function layerOf(c){let l=c.querySelector(':scope>.tt-layer');if(!l){if(getComputedStyle(c).position==='static')c.style.position='relative';l=document.createElement('div');l.className='tt-layer';c.append(l)}return l}
+ function dropAt(px,py,dist,k,c,big){
+  const d=document.createElement('div');d.className='tt-drop';
+  d.innerHTML='<svg viewBox="0 0 10 14" width="10" height="14"><path d="M5 0C5 0 .6 5.6 .6 9a4.4 4.4 0 0 0 8.8 0C9.4 5.6 5 0 5 0z" fill="'+k.liq+'" stroke="#16144a" stroke-width=".9"/><path d="M3 9.2a2.2 2.2 0 0 0 1.5 2" stroke="#fff" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
+  fx.append(d);
+  const fall=d.animate([{transform:'translate('+px+'px,'+py+'px) scale(.5,.5)',opacity:0},
+   {transform:'translate('+px+'px,'+(py+6)+'px) scale(1,1.15)',opacity:1,offset:.12},
+   {transform:'translate('+px+'px,'+(py+dist)+'px) scale(.85,1.35)',opacity:1}],{duration:330,easing:'cubic-bezier(.5,0,.9,.55)',fill:'forwards'});
+  return fall.finished.then(()=>{
+   d.remove();
+   const r=c.getBoundingClientRect(),lx=px-r.left,ly=py+dist-r.top,L=layerOf(c);
+   const mk=(css,kf,o)=>{const i=document.createElement('i');i.style.cssText=css;L.append(i);const a=i.animate(kf,o);a.onfinish=()=>i.remove();return i};
+   const S=big?170:100;
+   mk('left:'+(lx-S/2)+'px;top:'+(ly-S/2)+'px;width:'+S+'px;height:'+S+'px;border:2px solid '+k.ring,
+    [{transform:'scale(.05)',opacity:.85},{transform:'scale(1)',opacity:0}],{duration:760,easing:'cubic-bezier(.2,.7,.2,1)'});
+   mk('left:'+(lx-S*.28)+'px;top:'+(ly-S*.28)+'px;width:'+(S*.56)+'px;height:'+(S*.56)+'px;border:2px solid '+k.ring,
+    [{transform:'scale(.05)',opacity:.6},{transform:'scale(1)',opacity:0}],{duration:620,delay:90,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+   mk('left:'+(lx-9)+'px;top:'+(ly-9)+'px;width:18px;height:18px;background:'+k.liq+';opacity:.38',
+    [{transform:'scale(.2)',opacity:.55},{transform:'scale(1)',opacity:.38,offset:.2},{transform:'scale(1.15)',opacity:0}],{duration:1500,easing:'ease-out'});
+   for(let n=0;n<5;n++){const a=(-.15+n*.3-.6)*Math.PI+Math.PI*.5*0,dx=Math.cos(-Math.PI*(.2+n*.15))*(16+Math.random()*16),dy=Math.sin(-Math.PI*(.2+n*.15))*(14+Math.random()*12);
+    mk('left:'+(lx-2)+'px;top:'+(ly-2)+'px;width:4px;height:4px;background:'+k.liq,
+     [{transform:'translate(0,0)',opacity:.9},{transform:'translate('+dx+'px,'+(dy+10)+'px)',opacity:0}],{duration:420+Math.random()*160,easing:'cubic-bezier(.2,.7,.4,1)'})}
+   return {lx,ly};
+  });
+ }
+ /* the soft colour wash that spreads over the card right before it opens */
+ function bloom(c,k,lx,ly){
+  const L=layerOf(c),r=c.getBoundingClientRect(),R=Math.hypot(Math.max(lx,r.width-lx),Math.max(ly,r.height-ly))*2;
+  const i=document.createElement('i');i.style.cssText='left:'+(lx-R/2)+'px;top:'+(ly-R/2)+'px;width:'+R+'px;height:'+R+'px;background:'+k.glow+';opacity:.16';
+  L.append(i);i.animate([{transform:'scale(.02)',opacity:.3},{transform:'scale(1)',opacity:.16}],{duration:520,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});
+  setTimeout(()=>i.remove(),1800);
+ }
+ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+ function swing(from,to,ms,fillFrom,fillTo){
+  return new Promise(res=>{const t0=performance.now();(function s(t){const p=clamp((t-t0)/ms,0,1),e=ease(p);ang=from+(to-from)*e;fill=fillFrom+(fillTo-fillFrom)*e;paint();p<1?requestAnimationFrame(s):res()})(t0)});
+ }
+ async function pour(c,cx,cy){
+  const k=tone(c);busy=true;lock={x:tx,y:ty};vx=0;x=tx;y=ty;ang=IDLE;kick();
+  const px=lock.x,py=lock.y+8;                 // drops leave from the tube mouth
+  const dist=clamp(58+Math.random()*10,52,70);
+  const sw=swing(IDLE,POUR,250,fill,.5);
+  const drops=[];let spot=null;
+  await wait(170);
+  for(let n=0;n<3;n++){
+   const dx=(n-1)*7,pitch=[760,640,540][n];
+   drops.push(dropAt(px+dx,py,dist,k,c,n===2).then(s=>{spot=s;}));
+   plink(330-4,pitch);                          // lands 330ms after release
+   fill=Math.max(.12,fill-.13);
+   if(n<2)await wait(130);
+  }
+  await Promise.all([sw,...drops]);
+  if(spot)bloom(c,k,spot.lx,spot.ly);
+  swing(POUR,IDLE,260,fill,.62);
+  await wait(300);
+ }
+ /* intercept the card click: pour first, then run the card's own action */
+ document.addEventListener('click',e=>{
+  const c=e.target.closest&&e.target.closest(SEL);if(!live(c))return;
+  const inner=e.target.closest('a,button,input,select,textarea,[data-go]');if(inner&&inner!==c&&c.contains(inner))return;
+  if(c._ttPass){c._ttPass=false;return}
+  if(e.detail===0)return;                        // keyboard activation: no animation
+  e.stopImmediatePropagation();e.preventDefault();
+  if(busy)return;
+  pour(c,e.clientX,e.clientY).catch(()=>{}).then(()=>{
+   lock=null;busy=false;c._ttPass=true;
+   try{c.click()}finally{c._ttPass=false}
+   setCard(null);
+   setTimeout(()=>{const l=c.querySelector(':scope>.tt-layer');if(l&&!l.children.length)l.remove()},2200);
+  });
+ },true);
+ addEventListener('pageshow',e=>{if(e.persisted){lock=null;busy=false;setCard(null);fx.textContent='';document.querySelectorAll('.tt-layer').forEach(l=>l.remove())}});
+})();
+</script>
 </body></html>
