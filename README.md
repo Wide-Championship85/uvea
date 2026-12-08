@@ -1,6 +1,8 @@
 # UVEA
 
 LEARNING PLATFORM
+
+
 Current available features-:
 - `index.html` is the front page.
 - `highlights.html` is the highlighted NCERT notes page.
