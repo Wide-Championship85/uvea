@@ -7,12 +7,13 @@
   .uv-bar button,.uv-box button{font:inherit;border:1px solid #fff4;background:#0000;color:inherit;border-radius:8px;padding:6px 11px;cursor:pointer}
   .uv-bar .p{background:#12805c;border-color:#12805c}.uv-bar .d{color:#ffb3c1}
   .uv-m{position:fixed;inset:0;z-index:9999;background:#0008;display:grid;place-items:center;font:14px Inter,system-ui,sans-serif}
-  .uv-box{background:#fff;color:#16144a;border-radius:14px;padding:16px;width:min(760px,95vw);max-height:92vh;overflow:auto;display:grid;gap:8px}
+  .uv-box{background:#fff;color:#16144a;border-radius:14px;padding:16px;width:min(900px,96vw);max-height:92vh;overflow:auto;display:grid;gap:8px}
   .uv-box button{border-color:#c9cbe0;color:#16144a}.uv-box .uv-p{background:#4b3fd6;color:#fff;border-color:#4b3fd6}
   .uv-box input,.uv-raw{width:100%;border:1px solid #c9cbe0;border-radius:8px;padding:8px;font:inherit;color:#16144a;background:#fff}.uv-raw{min-height:200px;font:12px ui-monospace,monospace}
   .uv-ed{border:1px solid #c9cbe0;border-radius:8px;padding:10px;min-height:140px;max-height:42vh;overflow:auto;background:#fff;color:#111}.uv-x{min-height:60px}
   .uv-r,.uv-tb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.uv-r b{flex:1}.uv-box label{font-size:12px;color:#6b6f8a}
   .uv-ir{display:flex;gap:8px;align-items:center;border:1px solid #e1e3ee;border-radius:8px;padding:6px}.uv-ir img{height:64px;max-width:120px;object-fit:contain;background:#fff;border-radius:4px;border:1px solid #e1e3ee}.uv-ir span{flex:1;color:#6b6f8a}.uv-im{display:grid;gap:6px}
+  [hidden]{display:none!important}.uv-art{margin:0!important;box-shadow:none!important;display:block!important;width:auto!important}.uv-art .uv-ed{border:0;padding:0;max-height:46vh;min-height:160px}.uv-box input[type=color]{width:34px;height:26px;padding:0;border:1px solid #c9cbe0;border-radius:6px}.uv-tt{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:#eeeaff;padding:6px 8px;border-radius:8px}.uv-tt b{font-size:12px}
   .uv-sw{width:30px;height:26px;padding:0!important;border-radius:6px!important}`;
   document.head.appendChild(css);
   let sb, dirty = false, bar;
@@ -84,10 +85,11 @@
     const m = document.createElement("div"); m.className = "uv-m";
     m.innerHTML = `<div class="uv-box"><div class="uv-r"><b>Edit note</b><button data-x>✕</button></div>
     <label>Title</label><input class="uv-t">
-    <label>Content — select text, then pick a highlight colour</label>
-    <div class="uv-tb"><button data-c="bold"><b>B</b></button><button data-c="italic"><i>I</i></button><button data-c="underline"><u>U</u></button>
+    <label>Content — select text and click a colour to highlight. To recolour a highlight, click inside it and pick another colour. Double-click a figure to edit it.</label>
+    <div class="uv-tb"><button data-c="bold"><b>B</b></button><button data-c="italic"><i>I</i></button><button data-c="underline"><u>U</u></button><button data-c="undo" title="Undo">↶</button><button data-c="redo" title="Redo">↷</button><button data-b="h3" title="Heading">H</button><button data-b="p" title="Normal text">¶</button><button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button><button data-c="removeFormat" title="Clear formatting">Tx</button><button data-tb>▦ Table</button><button data-fig>◇ Figure</button>
     <span class="uv-pal" style="display:flex;gap:4px"></span><button data-clr>No highlight</button><button data-raw style="margin-left:auto">&lt;/&gt; HTML</button></div>
-    <div class="uv-ed" contenteditable="true"></div><textarea class="uv-raw" hidden></textarea>
+    <div class="uv-tt" hidden><b>Table:</b><button data-to="addRow">+ Row</button><button data-to="addCol">+ Column</button><button data-to="delRow">− Row</button><button data-to="delCol">− Column</button><button data-to="header">Header on/off</button><button data-to="delTable">Delete table</button></div>
+    <article class="pt in uv-art"><div class="uv-ed" contenteditable="true"></div></article><textarea class="uv-raw" hidden></textarea>
     <label>Extra info beyond NCERT (optional)</label><div class="uv-ed uv-x" contenteditable="true"></div>
     <label>Images / figures on this note (replaced only here, not on other notes)</label><div class="uv-im"></div><input type="file" accept="image/*" class="uv-f" hidden><div class="uv-r"><button data-add>+ Add image</button><span class="uv-ist" style="color:#6b6f8a"></span></div>
     <div class="uv-r"><button class="uv-p" data-ok>Apply</button><button data-x>Cancel</button></div></div>`;
@@ -101,14 +103,23 @@
     ti.value = p.t || ""; ed.innerHTML = p.h || ""; xb.innerHTML = p.x || "";
     try { document.execCommand("defaultParagraphSeparator", false, "p"); } catch (e) {}
     m.addEventListener("focusin", (e) => { if (e.target === ed || e.target === xb) act = e.target; });
+    let rng = null; const inEd = () => { const s = getSelection(); return s.rangeCount && ed.contains(s.anchorNode) ? s : null; };
+    const cellAt = () => { const s = inEd(); if (!s) return null; const n = s.anchorNode; return (n.nodeType === 1 ? n : n.parentElement).closest("td,th"); };
+    document.addEventListener("selectionchange", function sc() { if (!m.isConnected) return document.removeEventListener("selectionchange", sc); const s = inEd(); if (s) { rng = s.getRangeAt(0).cloneRange(); $(".uv-tt", m).hidden = !cellAt(); } });
+    const ins = (html) => { ed.focus(); const s = getSelection(); s.removeAllRanges(); if (rng) s.addRange(rng); else { const r = document.createRange(); r.selectNodeContents(ed); r.collapse(false); s.addRange(r); } document.execCommand("insertHTML", false, html); };
+    ed.addEventListener("dblclick", (e) => { const f = e.target.closest(".uv-figwrap"); if (f) UVTools.figure(UVTools.decode(f), (html) => { f.outerHTML = html; }); });
     PAL.forEach((c) => { const b = document.createElement("button"); b.className = "uv-sw"; b.dataset.hl = c; b.title = c || "default highlight"; b.style.background = swatch(c); $(".uv-pal", m).appendChild(b); });
-    m.querySelectorAll(".uv-tb button").forEach((b) => (b.onmousedown = (e) => e.preventDefault()));
+    m.querySelectorAll(".uv-tb button,.uv-tt button").forEach((b) => (b.onmousedown = (e) => e.preventDefault()));
     m.onclick = (e) => {
       const t = e.target.closest("button"); if (!t) return;
       if (t.dataset.c) document.execCommand(t.dataset.c);
       else if (t.dataset.hl !== undefined) wrap(t.dataset.hl, act);
+      else if (t.dataset.b) document.execCommand("formatBlock", false, "<" + t.dataset.b + ">");
+      else if (t.hasAttribute("data-tb")) { const v = prompt("Table size: rows x columns", "4x3"), mt = v && v.match(/(\d+)\D+(\d+)/); if (mt) ins(UVTools.tableHTML(Math.min(+mt[1], 40), Math.min(+mt[2], 12))); }
+      else if (t.hasAttribute("data-fig")) UVTools.figure([], (html) => ins(html));
+      else if (t.dataset.to) { const c = cellAt(); if (c) { UVTools.tableOp(t.dataset.to, c); $(".uv-tt", m).hidden = true; } }
       else if (t.hasAttribute("data-clr")) unwrap(act);
-      else if (t.hasAttribute("data-raw")) { if (raw.hidden) { raw.value = ed.innerHTML; raw.hidden = false; ed.hidden = true; } else { ed.innerHTML = raw.value; raw.hidden = true; ed.hidden = false; } }
+      else if (t.hasAttribute("data-raw")) { if (raw.hidden) { raw.value = ed.innerHTML; raw.hidden = false; ed.parentNode.hidden = true; } else { ed.innerHTML = raw.value; raw.hidden = true; ed.parentNode.hidden = false; } }
       else if (t.dataset.rep !== undefined) { tgt = +t.dataset.rep; fin.click(); }
       else if (t.hasAttribute("data-add")) { tgt = null; fin.click(); }
       else if (t.dataset.del !== undefined) { imgs.splice(+t.dataset.del, 1); draw(); }
@@ -135,7 +146,9 @@
     if (error) throw error; return C.url + "/storage/v1/object/public/ncert-images/" + name;
   }
   function wrap(cls, box) {
-    const s = getSelection(); if (!s.rangeCount || s.isCollapsed) return; const r = s.getRangeAt(0);
+    const s = getSelection(); if (!s.rangeCount) return;
+    if (s.isCollapsed) { const nd = s.anchorNode, mm = nd && (nd.nodeType === 1 ? nd : nd.parentElement).closest("mark"); if (mm && box.contains(mm)) mm.className = cls || ""; return; }
+    const r = s.getRangeAt(0);
     if (!box.contains(r.commonAncestorContainer)) return;
     const el = document.createElement("mark"); if (cls) el.className = cls; el.appendChild(r.extractContents()); r.insertNode(el); s.removeAllRanges();
   }
