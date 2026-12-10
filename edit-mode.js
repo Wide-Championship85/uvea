@@ -163,7 +163,7 @@
     <div class="nb-rib">
      <div class="nb-g" data-pane="Home">${B('data-c="undo"', "↶")}${B('data-c="redo"', "↷")}<i></i>${B('data-c="bold"', "<b>B</b>")}${B('data-c="italic"', "<i>I</i>")}${B('data-c="underline"', "<u>U</u>")}${B('data-c="strikeThrough"', "<s>S</s>")}${B('data-c="subscript"', "x₂", "Subscript")}${B('data-c="superscript"', "x²", "Superscript")}<i></i>${B('data-b="h3"', "H", "Heading")}${B('data-b="p"', "¶", "Normal text")}${B('data-c="insertUnorderedList"', "• List")}${B('data-c="insertOrderedList"', "1. List")}${B('data-c="removeFormat"', "Tx", "Clear formatting")}<i></i>${B("data-del-sel", "🗑 Delete selection", "Delete the selected text / picture / drawing (or press Backspace / Delete)")}${B("data-tex", "∑ Math → LaTeX", "Ctrl+M")}<label><input type="checkbox" class="nb-auto" checked> Auto-LaTeX</label></div>
      <div class="nb-g" data-pane="Home"><b style="font-size:12px">Highlight:</b><span class="nb-pal" style="display:flex;gap:5px;flex-wrap:wrap"></span>${B("data-clr", "✕ Remove highlight")}<label><input type="checkbox" class="nb-pen"> Highlighter pen</label></div>
-     <div class="nb-g nb-tg" data-pane="Home"><b style="font-size:12px">This note is:</b><label><input type="checkbox" class="nb-tk"> ★ Starred (Highlight chip)</label><label><input type="checkbox" class="nb-tn"> Handwritten note</label><label><input type="checkbox" class="nb-tq"> Exam focus</label></div>
+     <div class="nb-g nb-tg" data-pane="Home"><b style="font-size:12px">This note is:</b><label><input type="checkbox" class="nb-tk"> ★ Starred (Highlight chip)</label><label><input type="checkbox" class="nb-tn"> Handwritten note</label><label><input type="checkbox" class="nb-tq"> Exam focus</label><label title="Off by default. Turn on to make the highlights sweep in when this note scrolls into view."><input type="checkbox" class="nb-anim"> ✨ Animate highlights on this note</label></div>
      <div class="nb-g" data-pane="Insert" hidden>${B("data-tb", "▦ Table")}${B("data-fig", "◇ Figure")}<i></i>${B('data-img="inline"', "🖼 Picture in text")}${B('data-img="inurl"', "🔗 Picture from URL")}${B("data-isrep", "⇄ Replace selected picture")}${B("data-isdel", "🗑 Delete selected picture")}<span style="font-size:12px;color:#605e5c">Click a picture/drawing in the text to select it. You can also paste or drag images in.</span>
        <span class="uv-tt" style="display:flex;gap:5px;flex-wrap:wrap;align-items:center" hidden><b>Table:</b>${[["addRow", "+ Row"], ["addCol", "+ Col"], ["delRow", "− Row"], ["delCol", "− Col"], ["header", "Header"], ["delTable", "Delete table"]].map(([k, l]) => B(`data-to="${k}"`, l)).join("")}</span></div>
      <div class="nb-g" data-pane="Draw" hidden>${[["pen", "✎ Pen"], ["line", "╱ Line"], ["arrow", "→ Arrow"], ["rect", "▭ Rectangle"], ["ell", "◯ Ellipse"], ["text", "T Text"]].map(([k, l]) => B(`data-draw="${k}"`, l)).join("")}<i></i>${B("data-dedit", "✎ Edit selected drawing")}<span style="font-size:12px;color:#605e5c">Opens a drawing canvas (colours, widths, fill, move, undo); the result is placed in the note.</span></div>
@@ -192,7 +192,7 @@
       hydrate(ed); hydrate(xb);
       const h = clean(ed), x = clean(xb).trim(), body = /^\s*<(p|ul|div class='tw')/.test(h) ? h : "<p>" + h + "</p>";
       const pics = imgs.map((k) => `<img alt="${E(alt.value)}" src="${url(k)}">`).join(""), fig = !imgs.length ? "" : kind.value === "none" ? `<div class="sn sn-plain">${pics}</div>` : `<details class="sn${kind.value === "extra" ? " sn-x" : ""}" open><summary>${E(lbl.value || (kind.value === "extra" ? "Figure from outside NCERT" : "See the original NCERT figure / table"))}</summary>${pics}</details>`;
-      pv.innerHTML = `<article class="pt in ${p.palette || ""}"><div class="ph"><h3>${ti.value}</h3></div>${body}${x && x !== "<br>" ? `<div class="bx"><b>Extra info (beyond NCERT)</b>${x}</div>` : ""}${fig}${srcHTML()}</article>`;
+      pv.innerHTML = `<article class="pt in ${p.palette || ""}${q(".nb-anim") && q(".nb-anim").checked ? " hl-anim" : ""}"><div class="ph"><h3>${ti.value}</h3></div>${body}${x && x !== "<br>" ? `<div class="bx"><b>Extra info (beyond NCERT)</b>${x}</div>` : ""}${fig}${srcHTML()}</article>`;
     }
     function srcHTML() {
       if (!srcCur || !srcCur[0]) return "";
@@ -218,14 +218,14 @@
     function loadP(pt) {
       p = pt; ti.value = p.t || ""; ed.innerHTML = p.h || ""; xb.innerHTML = p.x || ""; imgs = Array.isArray(p.img) ? p.img.slice() : [];
       kind.value = p.imgKind || "ncert"; lbl.value = p.imgLabel || ""; alt.value = p.imgAlt || ""; removed = []; selEl = null;
-      { const tg = String(p.tags || ""); q(".nb-tk").checked = tg.includes("k"); q(".nb-tn").checked = tg.includes("n"); q(".nb-tq").checked = tg.includes("q"); }
+      { const tg = String(p.tags || ""); q(".nb-tk").checked = tg.includes("k"); q(".nb-tn").checked = tg.includes("n"); q(".nb-tq").checked = tg.includes("q"); q(".nb-anim").checked = !!p.hlAnim; }
       srcBase = srcOrig(p);
       srcCur = p.src === null || p.src === false ? null : Array.isArray(p.src) ? [p.src[0], (p.src[1] || []).slice()] : srcBase ? [srcBase[0], srcBase[1].slice()] : null;
       lbl.hidden = kind.value === "none"; pages(); draw(); last = ""; refresh();
     }
     function commit() {
       if (!raw.hidden) { ed.innerHTML = raw.value; raw.hidden = true; ed.parentNode.hidden = false; }
-      { let tg = String(p.tags || "").replace(/[knq]/g, ""); if (q(".nb-tk").checked) tg += "k"; if (q(".nb-tn").checked) tg += "n"; if (q(".nb-tq").checked) tg += "q"; p.tags = tg; }
+      { let tg = String(p.tags || "").replace(/[knq]/g, ""); if (q(".nb-tk").checked) tg += "k"; if (q(".nb-tn").checked) tg += "n"; if (q(".nb-tq").checked) tg += "q"; p.tags = tg; if (q(".nb-anim").checked) p.hlAnim = true; else delete p.hlAnim; }
       p.t = ti.value; p.h = clean(ed); const x = clean(xb).trim(); if (!x || x === "<br>") delete p.x; else p.x = x;
       if (imgs.length) p.img = imgs.slice(); else delete p.img;
       if (kind.value === "ncert") delete p.imgKind; else p.imgKind = kind.value; if (lbl.value.trim()) p.imgLabel = lbl.value.trim(); else delete p.imgLabel; if (alt.value.trim()) p.imgAlt = alt.value.trim(); else delete p.imgAlt;

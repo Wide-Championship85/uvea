@@ -5157,6 +5157,10 @@
   <style id="uv-fit">
 .pt .sn,.solo .pt>*{min-width:0}
 .pt .sn img{max-width:100%;height:auto;max-height:min(75vh,900px);object-fit:contain;margin-inline:auto}
+/* highlights are static by default; a note opts in to the sweep animation with p.hlAnim */
+mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}mark.m2{background-size:100% 42%}
+.pt.hl-anim mark{background-size:0% 72%;transition:background-size .7s .15s ease}.pt.hl-anim mark.m1{background-size:0% 100%}.pt.hl-anim mark.m2{background-size:0% 42%}
+.pt.hl-anim.in mark{background-size:100% 72%}.pt.hl-anim.in mark.m1{background-size:100% 100%}.pt.hl-anim.in mark.m2{background-size:100% 42%}
 .sn-plain{margin:12px 0;text-align:center}.sn-x>summary{color:#7a3fb0}.uv-figwrap{margin:12px 0;text-align:center}.uv-figwrap svg{max-width:100%;height:auto}
 </style>
 </head>
@@ -22361,7 +22365,7 @@
             : '<details class="sn' + (p.imgKind === "extra" ? " sn-x" : "") + '" open><summary>' +
               esc(p.imgLabel || (p.imgKind === "extra" ? "Figure from outside NCERT" : "See the original NCERT figure / table")) +
               "</summary>" + figImgs + "</details>";
-        return `<article class="pt${p.x || p.img ? "" : " noaside"}${p.palette ? " " + p.palette : ""}" data-id="${p.id}"><div class="ph"><h3>${p.t}</h3></div><div class="chips">${ch}</div>${body}${p.x ? '<div class="bx"><b>Extra info (beyond NCERT)</b>' + p.x + "</div>" : ""}${fig}${(function () { const S = srcOf(p); if (!S || !S[0]) return ""; const pg = (S[1] || []).join(", "); return '<details class="src" open><summary>' + (p.id.startsWith("p12") ? "NCERT paragraph" : "NCERT source") + (pg ? " · p." + pg : "") + '</summary><img loading="lazy" alt="NCERT source paragraph" src="' + esc(S[0]) + '"></details>'; })()}${rememberLine(p)}</article>`;
+        return `<article class="pt${p.x || p.img ? "" : " noaside"}${p.palette ? " " + p.palette : ""}${p.hlAnim ? " hl-anim" : ""}" data-id="${p.id}"><div class="ph"><h3>${p.t}</h3></div><div class="chips">${ch}</div>${body}${p.x ? '<div class="bx"><b>Extra info (beyond NCERT)</b>' + p.x + "</div>" : ""}${fig}${(function () { const S = srcOf(p); if (!S || !S[0]) return ""; const pg = (S[1] || []).join(", "); return '<details class="src" open><summary>' + (p.id.startsWith("p12") ? "NCERT paragraph" : "NCERT source") + (pg ? " · p." + pg : "") + '</summary><img loading="lazy" alt="NCERT source paragraph" src="' + esc(S[0]) + '"></details>'; })()}${rememberLine(p)}</article>`;
       }
       function render() {
         const c = CH[cur],
