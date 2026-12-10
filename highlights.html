@@ -23755,27 +23755,29 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
           x = Math.max(-mx, Math.min(mx, x));
           y = Math.max(-my, Math.min(my, y));
         }
-        function ap() {
+        function ap(mode) {
           clamp();
+          im.style.transition =
+            mode == "smooth"
+              ? "transform .38s cubic-bezier(.22,.7,.2,1)"
+              : mode == "wheel"
+                ? "transform .18s ease-out"
+                : "none";
           im.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")";
           im.style.cursor = s > 1 ? "grab" : "zoom-in";
           zl.textContent = Math.round(s * 100) + "%";
         }
-        function zoomAt(ns, cx, cy) {
-          ns = Math.max(
-            1,
+        function zoomAt(ns, cx, cy, mode) {
+          /* every image can zoom to at least 150%, even small ones; sharp images go further, up to 8x */
+          var cap = Math.max(
+            1.5,
             Math.min(
-              Math.max(
-                1,
-                Math.min(
-                  MAX,
-                  im.naturalWidth / Math.max(1, im.offsetWidth),
-                  im.naturalHeight / Math.max(1, im.offsetHeight),
-                ),
-              ),
-              ns,
+              MAX,
+              im.naturalWidth / Math.max(1, im.offsetWidth),
+              im.naturalHeight / Math.max(1, im.offsetHeight),
             ),
           );
+          ns = Math.max(1, Math.min(cap, ns));
           var r = im.getBoundingClientRect(),
             lcx = r.left + r.width / 2 - x,
             lcy = r.top + r.height / 2 - y,
@@ -23784,27 +23786,27 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
           s = ns;
           x = cx - lcx - qx * s;
           y = cy - lcy - qy * s;
-          ap();
+          ap(mode);
         }
-        function reset() {
+        function reset(instant) {
           s = 1;
           x = 0;
           y = 0;
-          ap();
+          ap(instant === true ? "" : "smooth");
         }
         function mid() {
           return { x: innerWidth / 2, y: innerHeight / 2 };
         }
         new MutationObserver(function () {
-          if (lb.classList.contains("open")) reset();
+          if (lb.classList.contains("open")) reset(true);
         }).observe(lb, { attributes: true, attributeFilter: ["class"] });
-        im.addEventListener("load", reset);
+        im.addEventListener("load", function () { reset(true); });
         lb.addEventListener(
           "wheel",
           function (e) {
             if (!lb.classList.contains("open")) return;
             e.preventDefault();
-            zoomAt(s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)), e.clientX, e.clientY);
+            zoomAt(s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.006 : 0.0009)), e.clientX, e.clientY, "wheel");
           },
           { passive: false },
         );
@@ -23850,7 +23852,7 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
             /* tap: toggle zoom */
             var now = Date.now();
             if (s > 1) reset();
-            else zoomAt(2, e.clientX, e.clientY);
+            else zoomAt(1.5, e.clientX, e.clientY, "smooth");
             lastTap = now;
           }
           im.style.cursor = s > 1 ? "grab" : "zoom-in";
@@ -23874,17 +23876,17 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
           e.stopPropagation();
           var m = mid(),
             k = b.dataset.z;
-          if (k == "in") zoomAt(s * 1.2, m.x, m.y);
-          else if (k == "out") zoomAt(s / 1.2, m.x, m.y);
+          if (k == "in") zoomAt(s * 1.15, m.x, m.y, "smooth");
+          else if (k == "out") zoomAt(s / 1.15, m.x, m.y, "smooth");
           else reset();
         });
         document.addEventListener("keydown", function (e) {
           if (!lb.classList.contains("open")) return;
           var m = mid();
           if (e.key == "+" || e.key == "=") {
-            zoomAt(s * 1.2, m.x, m.y);
+            zoomAt(s * 1.15, m.x, m.y, "smooth");
           } else if (e.key == "-" || e.key == "_") {
-            zoomAt(s / 1.2, m.x, m.y);
+            zoomAt(s / 1.15, m.x, m.y, "smooth");
           } else if (e.key == "0") {
             reset();
           }
