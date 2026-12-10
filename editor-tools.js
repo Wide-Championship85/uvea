@@ -37,8 +37,8 @@
     else if (s.t === "text") b = `<text x="${s.x}" y="${s.y}" font-size="${s.fs}" fill="${s.s}" font-family="Inter,system-ui,sans-serif" pointer-events="all">${esc(s.txt)}</text>`;
     return `<g data-i="${i}" transform="translate(${s.dx || 0} ${s.dy || 0})">${b}</g>`;
   }
-  T.figure = (initial, done) => {
-    let shapes = JSON.parse(JSON.stringify(initial || [])), tool = "sel", sel = null, hist = [], cur = null, last = null;
+  T.figure = (initial, done, startTool) => {
+    let shapes = JSON.parse(JSON.stringify(initial || [])), tool = startTool || "sel", sel = null, hist = [], cur = null, last = null;
     const st = { s: "#16144a", f: "", w: 3, fs: 22 };
     const m = mkEl("div", `<div class="uv-box" style="width:min(940px,97vw)"><div class="uv-r"><b>Draw a figure</b><button data-x>✕</button></div>
       <div class="uv-tb">${[["sel", "⬚ Select/Move"], ["pen", "✎ Pen"], ["line", "╱ Line"], ["arrow", "→ Arrow"], ["rect", "▭ Rectangle"], ["ell", "◯ Ellipse"], ["text", "T Text"]].map(([k, l]) => `<button data-t="${k}">${l}</button>`).join("")}</div>
