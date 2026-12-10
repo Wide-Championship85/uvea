@@ -175,10 +175,10 @@
       <h4>Images on this note</h4><div class="uv-im" style="display:grid;gap:6px"></div>
       <div class="nb-g"><button data-add>+ Upload image</button><button data-addurl>+ From URL</button><button data-undel>↶ Undo remove</button><label><input type="checkbox" class="nb-ev"> Replace everywhere this image is used</label><span class="uv-ist" style="color:#605e5c"></span></div>
       <div class="nb-drop">Drop or paste images here to add them to this note</div>
-      <input type="text" class="nb-lbl" placeholder="Image heading shown on the site (default: See the original NCERT figure / table)"><input type="text" class="nb-alt" placeholder="Image description (alt text)"><input type="file" accept="image/*" class="uv-f" hidden></div>
+      <label style="font-size:12px;color:#605e5c">What kind of image is this?</label><select class="nb-kind" style="border:1px solid #c8c6c4;border-radius:4px;padding:6px 8px;font:inherit;width:100%"><option value="ncert">From NCERT (heading: “See the original NCERT figure / table”)</option><option value="extra">Outside NCERT (heading: “Figure from outside NCERT”)</option><option value="none">Blank — image only, no heading</option></select><input type="text" class="nb-lbl" placeholder="Image heading shown on the site (default: See the original NCERT figure / table)"><input type="text" class="nb-alt" placeholder="Image description (alt text)"><input type="file" accept="image/*" class="uv-f" hidden></div>
      <div class="nb-pvw"><small>LIVE ON THE WEBSITE</small><div class="nb-pv"></div></div></div>`;
     document.body.appendChild(m);
-    const q = (s) => m.querySelector(s), ed = q(".uv-ed"), xb = q(".uv-x"), raw = q(".uv-raw"), ti = q(".uv-t"), pv = q(".nb-pv"), list = q(".uv-im"), fin = q(".uv-f"), ist = q(".uv-ist"), drop = q(".nb-drop"), lbl = q(".nb-lbl"), alt = q(".nb-alt"), sdiv = q(".nb-src");
+    const q = (s) => m.querySelector(s), ed = q(".uv-ed"), xb = q(".uv-x"), raw = q(".uv-raw"), ti = q(".uv-t"), pv = q(".nb-pv"), list = q(".uv-im"), fin = q(".uv-f"), ist = q(".uv-ist"), drop = q(".nb-drop"), lbl = q(".nb-lbl"), kind = q(".nb-kind"), alt = q(".nb-alt"), sdiv = q(".nb-src");
     let act = ed, rng = null, imgs = [], mode = "", tgt = null, lastSpec = null, last = "", removed = [], selEl = null, srcCur = null, srcBase = null;
     if (window.UVTools) UVTools.loadKatex();
     const srcOrig = (pt) => { try { const b = typeof SRC !== "undefined" ? SRC[pt.id] : null; return b ? [b[0], (b[1] || []).slice()] : null; } catch (e) { return null; } };
@@ -191,7 +191,7 @@
     function sync() {
       hydrate(ed); hydrate(xb);
       const h = clean(ed), x = clean(xb).trim(), body = /^\s*<(p|ul|div class='tw')/.test(h) ? h : "<p>" + h + "</p>";
-      const fig = imgs.length ? `<details class="sn" open><summary>${E(lbl.value || "See the original NCERT figure / table")}</summary>${imgs.map((k) => `<img alt="${E(alt.value)}" src="${url(k)}">`).join("")}</details>` : "";
+      const pics = imgs.map((k) => `<img alt="${E(alt.value)}" src="${url(k)}">`).join(""), fig = !imgs.length ? "" : kind.value === "none" ? `<div class="sn sn-plain">${pics}</div>` : `<details class="sn${kind.value === "extra" ? " sn-x" : ""}" open><summary>${E(lbl.value || (kind.value === "extra" ? "Figure from outside NCERT" : "See the original NCERT figure / table"))}</summary>${pics}</details>`;
       pv.innerHTML = `<article class="pt in ${p.palette || ""}"><div class="ph"><h3>${ti.value}</h3></div>${body}${x && x !== "<br>" ? `<div class="bx"><b>Extra info (beyond NCERT)</b>${x}</div>` : ""}${fig}${srcHTML()}</article>`;
     }
     function srcHTML() {
@@ -217,18 +217,18 @@
     }
     function loadP(pt) {
       p = pt; ti.value = p.t || ""; ed.innerHTML = p.h || ""; xb.innerHTML = p.x || ""; imgs = Array.isArray(p.img) ? p.img.slice() : [];
-      lbl.value = p.imgLabel || ""; alt.value = p.imgAlt || ""; removed = []; selEl = null;
+      kind.value = p.imgKind || "ncert"; lbl.value = p.imgLabel || ""; alt.value = p.imgAlt || ""; removed = []; selEl = null;
       { const tg = String(p.tags || ""); q(".nb-tk").checked = tg.includes("k"); q(".nb-tn").checked = tg.includes("n"); q(".nb-tq").checked = tg.includes("q"); }
       srcBase = srcOrig(p);
       srcCur = p.src === null || p.src === false ? null : Array.isArray(p.src) ? [p.src[0], (p.src[1] || []).slice()] : srcBase ? [srcBase[0], srcBase[1].slice()] : null;
-      pages(); draw(); last = ""; refresh();
+      lbl.hidden = kind.value === "none"; pages(); draw(); last = ""; refresh();
     }
     function commit() {
       if (!raw.hidden) { ed.innerHTML = raw.value; raw.hidden = true; ed.parentNode.hidden = false; }
       { let tg = String(p.tags || "").replace(/[knq]/g, ""); if (q(".nb-tk").checked) tg += "k"; if (q(".nb-tn").checked) tg += "n"; if (q(".nb-tq").checked) tg += "q"; p.tags = tg; }
       p.t = ti.value; p.h = clean(ed); const x = clean(xb).trim(); if (!x || x === "<br>") delete p.x; else p.x = x;
       if (imgs.length) p.img = imgs.slice(); else delete p.img;
-      if (lbl.value.trim()) p.imgLabel = lbl.value.trim(); else delete p.imgLabel; if (alt.value.trim()) p.imgAlt = alt.value.trim(); else delete p.imgAlt;
+      if (kind.value === "ncert") delete p.imgKind; else p.imgKind = kind.value; if (lbl.value.trim()) p.imgLabel = lbl.value.trim(); else delete p.imgLabel; if (alt.value.trim()) p.imgAlt = alt.value.trim(); else delete p.imgAlt;
       const same = srcCur && srcBase && srcCur[0] === srcBase[0] && JSON.stringify(srcCur[1]) === JSON.stringify(srcBase[1]);
       if (!srcCur || !srcCur[0]) { if (srcBase) p.src = null; else delete p.src; }
       else if (same) delete p.src; else p.src = [srcCur[0], srcCur[1] || []];
@@ -346,7 +346,7 @@
       putNode(UVTools.mathHTML(tex), r); hydrate(ed); hydrate(xb); note("Converted to LaTeX: " + tex + "  (Ctrl+Z to undo)"); sync();
     }
     [ed, xb].forEach((el) => { el.addEventListener("mouseup", () => { if (penOn() && last !== null) setTimeout(() => { const s = sel(); if (s && !s.isCollapsed) hl(last); }, 0); }); el.addEventListener("input", (e) => { autoTex(e); sync(); }); el.addEventListener("mouseup", () => setTimeout(refresh, 0)); el.addEventListener("keyup", refresh); });
-    [ti, lbl, alt].forEach((el) => el.addEventListener("input", sync));
+    [ti, lbl, alt].forEach((el) => el.addEventListener("input", sync)); kind.addEventListener("change", () => { lbl.hidden = kind.value === "none"; sync(); });
     m.querySelectorAll(".nb button").forEach((b) => (b.onmousedown = (e) => { if (!b.closest(".nb-tabs")) e.preventDefault(); }));
     ed.addEventListener("click", (e) => { m.querySelectorAll(".nb-sel").forEach((i) => i.classList.remove("nb-sel")); selEl = e.target.closest("img,.uv-figwrap"); if (selEl) selEl.classList.add("nb-sel"); });
     ed.addEventListener("dblclick", (e) => { const f = e.target.closest(".uv-figwrap"); if (f) UVTools.figure(UVTools.decode(f), (html) => { f.outerHTML = html; sync(); }); });

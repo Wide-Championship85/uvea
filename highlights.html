@@ -5157,7 +5157,7 @@
   <style id="uv-fit">
 .pt .sn,.solo .pt>*{min-width:0}
 .pt .sn img{max-width:100%;height:auto;max-height:min(75vh,900px);object-fit:contain;margin-inline:auto}
-.uv-figwrap{margin:12px 0;text-align:center}.uv-figwrap svg{max-width:100%;height:auto}
+.sn-plain{margin:12px 0;text-align:center}.sn-x>summary{color:#7a3fb0}.uv-figwrap{margin:12px 0;text-align:center}.uv-figwrap svg{max-width:100%;height:auto}
 </style>
 </head>
   <body>
@@ -22341,11 +22341,8 @@
           (p.tags.includes("n") ? '<span class="chip c-n">Note</span>' : "") +
           (p.x ? '<span class="chip c-x">Beyond NCERT</span>' : "");
         const body = /^\s*<(p|ul|div class='tw')/.test(p.h) ? p.h : "<p>" + p.h + "</p>";
-        const fig = p.img
-          ? '<details class="sn" open><summary>' +
-            esc(p.imgLabel || "See the original NCERT figure / table") +
-            "</summary>" +
-            p.img
+        const figImgs = p.img
+          ? p.img
               .map(
                 (k) =>
                   '<img loading="lazy" alt="' +
@@ -22354,9 +22351,16 @@
                   (Array.isArray(IMG[k]) ? IMG[k][0] : IMG[k] || "") +
                   '">',
               )
-              .join("") +
-            "</details>"
+              .join("")
           : "";
+        // p.imgKind: undefined/"ncert" = NCERT figure, "extra" = outside NCERT, "none" = image only, no heading
+        const fig = !p.img
+          ? ""
+          : p.imgKind === "none"
+            ? '<div class="sn sn-plain">' + figImgs + "</div>"
+            : '<details class="sn' + (p.imgKind === "extra" ? " sn-x" : "") + '" open><summary>' +
+              esc(p.imgLabel || (p.imgKind === "extra" ? "Figure from outside NCERT" : "See the original NCERT figure / table")) +
+              "</summary>" + figImgs + "</details>";
         return `<article class="pt${p.x || p.img ? "" : " noaside"}${p.palette ? " " + p.palette : ""}" data-id="${p.id}"><div class="ph"><h3>${p.t}</h3></div><div class="chips">${ch}</div>${body}${p.x ? '<div class="bx"><b>Extra info (beyond NCERT)</b>' + p.x + "</div>" : ""}${fig}${(function () { const S = srcOf(p); if (!S || !S[0]) return ""; const pg = (S[1] || []).join(", "); return '<details class="src" open><summary>' + (p.id.startsWith("p12") ? "NCERT paragraph" : "NCERT source") + (pg ? " · p." + pg : "") + '</summary><img loading="lazy" alt="NCERT source paragraph" src="' + esc(S[0]) + '"></details>'; })()}${rememberLine(p)}</article>`;
       }
       function render() {
