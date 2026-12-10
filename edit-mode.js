@@ -15,6 +15,7 @@
   .uv-ir{display:flex;gap:8px;align-items:center;border:1px solid #e1e3ee;border-radius:8px;padding:6px}.uv-ir img{height:64px;max-width:120px;object-fit:contain;background:#fff;border-radius:4px;border:1px solid #e1e3ee}.uv-ir span{flex:1;color:#6b6f8a}.uv-im{display:grid;gap:6px}
   [hidden]{display:none!important}.uv-art{margin:0!important;box-shadow:none!important;display:block!important;width:auto!important}.uv-art .uv-ed{border:0;padding:0;max-height:46vh;min-height:160px}.uv-box input[type=color]{width:34px;height:26px;padding:0;border:1px solid #c9cbe0;border-radius:6px}.uv-tt{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:#eeeaff;padding:6px 8px;border-radius:8px}.uv-tt b{font-size:12px}
   .uv-sctl{margin-left:auto;display:inline-flex;gap:4px}.uv-sctl button{font:13px Inter,sans-serif;border:1px solid #4b3fd6;background:#fff;color:#4b3fd6;border-radius:6px;padding:2px 8px;cursor:pointer}.uv-sctl button:hover{background:#4b3fd6;color:#fff}h2.sec{display:flex;align-items:center;gap:10px}
+  .uv-ctl .uv-edit.g{background:#16144a;cursor:grab;font-size:15px}.pt.uv-drag{opacity:.35;outline:2px dashed #4b3fd6}.pt.uv-b{box-shadow:0 -5px 0 #4b3fd6!important}.pt.uv-a{box-shadow:0 5px 0 #4b3fd6!important}h2.sec.uv-in,#rail a.uv-in{outline:3px solid #4b3fd6;outline-offset:2px;background:#eeeaff}
   .uv-ctl .uv-edit.s{background:#8a8fa8}.uv-ctl .uv-edit.s.on{background:#e0a800;box-shadow:0 0 0 2px #fff,0 0 0 4px #e0a800}
   .uv-sw{width:30px;height:26px;padding:0!important;border-radius:6px!important}
   .uv-ctl{position:absolute;top:8px;right:8px;z-index:50;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:75%}
@@ -34,7 +35,7 @@
     const { data: { session } } = await sb.auth.getSession();
     if (!session) return loginUI();
     if (!window.__DRAFT_LOADED && !sessionStorage.uvReload) { sessionStorage.uvReload = 1; location.reload(); return; }
-    sessionStorage.removeItem("uvReload"); barUI(); decorate();
+    sessionStorage.removeItem("uvReload"); barUI(); dnd(); decorate();
     new MutationObserver(decorate).observe(document.body, { childList: true, subtree: true });
   }
   function loginUI() {
@@ -103,6 +104,28 @@
     else if (op === "move") moveModal(pt, () => { render(); mk(); flash("Moved — remember to Save draft"); });
     else if (op === "del") { if (confirm("Delete this note?\n\n" + strip(pt.t))) { delPoint(pt); render(); mk(); } }
   }
+  /* ---- drag & drop: move a note before/after another note, to the start of a section (heading) or the end of one (left list) ---- */
+  function dnd() {
+    let drag = null, tgt = null;
+    const clear = () => document.querySelectorAll(".uv-b,.uv-a,.uv-in,.uv-drag").forEach((e) => e.classList.remove("uv-b", "uv-a", "uv-in", "uv-drag"));
+    const find = (e) => { const t = e.target.closest ? e.target : e.target.parentElement; if (!t) return null; const a = t.closest("article.pt[data-id]"); if (a) { const r = a.getBoundingClientRect(); return { k: "card", el: a, before: e.clientY < r.top + r.height / 2 }; } const h = t.closest("h2.sec[id^='s']"); if (h) return { k: "head", el: h }; const l = t.closest("#rail a[data-s]"); if (l) return { k: "rail", el: l }; return null; };
+    document.addEventListener("dragstart", (e) => { const a = e.target.closest && e.target.closest("article.pt[data-id]"); if (!a || !a.draggable) return; drag = a.dataset.id; e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", drag); e.dataTransfer.setDragImage(a, 20, 20); } catch (x) {} setTimeout(() => a.classList.add("uv-drag"), 0); });
+    document.addEventListener("dragend", () => { document.querySelectorAll("article.pt[draggable=true]").forEach((a) => (a.draggable = false)); drag = null; tgt = null; clear(); });
+    document.addEventListener("dragover", (e) => {
+      if (!drag) return; const f = find(e); document.querySelectorAll(".uv-b,.uv-a,.uv-in").forEach((x) => x.classList.remove("uv-b", "uv-a", "uv-in"));
+      if (e.clientY < 90) scrollBy(0, -22); else if (e.clientY > innerHeight - 90) scrollBy(0, 22);
+      if (!f || (f.k === "card" && f.el.dataset.id === drag)) { tgt = null; return; }
+      e.preventDefault(); e.dataTransfer.dropEffect = "move"; tgt = f; f.el.classList.add(f.k === "card" ? (f.before ? "uv-b" : "uv-a") : "uv-in");
+    });
+    document.addEventListener("drop", (e) => {
+      if (!drag || !tgt) return; e.preventDefault(); const pt = findPoint(drag), t = tgt; clear(); if (!pt) return;
+      const c = CH[cur]; let sec, at;
+      if (t.k === "card") { const tp = findPoint(t.el.dataset.id), w = tp && where(tp); if (!w) return; delPoint(pt); const w2 = where(tp); sec = w2.s; at = w2.i + (t.before ? 0 : 1); }
+      else { const si = t.k === "head" ? +t.el.id.slice(1) : +t.el.dataset.s; sec = c.secs[si]; if (!sec) return; delPoint(pt); at = t.k === "head" ? 0 : sec.p.length; }
+      sec.p.splice(at, 0, pt); const id = pt.id; drag = null; tgt = null; render(); mk(); flash("Moved — remember to Save draft");
+      const el = document.querySelector(`article.pt[data-id="${CSS.escape(String(id))}"]`); if (el) el.scrollIntoView({ block: "center", behavior: "smooth" });
+    });
+  }
   function secOp(si, op) {
     const c = CH[cur], sc = c.secs[si]; if (!sc) return; const keep = () => { render(); mk(); const el = document.getElementById("s" + (op === "up" ? si - 1 : op === "down" ? si + 1 : si)); if (el) el.scrollIntoView({ block: "start" }); };
     if (op === "up" || op === "down") { const j = si + (op === "up" ? -1 : 1); if (j < 0 || j >= c.secs.length) return flash("Already at the " + (op === "up" ? "top" : "bottom")); [c.secs[si], c.secs[j]] = [c.secs[j], c.secs[si]]; keep(); }
@@ -120,9 +143,9 @@
     document.querySelectorAll("article.pt[data-id]").forEach((a) => {
       if (a.querySelector(":scope>.uv-ctl")) return;
       const g = document.createElement("div"); g.className = "uv-ctl";
-      [["✎", "Edit this note", "edit", ""], ["★", "Star / unstar this note (Highlight chip)", "star", "s"], ["▲", "Move up", "up", "o"], ["▼", "Move down", "down", "o"], ["＋", "Add a new note below this one", "add", "o"], ["⇄", "Move to another section or chapter", "move", "o"], ["🗑", "Delete this note", "del", "x"]].forEach(([t, ti, op, cl]) => {
+      [["⠿", "Drag to move — drop on another note, a section heading or a section in the left list", "drag", "g"], ["✎", "Edit this note", "edit", ""], ["★", "Star / unstar this note (Highlight chip)", "star", "s"], ["▲", "Move up", "up", "o"], ["▼", "Move down", "down", "o"], ["＋", "Add a new note below this one", "add", "o"], ["⇄", "Move to another section or chapter", "move", "o"], ["🗑", "Delete this note", "del", "x"]].forEach(([t, ti, op, cl]) => {
         const b = document.createElement("button"); b.className = "uv-edit " + cl; if (op === "star") { const pt0 = findPoint(a.dataset.id); if (pt0 && String(pt0.tags || "").includes("k")) b.className += " on"; } b.textContent = t; b.title = ti;
-        b.onclick = (e) => { e.preventDefault(); e.stopPropagation(); if (op === "edit") openEd(a.dataset.id); else cardOp(a.dataset.id, op); }; g.appendChild(b);
+        b.onclick = (e) => { e.preventDefault(); e.stopPropagation(); if (op === "drag") return; if (op === "edit") openEd(a.dataset.id); else cardOp(a.dataset.id, op); }; if (op === "drag") { b.style.cursor = "grab"; b.onmousedown = () => { a.draggable = true; }; b.onmouseup = () => { a.draggable = false; }; } g.appendChild(b);
       });
       if (getComputedStyle(a).position === "static") a.style.position = "relative";
       a.appendChild(g);
