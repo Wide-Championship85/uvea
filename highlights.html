@@ -11,6 +11,8 @@
       }
     </script>
     <title>UVEA</title>
+    <script src="supabase-config.js"></script>
+    <script src="published-loader.js"></script>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23fafbfd%22/%3E%3Cpath d=%22M8 11 25 49q3 7 6 0L51 11%22 fill=%22none%22 stroke=%22%2316144a%22 stroke-width=%229%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M42 20l-7 21q-3 8 4 9 6 1 9-7l6-18%22 fill=%22none%22 stroke=%22%23ffe14d%22 stroke-width=%229%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M42 20l-7 21q-3 8 4 9 6 1 9-7l6-18%22 fill=%22none%22 stroke=%22%23d0183c%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"
@@ -7314,7 +7316,7 @@
     tags:"k n q" letters (k highlight, n note, q exam-focus), img:["image keys"] (optional), x:"Beyond NCERT note" (optional)} ]}]}
  Everything else (chapter picker, loader animation, ticker, sections list, filters, notebook) is generated automatically. */
       // Chapter notes: chapter > sections (secs) > points (p). "h" holds the point's HTML.
-      const CH = [
+      const CH = (window.__PUB||{}).chapters || [
         {
           id: "cp",
           name: "Classification of Elements and Periodicity in Properties",
@@ -20668,6 +20670,7 @@
         },
       ];
       window.CH = CH;
+      Object.assign(IMG, (window.__PUB||{}).images || {});
       const SRC = {
         "hal0-0": [
           "https://xctwjibbbxbrvabizehy.supabase.co/storage/v1/object/public/ncert-images/image-0588.jpg",

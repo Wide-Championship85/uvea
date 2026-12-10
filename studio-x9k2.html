@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Studio</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#16144a;--mut:#6b6f8a;--line:#e1e3ee;--acc:#4b3fd6;--red:#d0183c;--ok:#12805c}
+@media(prefers-color-scheme:dark){:root{--bg:#12121c;--card:#1b1b2b;--ink:#ecebff;--mut:#9a9cb8;--line:#2d2d44;--acc:#8d83ff;--red:#ff6b87;--ok:#4fd1a1}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);padding:7px 13px;border-radius:8px;cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}button.d{color:var(--red)}button:disabled{opacity:.5}
+input,textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px}
+textarea{min-height:110px;font:13px/1.5 ui-monospace,Menlo,monospace;resize:vertical}
+#login{max-width:340px;margin:14vh auto;display:grid;gap:10px;padding:0 16px}
+#top{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#st{margin-left:auto;color:var(--mut);font-size:13px}#st.dirty{color:var(--red)}
+#lay{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 56px)}
+aside{border-right:1px solid var(--line);padding:12px;overflow:auto;max-height:calc(100vh - 56px);position:sticky;top:56px}
+aside .ch{display:block;width:100%;text-align:left;margin-bottom:4px}aside .ch.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{padding:16px;max-width:980px}h2{margin:22px 0 8px}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;display:grid;gap:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>input{flex:1;min-width:160px}
+.pv{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;max-height:240px;overflow:auto}
+.pv mark{background:#ffe14d;color:#111;padding:0 2px;border-radius:3px}.pv table{border-collapse:collapse}.pv td,.pv th{border:1px solid var(--line);padding:3px 7px}
+label{font-size:12px;color:var(--mut)}#hist{position:fixed;inset:0;background:#0008;display:none;place-items:center;z-index:9}
+#hist>div{background:var(--card);border-radius:12px;padding:16px;width:min(520px,92vw);max-height:80vh;overflow:auto}
+@media(max-width:760px){#lay{grid-template-columns:1fr}aside{position:static;max-height:none;border-right:0}}
+</style></head><body>
+<form id="login" onsubmit="return false"><h1>Studio</h1>
+<input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+<button class="p" id="go">Sign in</button><div id="lerr" style="color:var(--red)"></div></form>
+
+<div id="app" hidden>
+<div id="top"><button class="p" id="save">Save draft</button><button id="pub" style="border-color:var(--ok);color:var(--ok)">Publish to site</button>
+<button id="hbtn">History</button><button id="out">Sign out</button><span id="st">Loaded</span></div>
+<div id="lay"><aside><button id="addch">+ Add chapter</button><div id="chs" style="margin-top:8px"></div></aside><main id="ed"></main></div></div>
+<div id="hist"><div><div class="row"><b>Version history</b><button id="hx" style="margin-left:auto">Close</button></div><div id="hl"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="supabase-config.js"></script>
+<script>
+const $=s=>document.querySelector(s), sb=supabase.createClient(UVEA_SB.url,UVEA_SB.anon);
+let D=null,cur=0,dirty=false,hasPub=false; const KEYS=["chapters","images"];
+const st=(t,d)=>{const e=$("#st");e.textContent=t;e.className=d?"dirty":""};
+const mark=()=>{dirty=true;st("Unsaved changes",1)};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function boot(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){$("#login").hidden=false;$("#app").hidden=true;return}
+  $("#login").hidden=true;$("#app").hidden=false;await load();
+}
+$("#go").onclick=async()=>{
+  const {error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});
+  $("#lerr").textContent=error?"Sign-in failed.":"";if(!error)boot();
+};
+$("#out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+
+async function load(){
+  const {data,error}=await sb.from("site_content").select("key,draft,published");
+  if(error){st("Load error: "+error.message,1);return}
+  const m={};(data||[]).forEach(r=>m[r.key]=r);hasPub=!!m.chapters?.published;
+  if(!m.chapters?.draft){ // first run: import current site content
+    if(!confirm("No saved content yet. Import the current site content as your first draft?"))return;
+    const [c,i]=await Promise.all(["seed-chapters.json","seed-images.json"].map(f=>fetch(f).then(r=>r.json())));
+    D={chapters:c,images:i};await saveDraft("import");
+  } else D={chapters:m.chapters.draft,images:m.images?.draft||{}};
+  st("Loaded");render();
+}
+async function saveDraft(kind="draft"){
+  const rows=KEYS.map(k=>({key:k,draft:D[k],updated_at:new Date().toISOString()}));
+  let r=await sb.from("site_content").upsert(rows,{onConflict:"key"});if(r.error)throw r.error;
+  r=await sb.from("content_versions").insert(KEYS.map(k=>({key:k,data:D[k],kind})));if(r.error)throw r.error;
+  dirty=false;st("Draft saved "+new Date().toLocaleTimeString());
+}
+$("#save").onclick=async()=>{try{await saveDraft()}catch(e){st("Save failed: "+e.message,1)}};
+$("#pub").onclick=async()=>{
+  if(!confirm("Publish the current draft to the live site?"))return;
+  try{await saveDraft("publish");
+    for(const k of KEYS){const r=await sb.from("site_content").update({published:D[k],published_at:new Date().toISOString()}).eq("key",k);if(r.error)throw r.error}
+    st("Published "+new Date().toLocaleTimeString());
+  }catch(e){st("Publish failed: "+e.message,1)}
+};
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="s"){e.preventDefault();$("#save").click()}});
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+
+function render(){
+  $("#chs").innerHTML=D.chapters.map((c,i)=>`<button class="ch${i==cur?" on":""}" data-i="${i}">${esc(c.name||c.id)}</button>`).join("");
+  $("#chs").querySelectorAll(".ch").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()});
+  const c=D.chapters[cur];if(!c){$("#ed").innerHTML="";return}
+  let h=`<div class="row"><input data-f="name" value="${esc(c.name)}" placeholder="Chapter name"><input data-f="unit" value="${esc(c.unit)}" placeholder="Unit"><button class="d" id="delch">Delete chapter</button></div>`;
+  c.secs.forEach((s,si)=>{
+    h+=`<h2><div class="row"><input data-s="${si}" data-f="t" value="${esc(s.t)}"><button data-addp="${si}">+ Point</button><button class="d" data-dels="${si}">Delete section</button></div></h2>`;
+    s.p.forEach((p,pi)=>{h+=`<div class="pt" data-s="${si}" data-p="${pi}">
+      <div class="row"><input data-f="t" value="${esc(p.t)}" placeholder="Point title">
+      <button data-mv="-1">↑</button><button data-mv="1">↓</button><button class="d" data-delp>Delete</button></div>
+      <label>Content (HTML)</label><textarea data-f="h">${esc(p.h)}</textarea>
+      <label>Extra info beyond NCERT (HTML, optional)</label><textarea data-f="x" style="min-height:60px">${esc(p.x||"")}</textarea>
+      <label>Preview</label><div class="pv">${p.h||""}</div></div>`});
+  });
+  h+=`<button id="addsec" style="margin-top:14px">+ Add section</button>`;
+  $("#ed").innerHTML=h;wire(c);
+}
+function wire(c){
+  const ed=$("#ed");
+  ed.querySelectorAll("input[data-f],textarea[data-f]").forEach(el=>el.oninput=()=>{
+    const pt=el.closest(".pt"),f=el.dataset.f;
+    if(pt){const p=c.secs[+pt.dataset.s].p[+pt.dataset.p];if(f==="x"&&!el.value)delete p.x;else p[f]=el.value;
+      if(f==="h")pt.querySelector(".pv").innerHTML=el.value}
+    else if(el.dataset.s!==undefined)c.secs[+el.dataset.s][f]=el.value;else c[f]=el.value;mark()});
+  ed.querySelectorAll("[data-addp]").forEach(b=>b.onclick=()=>{c.secs[+b.dataset.addp].p.push({id:"p"+Date.now(),t:"New point",h:"<p></p>",tags:[]});mark();render()});
+  ed.querySelectorAll("[data-dels]").forEach(b=>b.onclick=()=>{if(confirm("Delete this whole section?")){c.secs.splice(+b.dataset.dels,1);mark();render()}});
+  ed.querySelectorAll("[data-delp]").forEach(b=>b.onclick=()=>{const pt=b.closest(".pt");if(confirm("Delete this point?")){c.secs[+pt.dataset.s].p.splice(+pt.dataset.p,1);mark();render()}});
+  ed.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const pt=b.closest(".pt"),a=c.secs[+pt.dataset.s].p,i=+pt.dataset.p,j=i+ +b.dataset.mv;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];mark();render()});
+  $("#addsec").onclick=()=>{c.secs.push({t:"New section",p:[]});mark();render()};
+  $("#delch").onclick=()=>{if(confirm("Delete this entire chapter?")){D.chapters.splice(cur,1);cur=Math.max(0,cur-1);mark();render()}};
+}
+$("#addch").onclick=()=>{D.chapters.push({id:"c"+Date.now(),name:"New chapter",cls:"",unit:"",secs:[{t:"New section",p:[]}]});cur=D.chapters.length-1;mark();render()};
+
+$("#hbtn").onclick=async()=>{
+  const {data,error}=await sb.from("content_versions").select("id,kind,created_at").eq("key","chapters").order("id",{ascending:false}).limit(40);
+  $("#hl").innerHTML=error?esc(error.message):(data||[]).map(v=>`<div class="row" style="margin:6px 0"><span>${new Date(v.created_at).toLocaleString()} · ${esc(v.kind)}</span><button style="margin-left:auto" data-r="${v.id}">Restore as draft</button></div>`).join("");
+  $("#hist").style.display="grid";
+  $("#hl").querySelectorAll("[data-r]").forEach(b=>b.onclick=async()=>{
+    if(!confirm("Replace the current draft with this version?"))return;
+    const r=await sb.from("content_versions").select("data").eq("id",b.dataset.r).single();
+    if(r.data){D.chapters=r.data.data;cur=0;mark();render();$("#hist").style.display="none"}});
+};
+$("#hx").onclick=()=>$("#hist").style.display="none";
+boot();
+</script></body></html>
