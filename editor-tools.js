@@ -95,4 +95,118 @@
     m.onkeydown = (e) => { if ((e.key === "Delete" || e.key === "Backspace") && sel !== null && e.target.tagName !== "INPUT") { snap(); shapes.splice(sel, 1); sel = null; draw(); } };
     m.tabIndex = 0; draw();
   };
+
+  /* ---------- MATH: plain typing -> LaTeX (KaTeX) ---------- */
+  const KV = "0.16.9", KB = "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/" + KV + "/";
+  let kp = null;
+  T.loadKatex = () => kp || (kp = new Promise((res) => {
+    if (window.katex) return res(window.katex);
+    if (!document.querySelector('link[href*="katex"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = KB + "katex.min.css"; document.head.appendChild(l); }
+    const sc = document.createElement("script"); sc.src = KB + "katex.min.js"; sc.onload = () => res(window.katex); sc.onerror = () => res(null); document.head.appendChild(sc);
+  }));
+  const GREEK = "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega".split(" ");
+  const GU = "αβγδεζηθικλμνξοπρστυφχψω", GUC = { Γ: "Gamma", Δ: "Delta", Θ: "Theta", Λ: "Lambda", Ξ: "Xi", Π: "Pi", Σ: "Sigma", Φ: "Phi", Ψ: "Psi", Ω: "Omega" };
+  const FN = "sin cos tan cot sec csc log ln exp lim min max sinh cosh tanh arcsin arccos arctan".split(" ");
+  const SYM = { "−": "-", "×": "\\times ", "÷": "\\div ", "≤": "\\le ", "≥": "\\ge ", "≠": "\\ne ", "±": "\\pm ", "∓": "\\mp ", "≈": "\\approx ", "∞": "\\infty ", "→": "\\rightarrow ", "←": "\\leftarrow ", "↔": "\\leftrightarrow ", "⇌": "\\rightleftharpoons ", "⇒": "\\Rightarrow ", "∝": "\\propto ", "·": "\\cdot ", "∑": "\\sum ", "∫": "\\int ", "∂": "\\partial ", "°": "^{\\circ}", "∆": "\\Delta ", "∈": "\\in ", "∴": "\\therefore ", "′": "'", "²": "^{2}", "³": "^{3}", "⁻": "^{-}", "¹": "^{1}" };
+  const OPS = ["<=>", "<->", "<-", "->", "=>", "<=", ">=", "!=", "+-", "~=", "=="], OPT = { "<=>": "\\rightleftharpoons ", "<->": "\\leftrightarrow ", "<-": "\\leftarrow ", "->": "\\rightarrow ", "=>": "\\Rightarrow ", "<=": "\\le ", ">=": "\\ge ", "!=": "\\ne ", "+-": "\\pm ", "~=": "\\approx ", "==": "=" };
+  function lex(src) {
+    const out = []; let i = 0;
+    while (i < src.length) {
+      const ch = src[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (ch === "\\") { const m = /^\\([A-Za-z]+|.)/.exec(src.slice(i)); out.push({ t: "cmd", v: m[0] }); i += m[0].length; continue; }
+      const op = OPS.find((o) => src.startsWith(o, i)); if (op) { out.push({ t: "op", v: OPT[op] }); i += op.length; continue; }
+      if (/[0-9]/.test(ch)) { const m = /^[0-9]+(\.[0-9]+)?/.exec(src.slice(i)); out.push({ t: "num", v: m[0] }); i += m[0].length; continue; }
+      if (/[A-Za-z]/.test(ch)) { const m = /^[A-Za-z]+/.exec(src.slice(i)); out.push({ t: "id", v: m[0] }); i += m[0].length; continue; }
+      if (GU.includes(ch)) { out.push({ t: "cmd", v: "\\" + GREEK[GU.indexOf(ch)] }); i++; continue; }
+      if (GUC[ch]) { out.push({ t: "cmd", v: "\\" + GUC[ch] }); i++; continue; }
+      if (ch === "√") { out.push({ t: "id", v: "sqrt" }); i++; continue; }
+      if (SYM[ch]) { out.push({ t: "op", v: SYM[ch] }); i++; continue; }
+      if (ch === "*") { out.push({ t: "op", v: "\\cdot " }); i++; continue; }
+      if ("()".includes(ch)) { out.push({ t: ch }); i++; continue; }
+      if (ch === "^" || ch === "_" || ch === "/") { out.push({ t: ch }); i++; continue; }
+      out.push({ t: "op", v: /[{}%&#$]/.test(ch) ? "\\" + ch : ch }); i++;
+    }
+    return out;
+  }
+  T.toTex = (src) => {
+    const tk = lex(String(src)); let p = 0; const peek = () => tk[p] && tk[p].t;
+    const strip = (a) => (a.paren ? a.raw : a.tex);
+    function seq(close) {
+      let out = "";
+      while (p < tk.length && !(close && peek() === ")")) {
+        if (peek() === ")") { p++; out += ")"; continue; }
+        const x = tk[p];
+        if (x.t === "op") { out += x.v; p++; } else if (x.t === "^" || x.t === "_" || x.t === "/") { out += x.t === "/" ? "/" : x.t; p++; } else out += product().tex;
+      }
+      return out;
+    }
+    function atom() {
+      const x = tk[p++]; let a;
+      if (x.t === "(") { const raw = seq(true); if (peek() === ")") p++; a = { tex: "(" + raw + ")", raw, paren: true }; }
+      else if (x.t === "num") a = { tex: x.v };
+      else if (x.t === "cmd") a = { tex: x.v + " " };
+      else if (x.t === "id") {
+        const w = x.v, lw = w.toLowerCase();
+        if ((lw === "sqrt" || lw === "cbrt") && peek() === "(") { p++; const raw = seq(true); if (peek() === ")") p++; a = { tex: lw === "cbrt" ? "\\sqrt[3]{" + raw + "}" : "\\sqrt{" + raw + "}" }; }
+        else if (lw === "sqrt" && (peek() === "num" || peek() === "id")) { const y = tk[p++]; a = { tex: "\\sqrt{" + y.v + "}" }; }
+        else if (GREEK.includes(w)) a = { tex: "\\" + w + " " };
+        else if (/^(Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Phi|Psi|Omega)$/.test(w)) a = { tex: "\\" + w + " " };
+        else if (lw === "infinity" || lw === "inf") a = { tex: "\\infty " };
+        else if (FN.includes(w)) a = { tex: "\\" + w + " " };
+        else if (/^log$/.test(w)) a = { tex: "\\log " };
+        else a = { tex: w };
+      } else a = { tex: x.t === "op" ? x.v : x.t };
+      for (;;) {
+        const s = peek(); if (s !== "^" && s !== "_") break; p++;
+        let sub = "", y = tk[p];
+        if (!y) break;
+        if (y.t === "(") { p++; sub = seq(true); if (peek() === ")") p++; }
+        else if (y.t === "op" && /^[+-]$/.test(y.v) && tk[p + 1] && (tk[p + 1].t === "num" || tk[p + 1].t === "id")) { p++; sub = y.v + tk[p++].v; }
+        else if (y.t === "num" || y.t === "id") { p++; sub = y.v; }
+        else if (y.t === "cmd") { p++; sub = y.v; }
+        else break;
+        a = { tex: a.tex + s + "{" + sub + "}" };
+      }
+      return a;
+    }
+    function product() {
+      let a = atom();
+      while (peek() === "/" && p + 1 < tk.length && !["op", ")", "/"].includes(tk[p + 1].t)) { p++; const b = atom(); a = { tex: "\\frac{" + strip(a) + "}{" + strip(b) + "}" }; }
+      return a;
+    }
+    return seq(false).replace(/\s+/g, " ").replace(/ ([_^}])/g, "$1").trim();
+  };
+  // Is this single typed word obviously maths? (kept strict so normal words are never touched)
+  T.looksMath = (w) => {
+    if (/^\$[^$]+\$$/.test(w)) return true;
+    if (/^\\[A-Za-z]{2,}/.test(w)) return true;
+    if (/^(sqrt|cbrt)\(.+\)$/i.test(w)) return true;
+    if (/(https?:|www\.|\.[a-z]{2,4}$)/i.test(w)) return false;
+    if (/^[A-Za-z0-9.()\-+]{1,3}[\^_](\([^)]{1,20}\)|[+-]?[A-Za-z0-9.]{1,4})([\^_/*+\-=][A-Za-z0-9.()+-]*)*$/.test(w)) return /[\^_]/.test(w);
+    return false;
+  };
+  T.mathHTML = (tex, disp) => {
+    let inner = "";
+    try { if (window.katex) inner = window.katex.renderToString(tex, { throwOnError: false, displayMode: !!disp }); } catch (e) {}
+    return `<span class="uv-math${disp ? " uv-md" : ""}" contenteditable="false" data-tex="${esc(tex)}"${disp ? ' data-d="1"' : ""}>${inner || esc(tex)}</span>`;
+  };
+  T.mathModal = (init, done) => {
+    const m = mkEl("div", `<div class="uv-box" style="width:min(640px,96vw)"><div class="uv-r"><b>∑ Math → LaTeX</b><button data-x>✕</button></div>
+      <label>Type it the easy way — <code>x^2</code>, <code>a/b</code>, <code>sqrt(x)</code>, <code>alpha</code>, <code>-&gt;</code>, <code>E_a/RT</code>, <code>e^(-Ea/RT)</code> — or paste real LaTeX</label>
+      <textarea class="m-in" style="min-height:70px"></textarea>
+      <label>LaTeX (auto-filled; you can edit it)</label><input class="m-tex" spellcheck="false">
+      <label>Preview</label><div class="m-pv" style="min-height:54px;border:1px solid #e1e3ee;border-radius:8px;padding:10px;text-align:center;font-size:1.2em"></div>
+      <label><input type="checkbox" class="m-d"> Show on its own line (display)</label>
+      <div class="uv-r"><button class="uv-p" data-ok>Insert</button><button data-x>Cancel</button></div></div>`);
+    m.className = "uv-m"; m.style.zIndex = 10002; m.style.display = "grid"; document.body.appendChild(m);
+    const $ = (s) => m.querySelector(s), inp = $(".m-in"), tex = $(".m-tex"), pv = $(".m-pv"), dsp = $(".m-d"); let manual = false;
+    const show = () => { T.loadKatex().then((k) => { try { if (k) k.render(tex.value || "\\,", pv, { throwOnError: false, displayMode: dsp.checked }); else pv.textContent = tex.value; } catch (e) { pv.textContent = tex.value; } }); };
+    const fromIn = () => { const v = inp.value; tex.value = /[\\{}]/.test(v) ? v.trim() : T.toTex(v); show(); };
+    inp.oninput = () => { if (!manual) fromIn(); }; tex.oninput = () => { manual = true; show(); }; dsp.onchange = show;
+    if (init && init.tex) { tex.value = init.tex; inp.value = init.tex; manual = true; dsp.checked = !!init.disp; show(); } else if (init && init.text) { inp.value = init.text; fromIn(); } else show();
+    m.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (b.hasAttribute("data-x")) m.remove(); else if (b.hasAttribute("data-ok")) { const v = tex.value.trim(); m.remove(); if (v) done(v, dsp.checked); } };
+    m.onkeydown = (e) => { e.stopPropagation(); if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("[data-ok]").click(); } };
+    T.loadKatex(); setTimeout(() => inp.focus(), 30);
+  };
 })();
