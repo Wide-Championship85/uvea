@@ -12,6 +12,7 @@
   .uv-box input,.uv-raw{width:100%;border:1px solid #c9cbe0;border-radius:8px;padding:8px;font:inherit;color:#16144a;background:#fff}.uv-raw{min-height:200px;font:12px ui-monospace,monospace}
   .uv-ed{border:1px solid #c9cbe0;border-radius:8px;padding:10px;min-height:140px;max-height:42vh;overflow:auto;background:#fff;color:#111}.uv-x{min-height:60px}
   .uv-r,.uv-tb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.uv-r b{flex:1}.uv-box label{font-size:12px;color:#6b6f8a}
+  .uv-ir{display:flex;gap:8px;align-items:center;border:1px solid #e1e3ee;border-radius:8px;padding:6px}.uv-ir img{height:64px;max-width:120px;object-fit:contain;background:#fff;border-radius:4px;border:1px solid #e1e3ee}.uv-ir span{flex:1;color:#6b6f8a}.uv-im{display:grid;gap:6px}
   .uv-sw{width:30px;height:26px;padding:0!important;border-radius:6px!important}`;
   document.head.appendChild(css);
   let sb, dirty = false, bar;
@@ -88,9 +89,15 @@
     <span class="uv-pal" style="display:flex;gap:4px"></span><button data-clr>No highlight</button><button data-raw style="margin-left:auto">&lt;/&gt; HTML</button></div>
     <div class="uv-ed" contenteditable="true"></div><textarea class="uv-raw" hidden></textarea>
     <label>Extra info beyond NCERT (optional)</label><div class="uv-ed uv-x" contenteditable="true"></div>
+    <label>Images / figures on this note (replaced only here, not on other notes)</label><div class="uv-im"></div><input type="file" accept="image/*" class="uv-f" hidden><div class="uv-r"><button data-add>+ Add image</button><span class="uv-ist" style="color:#6b6f8a"></span></div>
     <div class="uv-r"><button class="uv-p" data-ok>Apply</button><button data-x>Cancel</button></div></div>`;
     document.body.appendChild(m);
     const ed = $(".uv-ed", m), xb = $(".uv-x", m), raw = $(".uv-raw", m), ti = $(".uv-t", m); let act = ed;
+    const imgs = Array.isArray(p.img) ? p.img.slice() : [], list = $(".uv-im", m), fin = $(".uv-f", m), ist = $(".uv-ist", m); let tgt = null;
+    const url = (k) => { const v = IMG[k]; return Array.isArray(v) ? v[0] : v || ""; };
+    function draw() { list.innerHTML = imgs.length ? imgs.map((k, i) => `<div class="uv-ir"><img src="${url(k)}" alt=""><span>Image ${i + 1}</span><button data-rep="${i}">Replace</button><button data-del="${i}">Remove</button></div>`).join("") : "<i style=\"color:#6b6f8a\">No images on this note.</i>"; }
+    draw();
+    fin.onchange = async () => { const f = fin.files[0]; fin.value = ""; if (!f) return; ist.textContent = "Uploading…"; try { const u = await upload(f), k = "uv_" + Date.now(); IMG[k] = u; if (tgt !== null) imgs[tgt] = k; else imgs.push(k); ist.textContent = "Uploaded ✓"; draw(); } catch (e) { ist.textContent = "Upload failed: " + (e.message || e); } };
     ti.value = p.t || ""; ed.innerHTML = p.h || ""; xb.innerHTML = p.x || "";
     try { document.execCommand("defaultParagraphSeparator", false, "p"); } catch (e) {}
     m.addEventListener("focusin", (e) => { if (e.target === ed || e.target === xb) act = e.target; });
@@ -102,14 +109,30 @@
       else if (t.dataset.hl !== undefined) wrap(t.dataset.hl, act);
       else if (t.hasAttribute("data-clr")) unwrap(act);
       else if (t.hasAttribute("data-raw")) { if (raw.hidden) { raw.value = ed.innerHTML; raw.hidden = false; ed.hidden = true; } else { ed.innerHTML = raw.value; raw.hidden = true; ed.hidden = false; } }
+      else if (t.dataset.rep !== undefined) { tgt = +t.dataset.rep; fin.click(); }
+      else if (t.hasAttribute("data-add")) { tgt = null; fin.click(); }
+      else if (t.dataset.del !== undefined) { imgs.splice(+t.dataset.del, 1); draw(); }
       else if (t.hasAttribute("data-x")) m.remove();
       else if (t.hasAttribute("data-ok")) {
         if (!raw.hidden) ed.innerHTML = raw.value;
         p.t = ti.value; p.h = ed.innerHTML;
         const x = xb.innerHTML.trim(); if (!x || x === "<br>") delete p.x; else p.x = x;
+        if (imgs.length) p.img = imgs; else delete p.img;
         m.remove(); render(); mk();
       }
     };
+  }
+  async function shrink(file) {
+    if (/svg|gif/.test(file.type)) return file;
+    const bm = await createImageBitmap(file), s = Math.min(1, 1800 / Math.max(bm.width, bm.height)), cv = document.createElement("canvas");
+    cv.width = Math.round(bm.width * s); cv.height = Math.round(bm.height * s); cv.getContext("2d").drawImage(bm, 0, 0, cv.width, cv.height);
+    const b = await new Promise((r) => cv.toBlob(r, "image/webp", 0.9)); return b && b.size < file.size ? b : file;
+  }
+  async function upload(file) {
+    const b = await shrink(file), t = b.type || "image/png", ext = t.includes("webp") ? "webp" : t.includes("png") ? "png" : t.includes("gif") ? "gif" : t.includes("svg") ? "svg" : "jpg";
+    const name = "uv-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7) + "." + ext;
+    const { error } = await sb.storage.from("ncert-images").upload(name, b, { contentType: t, cacheControl: "31536000" });
+    if (error) throw error; return C.url + "/storage/v1/object/public/ncert-images/" + name;
   }
   function wrap(cls, box) {
     const s = getSelection(); if (!s.rangeCount || s.isCollapsed) return; const r = s.getRangeAt(0);
