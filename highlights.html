@@ -22327,6 +22327,14 @@
         }
         return true;
       }
+      // NCERT source-page image for a note. Editable: p.src = [url, [pages]] overrides the built-in SRC table,
+      // p.src = null means "removed on purpose", and p.src undefined falls back to the built-in SRC table.
+      function srcOf(p) {
+        if (p.src === null || p.src === false) return null;
+        if (Array.isArray(p.src)) return p.src;
+        return SRC[p.id] || null;
+      }
+      window.srcOf = srcOf;
       function card(p) {
         const ch =
           (p.tags.includes("k") ? '<span class="chip c-k">Highlight</span>' : "") +
@@ -22349,7 +22357,7 @@
               .join("") +
             "</details>"
           : "";
-        return `<article class="pt${p.x || p.img ? "" : " noaside"}${p.palette ? " " + p.palette : ""}" data-id="${p.id}"><div class="ph"><h3>${p.t}</h3></div><div class="chips">${ch}</div>${body}${p.x ? '<div class="bx"><b>Extra info (beyond NCERT)</b>' + p.x + "</div>" : ""}${fig}${SRC[p.id] ? '<details class="src" open><summary>' + (p.id.startsWith("p12") ? "NCERT paragraph · p." : "NCERT source · p.") + SRC[p.id][1].join(", ") + '</summary><img loading="lazy" alt="NCERT source paragraph" src="' + SRC[p.id][0] + '"></details>' : ""}${rememberLine(p)}</article>`;
+        return `<article class="pt${p.x || p.img ? "" : " noaside"}${p.palette ? " " + p.palette : ""}" data-id="${p.id}"><div class="ph"><h3>${p.t}</h3></div><div class="chips">${ch}</div>${body}${p.x ? '<div class="bx"><b>Extra info (beyond NCERT)</b>' + p.x + "</div>" : ""}${fig}${(function () { const S = srcOf(p); if (!S || !S[0]) return ""; const pg = (S[1] || []).join(", "); return '<details class="src" open><summary>' + (p.id.startsWith("p12") ? "NCERT paragraph" : "NCERT source") + (pg ? " · p." + pg : "") + '</summary><img loading="lazy" alt="NCERT source paragraph" src="' + esc(S[0]) + '"></details>'; })()}${rememberLine(p)}</article>`;
       }
       function render() {
         const c = CH[cur],
