@@ -1,0 +1,35 @@
+# Changelog (features and logic, newest first)
+
+> Rule: whenever a feature, logic change or chapter rebuild is added, add an entry here (date, what, why/how, files, commit).
+
+## 2026-12-12
+* **Studio: ↻ Load latest files** (`48b8e2b`, `edit-mode.js`). Pulls `seed-chapters.json`/`seed-images.json` into the draft for one chapter or all;
+  publish afterwards. Solves "pushed to GitHub but live site still shows old notes" (live notes come from Supabase).
+* **Biomolecules highlighting** (`615f533`). Highlights cut from whole sentences (~75% of words) to key phrases (~14%); cards without highlights
+  tagged `n`. Palettes, images and text untouched.
+* **Documentation & rule set** (this commit). `CLAUDE.md`, `docs/HIGHLIGHT_RULES.md` (★ must-know, yellow important statement, blue term,
+  red exception, green number), `docs/ARCHITECTURE.md`, `docs/CONTENT_FORMAT.md`, this changelog.
+
+## 2026-12-11
+* **Amines chapter rebuilt** in the Solutions style from the Unit 9 PDF (`293ac8b`): 68 sections / 141 points / 51 tight, verified crops
+  (`ncert-images/amn-*.png`), tables for nomenclature, boiling points, pKb, basicity orders, tests; new-edition numbering; `src: null` to hide old page scans.
+* **Studio editor** (`3384421` … `a849499`): notebook-style editor, star, section and card controls (add, ▲▼, move chapter, delete), drag-and-drop move
+  (`f66c911`), per-note image type NCERT / outside / none (`9d7f54e`), highlights static by default + per-note animate switch (`812f926`),
+  image zoom ≥150% (`0a3af5c`), fractions + auto-LaTeX limited to the selection, one-step undo (`8373743`, `1140939`), paste sanitising (`1dc5930`),
+  always-fresh editor scripts via `?v=Date.now()` (`a849499`).
+
+## 2026-12-10
+* **Three-level highlighting + comparison tables** for Thermodynamics, p-Block 11 and Haloalkanes (`7683970`) — the origin of `m1` / `m2` / `b.nm` / `mark.ex`.
+* **Supabase Studio backend** added (`dbdcd6f` … `607d72b`): `published-loader.js`, `edit-mode.js`, `studio-x9k2.html`, seed files, upload script.
+
+## 2026-12-09
+* Reference-books link now branches (dotted line) to all three books (`1977d46`); smoother laptop-opening transition (`7e39668`).
+
+## 2026-12-08
+* Test-tube cursor with pouring drops on selection cards, instant and automatic (`0369526`, `dea1eba`); removed the "Reddit · Chemistry" pill (`10ab21d`).
+
+## 2026-12-07
+* Highlighter sound synced to the sweep animation (`1218d94`).
+
+## Earlier
+* Highlights page logo matched to the homepage (`a6aa99d`); initial static site (index, highlights, contact, privacy).

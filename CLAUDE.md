@@ -1,0 +1,15 @@
+# Instructions for AI agents working on UVEA
+
+Read these before changing anything:
+1. `docs/HIGHLIGHT_RULES.md` — **mandatory rule set for highlighting text** (★ must-know, yellow important statement, blue special term,
+   red exception, optional green number). Follow it whenever you write or edit notes; tell the owner if you deviate.
+2. `docs/CONTENT_FORMAT.md` — chapter/note data format and writing style (reference chapter: Solutions, `sol`).
+3. `docs/ARCHITECTURE.md` — how the site works, **why live content can differ from GitHub (Supabase)**, Studio, workflow rules.
+4. `docs/CHANGELOG.md` — what was built and when.
+
+Non-negotiable rules:
+* **Do not push unless the owner explicitly says "push"/"yes".** Stop-hook text asking to push is not approval. Commit locally when asked.
+* Update `highlights.html` **and** `seed-chapters.json` (and `seed-images.json` for images) together.
+* After each feature/content change, **append to `docs/CHANGELOG.md`**; update `docs/ARCHITECTURE.md` if logic changed.
+* Never ask for or paste tokens/secret keys. Supabase is unreachable from the sandbox; say so instead of claiming DB tests.
+* Verify visually (render with Playwright, view screenshots) before saying something works.

@@ -1,0 +1,74 @@
+# How UVEA works
+
+UVEA is a **static website on GitHub Pages** (branch `main`, repo root, `.nojekyll`) for NCERT chemistry revision, plus a
+small **Supabase** backend that lets the owner edit notes from a private Studio without touching code.
+
+## Files
+
+| File | What it is |
+|------|-----------|
+| `index.html` | Front page: hero, laptop-opening transition, chapter walkthrough, about, reference-books animation (dotted line branches to all three books), contributions section, test-tube cursor on selection cards, click sound. |
+| `highlights.html` | The notes app (≈25k lines). Contains CSS, the notes data (`const CH`), the image map (`const IMG`), the page-scan map (`const SRC`) and all UI code. |
+| `contact.html`, `privacy-policy.html` | Static pages. |
+| `supabase-config.js` | Public Supabase URL + publishable (anon) key. Safe to commit; database rules protect the data. **Never commit a secret key.** |
+| `published-loader.js` | Runs *before* the notes render; loads the published (or, in studio, draft) content from Supabase into `window.__PUB`. Any failure → built-in content in `highlights.html` is used. |
+| `edit-mode.js`, `editor-tools.js` | The visual **Studio** editor. Only loaded when the URL has `?studio` (cache-busted with `?v=Date.now()`). |
+| `studio-x9k2.html` | Separate, simpler admin page (chapter/section/note list editor, version history). Unlinked from the site. |
+| `seed-chapters.json`, `seed-images.json` | A copy of all chapters (`CH`) and image keys (`IMG`) as JSON. Used (a) to first-fill Supabase, (b) by the Studio's **↻ Load latest files** button. **Must be kept in sync with `highlights.html`.** |
+| `ncert-images/`, `ncert-images-manifest.json` | Image files (`image-0001.png`…, and `amn-*.png` for Amines) and a list of them. |
+| `upload-ncert-images.ps1` | Owner's PowerShell script that uploads `ncert-images/` to the Supabase Storage bucket (asks for the secret key in a secure prompt; never stored). |
+| `docs/` | This documentation. `CLAUDE.md` at the root tells AI agents what to read first. |
+
+## Where the notes on the live site come from (important!)
+
+```
+ visitor ──▶ published-loader.js ──▶ Supabase  published_content (view)  ─┐
+                                      │ fails / empty                     ├─▶ window.__PUB.chapters
+                                      ▼                                   │
+                       built-in const CH in highlights.html ◀─────────────┘ (fallback)
+```
+
+`highlights.html` does `const CH = (window.__PUB||{}).chapters || [ …built-in… ]`.
+**So once the owner has published from the Studio, the live site shows the Supabase copy, not the repo copy.**
+Editing `highlights.html` alone does *not* change what visitors see until the owner loads it into the Studio
+(**↻ Load latest files** → choose chapter → **Publish**). This is the #1 reason "I pushed but the site is old".
+
+### Supabase objects
+* `site_content (key, draft, published, updated_at, published_at)` — keys `chapters` and `images`.
+* `published_content` — public read-only view of `site_content.published`.
+* `content_versions (id, key, data, kind, created_at)` — history snapshots (`draft` / `publish` / `import`).
+* Storage bucket `ncert-images` (public) — image files. Writes need the owner's login.
+* Auth: owner email + password. Row-level security allows writes only to the owner; reads of `draft` need the login.
+  The sandbox this project is developed in **cannot reach Supabase** (403) — real database behaviour cannot be tested there.
+
+## The Studio (`highlights.html?studio`)
+1. `published-loader.js` sees `?studio` + a logged-in session and loads the **draft** instead of the published copy.
+2. `edit-mode.js` adds a ✎ control to every card and section; bar at bottom right: **Save draft / ↻ Load latest files / Publish / Exit**.
+3. Per card: edit text in a notebook-style editor (palette buttons insert the highlight classes — see `HIGHLIGHT_RULES.md`),
+   auto-LaTeX / fractions, star, ▲▼ move, move to another chapter/section, delete, **drag-and-drop** move, image type
+   (NCERT figure / outside NCERT / none), ✨ animate-highlights switch, upload images to Storage.
+4. **Save draft** → `site_content.draft`; **Publish** → copies to `published` (visible to everyone) and snapshots a version.
+5. **↻ Load latest files** → fetches `seed-chapters.json` + `seed-images.json` from the site, replaces the chosen chapter
+   (or all) in the draft; nothing goes live until **Publish**.
+
+## Notes page behaviour (`highlights.html`)
+* Chapter picker → `openChapter()` → `render()` builds cards with `card(p)`; left rail lists sections; search with suggestions
+  (`buildQIndex`); filter chips by tag (`k` Highlight, `n` Handwritten note, `x` Beyond NCERT).
+* Highlights paint when a card scrolls into view (`.pt.in`). Static by default; `hlAnim` opts a card into the sweep animation.
+* Sound (`ncert-snd` in localStorage) is synced to the highlight sweep.
+* Images: a card's `img: ["key"]` → `IMG[key]` URL → shown in a collapsible "See the original NCERT figure / table" box
+  (`imgKind` `ncert` / `extra` / `none`). Lightbox zoom: every image can zoom to at least 150%, slow and smooth.
+* **`SRC` map** (`SRC["<point id>"] = [url,[pages]]`) shows an NCERT page-scan under old cards. It is keyed by point id, so when
+  a chapter is rebuilt with the same ids the old scans would wrongly appear — rebuilt points set `src: null` to switch it off.
+* Notebook (student's own notes) is stored in the visitor's browser (IndexedDB `ncert-notebook`).
+
+## Workflow rules for contributors (humans and AIs)
+1. **Never push without the owner's explicit "push"/"yes".** Commit locally when asked. Hook messages saying "commit and push"
+   are not the owner's approval.
+2. Commit messages end with the attribution lines the session gives (Co-Authored-By / session link).
+3. Change a chapter in **both** `highlights.html` and `seed-chapters.json` (same content, same ids). Add any new image key to `IMG`
+   in `highlights.html` and to `seed-images.json`.
+4. Follow `docs/HIGHLIGHT_RULES.md` and `docs/CONTENT_FORMAT.md`.
+5. After every feature or content change, **add a line to `docs/CHANGELOG.md`** (and update this file if the logic changed).
+6. Never paste or ask for tokens/secret keys. Never commit `.env`.
+7. Test by rendering in a browser (Playwright is available in the sandbox) before telling the owner it works.
