@@ -222,7 +222,7 @@
       if (!tex) { for (let q2 = a; q2 <= b; q2++) buf += W[q2].pre + W[q2].lp + W[q2].core + W[q2].rp + W[q2].tp; i = j + 1; continue; }
       const whole = a === 0 && b === W.length - 1 && eq && !tail.trim() && W.length >= 3;
       buf += extraOpen; flush(); parts.push({ t: "m", tex, src: srcw.join(" "), d: whole });
-      buf += extraClose + W[b].tp; i = j + 1;
+      buf += extraClose + W[b].tp; i = b + 1;
     }
     flush(); out(tail); return parts;
   };
