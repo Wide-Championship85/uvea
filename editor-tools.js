@@ -188,10 +188,50 @@
     if (/^[A-Za-z0-9.()\-+]{1,3}[\^_](\([^)]{1,20}\)|[+-]?[A-Za-z0-9.]{1,4})([\^_/*+\-=][A-Za-z0-9.()+-]*)*$/.test(w)) return /[\^_]/.test(w);
     return false;
   };
-  T.mathHTML = (tex, disp) => {
+  /* Find the formulas inside ordinary text. Returns [{t:"t",v} | {t:"m",tex,src,d}] — words are never turned into maths. */
+  T.mathify = (str) => {
+    const OP = /^(?:[=+*\/^×÷≈≠≤≥<>]|-|->|<=>|=>|<-|<=|>=)$/, parts = [], out = (v) => v && parts.push({ t: "t", v });
+    const pieces = String(str).split(/(\s+)/), W = [];                     // words with their leading whitespace
+    let pre = ""; pieces.forEach((p) => { if (/^\s+$/.test(p)) pre += p; else if (p) { W.push({ pre, w: p }); pre = ""; } }); const tail = pre;
+    W.forEach((o) => {
+      const m = /^(\(*)(.*?)(\)*)([.,;:!?]*)$/.exec(o.w); o.lp = m[1]; o.core = m[2]; o.rp = m[3]; o.tp = m[4];
+      const c = o.core;
+      if (!c) o.k = "w"; else if (!o.lp && !o.rp && OP.test(c)) o.k = "op"; else if (/^\d+(\.\d+)?$/.test(c)) o.k = "num";
+      else if (/^[A-Za-z]\d{0,2}[°′']?$/.test(c)) { o.k = "var"; o.strong = /[\d°′']/.test(c); }
+      else if (/^[A-Za-z0-9°′'.()^_+\-*\/=]+$/.test(c) && ((/[\d^_°]/.test(c) && /[A-Za-z]/.test(c) && /[\^_+*\/=]/.test(c)) || T.looksMath(c))) o.k = "mx"; else o.k = "w";
+    });
+    let i = 0, buf = "";
+    const flush = () => { out(buf); buf = ""; };
+    while (i < W.length) {
+      if (W[i].k === "w") { buf += W[i].pre + W[i].lp + W[i].core + W[i].rp + W[i].tp; i++; continue; }
+      let j = i; while (j + 1 < W.length && W[j + 1].k !== "w" && !W[j].tp) j++;
+      let a = i, b = j;                                                   // trim operators / bare letters from the ends
+      const weak = (o) => o.k === "op" || (o.k === "var" && !o.strong);
+      while (a < b && weak(W[a])) a++; while (b > a && weak(W[b])) b--;
+      const run = W.slice(a, b + 1), has = (k) => run.some((o) => o.k === k), eq = run.some((o) => o.k === "op" && o.core === "=");
+      const ok = run.length && !weak(run[0]) && !weak(run[run.length - 1]) && (has("mx") || (run.length === 1 && run[0].k === "var") || (run.length > 1 && (eq || run.some((o) => o.k === "op")) && run.filter((o) => o.k !== "op").length >= 2 && (run.some((o) => o.k === "var" && o.strong) || eq)));
+      if (!ok) { for (let q2 = i; q2 <= j; q2++) buf += W[q2].pre + W[q2].lp + W[q2].core + W[q2].rp + W[q2].tp; i = j + 1; continue; }
+      for (let q2 = i; q2 < a; q2++) buf += W[q2].pre + W[q2].lp + W[q2].core + W[q2].rp + W[q2].tp;
+      buf += W[a].pre; let lead = W[a].lp, trail = W[b].rp;
+      let srcw = run.map((o, n) => (n === 0 ? o.lp : o.lp) + o.core + (n === run.length - 1 ? o.rp : o.rp));
+      let src = srcw.join(" "); const opens = (src.match(/\(/g) || []).length, closes = (src.match(/\)/g) || []).length; let extraOpen = "", extraClose = "";
+      if (closes > opens && W[b].rp) { const d = Math.min(closes - opens, W[b].rp.length); src = src.slice(0, src.length - d); extraClose = ")".repeat(d); }
+      if (opens > closes && W[a].lp) { const d = Math.min(opens - closes, W[a].lp.length); src = src.slice(d); extraOpen = "(".repeat(d); }
+      src = src.replace(/(^|[^A-Za-z\\])([A-Za-z])(\d{1,2})(?![A-Za-z\d])/g, "$1$2_$3").replace(/°/g, "^\\circ ").replace(/[′']/g, "'");
+      let tex = ""; try { tex = T.toTex(src); } catch (e) {}
+      if (!tex) { for (let q2 = a; q2 <= b; q2++) buf += W[q2].pre + W[q2].lp + W[q2].core + W[q2].rp + W[q2].tp; i = j + 1; continue; }
+      const whole = a === 0 && b === W.length - 1 && eq && !tail.trim() && W.length >= 3;
+      buf += extraOpen; flush(); parts.push({ t: "m", tex, src: srcw.join(" "), d: whole });
+      buf += extraClose + W[b].tp; i = j + 1;
+    }
+    flush(); out(tail); return parts;
+  };
+  /* does this text read as normal writing (so the whole thing must not become one formula)? */
+  T.isProse = (t) => { t = String(t || "").trim(); if (!t) return false; const ws = t.split(/\s+/).filter((w) => /^[A-Za-z’']{3,}[.,;:]?$/.test(w) && !T.looksMath(w)); return ws.length >= 3 || (/\n/.test(t) && ws.length >= 1); };
+  T.mathHTML = (tex, disp, src) => {
     let inner = "";
     try { if (window.katex) inner = window.katex.renderToString(tex, { throwOnError: false, displayMode: !!disp }); } catch (e) {}
-    return `<span class="uv-math${disp ? " uv-md" : ""}" contenteditable="false" data-tex="${esc(tex)}"${disp ? ' data-d="1"' : ""}>${inner || esc(tex)}</span>`;
+    return `<span class="uv-math${disp ? " uv-md" : ""}" contenteditable="false" data-tex="${esc(tex)}"${src ? ` data-src="${esc(src)}"` : ""}${disp ? ' data-d="1"' : ""}>${inner || esc(tex)}</span>`;
   };
   T.mathModal = (init, done) => {
     const m = mkEl("div", `<div class="uv-box" style="width:min(640px,96vw)"><div class="uv-r"><b>∑ Math → LaTeX</b><button data-x>✕</button></div>
@@ -209,7 +249,7 @@
     inp.oninput = () => { if (!manual) fromIn(); }; tex.oninput = () => { manual = true; show(); }; dsp.onchange = show;
     if (init && init.tex) { tex.value = init.tex; inp.value = init.tex; manual = true; dsp.checked = !!init.disp; show(); } else if (init && init.text) { inp.value = init.text; fromIn(); } else show();
     const QT = [["(a)/(b)", 1], ["x^2", 0], ["x_1", 0], ["sqrt(x)", 5], [" -> ", 0], [" <=> ", 0], ["Delta ", 0], [" × ", 0], ["1/2", 0]];
-    m.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.q !== undefined) { const [t, o] = QT[+b.dataset.q], a = inp.selectionStart, z = inp.selectionEnd; inp.setRangeText(t, a, z, "end"); if (o) inp.setSelectionRange(a + o, a + o + 1); inp.focus(); manual = false; fromIn(); return; } if (b.hasAttribute("data-x")) m.remove(); else if (b.hasAttribute("data-ok")) { const v = tex.value.trim(); m.remove(); if (v) done(v, dsp.checked); } };
+    m.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.q !== undefined) { const [t, o] = QT[+b.dataset.q], a = inp.selectionStart, z = inp.selectionEnd; inp.setRangeText(t, a, z, "end"); if (o) inp.setSelectionRange(a + o, a + o + 1); inp.focus(); manual = false; fromIn(); return; } if (b.hasAttribute("data-x")) m.remove(); else if (b.hasAttribute("data-ok")) { const v = tex.value.trim(); m.remove(); if (v) done(v, dsp.checked, inp.value); } };
     m.onkeydown = (e) => { e.stopPropagation(); if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("[data-ok]").click(); } };
     T.loadKatex(); setTimeout(() => inp.focus(), 30);
   };

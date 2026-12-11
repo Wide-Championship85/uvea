@@ -280,6 +280,7 @@
       m.querySelectorAll(".nb-g label").forEach((l) => { const c = l.querySelector("input"); if (c) l.classList.toggle("on", c.checked); });
     }
     function wrapRange(r, sp, s) {
+      snap();
       const root = ed.contains(r.commonAncestorContainer) ? ed : xb, tw = document.createTreeWalker(r.commonAncestorContainer.nodeType === 3 ? r.commonAncestorContainer.parentNode : r.commonAncestorContainer, NodeFilter.SHOW_TEXT);
       let nodes = [], n; while ((n = tw.nextNode())) { if (r.intersectsNode(n) && n.data.length && !n.parentElement.closest(".uv-math")) nodes.push(n); }
       const parts = []; // split first / last text node at the range edges
@@ -347,6 +348,7 @@
       e.stopPropagation();
       const inEd = ed.contains(e.target) || xb.contains(e.target);
       if (!inEd) return;
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && snapS && undoSnap()) { e.preventDefault(); return; }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "m") { e.preventDefault(); openMath(); return; }
       if (e.key === "Backspace" || e.key === "Delete") {
         if (delSel()) { e.preventDefault(); return; }
@@ -356,10 +358,23 @@
     m.addEventListener("keyup", (e) => { e.stopPropagation(); refresh(); });
     m.addEventListener("change", refresh);
     /* ---- maths ---- */
+    /* one-step undo for edits made through the DOM (maths, highlights) — the browser's own undo can't see those */
+    let snapS = null; const snap = () => { snapS = { el: act, html: act.innerHTML }; }, undoSnap = () => { if (!snapS || !snapS.el.isConnected) return false; snapS.el.innerHTML = snapS.html; hydrate(snapS.el); snapS = null; sync(); refresh(); note("Undone"); return true; };
+    [ed, xb].forEach((el) => el.addEventListener("beforeinput", (e) => { if (!/^history/.test(e.inputType)) snapS = null; }));
+    function mathifySel() {
+      const s = sel(); if (!s || s.isCollapsed || !window.UVTools) return false; const r = s.getRangeAt(0); snap();
+      const base = r.commonAncestorContainer.nodeType === 3 ? r.commonAncestorContainer.parentNode : r.commonAncestorContainer, tw = document.createTreeWalker(base, NodeFilter.SHOW_TEXT), nodes = [];
+      let n0; while ((n0 = tw.nextNode())) if (r.intersectsNode(n0) && n0.data.trim() && !n0.parentElement.closest(".uv-math,pre,code")) nodes.push(n0);
+      const todo = []; nodes.forEach((t) => { let a = 0, b = t.length; if (t === r.startContainer) a = r.startOffset; if (t === r.endContainer) b = r.endOffset; if (b <= a) return; let mid = t; if (b < t.length) t.splitText(b); if (a > 0) mid = t.splitText(a); todo.push(mid); });
+      let n = 0; todo.forEach((t) => { const parts = UVTools.mathify(t.data); if (!parts.some((p) => p.t === "m")) return; const fr = document.createDocumentFragment();
+        parts.forEach((p) => { if (p.t === "t") fr.append(p.v); else { const tp = document.createElement("template"); tp.innerHTML = UVTools.mathHTML(p.tex, p.d, p.src); fr.append(tp.content.firstChild); n++; } }); t.replaceWith(fr); });
+      act.normalize(); hydrate(ed); hydrate(xb); sync(); note(n ? "Converted " + n + " formula" + (n > 1 ? "s" : "") + " inside your text — the words were left alone (↶ undoes it)" : "No formulas found in that text"); return true;
+    }
     function openMath(el, frac) {
       if (!window.UVTools) return; const s = sel(); let text = !el && s && !s.isCollapsed ? s.toString() : "";
+      if (!el && text && UVTools.isProse(text)) { mathifySel(); return; }
       if (frac && !el) text = text.trim() ? "(" + text.trim() + ")/(b)" : "(a)/(b)";
-      UVTools.mathModal(el ? { tex: el.dataset.tex, disp: !!el.dataset.d } : { text }, (tex, disp) => { const html = UVTools.mathHTML(tex, disp); if (el && el.isConnected) { el.outerHTML = html; hydrate(ed); hydrate(xb); sync(); } else ins(html); note("Math inserted ✓"); });
+      UVTools.mathModal(el ? { tex: el.dataset.tex, disp: !!el.dataset.d } : { text }, (tex, disp, srcIn) => { if (!el && srcIn && UVTools.isProse(srcIn)) { snap(); const parts = UVTools.mathify(srcIn); ins(parts.map((p) => (p.t === "t" ? E(p.v) : UVTools.mathHTML(p.tex, p.d, p.src))).join("")); note("Only the formulas inside your text were converted"); return; } snap(); const html = UVTools.mathHTML(tex, disp, srcIn || ""); if (el && el.isConnected) { el.outerHTML = html; hydrate(ed); hydrate(xb); sync(); } else ins(html); note("Math inserted ✓"); });
     }
     function autoTex(e) {
       if (!q(".nb-auto").checked || e.inputType !== "insertText" || !/^[\s ]$/.test(e.data || "")) return;
@@ -369,7 +384,7 @@
       const tok = t[1].replace(/[.,;:!?]+$/, ""); if (!tok || !UVTools.looksMath(tok)) return;
       let tex = /^\$.+\$$/.test(tok) ? tok.slice(1, -1) : tok; if (!/[\\{}]/.test(tex)) tex = UVTools.toTex(tex); if (!tex) return;
       const r = document.createRange(); r.setStart(n, t.index); r.setEnd(n, t.index + tok.length); s.removeAllRanges(); s.addRange(r);
-      putNode(UVTools.mathHTML(tex), r); hydrate(ed); hydrate(xb); note("Converted to LaTeX: " + tex + "  (Ctrl+Z to undo)"); sync();
+      snap(); putNode(UVTools.mathHTML(tex, false, tok), r); hydrate(ed); hydrate(xb); note("Converted to LaTeX: " + tex + "  (Ctrl+Z to undo)"); sync();
     }
     [ed, xb].forEach((el) => { el.addEventListener("dblclick", (e) => { const f = e.target.closest && e.target.closest(".uv-math"); if (f) { e.preventDefault(); openMath(f); } }); el.addEventListener("mouseup", () => { if (penOn() && last !== null) setTimeout(() => { const s = sel(); if (s && !s.isCollapsed) hl(last); }, 0); }); el.addEventListener("input", (e) => { autoTex(e); sync(); }); el.addEventListener("mouseup", () => setTimeout(refresh, 0)); el.addEventListener("keyup", refresh); });
     [ti, lbl, alt].forEach((el) => el.addEventListener("input", sync)); kind.addEventListener("change", () => { lbl.hidden = kind.value === "none"; sync(); });
@@ -412,6 +427,7 @@
       else if (d.ps !== undefined) { const sp = PS[+d.ps]; lastSpec = sp; last = sp; hl(sp); }
       else if (t.hasAttribute("data-tex")) openMath(selEl && selEl.classList.contains("uv-math") ? selEl : undefined);
       else if (t.hasAttribute("data-frac")) openMath(undefined, true);
+      else if (d.c === "undo" && snapS && undoSnap()) { }
       else if (d.c) { document.execCommand(d.c); sync(); }
       else if (d.hl !== undefined) { last = d.hl; m.querySelectorAll(".nb-sw").forEach((b) => b.classList.toggle("on", b === t)); hl(d.hl); note(PN[PAL2.indexOf(d.hl)] + " selected"); }
       else if (d.b) { document.execCommand("formatBlock", false, "<" + d.b + ">"); sync(); }
