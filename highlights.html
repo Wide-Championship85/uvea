@@ -23397,6 +23397,9 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
         $("#rail").innerHTML = rail;
         observe();
       }
+      // Ticker speed is a fixed pixels-per-second value for EVERY chapter (medium pace: not slow, not fast).
+      // Do not change per chapter. Rule: docs/UI_RULES.md
+      const TICKER_PX_PER_SEC = 60;
       function ticker() {
         const c = CH[cur],
           it = c.secs
@@ -23404,10 +23407,20 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
             .map((p) => `<button data-go="${p.id}"><span>${p.t}</span></button>`)
             .join("");
         const m = $("#mqt");
-        m.innerHTML = it + it.replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ');
-        requestAnimationFrame(() => {
-          m.style.animationDuration = Math.max(60, m.scrollWidth / 2 / 28) + "s";
-        });
+        const set = (n) => {
+          const half = it.repeat(n);
+          m.innerHTML = half + half.replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ');
+        };
+        const fitSpeed = () => {
+          set(1);
+          const view = m.parentElement ? m.parentElement.clientWidth : innerWidth;
+          const one = m.scrollWidth / 2;
+          if (one > 0 && one < view) set(Math.ceil(view / one)); // short lists: repeat so there is never a gap
+          const half = m.scrollWidth / 2;
+          m.style.animationDuration = (half > 0 ? half / TICKER_PX_PER_SEC : 60) + "s";
+        };
+        requestAnimationFrame(fitSpeed);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (CH[cur] === c) fitSpeed(); });
       }
       let io, so;
       function observe() {

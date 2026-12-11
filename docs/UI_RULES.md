@@ -1,0 +1,22 @@
+# UI rules (apply across the whole website)
+
+## Ticker / scrolling bar (notes page, the strip of note titles under the hero)
+* **Speed is the same on every chapter: a fixed 60 px per second** (medium pace — not slow, not fast).
+  Constant `TICKER_PX_PER_SEC` in `highlights.html` → `ticker()`. The animation duration is *computed* from the strip's width
+  (`duration = width ÷ 60`), so a chapter with 20 titles and one with 140 titles move at the same visible speed.
+  **Never hard-code a duration** and never give a chapter its own speed. To change the pace for the whole site, change that one constant.
+* Short lists are repeated so the strip never shows a gap; hover/focus pauses it (kept).
+* The duration is recomputed once fonts have loaded (width changes when the web font arrives).
+
+## Chapter header
+* The hero title uses the chapter's icon (`c.ico`, built from `ICP[c.id]`), `c.cls`, `c.unit`, `c.name`.
+  Runtime fields (`ico`, `acc`, `branch`) are added after load by `highlights.html`; any code that replaces a chapter object
+  (e.g. the Studio's "Load latest files") must keep/rebuild them, otherwise the title shows the text "undefined".
+
+## Animations & sound
+* Highlights are static by default; per-card opt-in `hlAnim`. Do not auto-animate whole chapters.
+* Sound is user-toggleable (`ncert-snd`) and must stay in sync with the visible highlight sweep.
+
+## General
+* Keep interactions fast (no lag on hover/palette); respect `prefers-reduced-motion`.
+* Test at laptop and phone width before reporting a UI change as done.

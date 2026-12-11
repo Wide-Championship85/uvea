@@ -3,8 +3,10 @@
 Read these before changing anything:
 1. `docs/HIGHLIGHT_RULES.md` — **mandatory rule set for highlighting text** (★ must-know, yellow important statement, blue special term,
    red exception, optional green number). Follow it whenever you write or edit notes; tell the owner if you deviate.
-2. `docs/CONTENT_FORMAT.md` — chapter/note data format and writing style (reference chapter: Solutions, `sol`).
-3. `docs/ARCHITECTURE.md` — how the site works, **why live content can differ from GitHub (Supabase)**, Studio, workflow rules.
+2. `docs/CONTENT_STYLE_GUIDE.md` — **how every content change must be made, derived from the Solutions chapter** (section headings, point titles, order, tables, no cut lines, summary section, images).
+   `docs/CONTENT_FORMAT.md` — chapter/note data format and writing style (reference chapter: Solutions, `sol`).
+3. `docs/UI_RULES.md` — site-wide UI rules (e.g. the ticker bar runs at one fixed medium speed on every chapter).
+   `docs/ARCHITECTURE.md` — how the site works, **why live content can differ from GitHub (Supabase)**, Studio, workflow rules.
 4. `docs/CHANGELOG.md` — what was built and when.
 
 Non-negotiable rules:

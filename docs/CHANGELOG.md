@@ -3,6 +3,10 @@
 > Rule: whenever a feature, logic change or chapter rebuild is added, add an entry here (date, what, why/how, files, commit).
 
 ## 2026-12-12
+* **Ticker bar speed is now uniform** (fixed 60 px/s, computed duration; was width-based with a 60 s minimum, so chapters moved at different speeds).
+  Rule recorded in `docs/UI_RULES.md`.
+* **Fix: chapter title showed "undefined"** after using Studio "↻ Load latest files" (it wiped the runtime icon field). The button now keeps/rebuilds `ico`, `acc`, `branch`.
+* **Content rule set derived from Solutions** → `docs/CONTENT_STYLE_GUIDE.md` (measured: 39 sections, 142 points, median 32 words/point, role-based point titles, table + text takeaway, summary section).
 * **Studio: ↻ Load latest files** (`48b8e2b`, `edit-mode.js`). Pulls `seed-chapters.json`/`seed-images.json` into the draft for one chapter or all;
   publish afterwards. Solves "pushed to GitHub but live site still shows old notes" (live notes come from Supabase).
 * **Biomolecules highlighting** (`615f533`). Highlights cut from whole sentences (~75% of words) to key phrases (~14%); cards without highlights

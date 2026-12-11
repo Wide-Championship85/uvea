@@ -55,10 +55,13 @@
     } catch (e) { er.textContent = "Could not read the site files: " + e.message; return; }
     go.onclick = () => {
       const v = sel.value; if (!v) { er.textContent = "Choose what to load."; return; }
-      if (v === "*") { CH.length = 0; files.c.forEach((x) => CH.push(x)); }
+      // Runtime fields (icon svg etc.) are added by highlights.html after load; keep/rebuild them or the chapter title shows "undefined".
+      const RT = ["ico", "acc", "branch", "icon"], icon = (c) => "<svg class=\"ci\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">" + ((typeof ICP !== "undefined" && (ICP[c.id] || ICP.cp)) || "") + "</svg>";
+      const put = (old, nc) => { const keep = {}, o = old || {}; RT.forEach((k) => { if (o[k] != null) keep[k] = o[k]; }); for (const k of Object.keys(o)) delete o[k]; Object.assign(o, nc); RT.forEach((k) => { if (o[k] == null && keep[k] != null) o[k] = keep[k]; }); if (o.ico == null) o.ico = icon(o); return o; };
+      if (v === "*") { const olds = CH.slice(); CH.length = 0; files.c.forEach((x) => CH.push(put(olds.find((o) => o.id === x.id) ? { ...olds.find((o) => o.id === x.id) } : null, JSON.parse(JSON.stringify(x))))); }
       else {
-        const nc = files.c.find((x) => x.id === v), at = CH.findIndex((x) => x.id === v);
-        if (at >= 0) { for (const k of Object.keys(CH[at])) delete CH[at][k]; Object.assign(CH[at], nc); } else CH.push(nc);
+        const nc = JSON.parse(JSON.stringify(files.c.find((x) => x.id === v))), at = CH.findIndex((x) => x.id === v);
+        if (at >= 0) put(CH[at], nc); else CH.push(put(null, nc));
       }
       Object.assign(IMG, files.i); mk(); m.remove();
       try { cur = Math.min(cur, CH.length - 1); render(); } catch (e) { location.reload(); }
