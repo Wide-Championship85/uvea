@@ -38,6 +38,33 @@
     sessionStorage.removeItem("uvReload"); barUI(); dnd(); decorate();
     new MutationObserver(decorate).observe(document.body, { childList: true, subtree: true });
   }
+
+  // Load the newest committed content (seed-chapters.json / seed-images.json from the site files) into the draft.
+  // Nothing goes live until you press Publish.
+  async function syncUI() {
+    const m = document.createElement("div"); m.className = "uv-m";
+    m.innerHTML = `<div class="uv-box" style="width:min(460px,96vw)"><b>Load latest files into this draft</b><label>This replaces the chosen chapter(s) in your draft with the newest version saved in the website files. Your draft edits to those chapters are overwritten. Press Publish afterwards to make it live.</label><select class="uv-sc"><option value="*">Choose…</option></select><div class="uv-r"><button class="uv-p uv-go" disabled>Load into draft</button><button class="uv-no">Cancel</button></div><div class="uv-e" style="color:#b00020;font-size:12px"></div></div>`;
+    document.body.appendChild(m);
+    const sel = $(".uv-sc", m), go = $(".uv-go", m), er = $(".uv-e", m); let files;
+    $(".uv-no", m).onclick = () => m.remove();
+    try {
+      const v = "?v=" + Date.now(), [c, i] = await Promise.all(["seed-chapters.json", "seed-images.json"].map((f) => fetch(f + v, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); })));
+      files = { c: Array.isArray(c) ? c : c.chapters, i };
+      sel.innerHTML = `<option value="">Choose…</option><option value="*">ALL chapters and images</option>` + files.c.map((x) => `<option value="${x.id}">${(x.name || x.id).replace(/</g, "&lt;")}</option>`).join("");
+      go.disabled = false;
+    } catch (e) { er.textContent = "Could not read the site files: " + e.message; return; }
+    go.onclick = () => {
+      const v = sel.value; if (!v) { er.textContent = "Choose what to load."; return; }
+      if (v === "*") { CH.length = 0; files.c.forEach((x) => CH.push(x)); }
+      else {
+        const nc = files.c.find((x) => x.id === v), at = CH.findIndex((x) => x.id === v);
+        if (at >= 0) { for (const k of Object.keys(CH[at])) delete CH[at][k]; Object.assign(CH[at], nc); } else CH.push(nc);
+      }
+      Object.assign(IMG, files.i); mk(); m.remove();
+      try { cur = Math.min(cur, CH.length - 1); render(); } catch (e) { location.reload(); }
+      flash("Loaded from site files. Press Publish to make it live.", 1);
+    };
+  }
   function loginUI() {
     const m = document.createElement("div"); m.className = "uv-m";
     m.innerHTML = `<form class="uv-box" style="width:320px"><b>Studio sign-in</b><input type="email" placeholder="Email" autocomplete="username"><input type="password" placeholder="Password" autocomplete="current-password"><button class="uv-p">Sign in</button><div class="e" style="color:#d0183c"></div></form>`;
@@ -50,11 +77,12 @@
   }
   function barUI() {
     bar = document.createElement("div"); bar.className = "uv-bar";
-    bar.innerHTML = `<span>✎ Editing draft</span><span class="uv-s" style="opacity:.85"></span><button data-a="save">Save draft</button><button class="p" data-a="pub">Publish</button><button class="d" data-a="exit">Exit</button>`;
+    bar.innerHTML = `<span>✎ Editing draft</span><span class="uv-s" style="opacity:.85"></span><button data-a="save">Save draft</button><button data-a="sync" title="Replace this draft with the latest files from the website repo">↻ Load latest files</button><button class="p" data-a="pub">Publish</button><button class="d" data-a="exit">Exit</button>`;
     document.body.appendChild(bar);
     bar.onclick = async (e) => {
       const a = e.target.dataset.a; if (!a) return;
       if (a === "exit") { if (!dirty || confirm("Leave without saving your changes?")) location.href = location.pathname; return; }
+      if (a === "sync") { syncUI(); return; }
       try { await save(a === "pub"); } catch (err) { flash("Failed: " + err.message, 1); }
     };
     addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); save(false).catch((x) => flash("Failed: " + x.message, 1)); } });
