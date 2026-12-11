@@ -183,6 +183,8 @@
     if (/^\\[A-Za-z]{2,}/.test(w)) return true;
     if (/^(sqrt|cbrt)\(.+\)$/i.test(w)) return true;
     if (/(https?:|www\.|\.[a-z]{2,4}$)/i.test(w)) return false;
+    { const SD = "(?:\\([^()\\s]{1,24}\\)|\\d+(?:\\.\\d+)?|[A-Za-z](?:[\\^_](?:\\([^)]{1,12}\\)|[+-]?[A-Za-z0-9]{1,3}))?)", m = new RegExp("^(" + SD + ")/(" + SD + ")$").exec(w);
+      if (m && !(/^[A-Za-z]$/.test(m[1]) && /^[A-Za-z]$/.test(m[2]))) return true; }   // 1/2, (a+b)/(c-d), x^2/2  (but not units like m/s)
     if (/^[A-Za-z0-9.()\-+]{1,3}[\^_](\([^)]{1,20}\)|[+-]?[A-Za-z0-9.]{1,4})([\^_/*+\-=][A-Za-z0-9.()+-]*)*$/.test(w)) return /[\^_]/.test(w);
     return false;
   };
@@ -194,6 +196,7 @@
   T.mathModal = (init, done) => {
     const m = mkEl("div", `<div class="uv-box" style="width:min(640px,96vw)"><div class="uv-r"><b>∑ Math → LaTeX</b><button data-x>✕</button></div>
       <label>Type it the easy way — <code>x^2</code>, <code>a/b</code>, <code>sqrt(x)</code>, <code>alpha</code>, <code>-&gt;</code>, <code>E_a/RT</code>, <code>e^(-Ea/RT)</code> — or paste real LaTeX</label>
+      <div class="m-q" style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0">${[["a⁄b Fraction", "(a)/(b)", 1], ["xⁿ Power", "x^2", 0], ["xₙ Subscript", "x_1", 0], ["√ Root", "sqrt(x)", 5], ["→", " -> ", 0], ["⇌", " <=> ", 0], ["Δ", "Delta ", 0], ["× ", " × ", 0], ["½ 1/2", "1/2", 0]].map((q, i) => `<button type="button" data-q="${i}" style="border:1px solid #c9ccdd;background:#f4f5fb;border-radius:6px;padding:4px 9px;font:600 13px Inter,sans-serif;cursor:pointer">${q[0]}</button>`).join("")}</div>
       <textarea class="m-in" style="min-height:70px"></textarea>
       <label>LaTeX (auto-filled; you can edit it)</label><input class="m-tex" spellcheck="false">
       <label>Preview</label><div class="m-pv" style="min-height:54px;border:1px solid #e1e3ee;border-radius:8px;padding:10px;text-align:center;font-size:1.2em"></div>
@@ -205,7 +208,8 @@
     const fromIn = () => { const v = inp.value; tex.value = /[\\{}]/.test(v) ? v.trim() : T.toTex(v); show(); };
     inp.oninput = () => { if (!manual) fromIn(); }; tex.oninput = () => { manual = true; show(); }; dsp.onchange = show;
     if (init && init.tex) { tex.value = init.tex; inp.value = init.tex; manual = true; dsp.checked = !!init.disp; show(); } else if (init && init.text) { inp.value = init.text; fromIn(); } else show();
-    m.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (b.hasAttribute("data-x")) m.remove(); else if (b.hasAttribute("data-ok")) { const v = tex.value.trim(); m.remove(); if (v) done(v, dsp.checked); } };
+    const QT = [["(a)/(b)", 1], ["x^2", 0], ["x_1", 0], ["sqrt(x)", 5], [" -> ", 0], [" <=> ", 0], ["Delta ", 0], [" × ", 0], ["1/2", 0]];
+    m.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.q !== undefined) { const [t, o] = QT[+b.dataset.q], a = inp.selectionStart, z = inp.selectionEnd; inp.setRangeText(t, a, z, "end"); if (o) inp.setSelectionRange(a + o, a + o + 1); inp.focus(); manual = false; fromIn(); return; } if (b.hasAttribute("data-x")) m.remove(); else if (b.hasAttribute("data-ok")) { const v = tex.value.trim(); m.remove(); if (v) done(v, dsp.checked); } };
     m.onkeydown = (e) => { e.stopPropagation(); if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("[data-ok]").click(); } };
     T.loadKatex(); setTimeout(() => inp.focus(), 30);
   };

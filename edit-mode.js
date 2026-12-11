@@ -184,7 +184,7 @@
     m.innerHTML = `<div class="nb-top"><b>▤ UVEA Notebook</b><input class="uv-t nb-ti" placeholder="Page title"><span class="nb-s"></span><button class="nb-star" data-star title="Star this note — it gets the Highlight chip and shows under the Highlight filter">☆ Star</button><button class="nb-ok" data-ok>Apply ✓</button><button data-x>Close</button></div>
     <div class="nb-tabs">${["Home", "Insert", "Draw", "View"].map((t, i) => `<button data-tab="${t}"${i ? "" : ' class="on"'}>${t}</button>`).join("")}</div>
     <div class="nb-rib">
-     <div class="nb-g" data-pane="Home">${B('data-c="undo"', "↶")}${B('data-c="redo"', "↷")}<i></i>${B('data-c="bold"', "<b>B</b>")}${B('data-c="italic"', "<i>I</i>")}${B('data-c="underline"', "<u>U</u>")}${B('data-c="strikeThrough"', "<s>S</s>")}${B('data-c="subscript"', "x₂", "Subscript")}${B('data-c="superscript"', "x²", "Superscript")}<i></i>${B('data-b="h3"', "H", "Heading")}${B('data-b="p"', "¶", "Normal text")}${B('data-c="insertUnorderedList"', "• List")}${B('data-c="insertOrderedList"', "1. List")}${B('data-c="removeFormat"', "Tx", "Clear formatting")}<i></i>${B("data-del-sel", "🗑 Delete selection", "Delete the selected text / picture / drawing (or press Backspace / Delete)")}${B("data-tex", "∑ Math → LaTeX", "Ctrl+M")}<label><input type="checkbox" class="nb-auto" checked> Auto-LaTeX</label></div>
+     <div class="nb-g" data-pane="Home">${B('data-c="undo"', "↶")}${B('data-c="redo"', "↷")}<i></i>${B('data-c="bold"', "<b>B</b>")}${B('data-c="italic"', "<i>I</i>")}${B('data-c="underline"', "<u>U</u>")}${B('data-c="strikeThrough"', "<s>S</s>")}${B('data-c="subscript"', "x₂", "Subscript")}${B('data-c="superscript"', "x²", "Superscript")}<i></i>${B('data-b="h3"', "H", "Heading")}${B('data-b="p"', "¶", "Normal text")}${B('data-c="insertUnorderedList"', "• List")}${B('data-c="insertOrderedList"', "1. List")}${B('data-c="removeFormat"', "Tx", "Clear formatting")}<i></i>${B("data-del-sel", "🗑 Delete selection", "Delete the selected text / picture / drawing (or press Backspace / Delete)")}${B("data-tex", "∑ Math → LaTeX", "Ctrl+M")}${B("data-frac", "a⁄b Fraction", "Insert a fraction — select the numerator first, or type it in the box")}<label><input type="checkbox" class="nb-auto" checked> Auto-LaTeX</label></div>
      <div class="nb-g" data-pane="Home"><b style="font-size:12px">Highlight:</b><span class="nb-pal" style="display:flex;gap:5px;flex-wrap:wrap"></span>${B("data-clr", "✕ Remove highlight")}<label><input type="checkbox" class="nb-pen"> Highlighter pen</label></div>
      <div class="nb-g nb-tg" data-pane="Home"><b style="font-size:12px">This note is:</b><label><input type="checkbox" class="nb-tk"> ★ Starred (Highlight chip)</label><label><input type="checkbox" class="nb-tn"> Handwritten note</label><label><input type="checkbox" class="nb-tq"> Exam focus</label><label title="Off by default. Turn on to make the highlights sweep in when this note scrolls into view."><input type="checkbox" class="nb-anim"> ✨ Animate highlights on this note</label></div>
      <div class="nb-g" data-pane="Insert" hidden>${B("data-tb", "▦ Table")}${B("data-fig", "◇ Figure")}<i></i>${B('data-img="inline"', "🖼 Picture in text")}${B('data-img="inurl"', "🔗 Picture from URL")}${B("data-isrep", "⇄ Replace selected picture")}${B("data-isdel", "🗑 Delete selected picture")}<span style="font-size:12px;color:#605e5c">Click a picture/drawing in the text to select it. You can also paste or drag images in.</span>
@@ -354,8 +354,9 @@
     m.addEventListener("keyup", (e) => { e.stopPropagation(); refresh(); });
     m.addEventListener("change", refresh);
     /* ---- maths ---- */
-    function openMath(el) {
-      if (!window.UVTools) return; const s = sel(), text = !el && s && !s.isCollapsed ? s.toString() : "";
+    function openMath(el, frac) {
+      if (!window.UVTools) return; const s = sel(); let text = !el && s && !s.isCollapsed ? s.toString() : "";
+      if (frac && !el) text = text.trim() ? "(" + text.trim() + ")/(b)" : "(a)/(b)";
       UVTools.mathModal(el ? { tex: el.dataset.tex, disp: !!el.dataset.d } : { text }, (tex, disp) => { const html = UVTools.mathHTML(tex, disp); if (el && el.isConnected) { el.outerHTML = html; hydrate(ed); hydrate(xb); sync(); } else ins(html); note("Math inserted ✓"); });
     }
     function autoTex(e) {
@@ -368,7 +369,7 @@
       const r = document.createRange(); r.setStart(n, t.index); r.setEnd(n, t.index + tok.length); s.removeAllRanges(); s.addRange(r);
       putNode(UVTools.mathHTML(tex), r); hydrate(ed); hydrate(xb); note("Converted to LaTeX: " + tex + "  (Ctrl+Z to undo)"); sync();
     }
-    [ed, xb].forEach((el) => { el.addEventListener("mouseup", () => { if (penOn() && last !== null) setTimeout(() => { const s = sel(); if (s && !s.isCollapsed) hl(last); }, 0); }); el.addEventListener("input", (e) => { autoTex(e); sync(); }); el.addEventListener("mouseup", () => setTimeout(refresh, 0)); el.addEventListener("keyup", refresh); });
+    [ed, xb].forEach((el) => { el.addEventListener("dblclick", (e) => { const f = e.target.closest && e.target.closest(".uv-math"); if (f) { e.preventDefault(); openMath(f); } }); el.addEventListener("mouseup", () => { if (penOn() && last !== null) setTimeout(() => { const s = sel(); if (s && !s.isCollapsed) hl(last); }, 0); }); el.addEventListener("input", (e) => { autoTex(e); sync(); }); el.addEventListener("mouseup", () => setTimeout(refresh, 0)); el.addEventListener("keyup", refresh); });
     [ti, lbl, alt].forEach((el) => el.addEventListener("input", sync)); kind.addEventListener("change", () => { lbl.hidden = kind.value === "none"; sync(); });
     m.querySelectorAll(".nb button").forEach((b) => (b.onmousedown = (e) => { if (!b.closest(".nb-tabs")) e.preventDefault(); }));
     ed.addEventListener("click", (e) => { m.querySelectorAll(".nb-sel").forEach((i) => i.classList.remove("nb-sel")); selEl = e.target.closest("img,.uv-figwrap"); if (selEl) selEl.classList.add("nb-sel"); });
@@ -400,6 +401,8 @@
       else if (t.hasAttribute("data-sdel")) { srcCur = null; draw(); note("Source image removed — press Apply ✓ to keep this (or Restore original)"); }
       else if (t.hasAttribute("data-srest")) { srcCur = srcBase ? [srcBase[0], srcBase[1].slice()] : null; draw(); note("Original source image restored"); }
       else if (d.ps !== undefined) { const sp = PS[+d.ps]; lastSpec = sp; last = sp; hl(sp); }
+      else if (t.hasAttribute("data-tex")) openMath(selEl && selEl.classList.contains("uv-math") ? selEl : undefined);
+      else if (t.hasAttribute("data-frac")) openMath(undefined, true);
       else if (d.c) { document.execCommand(d.c); sync(); }
       else if (d.hl !== undefined) { last = d.hl; m.querySelectorAll(".nb-sw").forEach((b) => b.classList.toggle("on", b === t)); hl(d.hl); note(PN[PAL2.indexOf(d.hl)] + " selected"); }
       else if (d.b) { document.execCommand("formatBlock", false, "<" + d.b + ">"); sync(); }
