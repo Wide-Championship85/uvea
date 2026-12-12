@@ -41,3 +41,9 @@
 
 ## Earlier
 * Highlights page logo matched to the homepage (`a6aa99d`); initial static site (index, highlights, contact, privacy).
+
+### 2026-12-13 — Alcohols, Phenols and Ethers rebuilt (Unit 7, Solutions style)
+- Chapter `alc` rebuilt from NCERT Class 12 Unit 7 (Reprint 2026-27): 69 sections, 154 points, 86 textbook crops (`ncert-images/alc-*.png`, keys `nc_alc_*`).
+- Unit label corrected from "Unit 11" to "Unit 7". `branch: "organic"` kept.
+- Added comparison table, selected exercise quick answers and "Summary Wrap-Up Points". Highlights follow `HIGHLIGHT_RULES.md`; legend on first card.
+- Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
