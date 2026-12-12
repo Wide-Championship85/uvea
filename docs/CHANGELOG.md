@@ -2,6 +2,9 @@
 
 > Rule: whenever a feature, logic change or chapter rebuild is added, add an entry here (date, what, why/how, files, commit).
 
+## 2026-12-12 (d- and f-Block rebuild)
+* **d- and f-Block Elements (`df`)** rebuilt in the Solutions style from the new NCERT Unit 4 PDF: 58 sections, 151 points, 23 verified image crops (`ncert-images/df-*.png`: Tables 4.1-4.11, Figs 4.1-4.7, lattice table, chromate/permanganate structures). Unit label changed to "Unit 4"; new highlight rule set; examples, intext answers and selected exercises added; ends with Summary Wrap-Up. Updated `highlights.html`, `seed-chapters.json`, `seed-images.json`. After deploy: Studio -> Load latest files -> d- and f-Block -> Publish.
+
 ## 2026-12-12
 * **Ticker bar speed is now uniform** (fixed 60 px/s, computed duration; was width-based with a 60 s minimum, so chapters moved at different speeds).
   Rule recorded in `docs/UI_RULES.md`.
