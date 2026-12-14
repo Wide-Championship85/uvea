@@ -65,3 +65,9 @@
 - Unit label corrected from "Unit 9" to "Unit 5".
 - Covers Werner's theory, nomenclature, isomerism, VBT, CFT, colour, metal carbonyls and applications, with intext questions and examples; adds a VBT vs CFT comparison table, selected exercise quick answers and "Summary Wrap-Up Points".
 - Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
+
+### 2026-12-15 — Chemical Bonding and Molecular Structure rebuilt (Class 11 Unit 4, Solutions style)
+- Chapter `cb` rebuilt from NCERT Class 11 Unit 4 (Reprint 2026-27): 60 sections, 149 points, 64 textbook crops (`ncert-images/cb-*.png`, keys `nc_cb_*`). `branch: "inorganic"` kept; unit label already "Unit 4".
+- Covers Kössel–Lewis approach, octet limitations, ionic bond and lattice enthalpy, bond parameters, resonance, dipole moment, Fajans' rules, VSEPR (Tables 4.6–4.8), VB theory and hybridisation (incl. d orbitals), MO theory, homonuclear diatomics and hydrogen bonding; adds comparison tables, selected exercise quick answers and "Summary Wrap-Up Points".
+- The PDF text layer was damaged, so content was read from page images. Highlight share is about 31% (slightly above the 15–30% guide).
+- Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
