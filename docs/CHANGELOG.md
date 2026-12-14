@@ -53,3 +53,9 @@
 - Unit label corrected from "Unit 12" to "Unit 8"; `branch: "organic"` kept.
 - Covers nomenclature (Tables 8.1, 8.3), preparation, nucleophilic addition (Table 8.2), reduction, oxidation, aldol/Cannizzaro, carboxylic acid acidity, esterification, HVZ; adds a comparison table, selected exercise answers and "Summary Wrap-Up Points".
 - Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
+
+### 2026-12-14 — Coordination Compounds rebuilt (Unit 5, Solutions style)
+- Chapter `cc` rebuilt from NCERT Class 12 Unit 5 (Reprint 2026-27): 43 sections, 113 points, 35 textbook crops (`ncert-images/cc-*.png`, keys `nc_cc_*`).
+- Unit label corrected from "Unit 9" to "Unit 5".
+- Covers Werner's theory, nomenclature, isomerism, VBT, CFT, colour, metal carbonyls and applications, with intext questions and examples; adds a VBT vs CFT comparison table, selected exercise quick answers and "Summary Wrap-Up Points".
+- Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
