@@ -47,3 +47,9 @@
 - Unit label corrected from "Unit 11" to "Unit 7". `branch: "organic"` kept.
 - Added comparison table, selected exercise quick answers and "Summary Wrap-Up Points". Highlights follow `HIGHLIGHT_RULES.md`; legend on first card.
 - Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
+
+### 2026-12-14 — Aldehydes, Ketones and Carboxylic Acids rebuilt (Unit 8, Solutions style)
+- Chapter `ald` rebuilt from NCERT Class 12 Unit 8 (Reprint 2026-27): 66 sections, 144 points, 91 textbook crops (`ncert-images/ald-*.png`, keys `nc_ald_*`).
+- Unit label corrected from "Unit 12" to "Unit 8"; `branch: "organic"` kept.
+- Covers nomenclature (Tables 8.1, 8.3), preparation, nucleophilic addition (Table 8.2), reduction, oxidation, aldol/Cannizzaro, carboxylic acid acidity, esterification, HVZ; adds a comparison table, selected exercise answers and "Summary Wrap-Up Points".
+- Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
