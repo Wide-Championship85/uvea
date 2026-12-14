@@ -2,6 +2,9 @@
 
 > Rule: whenever a feature, logic change or chapter rebuild is added, add an entry here (date, what, why/how, files, commit).
 
+## 2026-12-14 (Salt Analysis rebuild)
+* Reorganised **Salt Analysis** (`sa`) from the NCERT Laboratory Manual Unit 7 into 32 focused sections and 92 note cards, with a Summary Wrap-Up and separate chloride, bromide and iodide test tables. Added three verified textbook crops (Fig. 7.1, Fig. 7.2 and the cation group flow chart) in `ncert-images/sa-*.png`. Updated `highlights.html`, `seed-chapters.json` and `seed-images.json` together. After deploy, use Studio → Load latest files → Salt Analysis → Publish to make the notes live.
+
 ## 2026-12-12 (d- and f-Block rebuild)
 * Rebuilt **Haloalkanes and Haloarenes** (`hal`) from the NCERT Unit 6 reprint 2026-27 per the content-style and highlight rules: 76 sections / 168 cards in NCERT order, 71 new figure/table screenshots (`ncert-images/hal-*.png`, keys `nc_hal_*`), tables with text versions, intext-question conclusions only, and a Summary Wrap-Up Points section. Merged from the owner's updated files; the d- and f-Block chapter was left as rebuilt here. Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. Images still need uploading to Supabase with `upload-ncert-images.ps1` (sandbox cannot reach Supabase).
 * **d- and f-Block Elements (`df`)** rebuilt in the Solutions style from the new NCERT Unit 4 PDF: 58 sections, 151 points, 23 verified image crops (`ncert-images/df-*.png`: Tables 4.1-4.11, Figs 4.1-4.7, lattice table, chromate/permanganate structures). Unit label changed to "Unit 4"; new highlight rule set; examples, intext answers and selected exercises added; ends with Summary Wrap-Up. Updated `highlights.html`, `seed-chapters.json`, `seed-images.json`. After deploy: Studio -> Load latest files -> d- and f-Block -> Publish.
