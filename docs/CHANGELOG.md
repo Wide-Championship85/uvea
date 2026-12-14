@@ -2,6 +2,9 @@
 
 > Rule: whenever a feature, logic change or chapter rebuild is added, add an entry here (date, what, why/how, files, commit).
 
+## 2026-12-15 (Equilibrium rebuild)
+* Rebuilt **Equilibrium** (`eq`) for NCERT Class 11 Unit 6 (2026–27 reprint): 47 focused sections and 132 note cards, with text versions of comparison data and a Summary Wrap-Up. Added 11 visually checked crops from Figs. 6.1–6.11, updated `highlights.html`, `seed-chapters.json`, `seed-images.json` and `ncert-images-manifest.json` together. Image files use relative repository paths; after deploying and uploading images, use Studio → Load latest files → Equilibrium → Publish.
+
 ## 2026-12-14 (Salt Analysis rebuild)
 * Reorganised **Salt Analysis** (`sa`) from the NCERT Laboratory Manual Unit 7 into 32 focused sections and 92 note cards, with a Summary Wrap-Up and separate chloride, bromide and iodide test tables. Added three verified textbook crops (Fig. 7.1, Fig. 7.2 and the cation group flow chart) in `ncert-images/sa-*.png`. Updated `highlights.html`, `seed-chapters.json` and `seed-images.json` together. After deploy, use Studio → Load latest files → Salt Analysis → Publish to make the notes live.
 

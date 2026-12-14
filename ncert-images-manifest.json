@@ -1712,42 +1712,42 @@
   {
     "filename": "image-0343.svg",
     "mime": "image/svg+xml",
-    "bytes": 1893
+    "bytes": 1897
   },
   {
     "filename": "image-0344.svg",
     "mime": "image/svg+xml",
-    "bytes": 2297
+    "bytes": 2301
   },
   {
     "filename": "image-0345.svg",
     "mime": "image/svg+xml",
-    "bytes": 1891
+    "bytes": 1895
   },
   {
     "filename": "image-0346.svg",
     "mime": "image/svg+xml",
-    "bytes": 1865
+    "bytes": 1869
   },
   {
     "filename": "image-0347.svg",
     "mime": "image/svg+xml",
-    "bytes": 1909
+    "bytes": 1913
   },
   {
     "filename": "image-0348.svg",
     "mime": "image/svg+xml",
-    "bytes": 1864
+    "bytes": 1868
   },
   {
     "filename": "image-0349.svg",
     "mime": "image/svg+xml",
-    "bytes": 1945
+    "bytes": 1949
   },
   {
     "filename": "image-0350.svg",
     "mime": "image/svg+xml",
-    "bytes": 1830
+    "bytes": 1834
   },
   {
     "filename": "image-0351.jpg",
@@ -5193,5 +5193,60 @@
     "filename": "image-0776-topic.jpg",
     "mime": "image/jpeg",
     "bytes": 31331
+  },
+  {
+    "filename": "eq-fig61.png",
+    "mime": "image/png",
+    "bytes": 55997
+  },
+  {
+    "filename": "eq-fig62.png",
+    "mime": "image/png",
+    "bytes": 42565
+  },
+  {
+    "filename": "eq-fig63.png",
+    "mime": "image/png",
+    "bytes": 107257
+  },
+  {
+    "filename": "eq-fig64.png",
+    "mime": "image/png",
+    "bytes": 53418
+  },
+  {
+    "filename": "eq-fig65.png",
+    "mime": "image/png",
+    "bytes": 77006
+  },
+  {
+    "filename": "eq-fig66.png",
+    "mime": "image/png",
+    "bytes": 52110
+  },
+  {
+    "filename": "eq-fig67.png",
+    "mime": "image/png",
+    "bytes": 36063
+  },
+  {
+    "filename": "eq-fig68.png",
+    "mime": "image/png",
+    "bytes": 63654
+  },
+  {
+    "filename": "eq-fig69.png",
+    "mime": "image/png",
+    "bytes": 97599
+  },
+  {
+    "filename": "eq-fig610.png",
+    "mime": "image/png",
+    "bytes": 147736
+  },
+  {
+    "filename": "eq-fig611.png",
+    "mime": "image/png",
+    "bytes": 106305
   }
 ]
