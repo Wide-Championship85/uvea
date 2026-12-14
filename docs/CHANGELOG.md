@@ -71,3 +71,9 @@
 - Covers Kössel–Lewis approach, octet limitations, ionic bond and lattice enthalpy, bond parameters, resonance, dipole moment, Fajans' rules, VSEPR (Tables 4.6–4.8), VB theory and hybridisation (incl. d orbitals), MO theory, homonuclear diatomics and hydrogen bonding; adds comparison tables, selected exercise quick answers and "Summary Wrap-Up Points".
 - The PDF text layer was damaged, so content was read from page images. Highlight share is about 31% (slightly above the 15–30% guide).
 - Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
+
+### 2026-12-15 — Strict rules and chapter checker added
+- New `docs/STRICT_RULES.md` (the main source of rules, read first): full NCERT coverage, measurable limits, highlighting range, screenshot minimum, table format, files-together rule, verification gates, work order.
+- New `tools/check_chapter.py <id>`: enforces the rules (summary section, exercises and comparison sections, 20-50 median words, 15-32 % highlighting, legend on first card only, tags, tag balance, tables with `<thead>`, images present in seed and IMG map, `highlights.html` and seed ids equal).
+- `CLAUDE.md` now points to it first; new `AGENTS.md` does the same for Codex and other agents.
+- Legacy chapters that do not yet pass are listed by the checker and must be fixed when next touched.

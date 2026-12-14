@@ -1,6 +1,8 @@
 # Instructions for AI agents working on UVEA
 
 Read these before changing anything:
+0. **`docs/STRICT_RULES.md` — THE MAIN SOURCE OF RULES. Read it first and obey it literally; it overrides every other doc where they differ.**
+   Every chapter change must end with `python3 tools/check_chapter.py <chapter-id>` printing `RESULT: PASS`, plus the render and screenshot checks it lists.
 1. `docs/HIGHLIGHT_RULES.md` — **mandatory rule set for highlighting text** (★ must-know, yellow important statement, blue special term,
    red exception, optional green number). Follow it whenever you write or edit notes; tell the owner if you deviate.
 2. `docs/CONTENT_STYLE_GUIDE.md` — **how every content change must be made, derived from the Solutions chapter** (section headings, point titles, order, tables, no cut lines, summary section, images).
