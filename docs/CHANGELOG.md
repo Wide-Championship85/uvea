@@ -80,3 +80,9 @@
 - New `tools/check_chapter.py <id>`: enforces the rules (summary section, exercises and comparison sections, 20-50 median words, 15-32 % highlighting, legend on first card only, tags, tag balance, tables with `<thead>`, images present in seed and IMG map, `highlights.html` and seed ids equal).
 - `CLAUDE.md` now points to it first; new `AGENTS.md` does the same for Codex and other agents.
 - Legacy chapters that do not yet pass are listed by the checker and must be fixed when next touched.
+
+### 2026-12-15 — Smoother laptop opening animation (`index.html`)
+- Removed the `filter:blur` on `.mb-shadow` (the big shadow under the laptop was re-blurred on every frame of the lid swing); the radial gradient now carries the soft edge. In a software-rendered test this cut swing frame time by roughly 15–25 %.
+- Re-timed the curve in `render()`: the lid swing and camera push-in now finish first (`z` runs over p 0–0.7), and the screen lights up only afterwards (`on` over p 0.72–1).
+- The live preview iframe is `display:none` while the screen is dark, so the notes page inside it is not laid out or painted during the swing.
+- Tested only in headless Chromium with software rendering (no GPU); a real GPU should be smoother still. Layer promotion of the deck/shadow was tried and dropped (no gain).

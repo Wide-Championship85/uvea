@@ -17,6 +17,8 @@
 * Highlights are static by default; per-card opt-in `hlAnim`. Do not auto-animate whole chapters.
 * Sound is user-toggleable (`ncert-snd`) and must stay in sync with the visible highlight sweep.
 
+* **Laptop opening (front page, `#overview`)**: never put `filter:blur` or other per-frame filters inside the 3D laptop tree, and keep the live preview iframe `display:none` until the lid has stopped moving (`render()` in `index.html`).
+
 ## General
 * Keep interactions fast (no lag on hover/palette); respect `prefers-reduced-motion`.
 * Test at laptop and phone width before reporting a UI change as done.
