@@ -1,3 +1,6 @@
+## 2026-12-15 (Redox Reactions rebuild)
+* Rebuilt **Redox Reactions** (`rx`) from NCERT Class 11 Unit 7 (2026–27 reprint): 19 focused sections and 85 cards. Added worked in-text answers, all four redox reaction types, both balancing methods, titration and electrode-process coverage, comparison tables, selected answers across Exercises 7.1–7.30, and Summary Wrap-Up Points. Added 24 local 240-dpi crops for all three figures, both data tables, worked Problems and exercise pages; reviewed all six crop contact sheets and corrected the source mappings. Updated all three chapter data files plus the image manifest. Fixed the checker for legacy `[URL, pages]` image-map records. Local Playwright preview rendered all 85 cards with all 24 images loaded, 0 page errors, and 0 tables inside paragraphs; screenshots of the first, table, image, formula, and last cards were reviewed. The published-data loader was disabled for this repo-backed check after the normal local page initially displayed the existing published chapter. Live deployment is not verified.
+
 # Changelog (features and logic, newest first)
 
 > Rule: whenever a feature, logic change or chapter rebuild is added, add an entry here (date, what, why/how, files, commit).

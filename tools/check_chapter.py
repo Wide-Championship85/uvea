@@ -99,6 +99,9 @@ for p in withimg:
     for k in p['img']:
         f = imgs.get(k)
         if not f: F(f'image key {k} missing from seed-images.json'); continue
+        # Legacy image entries store [URL, page_numbers]; rebuilt chapters may
+        # use a local repository path string. Validate the actual image source.
+        if isinstance(f, (list, tuple)): f = f[0] if f else ''
         if f.startswith('http'): continue
         if not os.path.isfile(R + f) or os.path.getsize(R + f) < 1500: F(f'image file {f} missing or empty')
         if not re.search(r'["\']?%s["\']?\s*:' % re.escape(k), html): F(f'image key {k} missing from the IMG map in highlights.html')

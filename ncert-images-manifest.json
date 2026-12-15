@@ -5248,5 +5248,125 @@
     "filename": "eq-fig611.png",
     "mime": "image/png",
     "bytes": 106305
+  },
+  {
+    "filename": "rx-fig71.png",
+    "mime": "image/png",
+    "bytes": 93055
+  },
+  {
+    "filename": "rx-fig72.png",
+    "mime": "image/png",
+    "bytes": 92778
+  },
+  {
+    "filename": "rx-table-oxidation.png",
+    "mime": "image/png",
+    "bytes": 56850
+  },
+  {
+    "filename": "rx-fig73.png",
+    "mime": "image/png",
+    "bytes": 141922
+  },
+  {
+    "filename": "rx-table-potentials.png",
+    "mime": "image/png",
+    "bytes": 467368
+  },
+  {
+    "filename": "rx-box-p02-01.png",
+    "mime": "image/png",
+    "bytes": 160424
+  },
+  {
+    "filename": "rx-box-p03-02.png",
+    "mime": "image/png",
+    "bytes": 91478
+  },
+  {
+    "filename": "rx-box-p07-01.png",
+    "mime": "image/png",
+    "bytes": 209273
+  },
+  {
+    "filename": "rx-box-p07-02.png",
+    "mime": "image/png",
+    "bytes": 170070
+  },
+  {
+    "filename": "rx-box-p10-01.png",
+    "mime": "image/png",
+    "bytes": 271504
+  },
+  {
+    "filename": "rx-box-p12-02.png",
+    "mime": "image/png",
+    "bytes": 60597
+  },
+  {
+    "filename": "rx-box-p13-02.png",
+    "mime": "image/png",
+    "bytes": 350278
+  },
+  {
+    "filename": "rx-box-p14-01.png",
+    "mime": "image/png",
+    "bytes": 331125
+  },
+  {
+    "filename": "rx-box-p15-01.png",
+    "mime": "image/png",
+    "bytes": 230696
+  },
+  {
+    "filename": "rx-exercises-p254.png",
+    "mime": "image/png",
+    "bytes": 669317
+  },
+  {
+    "filename": "rx-exercises-p252.png",
+    "mime": "image/png",
+    "bytes": 461988
+  },
+  {
+    "filename": "rx-exercises-p253.png",
+    "mime": "image/png",
+    "bytes": 746192
+  },
+  {
+    "filename": "rx-exercises-p255.png",
+    "mime": "image/png",
+    "bytes": 293925
+  },
+  {
+    "filename": "rx-box-p03-01.png",
+    "mime": "image/png",
+    "bytes": 87287
+  },
+  {
+    "filename": "rx-box-p04-01.png",
+    "mime": "image/png",
+    "bytes": 75227
+  },
+  {
+    "filename": "rx-box-p11-01.png",
+    "mime": "image/png",
+    "bytes": 102043
+  },
+  {
+    "filename": "rx-box-p11-02.png",
+    "mime": "image/png",
+    "bytes": 97205
+  },
+  {
+    "filename": "rx-box-p12-01.png",
+    "mime": "image/png",
+    "bytes": 342864
+  },
+  {
+    "filename": "rx-box-p13-01.png",
+    "mime": "image/png",
+    "bytes": 493859
   }
 ]
