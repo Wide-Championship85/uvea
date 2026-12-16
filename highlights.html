@@ -33024,5 +33024,30 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
 })();
 </script>
 <script>if(/[?&]studio\b/.test(location.search)){var _s=document.createElement("script");_s.src="edit-mode.js?v="+Date.now();document.body.appendChild(_s);var _t=document.createElement("script");_t.src="editor-tools.js?v="+Date.now();document.body.appendChild(_t)}</script>
+<script>
+/* Press feedback: buttons and tiles dip slightly while pressed and spring back on release (UI_RULES.md).
+   Uses the independent CSS `scale` property through the Web Animations API, so it never clashes with existing transforms or transitions. */
+(function(){
+  if(!window.Element||!Element.prototype.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var SEL='button,.pick,.abtn,.btn,[role="button"],summary',cur=null,down=null;
+  function depth(el){var w=el.getBoundingClientRect().width;return w<120?.94:w<300?.96:.985}
+  document.addEventListener('pointerdown',function(e){
+    if(e.button>0)return;
+    var el=e.target.closest&&e.target.closest(SEL);
+    if(!el||el.disabled||el.getAttribute('aria-disabled')==='true')return;
+    release();
+    cur=el;down=el.animate([{scale:'1'},{scale:String(depth(el))}],{duration:90,easing:'ease-out',fill:'forwards'});
+  },{passive:true});
+  function release(){
+    if(!cur)return;var el=cur,d=down;cur=down=null;
+    var from=getComputedStyle(el).scale;if(!from||from==='none')from='1';
+    d.cancel();
+    el.animate([{scale:from},{scale:'1'}],{duration:320,easing:'cubic-bezier(.34,1.56,.64,1)'});
+  }
+  addEventListener('pointerup',release,{passive:true});
+  addEventListener('pointercancel',release,{passive:true});
+  addEventListener('blur',release);
+})();
+</script>
 </body>
 </html>

@@ -86,3 +86,8 @@
 - Re-timed the curve in `render()`: the lid swing and camera push-in now finish first (`z` runs over p 0–0.7), and the screen lights up only afterwards (`on` over p 0.72–1).
 - The live preview iframe is `display:none` while the screen is dark, so the notes page inside it is not laid out or painted during the swing.
 - Tested only in headless Chromium with software rendering (no GPU); a real GPU should be smoother still. Layer promotion of the deck/shadow was tried and dropped (no gain).
+
+### 2026-12-16 — Press feedback on buttons and tiles (`index.html`, `highlights.html`)
+- Small script before `</body>` in both pages: on pointer press a button, `.pick` chapter tile, `.abtn`, `.btn`, `[role=button]` or `summary` dips (scale 0.94 small, 0.96 medium, 0.985 large elements) and springs back over 320 ms on release.
+- Uses the independent CSS `scale` property through the Web Animations API, so it does not clash with existing transforms/transitions; no animation is left running after release. Skipped for `prefers-reduced-motion` and disabled buttons.
+- Tested in headless Chromium: dips while pressed, returns to none after release, no page errors. Not tested on a real touch device.

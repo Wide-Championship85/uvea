@@ -19,6 +19,8 @@
 
 * **Laptop opening (front page, `#overview`)**: never put `filter:blur` or other per-frame filters inside the 3D laptop tree, and keep the live preview iframe `display:none` until the lid has stopped moving (`render()` in `index.html`).
 
+* **Press feedback**: buttons and tiles dip on press and spring back (script at the end of `index.html` and `highlights.html`). Add new clickable element classes to its `SEL` list; never animate `transform` for this, it uses the `scale` property.
+
 ## General
 * Keep interactions fast (no lag on hover/palette); respect `prefers-reduced-motion`.
 * Test at laptop and phone width before reporting a UI change as done.
