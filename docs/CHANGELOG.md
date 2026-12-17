@@ -3,6 +3,9 @@
 
 # Changelog (features and logic, newest first)
 
+## 2026-12-17 (Global concept search)
+* Added an all-chapter concept book to `highlights.html`: Enter searches the existing card index, normalizes common chemistry notation and reaction shorthand, groups every match by chapter, and shows concise excerpts with links back to their original cards. The book cover opens with a restrained page reveal and handwritten-style summary annotation; dialog keyboard handling and reduced-motion support are included. Updated `docs/ARCHITECTURE.md` and `docs/UI_RULES.md`.
+
 > Rule: whenever a feature, logic change or chapter rebuild is added, add an entry here (date, what, why/how, files, commit).
 
 ## 2026-12-15 (Equilibrium rebuild)

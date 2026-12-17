@@ -24,3 +24,4 @@
 ## General
 * Keep interactions fast (no lag on hover/palette); respect `prefers-reduced-motion`.
 * Test at laptop and phone width before reporting a UI change as done.
+* **Global concept search (`highlights.html`)**: Enter opens the in-page concept book, with matches grouped by chapter and links back to source cards. Keep the cover reveal and ink annotation subtle; honor reduced motion, provide a labelled dialog and close control, and check laptop plus phone widths. Suggestions may still jump directly to one source card.
