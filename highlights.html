@@ -369,76 +369,6 @@
       #qSuggest[hidden] {
         display: none;
       }
-      .qbook {
-        position: fixed;
-        inset: 0;
-        z-index: 220;
-        display: grid;
-        place-items: center;
-        padding: 18px;
-        background: rgba(17, 20, 39, 0.62);
-        backdrop-filter: blur(8px);
-      }
-      .qbook[hidden] { display: none; }
-      .qbook-frame {
-        position: relative;
-        width: min(980px, 100%);
-        height: min(760px, 92vh);
-        perspective: 1800px;
-        color: #25233b;
-        font-family: Inter, sans-serif;
-      }
-      .qbook-pages {
-        position: absolute;
-        inset: 18px 0 0 18px;
-        overflow: auto;
-        padding: 34px clamp(20px, 5vw, 58px);
-        border: 1px solid #ded8ca;
-        border-radius: 4px 18px 18px 4px;
-        background: repeating-linear-gradient(#fffdf7 0 31px, #e9e5db 32px);
-        box-shadow: 0 28px 80px #08091b88;
-      }
-      .qbook-cover {
-        position: absolute;
-        z-index: 2;
-        inset: 18px 0 0 18px;
-        display: grid;
-        place-content: center;
-        gap: 16px;
-        padding: 36px;
-        border: 1px solid #38335b;
-        border-radius: 4px 18px 18px 4px;
-        color: #fffdf7;
-        text-align: center;
-        background: linear-gradient(135deg, #332e5c, #171831 72%);
-        box-shadow: inset 9px 0 #ffffff12, 0 28px 80px #08091b88;
-        transform-origin: left center;
-        backface-visibility: hidden;
-      }
-      .qbook-cover[hidden] { display: none; }
-      .qbook-cover::before { content: ""; position: absolute; left: 22px; top: 0; bottom: 0; border-left: 1px solid #ffffff24; }
-      .qbook-kicker { color: #d9d1ff; font: 600 12px Inter,sans-serif; letter-spacing: .16em; text-transform: uppercase; }
-      .qbook-cover h2 { max-width: 720px; margin: 0; font: 700 clamp(30px, 6vw, 54px)/1.05 "Source Serif 4",serif; }
-      .qbook-cover .qbook-script { color: #f3d98a; font: 700 25px Caveat,cursive; }
-      .qbook-close { position:absolute; z-index:4; top:28px; right:12px; }
-      .qbook-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; border-bottom:1px solid #d8d2c4; padding:0 44px 16px 0; }
-      .qbook-heading h2 { margin:0; font:700 clamp(24px,4vw,38px)/1.1 "Source Serif 4",serif; }
-      .qbook-count { color:#68647b; font-size:13px; }
-      .qbook-summary { position:relative; margin:24px 0; padding:18px 22px; border-left:3px solid #9b8050; background:#f4f0e5; }
-      .qbook-summary b { display:block; margin-bottom:8px; color:#75603b; font:700 21px Caveat,cursive; }
-      .qbook-summary p { margin:0; line-height:1.65; }
-      .qbook-summary::after { content:""; position:absolute; left:0; bottom:5px; width:0; border-bottom:2px solid #c39b45; animation:qbook-ink .75s .55s ease-out forwards; }
-      @keyframes qbook-ink { to { width:82%; } }
-      .qbook-group { margin:24px 0; }
-      .qbook-group h3 { margin:0 0 10px; color:#4f496e; font:700 18px "Bricolage Grotesque",sans-serif; }
-      .qbook-result { display:block; width:100%; margin:8px 0; padding:13px 15px; border:1px solid #e0dccc; border-radius:10px; background:#fffefa; color:inherit; text-align:left; cursor:pointer; }
-      .qbook-result:hover { border-color:#9084bb; background:#f7f4ff; }
-      .qbook-result strong { display:block; margin-bottom:5px; font-size:14px; }
-      .qbook-result small { display:block; color:#625f70; font:13px/1.5 Inter,sans-serif; }
-      .qbook-result em { color:#71633e; font-style:normal; font-size:11px; }
-      .qbook-empty { margin:38px 0; color:#625f70; line-height:1.6; }
-      @media(max-width:600px) { .qbook { padding:8px; } .qbook-frame { height:94vh; } .qbook-pages { inset:10px 0 0 10px; padding:28px 16px; } .qbook-cover { inset:10px 0 0 10px; } .qbook-close { top:16px; right:4px; } .qbook-heading { display:block; } .qbook-count { display:block; margin-top:6px; } }
-      @media(prefers-reduced-motion:reduce) { .qbook-summary::after { animation:none; width:82%; } }
       .qsug button {
         display: block;
         width: 100%;
@@ -2680,6 +2610,7 @@
         .hbar > #qBookBtn {
           order: 7;
         }
+        .hbar #qBookBtn .qbook-label { display: none; }
         .hbar > #sndBtn {
           order: 8;
         }
@@ -5329,7 +5260,7 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
           <div class="qsug" id="qSuggest" role="listbox" hidden></div>
         </div>
         <button class="ibtn qbook-launch" id="qBookBtn" type="button" title="Open Concept Search" aria-label="Open Concept Search book">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 5.5c3.2-.9 6-.3 8.5 1.7v12c-2.5-2-5.3-2.6-8.5-1.7zM20.5 5.5c-3.2-.9-6-.3-8.5 1.7v12c2.5-2 5.3-2.6 8.5-1.7z"/><path d="M7 9h2.5M7 12h2.5m5-3H17m-2.5 3H17"/></svg><span class="lbl">Book</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 5.5c3.2-.9 6-.3 8.5 1.7v12c-2.5-2-5.3-2.6-8.5-1.7zM20.5 5.5c-3.2-.9-6-.3-8.5 1.7v12c2.5-2 5.3-2.6 8.5-1.7z"/><path d="M7 9h2.5M7 12h2.5m5-3H17m-2.5 3H17"/></svg><span class="qbook-label">Concept</span>
         </button>
         <button class="ibtn" id="sndBtn" aria-label="Toggle sound" title="Sound on/off">
           <svg
@@ -32927,82 +32858,7 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
       let qIndex = null,
         qMatches = [],
         qActive = -1;
-      const qBook = document.createElement("div");
-      qBook.className = "qbook";
-      qBook.hidden = true;
-      qBook.setAttribute("role", "dialog");
-      qBook.setAttribute("aria-modal", "true");
-      qBook.setAttribute("aria-label", "Concept search results");
-      qBook.innerHTML = '<div class="qbook-frame"><button type="button" class="x qbook-close" aria-label="Close concept book">×</button><div class="qbook-pages" tabindex="0"></div><div class="qbook-cover"><span class="qbook-kicker">UVEA · Concept index</span><h2></h2><span class="qbook-script">Opening your notes…</span></div></div>';
-      document.body.append(qBook);
-      const qPages = qBook.querySelector(".qbook-pages"), qCover = qBook.querySelector(".qbook-cover");
-      let qBookReturn = null, qBookAnimation = null;
-      function qClean(html) { const n = document.createElement("div"); n.innerHTML = String(html || "").replace(/<\/?(?:sub|sup)\b[^>]*>/gi, "").replace(/<br\s*\/?>/gi, " ").replace(/<\/(?:p|li|div|tr|h[1-6]|ul|ol|table|blockquote)\s*>/gi, " ").replace(/<[^>]*>/g, " "); return (n.textContent || "").replace(/\s+([.,;:!?])/g,"$1").replace(/\s+/g, " ").trim(); }
-      function qNorm(s) { return String(s).replace(/\bSn\s*2\+?/g," ").toLowerCase().replace(/<[^>]*>/g," ").replace(/[₀-₉]/g,(c)=>String("₀₁₂₃₄₅₆₇₈₉".indexOf(c))).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,(c)=>String("⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c))).replace(/⁺/g,"+").replace(/⁻/g,"−").replace(/[^a-z0-9+−-]+/g," ").replace(/\bs\s+n\s+([12])\b/g,"sn$1").replace(/\s+/g," ").trim(); }
-      function qTokens(q) { return qNorm(q).split(" ").filter(Boolean).map(t => ({rxn:"reaction",reaxn:"reaction",sn2:"sn2",sn1:"sn1"}[t] || t)); }
-      function qHas(hay, term) { return hay.split(" ").includes(term); }
-      function buildQIndex() {
-        if (qIndex) return qIndex;
-        qIndex = [];
-        CH.forEach((c, ci) =>
-          c.secs.forEach((s) =>
-            s.p.forEach((p) => {
-              const body = qClean(p.h);
-              const title = qClean(p.t), section = qClean(s.t), chapter = qClean(c.name);
-              const raw = title + " " + section + " " + chapter + " " + body + " " + qClean(p.x || "");
-              qIndex.push({
-                id: p.id,
-                ci,
-                title,
-                section,
-                chapter,
-                body,
-                text: qNorm(raw),
-              });
-            }),
-          ),
-        );
-        return qIndex;
-      }
-      function hideQSuggest() {
-        qSuggest.hidden = true;
-        qInput.setAttribute("aria-expanded", "false");
-        qInput.removeAttribute("aria-activedescendant");
-        qActive = -1;
-      }
-      function selectQSuggest(i) {
-        const item = qMatches[i];
-        if (!item) return;
-        hideQSuggest();
-        go(item.id);
-      }
-      function openQBook(query) {
-        query = query.trim(); if (!query) return;
-        hideQSuggest();
-        const terms = qTokens(query);
-        const ranked = buildQIndex().map(x => {
-          const hay = x.text;
-          const score = terms.reduce((n,t) => n + (qHas(hay,t) ? 1 : 0), 0);
-          return {...x, score};
-        }).filter(x => x.score > 0).sort((a,b) => b.score-a.score || a.ci-b.ci);
-        const exactHits = ranked.filter(x => x.score === terms.length);
-        const hits = exactHits.length ? exactHits : ranked;
-        const groups = new Map();
-        hits.forEach(x => { if (!groups.has(x.ci)) groups.set(x.ci, []); groups.get(x.ci).push(x); });
-        qBook.querySelector(".qbook-cover h2").textContent = query;
-        const summary = hits.length ? hits.flatMap(x => x.body.split(/(?<=[.!?])\s+/).filter(Boolean).map(sentence => ({sentence, score:terms.reduce((n,t)=>n+(qHas(qNorm(sentence),t)?1:0),0)}))).filter(x=>x.score>0).sort((a,b)=>b.score-a.score || a.sentence.length-b.sentence.length).slice(0,3).map(x=>x.sentence.slice(0,260)).filter((v,i,a)=>a.indexOf(v)===i).join(" ") || hits[0].title : "No matching cards were found. Try a shorter term, a chapter name, or a related keyword.";
-        qPages.innerHTML = `<div class="qbook-heading"><h2>${esc(query)}</h2><span class="qbook-count">${hits.length} matching card${hits.length===1?"":"s"} · ${groups.size} chapter${groups.size===1?"":"s"}</span></div><div class="qbook-summary"><b>In short, from your notes</b><p>${esc(summary)}</p></div>${hits.length ? [...groups.entries()].map(([ci,items]) => `<section class="qbook-group"><h3>${esc(CH[ci].name)} <span class="qbook-count">· ${items.length}</span></h3>${items.map(x => `<button type="button" class="qbook-result" data-q-book="${esc(x.id)}"><strong>${esc(x.title)}</strong><small>${esc(x.body.slice(0,260))}${x.body.length>260?"…":""}</small><em>${esc(x.section)} · Open original note ↗</em></button>`).join("")}</section>`).join("") : '<p class="qbook-empty">Search the site’s notes by concept, reaction, reagent, chapter, or phrase.</p>'}`;
-        qBook.hidden = false; document.body.style.overflow = "hidden"; qBookReturn = document.activeElement;
-        const close = qBook.querySelector(".qbook-close"); close.focus();
-        if (qBookAnimation) qBookAnimation.cancel();
-        qCover.style.transform = ""; qCover.style.opacity = "1";
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) { qCover.hidden = true; }
-        else { qCover.hidden = false; qBookAnimation = qCover.animate([{transform:"rotateY(0deg)"},{transform:"rotateY(-145deg)"}],{duration:850,easing:"cubic-bezier(.2,.7,.2,1)"}); qBookAnimation.onfinish=()=>{qCover.hidden=true;}; }
-      }
-      function closeQBook() { if (qBook.hidden) return; qBook.hidden=true; qCover.hidden=false; if(qBookAnimation) qBookAnimation.cancel(); document.body.style.overflow=""; qBookReturn?.focus?.(); }
-      qBook.querySelector(".qbook-close").addEventListener("click", closeQBook);
-      qBook.addEventListener("click", e => { if(e.target===qBook) closeQBook(); const b=e.target.closest("[data-q-book]"); if(b){const id=b.dataset.qBook; closeQBook(); go(id);} });
-      document.addEventListener("keydown", e => { if(qBook.hidden)return; if(e.key==="Escape"){e.preventDefault();closeQBook();} else if(e.key==="Tab"){const f=[...qBook.querySelectorAll("button:not([disabled]),[tabindex='0']")].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}} });
+      window.getUVEASearchChapters = () => CH;
       function paintQSuggest() {
         const q = qInput.value.trim().toLowerCase();
         if (q.length < 2) {
@@ -33052,11 +32908,10 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
         paintQSuggest();
       });
       $("#qBookBtn").addEventListener("click", () => {
-        if (qInput.value.trim()) openQBook(qInput.value);
-        else qInput.focus();
+        location.href = "concept-search.html" + (qInput.value.trim() ? "?q=" + encodeURIComponent(qInput.value.trim()) : "");
       });
       qInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && qActive < 0 && qInput.value.trim()) { e.preventDefault(); openQBook(qInput.value); return; }
+        if (e.key === "Enter" && qActive < 0 && qInput.value.trim()) { e.preventDefault(); location.href = "concept-search.html?q=" + encodeURIComponent(qInput.value.trim()); return; }
         if (qSuggest.hidden) return;
         if (e.key === "ArrowDown") {
           e.preventDefault();
@@ -33071,7 +32926,7 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
       });
       qSuggest.addEventListener("mousedown", (e) => e.preventDefault());
       qSuggest.addEventListener("click", (e) => {
-        if(e.target.closest("[data-q-open]")){openQBook(qInput.value);return;}
+        if(e.target.closest("[data-q-open]")){location.href="concept-search.html?q="+encodeURIComponent(qInput.value.trim());return;}
         const b = e.target.closest("[data-q-sug]");
         if (b) selectQSuggest(Number(b.dataset.qSug));
       });
@@ -34835,11 +34690,16 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
 <script>if(/[?&]studio\b/.test(location.search)){var _s=document.createElement("script");_s.src="edit-mode.js?v="+Date.now();document.body.appendChild(_s);var _t=document.createElement("script");_t.src="editor-tools.js?v="+Date.now();document.body.appendChild(_t)}</script>
 <script>
 (() => {
-  if (!new URLSearchParams(location.search).has("concept-search")) return;
-  const i = CH.findIndex((c) => c.id === location.hash.slice(1));
-  window.openChapter(i >= 0 ? i : 0, true).then(() => {
-    document.getElementById("q")?.focus({ preventScroll: true });
-  });
+  const params = new URLSearchParams(location.search);
+  if (params.has("concept-search")) {
+    const q = params.get("q");
+    location.replace("concept-search.html" + (q ? "?q=" + encodeURIComponent(q) : ""));
+    return;
+  }
+  const point = params.get("point");
+  if (!point) return;
+  const i = CH.findIndex((c) => c.secs.some((s) => s.p.some((p) => p.id === point)));
+  if (i >= 0) window.openChapter(i, true).then(() => window.go(point));
 })();
 </script>
 <script>

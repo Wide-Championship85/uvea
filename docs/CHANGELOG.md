@@ -3,6 +3,9 @@
 
 # Changelog (features and logic, newest first)
 
+## 2026-12-17 (Dedicated Concept Search page)
+* Replaced the in-notes destination with `concept-search.html`: a separate dotted-paper search page with a large animated magnifying glass, prominent query field, and a blurred-backdrop book that opens matching cards by chapter. Note cards reveal in a page-turn sequence and open into readable detail pages with links back to their source cards. Updated front-page and toolbar destinations, added point deep links, and documented the shared runtime chapter-data bridge.
+
 ## 2026-12-17 (Concept Search entry points)
 * Added a Concept Search panel and top navigation link on `index.html`, plus a Book launcher in the `highlights.html` toolbar. The front-page link opens the notes app directly to the focused global search field. Updated UI and architecture documentation.
 
