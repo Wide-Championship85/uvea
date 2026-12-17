@@ -482,6 +482,7 @@
         cursor: pointer;
         white-space: nowrap;
       }
+      .qbook-launch svg { width: 19px; height: 19px; flex: none; }
       .ibtn:hover,
       .chsw:hover {
         border-color: var(--navy);
@@ -2676,14 +2677,17 @@
         .hbar > .srch {
           order: 6;
         }
-        .hbar > #sndBtn {
+        .hbar > #qBookBtn {
           order: 7;
         }
-        .hbar > #openAboutBtn {
+        .hbar > #sndBtn {
           order: 8;
         }
-        .hbar > #openChemBtn {
+        .hbar > #openAboutBtn {
           order: 9;
+        }
+        .hbar > #openChemBtn {
+          order: 10;
         }
       }
       .about-btn:hover {
@@ -2742,14 +2746,17 @@
         .hbar > .srch {
           order: 7;
         }
-        .hbar > #sndBtn {
+        .hbar > #qBookBtn {
           order: 8;
         }
-        .hbar > #openAboutBtn {
+        .hbar > #sndBtn {
           order: 9;
         }
-        .hbar > #openChemBtn {
+        .hbar > #openAboutBtn {
           order: 10;
+        }
+        .hbar > #openChemBtn {
+          order: 11;
         }
       }
 
@@ -3176,7 +3183,6 @@
       html.home .hero,
       html.home .mq,
       html.home .wrap,
-      html.home .srch,
       html.home #bxHome {
         display: none !important;
       }
@@ -5322,6 +5328,9 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
           />
           <div class="qsug" id="qSuggest" role="listbox" hidden></div>
         </div>
+        <button class="ibtn qbook-launch" id="qBookBtn" type="button" title="Open Concept Search" aria-label="Open Concept Search book">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 5.5c3.2-.9 6-.3 8.5 1.7v12c-2.5-2-5.3-2.6-8.5-1.7zM20.5 5.5c-3.2-.9-6-.3-8.5 1.7v12c2.5-2 5.3-2.6 8.5-1.7z"/><path d="M7 9h2.5M7 12h2.5m5-3H17m-2.5 3H17"/></svg><span class="lbl">Book</span>
+        </button>
         <button class="ibtn" id="sndBtn" aria-label="Toggle sound" title="Sound on/off">
           <svg
             viewBox="0 0 24 24"
@@ -33042,6 +33051,10 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
         render();
         paintQSuggest();
       });
+      $("#qBookBtn").addEventListener("click", () => {
+        if (qInput.value.trim()) openQBook(qInput.value);
+        else qInput.focus();
+      });
       qInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && qActive < 0 && qInput.value.trim()) { e.preventDefault(); openQBook(qInput.value); return; }
         if (qSuggest.hidden) return;
@@ -34820,6 +34833,15 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
 })();
 </script>
 <script>if(/[?&]studio\b/.test(location.search)){var _s=document.createElement("script");_s.src="edit-mode.js?v="+Date.now();document.body.appendChild(_s);var _t=document.createElement("script");_t.src="editor-tools.js?v="+Date.now();document.body.appendChild(_t)}</script>
+<script>
+(() => {
+  if (!new URLSearchParams(location.search).has("concept-search")) return;
+  const i = CH.findIndex((c) => c.id === location.hash.slice(1));
+  window.openChapter(i >= 0 ? i : 0, true).then(() => {
+    document.getElementById("q")?.focus({ preventScroll: true });
+  });
+})();
+</script>
 <script>
 /* Press feedback: buttons and tiles dip slightly while pressed and spring back on release (UI_RULES.md).
    Uses the independent CSS `scale` property through the Web Animations API, so it never clashes with existing transforms or transitions. */

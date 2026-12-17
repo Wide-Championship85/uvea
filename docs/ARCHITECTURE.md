@@ -55,6 +55,7 @@ Editing `highlights.html` alone does *not* change what visitors see until the ow
 * Chapter picker → `openChapter()` → `render()` builds cards with `card(p)`; left rail lists sections; search with suggestions
   (`buildQIndex`); filter chips by tag (`k` Highlight, `n` Handwritten note, `x` Beyond NCERT).
 * Global concept search uses the same in-memory `CH` cards. `buildQIndex()` is lazy and cached; normalized query tokens (including `rxn`/`reaxn` → reaction and subscript-insensitive SN1/SN2) find cards across chapters. Enter opens the accessible concept-book dialog, which groups matching cards by chapter and gives short source excerpts; selecting a result calls `go(id)` to return to the original card. This is extractive and local: it makes no network or generated-content request. Reduced-motion settings skip the cover animation.
+* The front-page Concept Search link uses `?concept-search=1` to open the default chapter and focus the global search field, bypassing the branch landing view. The notes header also has a Book button for the current query.
 * Highlights paint when a card scrolls into view (`.pt.in`). Static by default; `hlAnim` opts a card into the sweep animation.
 * Sound (`ncert-snd` in localStorage) is synced to the highlight sweep.
 * Images: a card's `img: ["key"]` → `IMG[key]` URL → shown in a collapsible "See the original NCERT figure / table" box
