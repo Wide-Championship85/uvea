@@ -98,3 +98,11 @@
 - `highlights.html`, `seed-chapters.json` and `seed-images.json` updated together. `python3 tools/check_chapter.py soa` prints `RESULT: PASS` (median 35 words per card, 28% highlighted, 10 tables, 51 image cards; 4 cosmetic lower-case warnings for cards that start with a symbol).
 - Rendered in headless Chromium: 197 cards, 58 images loaded, 0 broken, 0 page errors, 0 tables inside `<p>`. Supabase and the live site could not be reached from the sandbox, so Studio publishing is untested; the live site shows the Supabase copy until the chapter is published from Studio.
 - Exercise answers in the quick-answers cards were worked by hand from the unit's formulae; they have not been checked against the NCERT answer key.
+
+### 2026-12-17 — Chemical Kinetics (`kin`) rebuilt from NCERT Class 12 Unit 3 (`lech103_1.pdf`)
+- Replaced the old 18-section, 52-point chapter (which failed the checker: no tables, no special-term highlights) with 24 sections and 82 cards covering NCERT 3.1 to 3.5: average and instantaneous rate, rate law, order, molecularity, units of k, zero and first order integrated equations, half-life, pseudo first order, Arrhenius equation, catalyst and collision theory.
+- Unit label now `Unit 3` as printed in the 2026-27 book (old label was `Unit 4`).
+- 32 image crops (`ncert-images/kin-*.png`, keys `nc_kin_*`): Figs 3.1 to 3.12, Tables 3.1 to 3.4, Examples 3.1 to 3.10 and the Intext Question boxes, each beside a text takeaway. Added "Comparison: …" tables (labelled as added), "Selected NCERT Exercises: Quick Answers" and "Summary Wrap-Up Points".
+- `highlights.html`, `seed-chapters.json` and `seed-images.json` updated together. `python3 tools/check_chapter.py kin` prints `RESULT: PASS` (median 46 words per card, 26.9% highlighted, 8 tables, 29 image cards; a few cards above 80 words and two lower-case-start warnings).
+- Rendered in headless Chromium: 82 cards, 32 images loaded, 0 broken, 0 page errors, 0 tables inside `<p>`. Supabase and the live site could not be reached from the sandbox; the live site shows the Supabase copy until the chapter is published from Studio.
+- Exercise answers were computed by hand/script from the unit's formulae and are not checked against the NCERT answer key; the exercise data tables themselves (3.10 to 3.22) were not cropped.
