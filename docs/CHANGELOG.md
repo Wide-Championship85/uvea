@@ -91,3 +91,10 @@
 - Small script before `</body>` in both pages: on pointer press a button, `.pick` chapter tile, `.abtn`, `.btn`, `[role=button]` or `summary` dips (scale 0.94 small, 0.96 medium, 0.985 large elements) and springs back over 320 ms on release.
 - Uses the independent CSS `scale` property through the Web Animations API, so it does not clash with existing transforms/transitions; no animation is left running after release. Skipped for `prefers-reduced-motion` and disabled buttons.
 - Tested in headless Chromium: dips while pressed, returns to none after release, no page errors. Not tested on a real touch device.
+
+### 2026-12-17 — Structure of Atom (`soa`) rebuilt from NCERT Class 11 Unit 2 (`kech102_2.pdf`)
+- Replaced the old 8-section, 37-point chapter with 41 sections and 197 cards covering NCERT 2.1 to 2.6.6: sub-atomic particles, Thomson/Rutherford/Bohr models, radiation and the photoelectric effect, atomic spectra, de Broglie and Heisenberg, the quantum mechanical model, quantum numbers, orbital shapes and energies, aufbau/Pauli/Hund, electronic configurations and stability.
+- 58 image crops (`ncert-images/soa-*.png`, keys `nc_soa_*`): every figure, table, boxed discussion and worked Problem 2.1 to 2.18, each beside a text takeaway. Added "Comparison: …" tables (labelled as added), "Selected NCERT Exercises: Quick Answers" and "Summary Wrap-Up Points".
+- `highlights.html`, `seed-chapters.json` and `seed-images.json` updated together. `python3 tools/check_chapter.py soa` prints `RESULT: PASS` (median 35 words per card, 28% highlighted, 10 tables, 51 image cards; 4 cosmetic lower-case warnings for cards that start with a symbol).
+- Rendered in headless Chromium: 197 cards, 58 images loaded, 0 broken, 0 page errors, 0 tables inside `<p>`. Supabase and the live site could not be reached from the sandbox, so Studio publishing is untested; the live site shows the Supabase copy until the chapter is published from Studio.
+- Exercise answers in the quick-answers cards were worked by hand from the unit's formulae; they have not been checked against the NCERT answer key.
