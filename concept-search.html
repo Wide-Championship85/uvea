@@ -33,13 +33,13 @@
         --mk: #ffe680;
         --ok: #1a7f3c;
         z-index: 95;
-        background: rgba(14, 12, 60, 0.58);
-        backdrop-filter: blur(8px) saturate(0.9);
-        -webkit-backdrop-filter: blur(8px) saturate(0.9);
+        background: rgba(14, 12, 60, 0.82);
         --pen: #1b1894;
         --penr: #d0183c;
         --page: #fffdf6;
       }
+      /* while the book is open the page behind is invisible anyway: stop painting it and its animations */
+      html.cb-hide body > *:not(#cbook):not(.tour-block):not(.tour-hole):not(.tour-pop) { visibility: hidden !important; }
       .cbk-stage {
         position: relative;
         margin: auto;
@@ -63,7 +63,6 @@
         from {
           opacity: 0;
           transform: translateY(70px) rotateX(24deg) scale(0.86);
-          filter: blur(6px);
         }
         to {
           opacity: 1;
@@ -1627,9 +1626,13 @@
           S.q = q.trim();
           S.chap = -1; S.page = 0;
           if (S.q.length < 2) { L.innerHTML = '<div class="cbk-kick">Concept book</div><h2 class="cbk-title">Ask me anything</h2>' + UL + '<p class="cb-empty">Type a concept on the bookmark above, e.g. “SN2 reaction”.</p>'; R.innerHTML = ""; handwrite(L, 0.1, 1); return; }
-          S.out = search(S.q);
-          S.num = new Map(S.out.res.map((x, i) => [x.e.id, i + 1]));
-          S.sum = conclude(S.out.res, S.out);
+          const pre = open.pre; open.pre = null;
+          if (pre && pre.q === S.q && pre.sum) { S.out = pre.out; S.num = new Map(S.out.res.map((x, i) => [x.e.id, i + 1])); S.sum = pre.sum; }
+          else {
+            S.out = search(S.q);
+            S.num = new Map(S.out.res.map((x, i) => [x.e.id, i + 1]));
+            S.sum = conclude(S.out.res, S.out);
+          }
           paintLeft();
           paintRight(false);
         }
@@ -1638,6 +1641,8 @@
           clearTimeout(open.t1); clearTimeout(open.t2);
           clearTimeout(open.t3);
           bk.classList.remove("flipped", "show-l", "settled");
+          document.documentElement.classList.remove("cb-hide");
+          clearTimeout(open.t4);
           inp.value = q;
           label.textContent = q || "Anything";
           L.innerHTML = R.innerHTML = "";
@@ -1648,14 +1653,16 @@
           document.body.style.overflow = "hidden";
           const rm = RM.matches;
           open.t1 = setTimeout(() => bk.classList.add("flipped"), rm ? 0 : 450);
-          open.t2 = setTimeout(() => { run(q); inp.focus(); }, rm ? 40 : 1500);
+          open.t4 = setTimeout(() => { if (q.trim().length >= 2) { open.pre = { q: q.trim(), out: search(q.trim()) }; open.pre.sum = conclude(open.pre.out.res, open.pre.out); } }, rm ? 0 : 120);
+          open.t2 = setTimeout(() => { run(q); inp.focus(); }, rm ? 40 : 1000);
           /* once the opening is over, drop every 3D layer so the pages scroll and render like plain text */
-          open.t3 = setTimeout(() => bk.classList.add("settled"), rm ? 0 : 2400);
+          open.t3 = setTimeout(() => { bk.classList.add("settled"); document.documentElement.classList.add("cb-hide"); }, rm ? 0 : 2400);
         }
         window.openConceptBook = open;
         function close() {
           if (!bk.classList.contains("open")) return;
           bk.classList.remove("open", "settled");
+          document.documentElement.classList.remove("cb-hide");
           document.body.style.overflow = "";
           returnFocus && returnFocus.focus && returnFocus.focus();
         }
@@ -1712,7 +1719,7 @@
           }
           return res;
         }
-        window.UVEABook = { open, close, suggest, isReady: false, setData(c, i) { CH = c; IMG = i || {}; idx = null; this.isReady = true; setTimeout(() => document.dispatchEvent(new Event("uvea-ready")), 0); } };
+        window.UVEABook = { open, close, suggest, isReady: false, setData(c, i) { CH = c; IMG = i || {}; idx = null; LN.clear(); const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300)); idle(() => { try { build(); idle(() => { try { buildSG(); } catch (e) {} }); } catch (e) {} }); this.isReady = true; setTimeout(() => document.dispatchEvent(new Event("uvea-ready")), 0); } };
         let dt;
         inp.addEventListener("input", () => {
           clearTimeout(dt);

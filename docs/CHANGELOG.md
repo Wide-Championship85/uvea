@@ -153,3 +153,10 @@
 - **No cut lines**: the right-page snippet is now up to three whole sentences from the card as ▸ pointers (the old 260-character "…" cut is gone); sentences are never truncated.
 - **Typesetting** (`typeset()`): S<sub>N</sub>1/2, formula subscripts (CH₃CH₂OH, H₂SO₄), ion charges (Fe²⁺, NH₄⁺) and diatomic H₂/O₂/N₂ are rendered as in a textbook; query words are highlighted inside the typeset HTML.
 - Tour step texts updated for the new page. No Studio publish needed (UI only).
+
+### 2026-12-18 — Smoothness pass: concept book opening, first paint and scrolling
+- Removed the full-screen `backdrop-filter` blur behind the concept book (the main cause of scroll lag: scrolling a page over a live-blurred backdrop re-blurred every frame) and the animated `filter: blur` in the opening rise; the dimmer is now a plain darker overlay.
+- While the book is fully open the page behind it is set `visibility:hidden` (`html.cb-hide`) so its animations and paints stop; removed again on close.
+- The notes index and suggestions are built in idle time right after the data arrives, and the search + summary for the typed concept is computed at 120 ms into the opening animation instead of after it. The left page now fills in at ~1.0 s (was ~1.45 s) as the cover swings past, with no long main-thread task during the opening.
+- `index.html`: sticky header no longer uses `backdrop-filter`; the index→book transition fades a plain colour instead of animating a 22 px backdrop blur.
+- Measured in headless Chromium (software rendering): scrolling the left page 14 fps → 60 fps; longest task during the opening 345 ms → none over 50 ms.
