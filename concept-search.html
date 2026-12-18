@@ -211,6 +211,30 @@
         transition: transform 1.15s cubic-bezier(0.55, 0.05, 0.25, 1);
         z-index: 6;
       }
+      .cbk.settled .cbk-stage {
+        perspective: none;
+        animation: none;
+      }
+      .cbk.settled .cbk-flip,
+      .cbk.settled .cbk-leaf {
+        display: none;
+      }
+      .cbk.settled .cbk-book {
+        transition: none;
+      }
+      .cb-crux {
+        position: relative;
+        margin: 4px 0 6px;
+        padding: 12px 16px 12px 18px;
+        border-radius: 4px 14px 14px 4px;
+        border-left: 4px solid var(--penr);
+        background: rgba(255, 225, 77, 0.2);
+        font: 400 18.5px / 1.6 "Source Serif 4", Georgia, serif;
+        color: #14123a;
+      }
+      .cb-dym b {
+        font-weight: 700;
+      }
       .cbk.flipped .cbk-flip {
         transform: rotateY(-180deg);
         opacity: 0;
@@ -272,7 +296,12 @@
       .cbk-in {
         position: absolute;
         inset: 0;
-        overflow: auto;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-gutter: stable;
+        overscroll-behavior: contain;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
         padding: 26px 30px 30px;
         scrollbar-width: thin;
         scrollbar-color: rgba(27, 24, 148, 0.3) transparent;
@@ -349,9 +378,18 @@
         align-items: center;
         gap: 8px;
       }
+      /* body text is inked in with a layout-neutral fade (no inline-blocks: lines and sub/superscripts never shift) */
       .cbk .w {
+        animation: cbInk 0.3s ease-out both;
+      }
+      @keyframes cbInk {
+        from {
+          opacity: 0;
+        }
+      }
+      /* short handwritten bits (titles, chips) are wiped in left to right */
+      .cbk .w.wc {
         display: inline-block;
-        white-space: pre-wrap;
         animation: cbWrite 0.22s cubic-bezier(0.35, 0.1, 0.3, 1) both;
       }
       @keyframes cbWrite {
@@ -425,6 +463,15 @@
         font: 700 22px Caveat, cursive;
         color: var(--penr);
       }
+      .cb-dym {
+        font-size: 21px;
+      }
+      .cb-dym span {
+        display: block;
+        font: 600 12px Inter, sans-serif;
+        color: #7a7ea0;
+        margin-top: 2px;
+      }
       .cb-dym s {
         opacity: 0.6;
       }
@@ -468,7 +515,7 @@
       .cbk mark.m2,
       .cbk mark.ex {
         --bh: 100%;
-        animation: cbSweep 0.7s var(--mdl, 0.6s) both;
+        animation: cbSweep 0.7s var(--mdl, 0.6s) both, cbInk 0.2s var(--mdl, 0.6s) both;
       }
       .cbk mark.m2 {
         --bh: 42%;
@@ -679,7 +726,9 @@
         z-index: 5;
         margin: 0 -4px;
         padding: 6px 4px 8px;
-        background: linear-gradient(var(--page) 82%, transparent);
+        background: var(--page);
+        /* the upward shadow paints over the page's top padding, so scrolled cards never peek out above the bar */
+        box-shadow: 0 -40px 0 0 var(--page), 0 6px 8px -8px rgba(40, 30, 10, 0.4);
         font: 700 20px Caveat, cursive;
         color: var(--pen);
       }
@@ -853,7 +902,7 @@
       .cbk mark.m1 { padding: 0 0.16em; border-radius: 3px; font-weight: 700; background-position: 0 60%; background-size: 100% 100%; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18); }
       .cbk mark.m1::before { content: "★"; font-size: 0.72em; margin-right: 0.3em; color: #d0183c; vertical-align: 0.1em; }
       .cbk mark.m2 { padding: 0 0.05em; background: linear-gradient(color-mix(in srgb, var(--mk) 75%, transparent), color-mix(in srgb, var(--mk) 75%, transparent)) no-repeat 0 100% / 100% 42%; }
-      .cbk mark.ex { background: #fecaca; box-shadow: inset 3px 0 0 #dc2626; }
+      .cbk mark.ex { background: linear-gradient(#fecaca, #fecaca) no-repeat 0 0 / 100% 100%; box-shadow: inset 3px 0 0 #dc2626; }
       .cbk b.nm { font-weight: 700; color: #1b1894; }
       .cbk .hi { color: #166534; font-weight: 700; background: #dcfce7; border-radius: 3px; padding: 0 2px; }
 </style>
@@ -1017,13 +1066,12 @@
             .replace(/[^\p{L}\p{N}+°\s]/gu, " ")
             .replace(/\s+/g, " ")
             .trim();
-        const plainOf = (h) =>
-          h
-            .replace(/<\/?(sub|sup)>/gi, "")
-            .replace(/<[^>]+>/g, " ")
-            .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
-            .replace(/\s+/g, " ")
-            .trim();
+        const dec = document.createElement("textarea");
+        const plainOf = (h) => {
+          let t = h.replace(/<\/?(sub|sup)>/gi, "").replace(/<[^>]+>/g, " ");
+          if (t.indexOf("&") >= 0) { dec.innerHTML = t.replace(/</g, "&lt;"); t = dec.value; }
+          return t.replace(/\s+/g, " ").replace(/\s+([.,;:!?)\]])/g, "$1").replace(/([(\[])\s+/g, "$1").trim();
+        };
         const rx = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
         let returnFocus = null,
@@ -1045,7 +1093,7 @@
                 };
                 e.bw = wordsOf(plain); e.tw = wordsOf(e.t); e.sw = wordsOf(e.secp); e.cw = wordsOf(plainOf(c.name));
                 idx.push(e);
-                body.split(" ").forEach((w) => w.length > 3 && V.set(w, (V.get(w) || 0) + 1));
+                body.split(" ").forEach((w) => w.length > 2 && V.set(w, (V.get(w) || 0) + 1));
               }),
             ),
           );
@@ -1054,12 +1102,15 @@
         }
         const ed = (a, b) => {
           const m = a.length, n = b.length;
-          let prev = Array.from({ length: n + 1 }, (_, j) => j);
+          let p2 = null, prev = Array.from({ length: n + 1 }, (_, j) => j);
           for (let i = 1; i <= m; i++) {
             const cur = [i];
-            for (let j = 1; j <= n; j++)
-              cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-            prev = cur;
+            for (let j = 1; j <= n; j++) {
+              let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+              if (p2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+              cur[j] = v;
+            }
+            p2 = prev; prev = cur;
           }
           return prev[n];
         };
@@ -1074,14 +1125,27 @@
           return false;
         };
         function fix(tok) {
-          let best = null, bs = -1;
-          for (const [w, f] of vocab) {
-            if (w[0] !== tok[0] || Math.abs(w.length - tok.length) > 4) continue;
+          const lim = tok.length >= 8 ? 2 : tok.length >= 4 ? 1 : 0;
+          let best = null, bd = 9, bf = -1;
+          if (lim) for (const [w, f] of vocab) {
+            if (Math.abs(w.length - tok.length) > lim || (w[0] !== tok[0] && w[1] !== tok[1])) continue;
             const d = ed(tok, w);
-            const ok = d <= (tok.length <= 5 ? 1 : 2) || nearSub(tok, w);
-            if (!ok) continue;
-            const sc = f - d * 3;
-            if (sc > bs) { bs = sc; best = w; }
+            if (d > lim) continue;
+            if (d < bd || (d === bd && f > bf)) { bd = d; bf = f; best = w; }
+          }
+          if (best) return best;
+          /* abbreviations typed by feel ("reaxn" for "reaction") */
+          let bs = -1;
+          if (tok.length >= 5) for (const [w, f] of vocab) if (nearSub(tok, w) && f > bs) { bs = f; best = w; }
+          return best;
+        }
+        /* two words typed as one ("aminoacid" is "amino acid") */
+        function splitFix(tok) {
+          if (tok.length < 6) return null;
+          let best = null, bs = 0;
+          for (let k = 3; k <= tok.length - 3; k++) {
+            const x = tok.slice(0, k), y = tok.slice(k), fx = vocab.get(x), fy = vocab.get(y);
+            if (fx && fy && Math.min(fx, fy) > bs) { bs = Math.min(fx, fy); best = [x, y]; }
           }
           return best;
         }
@@ -1094,7 +1158,8 @@
           const x = w.replace(/(ically|ations?|ities|ity|ical|ic|ing|ed|ies|es|s)$/, (m) => (m === "ies" ? "y" : ""));
           return x.length < 3 ? w : x;
         };
-        const smatch = (a, b) => a === b || (a.length >= 3 && b.length >= 3 && (a.length > b.length ? a.length - b.length <= 2 && a.startsWith(b) : b.length - a.length <= 2 && b.startsWith(a)));
+        const SUFX = new Set(["s", "es", "ed", "ing", "ic", "al", "ion", "ions", "ate", "ates", "ly", "er", "ers", "ide", "ides", "ity", "y", "e", "d"]);
+        const smatch = (a, b) => a === b || (a.length >= 3 && b.length >= 3 && (a.length > b.length ? a.startsWith(b) && SUFX.has(a.slice(b.length)) : b.startsWith(a) && SUFX.has(b.slice(a.length))));
         const wordsOf = (s) => normN(s).split(" ").filter((w) => w && (w.length > 1 || /\d/.test(w))).map(stem);
         const cntW = (arr, ts) => { let n = 0; for (let i = 0; i < arr.length; i++) if (smatch(arr[i], ts)) n++; return n; };
         const hasSeq = (arr, seq) => {
@@ -1124,15 +1189,22 @@
           const I = build();
           let toks = tokenize(q);
           const fixed = [];
-          toks = toks.map((t) => {
+          toks = toks.flatMap((t) => {
             const ts = stem(t);
-            if (I.some((e) => anyHit(flags(e, t, ts)))) return t;
+            if (I.some((e) => anyHit(flags(e, t, ts)))) return [t];
+            const sp = splitFix(t);
+            if (sp) { fixed.push([t, sp.join(" ")]); return sp; }
             const f = t.length >= 3 ? fix(t) : null;
-            if (f) { fixed.push([t, f]); return f; }
-            return t;
+            if (f) { fixed.push([t, f]); return [f]; }
+            return [t];
           });
           toks = [...new Set(toks)];
-          const empty = { toks, ts: [], w: [], res: [], fixed, partial: false, total: 0 };
+          /* the query as it should read: each mistyped word replaced, the rest left exactly as typed */
+          const fm = new Map(fixed.map((x) => [x[0], x[1]]));
+          const caps = q.trim().length > 4 && q.trim() === q.trim().toUpperCase() && !/\d/.test(q);
+          let shown = (caps ? q.trim().toLowerCase() : q.trim()).split(/\s+/).map((wd) => fm.get(normN(wd)) || wd).join(" ");
+          if (caps) shown = shown.charAt(0).toUpperCase() + shown.slice(1);
+          const empty = { toks, ts: [], w: [], res: [], fixed, shown, partial: false, total: 0 };
           if (!toks.length) return empty;
           let ts = toks.map(stem);
           let F = I.map((e) => toks.map((t, i) => flags(e, t, ts[i])));
@@ -1178,7 +1250,7 @@
           res.sort((a, b) => b.s - a.s);
           ext.sort((a, b) => b.s - a.s);
           res = res.concat(ext);
-          return { toks, ts, w, anchor, wsum, res: res.slice(0, 60), fixed, partial, total: res.length };
+          return { toks, ts, w, anchor, wsum, res: res.slice(0, 60), fixed, shown, partial, total: res.length };
         }
 
         /* ---- summary helpers ---- */
@@ -1207,11 +1279,36 @@
           });
           return { out, d };
         }
+        /* sentences of one cleaned line, never splitting inside a tag, an abbreviation or a number */
+        function sentences(html) {
+          const parts = html.split(/(<[^>]+>)/), out = [];
+          let depth = 0, cur = "";
+          const flush = () => { if (cur.replace(/<[^>]+>/g, "").trim()) out.push(cur.trim()); cur = ""; };
+          for (const p of parts) {
+            if (!p) continue;
+            if (p[0] === "<") { cur += p; depth += p[1] === "/" ? -1 : 1; continue; }
+            if (depth > 0) { cur += p; continue; }
+            let last = 0, m;
+            const re = /([.?!])\s+(?=[A-Z(\[★])/g;
+            while ((m = re.exec(p))) {
+              const before = (cur + p.slice(last, m.index + 1)).replace(/<[^>]+>/g, "");
+              if (m[1] === "." && /(?:\be\.g|\bi\.e|\betc|\bvs|\bFig|\bNo|\bEq|\bcf|\bviz|\bapprox)\.$|\b[A-Z]\.$/i.test(before)) continue;
+              cur += p.slice(last, m.index + 1); flush(); last = m.index + m[0].length;
+            }
+            cur += p.slice(last);
+          }
+          flush();
+          return out;
+        }
+        const LEAD = /^\s*(\(?(?:[ivx]+|[a-z]|\d+)\)\s*)+/i;
+        const PRON = /^(They|It|Its|Their|This|These|Those|Such|He|She|Here|Thus|Hence|However|Also|Therefore|Moreover|Both|Each|Another|Then|Now|So)\b/;
+        const DEFN = /\b(is|are|means|refers to|defined as|called|known as|termed|states that|consists? of|polymers? of|obtained|formed|gives?|yields?)\b/i;
+        const JUNK = /^(for|in|ex\.?|exercise|q\.?|ans\.?)\s*\d+\.\d+|\banswers? (is|are)\b|\brespectively\b|^(note|example|e\.g)\b/i;
         function conclude(r, out) {
           const { toks, ts, w, anchor, wsum } = out;
           const top = r.slice(0, 25);
           const cand = [], loose = [], terms = new Map(), warn = [], nums = [];
-          /* how well does one line cover the query? (weighted, must contain the rarest word) */
+          /* how well does one sentence cover the query? (weighted; the rarest word must be there) */
           const cover = (txt) => {
             const lw = wordsOf(txt), nl = norm(txt), cm = nl.replace(/ /g, "");
             let cw = 0, all = true, anc = false;
@@ -1223,26 +1320,37 @@
             return { cov: cw / wsum, all, anc, seq: toks.length > 1 && hasSeq(lw, ts) };
           };
           const okLine = (c) => (toks.length === 1 ? c.anc : toks.length === 2 ? c.all : c.cov >= 0.55);
-          const junk = /^(for|in|ex\.?|exercise|q\.?|ans\.?)\s*\d+\.\d+|\banswers? (is|are)\b|\brespectively\b/i;
           top.forEach((x, rank) => {
             const { out: ls, d } = lines(x.e.p.h);
-            const titleAll = toks.every((t, i) => anyHit(flags(x.e, t, ts[i])) && (flags(x.e, t, ts[i]).T || flags(x.e, t, ts[i]).S));
+            const fl = toks.map((t, i) => flags(x.e, t, ts[i]));
+            const titleAll = fl.every((f) => f.T || f.S);
+            const titleAny = fl.some((f) => f.T);
             ls.forEach((l) => {
-              const c = cover(l.txt);
-              const m1 = (l.html.match(/class="m1"/g) || []).length;
-              const m2 = (l.html.match(/class="m2"/g) || []).length;
-              const mk = (l.html.match(/<mark/g) || []).length, ex = /class="ex"/.test(l.html);
-              if (ex && c.all) warn.push({ l, x });
-              const viaTitle = titleAll && rank < 6 && (m1 || m2 || mk) && c.cov > 0;
-              if (!(okLine(c) || viaTitle) || junk.test(l.txt) || l.n > 60) return;
-              const s = c.cov * 10 + (c.seq ? 6 : 0) + (c.all ? 3 : 0) + m1 * 3 + m2 * 2 + Math.min(2, mk) * 1.5 + (titleAll ? 3 : 0) - Math.max(0, l.n - 40) * 0.2 - rank * 0.15;
-              const nt = norm(l.txt);
-              if (m1 || m2 || mk) cand.push({ l, x, s, nt });
-              else if (l.n <= 45) loose.push({ l, x, s: s - 2, nt });
+              sentences(l.html).forEach((sh) => {
+                const html = sh.replace(LEAD, "");
+                const txt = plainOf(html), n = txt.split(" ").length;
+                if (n < 5 || n > 45 || JUNK.test(txt) || /[?:]$/.test(txt) || /\bis:$/.test(txt)) return;
+                const c = cover(txt);
+                const m1 = (html.match(/class="m1"/g) || []).length, m2 = (html.match(/class="m2"/g) || []).length;
+                const mk = (html.match(/<mark/g) || []).length, ex = /class="ex"/.test(html);
+                if (ex && c.all) warn.push({ l: { html, txt }, x });
+                const viaTitle = titleAll && rank < 6 && (m1 || m2 || mk) && c.cov > 0;
+                if (!(okLine(c) || viaTitle)) return;
+                const head = norm(txt.split(" ").slice(0, 7).join(" "));
+                const topic = toks.some((t, i) => (isSym(t) ? head.includes(t) : cntW(wordsOf(head), ts[i]) > 0)) ? 3 : 0;
+                let s = c.cov * 10 + (c.seq ? 6 : 0) + (c.all ? 3 : 0) + m1 * 3 + m2 * 2 + Math.min(2, mk) * 1.5 + (titleAll ? 3 : titleAny ? 1 : 0);
+                s += (DEFN.test(txt) ? 2 : 0) + topic - (PRON.test(txt) ? 4 : 0) - Math.max(0, n - 30) * 0.25 - (n < 8 ? 2 : 0) - rank * 0.2;
+                const nt = norm(txt);
+                const head3 = norm(txt.split(" ").slice(0, 3).join(" "));
+                const lead = toks.some((t, i) => (isSym(t) ? head3.includes(t) : cntW(wordsOf(head3), ts[i]) > 0));
+                const cs = s + (lead ? 5 : 0) + (DEFN.test(txt) ? 2 : 0) - (/\(i{1,3}\)|\bi\)/.test(txt) ? 5 : 0) - (/^(Except|However|Unlike|Although|If|When|For)\b/.test(txt) ? 4 : 0) - (rank > 2 ? 3 : 0) - Math.max(0, n - 26) * 0.3 - (txt.match(/[=\[\]\/–⁻⁺→]/g) || []).length * 0.8;
+                const o = { l: { html, txt }, x, s, cs, nt, all: c.all, defn: DEFN.test(txt) || topic > 0, ci: x.e.ci, id: x.e.id };
+                if (m1 || m2 || mk) cand.push(o); else if (n <= 36) loose.push({ ...o, s: s - 2 });
+              });
             });
             if (rank < 4 || (titleAll && rank < 8)) d.querySelectorAll("b.nm").forEach((b) => {
               const t = b.textContent.trim(), tw = wordsOf(t);
-              if (t.length < 3 || t.length > 28 || /\band\b|,|\/|^\d/.test(t) || tw.every((k) => ts.some((q) => smatch(k, q)))) return;
+              if (t.length < 3 || t.length > 28 || /\band\b|,|\/|^\d|[()]|\d{3,}/.test(t) || tw.every((k) => ts.some((q) => smatch(k, q)))) return;
               terms.set(t, (terms.get(t) || 0) + 1);
             });
             if (rank < 10) d.querySelectorAll("span.hi").forEach((b) => {
@@ -1254,20 +1362,28 @@
             });
           });
           cand.sort((a, b) => b.s - a.s); loose.sort((a, b) => b.s - a.s);
-          const pick = [];
+          /* pick: at most 2 sentences per card, at most 3 per chapter (when several chapters match), no near-duplicates */
+          const chosen = [], perCard = new Map(), perCh = new Map();
+          const multi = new Set(top.map((x) => x.e.ci)).size > 1;
           const tryAdd = (c) => {
+            if ((perCard.get(c.id) || 0) >= 2 || (multi && (perCh.get(c.ci) || 0) >= 3)) return false;
             const wd = new Set(c.nt.split(" "));
-            if (pick.some((p) => { const v = new Set(p.nt.split(" ")); let i = 0; wd.forEach((k) => v.has(k) && i++); return i / (wd.size + v.size - i) > 0.6; })) return;
-            pick.push(c);
+            if (chosen.some((p) => { const v = new Set(p.nt.split(" ")); let i = 0; wd.forEach((k) => v.has(k) && i++); return i / (wd.size + v.size - i) > 0.5; })) return false;
+            chosen.push(c); perCard.set(c.id, (perCard.get(c.id) || 0) + 1); perCh.set(c.ci, (perCh.get(c.ci) || 0) + 1);
+            return true;
           };
-          for (const c of cand) { if (pick.length === 6) break; tryAdd(c); }
-          for (const c of loose) { if (pick.length >= 3) break; tryAdd(c); }
-          const wseen = [];
-          const W = warn.filter((q) => { const k = q.l.txt.slice(0, 40); if (wseen.includes(k)) return false; wseen.push(k); return true; }).slice(0, 2);
-          const minC = 1;
+          /* the crux: the best sentence that states the idea (covers every word, names it near its start) */
+          let crux = null;
+          const cx = [...cand].filter((c) => c.all).sort((a, b) => b.cs - a.cs)[0] || cand[0] || null;
+          if (cx && tryAdd(cx)) crux = cx;
+          const rest = [];
+          for (const c of cand) { if (rest.length === 4) break; if (c !== crux && tryAdd(c)) rest.push(c); }
+          for (const c of loose) { if (rest.length + (crux ? 1 : 0) >= 3) break; if (tryAdd(c)) rest.push(c); }
+          const seen = [];
+          const W = warn.filter((q) => { const k = q.l.txt.slice(0, 40); if (seen.includes(k)) return false; seen.push(k); return true; }).slice(0, 2);
           return {
-            pick, warn: W, nums: nums.slice(0, 4),
-            terms: [...terms].filter((x) => x[1] >= minC).sort((a, b) => b[1] - a[1]).slice(0, 6).map((x) => x[0]),
+            crux, pick: rest, warn: W, nums: nums.slice(0, 4),
+            terms: [...terms].sort((a, b) => b[1] - a[1]).slice(0, 6).map((x) => x[0]),
           };
         }
 
@@ -1287,7 +1403,7 @@
               if (!p) return;
               if (/^\s+$/.test(p)) { f.appendChild(document.createTextNode(p)); return; }
               const s = document.createElement("span");
-              s.className = "w";
+              s.className = n.parentElement.closest("h2,h4,.cb-chip,.cb-sub,.cb-dym,.cb-note,.cb-pager,.cb-tab,.cbk-kick,.cb-empty,.cb-vals") ? "w wc" : "w";
               s.textContent = p;
               ws.push(s);
               f.appendChild(s);
@@ -1296,7 +1412,7 @@
           });
           const d = Math.min(0.07, span / Math.max(1, ws.length));
           ws.forEach((s, i) => (s.style.animationDelay = start + i * d + "s"));
-          root.querySelectorAll("mark").forEach((m) => m.style.setProperty("--mdl", start + ws.length * d * 0.5 + 0.2 + "s"));
+          root.querySelectorAll("mark").forEach((m) => { const w1 = m.querySelector(".w"); m.style.setProperty("--mdl", (w1 ? parseFloat(w1.style.animationDelay) : start) + 0.05 + "s"); });
           root.querySelectorAll(".draw path").forEach((p, i) => p.style.setProperty("--dl", start + Math.min(i * 0.35, 1.8) + "s"));
         }
         const UL = '<svg class="cb-ul draw" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 9 C 60 2, 120 13, 180 6 S 270 4, 298 8"/></svg>';
@@ -1317,7 +1433,7 @@
           return h.replace(/<span class="qh">([^<]*)<span class="qh">/g, "$1<span class=\"qh\">");
         };
         function snippet(e, toks) {
-          const ss = e.plain.split(/(?<=[.;:?!])\s+/).filter((s) => s.length > 3);
+          const ss = e.plain.split(/(?<=[a-z0-9)\]α-ω][.?!])\s+(?=[A-Z(\[0-9α-ωΑ-Ω])/).filter((s) => s.length > 3);
           const tst = toks.map(stem);
           const scored = ss.map((s, i) => { const n = normN(s), lw = wordsOf(s); return { s, i, v: toks.filter((t, k) => { const m = mechRe(t); return m ? m.test(s) : isSym(t) ? n.includes(t) || n.replace(/ /g, "").includes(t) : cntW(lw, tst[k]) > 0; }).length }; });
           scored.sort((a, b) => b.v - a.v || a.i - b.i);
@@ -1335,12 +1451,14 @@
             return;
           }
           const nch = new Set(out.res.map((r) => r.e.ci)).size;
-          let h = `<div class="cbk-kick">Concept card</div><h2 class="cbk-title">${esc(q)}</h2>${UL}`;
+          let h = `<div class="cbk-kick">Concept card</div><h2 class="cbk-title">${esc(out.shown || q)}</h2>${UL}`;
           h += `<div class="cb-sub"><span class="cb-circ">${out.res.length >= 60 ? "60+" : out.res.length} cards · ${nch} chapter${nch > 1 ? "s" : ""}${CIRC}</span></div>`;
-          if (out.fixed.length) h += `<div class="cb-dym">Did you mean “${esc(out.fixed.map((f) => f[1]).join(" "))}”? <s>${esc(out.fixed.map((f) => f[0]).join(" "))}</s></div>`;
+          if (out.fixed.length) h += `<div class="cb-dym">Showing results for <b>“${esc(out.shown)}”</b><span>you typed “${esc(q)}”</span></div>`;
           if (out.partial) h += `<div class="cb-note">includes close matches: cards covering most of these words</div>`;
+          const src = (c) => `<span class="cb-src">${esc(plainOf(c.x.e.c.name))} · <button type="button" data-cbgo="${esc(c.x.e.id)}">${esc(plainOf(c.x.e.p.t))}</button></span>`;
+          if (sum.crux) h += `<h4>${STAR}The crux</h4><div class="cb-crux">${sum.crux.l.html}${src(sum.crux)}</div>`;
           if (sum.pick.length) {
-            h += `<h4>${STAR}In short</h4><ol class="cb-tk">${sum.pick.map((c) => `<li>${TICK}${c.l.html}<span class="cb-src">${esc(c.x.e.c.name.replace(/<[^>]+>/g, ""))} · <button type="button" data-cbgo="${esc(c.x.e.id)}">${plainOf(c.x.e.p.t)}</button></span></li>`).join("")}</ol>`;
+            h += `<h4>${sum.crux ? "Also worth knowing" : STAR + "In short"}</h4><ol class="cb-tk">${sum.pick.map((c) => `<li>${TICK}${c.l.html}${src(c)}</li>`).join("")}</ol>`;
           }
           if (sum.terms.length) h += `<h4>Key terms</h4><div class="cb-chips">${sum.terms.map((t) => `<button type="button" class="cb-chip" data-cbq="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
           if (sum.warn.length) h += `<h4>Watch out</h4><ul class="cb-warn">${sum.warn.map((w) => `<li>${w.l.html}</li>`).join("")}</ul>`;
@@ -1383,7 +1501,8 @@
         function open(q) {
           q = (q || "").trim();
           clearTimeout(open.t1); clearTimeout(open.t2);
-          bk.classList.remove("flipped", "show-l");
+          clearTimeout(open.t3);
+          bk.classList.remove("flipped", "show-l", "settled");
           inp.value = q;
           label.textContent = q || "Anything";
           L.innerHTML = R.innerHTML = "";
@@ -1395,15 +1514,18 @@
           const rm = RM.matches;
           open.t1 = setTimeout(() => bk.classList.add("flipped"), rm ? 0 : 450);
           open.t2 = setTimeout(() => { run(q); inp.focus(); }, rm ? 40 : 1500);
+          /* once the opening is over, drop every 3D layer so the pages scroll and render like plain text */
+          open.t3 = setTimeout(() => bk.classList.add("settled"), rm ? 0 : 2400);
         }
         window.openConceptBook = open;
         function close() {
           if (!bk.classList.contains("open")) return;
-          bk.classList.remove("open");
+          bk.classList.remove("open", "settled");
           document.body.style.overflow = "";
           returnFocus && returnFocus.focus && returnFocus.focus();
         }
         bk.addEventListener("click", (e) => { if (e.target === bk || e.target.closest("[data-close]")) close(); });
+        bk.addEventListener("error", (e) => { if (e.target.tagName === "IMG") e.target.remove(); }, true);
         document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bk.classList.contains("open")) { e.preventDefault(); close(); } });
         /* ---- keyword suggestions: built from real card titles, section titles, chapter names and the notes' own vocabulary ---- */
         let SG = null;
@@ -1622,7 +1744,7 @@
     </style>
       <style id="concept-tour">
       .tour-block{position:fixed;inset:0;z-index:400}
-      .tour-hole{position:fixed;z-index:401;pointer-events:none;border-radius:14px;box-shadow:0 0 0 9999px rgba(14,12,60,.62),0 0 0 3px #ffe14d,0 0 26px 4px rgba(255,225,77,.45);transition:left .45s cubic-bezier(.3,.8,.2,1),top .45s cubic-bezier(.3,.8,.2,1),width .45s cubic-bezier(.3,.8,.2,1),height .45s cubic-bezier(.3,.8,.2,1)}
+      .tour-hole{position:fixed;z-index:401;pointer-events:none;border-radius:14px;box-shadow:0 0 0 9999px rgba(14,12,60,.62),0 0 0 3px #ffe14d,0 0 26px 4px rgba(255,225,77,.45);transition:opacity .25s,left .45s cubic-bezier(.3,.8,.2,1),top .45s cubic-bezier(.3,.8,.2,1),width .45s cubic-bezier(.3,.8,.2,1),height .45s cubic-bezier(.3,.8,.2,1)}
       .tour-pop{position:fixed;z-index:402;width:min(330px,calc(100vw - 24px));padding:16px 18px 14px;border-radius:16px;background:#fffdf6;color:#16144a;box-shadow:0 22px 50px -12px rgba(5,4,40,.65);transition:left .45s cubic-bezier(.3,.8,.2,1),top .45s cubic-bezier(.3,.8,.2,1),opacity .2s}
       .tour-pop.swap{opacity:0}
       .tour-step{font:700 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d0183c}
@@ -1643,8 +1765,8 @@
         var steps = [
           { sel: "#conceptForm", t: "Search anything", x: "Type a reaction, reagent or idea: SN2, Hund’s rule, Arrhenius. Press Enter to open your concept book." },
           { sel: ".examples", t: "Not sure what to type?", x: "Tap an example. We’ll open one now so you can see how the book works." },
-          { sel: "#cbL .cb-tk", page: "l", book: "SN2 reaction", t: "Left page: the short version", x: "Key lines from the NCERT notes, concluded in one place. Each line names the card it came from; tap the name to open it." },
-          { sel: "#cbL .cb-chips", page: "l", opt: true, t: "Key terms", x: "Tap a term to start searching it straight away." },
+          { sel: "#cbL .cb-crux", page: "l", book: "SN2 reaction", t: "Left page: the crux", x: "The one sentence that best states the idea, then a few more key lines, all taken from the NCERT notes. Each names the card it came from; tap the name to open it." },
+          { sel: "#cbL .cb-tk", page: "l", opt: true, t: "More key lines", x: "A few supporting lines, each tagged with its chapter and card. Look for key-term chips below them: tap one to search it straight away." },
           { sel: ".cb-tabs", page: "r", t: "Right page: filter by chapter", x: "See which chapters mention the concept and tap one to narrow the list." },
           { sel: ".cb-pager", page: "r", t: "Turn the pages", x: "Back and next are right here at the top, so you never have to scroll for them." },
           { sel: "#cbR .cbe .act", page: "r", t: "Read it or jump to it", x: "“Read it here” shows the full card in place. “Open card” takes you to the original note in its chapter." },
@@ -1690,7 +1812,15 @@
         async function show() {
           var my = ++tok, s = steps[i], sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
           pop.classList.add("swap"); hole.classList.remove("trk"); pop.classList.remove("trk");
-          if (s.book && !openedBook) { UVEABook.open(s.book); openedBook = true; await wait("#cbL .cb-tk li", 6000); if (my !== tok || !on) return; await sleep(1900); if (my !== tok || !on) return; }
+          if (s.book && !openedBook) {
+            cur = null; hole.style.opacity = "0";
+            pop.innerHTML = '<div class="tour-step">Step ' + (i + 1) + " of " + steps.length + '</div><h3>Opening a sample book…</h3><p>Searching every chapter for “' + s.book + '”.</p>';
+            pop.style.left = Math.max(12, (innerWidth - Math.min(330, innerWidth - 24)) / 2) + "px"; pop.style.top = Math.max(12, innerHeight / 2 - 60) + "px"; pop.classList.remove("swap");
+            UVEABook.open(s.book); openedBook = true;
+            await wait("#cbL .cb-crux, #cbL .cb-tk li", 8000); if (my !== tok || !on) return; await sleep(2000); if (my !== tok || !on) return;
+            pop.classList.add("swap");
+          }
+          hole.style.opacity = "1";
           if (mobile.matches && s.page) { var tb = $('[data-cbt="' + s.page + '"]'); tb && tb.click(); await sleep(120); if (my !== tok || !on) return; }
           var el = await wait(s.sel, 1200);
           if (my !== tok || !on) return;
