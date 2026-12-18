@@ -115,3 +115,10 @@
 - `highlights.html`, `seed-chapters.json` and `seed-images.json` updated together. `python3 tools/check_chapter.py kin` prints `RESULT: PASS` (median 46 words per card, 26.9% highlighted, 8 tables, 29 image cards; a few cards above 80 words and two lower-case-start warnings).
 - Rendered in headless Chromium: 82 cards, 32 images loaded, 0 broken, 0 page errors, 0 tables inside `<p>`. Supabase and the live site could not be reached from the sandbox; the live site shows the Supabase copy until the chapter is published from Studio.
 - Exercise answers were computed by hand/script from the unit's formulae and are not checked against the NCERT answer key; the exercise data tables themselves (3.10 to 3.22) were not cropped.
+
+### 2026-12-17 — Concept book replaced with the new handwritten book (`concept-search.html`)
+- Kept the dedicated Concept Search page, its big search tab, magnifying-glass animation, front-page card and the links from `index.html` and the notes toolbar. Replaced the book that opens after a search (old rules, overlay, search and summary code removed from the page).
+- New book: a cover swings open to two pages. Left: handwritten title, circled card/chapter count, "In short" lines taken from the ★ and important highlights, key terms (tap to re-search), "Watch out" exceptions, numbers. Right: every matching card across all chapters with chapter tabs, marked snippets, figure thumbnails, paging in fives, "read it here" inline expand and "open card →" (`highlights.html?point=<id>`). The book has its own box, so searches redraw live.
+- Search: all-token match with fallback to partial matches, `SN2` = `S<sub>N</sub>2`, sub/superscripts normalised, typo correction ("sn2 reaxn" finds "reaction"). Extractive only; no AI at run time.
+- `highlights.html` now also exposes `getUVEASearchImages()` (the figure map) next to `getUVEASearchChapters()`.
+- Tested in headless Chromium at 1366 px and 390 px: page loads 2517 cards from 26 chapters, Enter opens the book, `?q=` preloads it, open card navigates to the card, Escape closes, 0 page errors. Supabase and the live site are unreachable from the sandbox.

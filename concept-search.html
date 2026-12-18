@@ -18,11 +18,730 @@
       .examples{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:24px}.examples-label{margin-right:3px;color:#777a94;font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em}.example{padding:7px 10px;border:1px solid #dfe2ef;border-radius:999px;background:#ffffffc9;color:#44446f;cursor:pointer;font:500 11px Inter,sans-serif;transition:border-color .2s,background .2s,translate .2s}.example:hover{translate:0 -2px;border-color:#aaa9d7;background:white}.hero-status{min-height:22px;margin:13px 3px 0;color:#656986;font:12px Inter,sans-serif}
       .hero-visual{position:relative;display:grid;min-height:410px;place-items:center}.visual-orbit{position:absolute;width:min(90%,430px);aspect-ratio:1;border:1px dashed #bfc4de;border-radius:50%;animation:orbit 36s linear infinite}.visual-orbit:before,.visual-orbit:after{position:absolute;width:11px;height:11px;border:2px solid white;border-radius:50%;content:"";background:#7774c8;box-shadow:0 0 0 4px #7774c822}.visual-orbit:before{top:13%;right:13%}.visual-orbit:after{bottom:15%;left:12%;background:#deae2b}.hero-glass{position:relative;z-index:1;width:min(78%,330px);overflow:visible;transform:rotate(-9deg);animation:glass-float 5s ease-in-out infinite;filter:drop-shadow(0 22px 26px #27275c24)}.hero-glass.is-searching{animation:glass-search .7s cubic-bezier(.2,.8,.2,1) both,glass-float 5s ease-in-out .7s infinite}@keyframes glass-search{50%{transform:translateY(-14px) rotate(9deg) scale(1.08)}}.glass-lens{fill:#f7f7ffb8;stroke:#28267b;stroke-width:14}.glass-inner{fill:none;stroke:#8480cc;stroke-width:2;stroke-dasharray:5 8}.glass-handle{fill:none;stroke:#28267b;stroke-width:25;stroke-linecap:round}.glass-handle-light{fill:none;stroke:#ffe14d;stroke-width:7;stroke-linecap:round}.glass-note{fill:#333174;font:700 25px Caveat,cursive}.glass-mark{stroke:#d3a820;stroke-width:3;stroke-linecap:round}.lens-spark{fill:#fff;opacity:.85;animation:spark 2.7s ease-in-out infinite}.visual-caption{position:absolute;right:0;bottom:25px;padding:11px 14px;border:1px solid #e1e3ef;border-radius:12px;background:#ffffffdf;box-shadow:0 10px 25px #1a1d5020;color:#525575;font:500 11px/1.5 Inter,sans-serif}.visual-caption b{display:block;color:#28265f;font-size:12px}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes glass-float{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-12px) rotate(-5deg)}}@keyframes spark{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
       .why-strip{max-width:1244px;margin:0 auto 70px;padding:0 38px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.why-item{display:flex;gap:12px;align-items:flex-start;padding:17px 18px;border:1px solid #e0e3ef;border-radius:14px;background:#ffffffb8}.why-icon{display:grid;width:29px;height:29px;flex:none;place-items:center;border-radius:9px;background:#efeffb;color:#393688;font:700 13px Inter,sans-serif}.why-item b{display:block;margin:1px 0 4px;font:700 12px Inter,sans-serif}.why-item span{display:block;color:#6e718b;font:12px/1.45 Inter,sans-serif}
-      .data-bridge{position:fixed;left:-2px;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none}.book-overlay{position:fixed;z-index:100;inset:0;display:grid;place-items:center;padding:24px;background:#11122c60;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);opacity:0;transition:opacity .28s}.book-overlay[hidden]{display:none}.book-overlay.is-open{opacity:1}.concept-book{position:relative;width:min(1160px,calc(100vw - 48px));height:min(820px,calc(100dvh - 48px));perspective:1800px}.book-pages{position:absolute;inset:12px 0 0 15px;display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.25fr);overflow:hidden;border:1px solid #d5d9e8;border-radius:5px 18px 18px 5px;background-color:#fffefa;background-image:radial-gradient(#d9deed .8px,transparent .8px);background-size:16px 16px;box-shadow:0 38px 100px #05062265}.book-pages:before{position:absolute;z-index:1;top:0;bottom:0;left:37.5%;width:22px;content:"";background:linear-gradient(90deg,#16153514,#16153503 45%,#16153510);pointer-events:none}.book-left{position:relative;overflow:auto;padding:35px 28px 32px;border-right:1px solid #e4e4ec;background:linear-gradient(90deg,#fffefa,#fffefaed)}.book-right{position:relative;overflow:auto;padding:34px 36px 45px;background-color:#fffefa;background-image:radial-gradient(#dfe2ec .7px,transparent .7px);background-size:16px 16px}.book-brand{font:700 10px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8585a4}.book-heading{margin:15px 0 8px;font:800 clamp(24px,3vw,37px)/1.04 'Bricolage Grotesque',sans-serif;letter-spacing:-.035em;overflow-wrap:anywhere}.book-count{color:#777b91;font:11px Inter,sans-serif}.hand-label{margin:25px 0 5px;color:#3b3892;font:700 25px/1 'Caveat',cursive}.book-summary{margin:10px 0 0;color:#42445f;font:15px/1.75 'Source Serif 4',serif}.book-note{position:relative;margin:14px 0;padding:15px 17px;border:1px solid #dfe2ed;border-radius:10px;background:#fffefa;text-align:left;box-shadow:0 5px 14px #24244a09;cursor:pointer;animation:note-open .48s cubic-bezier(.2,.8,.2,1) both;transform-origin:left center;transition:border-color .2s,box-shadow .2s}.book-note:nth-child(3n+2){animation-delay:.08s}.book-note:nth-child(3n){animation-delay:.15s}.book-note:hover{border-color:#a9a6d4;box-shadow:0 10px 22px #24244a12}.book-note-title{display:block;margin:0 0 5px;color:#232254;font:700 14px/1.35 'Bricolage Grotesque',sans-serif}.book-note-section{display:block;margin:0 0 7px;color:#6e7190;font:10px Inter,sans-serif}.book-note-excerpt{display:block;color:#55566d;font:13px/1.55 'Source Serif 4',serif}.book-note-mark{position:absolute;top:0;bottom:0;left:0;width:3px;border-radius:9px;background:#ffe14d}.book-cover{position:absolute;z-index:4;inset:12px 0 0 15px;display:grid;place-content:center;gap:13px;overflow:hidden;border:1px solid #38355f;border-radius:5px 18px 18px 5px;background:linear-gradient(140deg,#343161,#1a1a3b 75%);color:#fff;text-align:center;transform-origin:left center;backface-visibility:hidden;box-shadow:inset 12px 0 #fff1,0 35px 80px #04051e55}.book-cover:before{position:absolute;inset:14px 15px 14px 26px;border:1px solid #ffffff24;border-radius:4px 13px 13px 4px;content:""}.book-cover[hidden]{display:none}.book-cover-mark{color:#ffe28a;font:700 14px Caveat,cursive}.book-cover h2{position:relative;max-width:680px;margin:0;padding:0 50px;font:700 clamp(32px,5vw,62px)/1.02 'Source Serif 4',serif}.book-cover small{color:#d5d3f2;font:600 10px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}.book-close{position:absolute;z-index:6;top:22px;right:10px;width:42px;height:42px;border:1px solid #d9dcea;border-radius:50%;background:#ffffffeb;color:#2d2b64;cursor:pointer;font:400 23px/1 Inter,sans-serif;box-shadow:0 5px 16px #13133b1c}.book-topline{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:0 0 18px}.book-results-title{margin:0;color:#2b295e;font:700 22px 'Caveat',cursive}.book-results-count{color:#777b91;font:10px Inter,sans-serif}.book-empty{padding:50px 10px;text-align:center;color:#666984;font:15px/1.6 'Source Serif 4',serif}.detail-view[hidden],.result-view[hidden]{display:none}.detail-title{margin:0 0 8px;font:800 25px/1.08 'Bricolage Grotesque',sans-serif}.detail-meta{color:#71748e;font:11px/1.5 Inter,sans-serif}.detail-body{margin:26px 0;color:#34354e;font:17px/1.8 'Source Serif 4',serif}.detail-back{display:inline-flex;align-items:center;gap:7px;margin:0 0 18px;padding:8px 11px;border:1px solid #dfe2ed;border-radius:8px;background:white;color:#36346e;cursor:pointer;font:600 11px Inter,sans-serif}.detail-source{display:inline-flex;padding:10px 13px;border-radius:9px;background:#f0effb;color:#343277;text-decoration:none;font:600 11px Inter,sans-serif}.book-footer{position:absolute;right:30px;bottom:10px;left:30px;z-index:2;display:flex;justify-content:space-between;gap:12px;color:#9193a8;font:9px Inter,sans-serif;pointer-events:none}.book-footer b{color:#74769b;font-weight:600}.book-open-animation{animation:cover-open .9s cubic-bezier(.2,.72,.2,1) forwards}@keyframes cover-open{to{transform:rotateY(-155deg)}}@keyframes note-open{from{opacity:0;transform:translateY(14px) rotateX(4deg)}to{opacity:1;transform:none}}
-      @media(max-width:800px){.book-pages{grid-template-rows:minmax(170px,28dvh) minmax(0,1fr)}.book-left{max-height:none}.hero{grid-template-columns:1fr;gap:0;min-height:auto;padding:48px 26px 30px}.hero-copy{max-width:720px}.hero-visual{min-height:285px;margin-top:-8px}.hero-glass{width:215px}.visual-orbit{width:250px}.visual-caption{right:5%;bottom:4px}.why-strip{grid-template-columns:1fr;gap:9px;margin-bottom:40px}.why-item{padding:12px 14px}.book-pages{grid-template-columns:1fr}.book-pages:before{display:none}.book-left{max-height:none;padding:21px 24px;border-right:0;border-bottom:1px solid #e2e3ed}.book-heading{display:inline-block;margin:9px 10px 0 0;font-size:25px}.hand-label{margin-top:13px}.book-summary{font-size:13px;line-height:1.5}.book-right{padding:17px 22px 36px}.book-footer{display:none}}
-      @media(max-width:520px){.topbar{height:62px;padding:0 15px}.brand{font-size:15px}.brand-mark{width:36px}.top-link{padding:8px 10px;font-size:11px}.hero{padding:36px 17px 22px}.hero h1{font-size:clamp(43px,13vw,59px);margin-top:19px}.hero-copy>p{margin:18px 0 22px;font-size:16px}.search-form{gap:5px;padding:7px;border-radius:13px}.search-icon{width:22px;margin-left:4px}.search-form input{padding:10px 1px;font-size:13px}.search-submit{padding:12px 11px;font-size:11px}.search-submit svg{display:none}.search-hint{font-size:10px}.examples{gap:6px;margin-top:18px}.example{padding:7px 9px;font-size:10px}.hero-visual{min-height:230px}.hero-glass{width:185px}.visual-orbit{width:214px}.visual-caption{right:0;font-size:10px}.why-strip{padding:0 17px}.book-overlay{padding:0}.concept-book{width:100vw;height:100dvh}.book-pages,.book-cover{inset:0;border-radius:0;border-left:0;border-right:0}.book-close{top:12px;right:12px}.book-cover h2{padding:0 26px}.book-left{padding:20px 17px 18px}.book-right{padding:15px 16px 32px}.book-note{padding:13px 14px;margin:10px 0}.detail-body{font-size:15px;line-height:1.7}}
-      @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.visual-orbit,.hero-glass{animation:none}.book-open-animation{transform:rotateY(-155deg)}}
+      .data-bridge{position:fixed;left:-2px;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none}@keyframes cover-open{to{transform:rotateY(-155deg)}}@keyframes note-open{from{opacity:0;transform:translateY(14px) rotateX(4deg)}to{opacity:1;transform:none}}
+      @media(max-width:800px){.hero{grid-template-columns:1fr;gap:0;min-height:auto;padding:48px 26px 30px}.hero-copy{max-width:720px}.hero-visual{min-height:285px;margin-top:-8px}.hero-glass{width:215px}.visual-orbit{width:250px}.visual-caption{right:5%;bottom:4px}.why-strip{grid-template-columns:1fr;gap:9px;margin-bottom:40px}.why-item{padding:12px 14px}}
+      @media(max-width:520px){.topbar{height:62px;padding:0 15px}.brand{font-size:15px}.brand-mark{width:36px}.top-link{padding:8px 10px;font-size:11px}.hero{padding:36px 17px 22px}.hero h1{font-size:clamp(43px,13vw,59px);margin-top:19px}.hero-copy>p{margin:18px 0 22px;font-size:16px}.search-form{gap:5px;padding:7px;border-radius:13px}.search-icon{width:22px;margin-left:4px}.search-form input{padding:10px 1px;font-size:13px}.search-submit{padding:12px 11px;font-size:11px}.search-submit svg{display:none}.search-hint{font-size:10px}.examples{gap:6px;margin-top:18px}.example{padding:7px 9px;font-size:10px}.hero-visual{min-height:230px}.hero-glass{width:185px}.visual-orbit{width:214px}.visual-caption{right:0;font-size:10px}.why-strip{padding:0 17px}}
+      @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.visual-orbit,.hero-glass{animation:none}}
     </style>
+    <style id="concept-book">
+      /* ---------- Concept book: search everything, shown as an opening book ---------- */
+      .cbk {
+        position: fixed;
+        inset: 0;
+        display: none;
+        --mk: #ffe680;
+        --ok: #1a7f3c;
+        z-index: 95;
+        background: rgba(14, 12, 60, 0.58);
+        backdrop-filter: blur(8px) saturate(0.9);
+        -webkit-backdrop-filter: blur(8px) saturate(0.9);
+        --pen: #1b1894;
+        --penr: #d0183c;
+        --page: #fffdf6;
+      }
+      .cbk-stage {
+        position: relative;
+        margin: auto;
+        width: min(1180px, 97vw);
+        height: min(760px, 92vh);
+        perspective: 2400px;
+      }
+      .cbk-book {
+        position: absolute;
+        inset: 0;
+        transform: translateX(-25%) scale(0.94);
+        transition: transform 1.15s cubic-bezier(0.5, 0.05, 0.2, 1);
+      }
+      .cbk.flipped .cbk-book {
+        transform: none;
+      }
+      .cbk-edge {
+        position: absolute;
+        inset: 8px -6px -8px;
+        border-radius: 10px;
+        background: #e9e3cf;
+        box-shadow: 0 50px 90px -30px rgba(5, 4, 40, 0.75);
+        opacity: 0;
+        transition: opacity 0.8s 0.3s;
+      }
+      .cbk.flipped .cbk-edge {
+        opacity: 1;
+      }
+      .cbk-pg {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        background: var(--page);
+        overflow: hidden;
+      }
+      .cbk-pl {
+        left: 0;
+        border-radius: 12px 0 0 12px;
+        opacity: 0;
+        transition: opacity 0.4s 0.55s;
+        background:
+          linear-gradient(90deg, transparent 94%, rgba(60, 40, 10, 0.16) 100%), var(--page);
+      }
+      .cbk.flipped .cbk-pl {
+        opacity: 1;
+      }
+      .cbk-pl::before {
+        content: "";
+        position: absolute;
+        left: 58px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: rgba(208, 24, 60, 0.35);
+        z-index: 1;
+      }
+      .cbk-pr {
+        right: 0;
+        border-radius: 0 12px 12px 0;
+        background:
+          linear-gradient(270deg, transparent 94%, rgba(60, 40, 10, 0.16) 100%), var(--page);
+      }
+      .cbk-spine {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 46px;
+        margin-left: -23px;
+        background: linear-gradient(90deg, transparent, rgba(60, 40, 10, 0.22) 46%, rgba(60, 40, 10, 0.3) 50%, rgba(60, 40, 10, 0.22) 54%, transparent);
+        pointer-events: none;
+        z-index: 4;
+        opacity: 0;
+        transition: opacity 0.6s 0.7s;
+      }
+      .cbk.flipped .cbk-spine {
+        opacity: 1;
+      }
+      .cbk-flip {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        transform-origin: left center;
+        transform-style: preserve-3d;
+        transition: transform 1.15s cubic-bezier(0.55, 0.05, 0.25, 1);
+        z-index: 6;
+      }
+      .cbk.flipped .cbk-flip {
+        transform: rotateY(-180deg);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 1.15s cubic-bezier(0.55, 0.05, 0.25, 1), opacity 0.2s 1.05s;
+      }
+      .cbk-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+      .cbk-front {
+        border-radius: 4px 14px 14px 4px;
+        background:
+          radial-gradient(120% 90% at 20% 10%, rgba(255, 255, 255, 0.14), transparent 55%),
+          linear-gradient(135deg, #2a26b8, #14126a 60%, #0b0a45);
+        box-shadow: inset 0 0 0 10px rgba(255, 255, 255, 0.04), inset 0 0 0 11px rgba(255, 214, 120, 0.55), 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        text-align: center;
+        padding: 40px;
+      }
+      .cbk-front b {
+        font: 800 clamp(34px, 6vw, 64px) / 1 "Bricolage Grotesque", Inter, sans-serif;
+        letter-spacing: 0.08em;
+        color: #ffe9a8;
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+      }
+      .cbk-front small {
+        font: 600 13px Inter, sans-serif;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255, 233, 168, 0.8);
+      }
+      .cbk-label {
+        margin-top: 12px;
+        max-width: 80%;
+        background: #fffdf6;
+        color: var(--pen);
+        font: 700 clamp(22px, 3vw, 32px) / 1.1 Caveat, cursive;
+        padding: 10px 22px 12px;
+        border-radius: 4px;
+        transform: rotate(-2deg);
+        box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .cbk-back {
+        transform: rotateY(180deg);
+        border-radius: 14px 4px 4px 14px;
+        background: var(--page);
+      }
+      .cbk-in {
+        position: absolute;
+        inset: 0;
+        overflow: auto;
+        padding: 26px 30px 30px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(27, 24, 148, 0.3) transparent;
+      }
+      .cbk-pl .cbk-in {
+        padding-left: 74px;
+      }
+      .cbk-x {
+        position: absolute;
+        top: -14px;
+        right: -10px;
+        z-index: 20;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 0;
+        background: #fff;
+        color: var(--ink);
+        font: 700 20px/1 Inter, sans-serif;
+        cursor: pointer;
+        box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.5);
+      }
+      /* the book's own search, written on a bookmark ribbon */
+      .cbk-find {
+        position: absolute;
+        left: 50%;
+        top: -24px;
+        transform: translateX(-50%);
+        z-index: 20;
+        width: min(460px, 80vw);
+        opacity: 0;
+        transition: opacity 0.5s 0.9s;
+      }
+      .cbk.flipped .cbk-find {
+        opacity: 1;
+      }
+      .cbk-find input {
+        width: 100%;
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 18px;
+        font: 700 22px / 1.1 Caveat, cursive;
+        color: var(--pen);
+        background: #fffdf6;
+        box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55);
+        outline: 2px solid transparent;
+      }
+      .cbk-find input:focus {
+        outline-color: #ffd24a;
+      }
+      /* handwriting */
+      .cbk .hand {
+        font-family: Caveat, "Segoe Script", cursive;
+        font-weight: 700;
+        color: var(--pen);
+      }
+      .cbk-kick {
+        font: 700 12px Inter, sans-serif;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--penr);
+      }
+      .cbk-title {
+        font: 700 clamp(40px, 5.4vw, 64px) / 1 Caveat, cursive;
+        color: var(--pen);
+        margin: 4px 0 0;
+        word-break: break-word;
+      }
+      .cbk h4 {
+        font: 700 28px / 1.1 Caveat, cursive;
+        color: var(--penr);
+        margin: 22px 0 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .cbk .w {
+        display: inline-block;
+        white-space: pre-wrap;
+        animation: cbWrite 0.22s cubic-bezier(0.35, 0.1, 0.3, 1) both;
+      }
+      @keyframes cbWrite {
+        from {
+          clip-path: inset(-4px 100% -4px 0);
+          opacity: 0.2;
+          transform: translateY(2px) rotate(-1.2deg);
+        }
+        to {
+          clip-path: inset(-4px -4px -4px 0);
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .cbk .draw path {
+        fill: none;
+        stroke: var(--pen);
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: cbDraw 0.7s var(--dl, 0s) ease-out forwards;
+      }
+      .cbk .draw.red path {
+        stroke: var(--penr);
+      }
+      @keyframes cbDraw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      .cb-ul {
+        display: block;
+        width: min(340px, 80%);
+        height: 14px;
+        margin-top: 2px;
+        overflow: visible;
+      }
+      .cb-sub {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 12px;
+        font: 700 24px Caveat, cursive;
+        color: var(--pen);
+      }
+      .cb-circ {
+        position: relative;
+        padding: 2px 12px;
+        display: inline-block;
+      }
+      .cb-circ svg {
+        position: absolute;
+        inset: -8px -6px;
+        width: calc(100% + 12px);
+        height: calc(100% + 16px);
+        overflow: visible;
+      }
+      .cb-star {
+        width: 26px;
+        height: 26px;
+        overflow: visible;
+      }
+      .cb-star path {
+        stroke: #e0a100 !important;
+      }
+      .cb-dym {
+        margin-top: 8px;
+        font: 700 22px Caveat, cursive;
+        color: var(--penr);
+      }
+      .cb-dym s {
+        opacity: 0.6;
+      }
+      ol.cb-tk {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        counter-reset: tk;
+      }
+      ol.cb-tk > li {
+        position: relative;
+        padding: 6px 0 8px 34px;
+        font: 400 15.5px / 1.62 "Source Serif 4", Georgia, serif;
+        color: #1c1b3a;
+      }
+      ol.cb-tk > li .cb-tick {
+        position: absolute;
+        left: 2px;
+        top: 9px;
+        width: 22px;
+        height: 22px;
+        overflow: visible;
+      }
+      ol.cb-tk > li .cb-tick path {
+        stroke: var(--ok);
+      }
+      .cb-src {
+        display: block;
+        margin-top: 2px;
+        font: 600 11.5px Inter, sans-serif;
+        color: #7a7ea0;
+        letter-spacing: 0.01em;
+      }
+      .cb-src button {
+        all: unset;
+        cursor: pointer;
+        color: var(--navy);
+        text-decoration: underline dotted;
+      }
+      .cbk mark.m1,
+      .cbk mark.m2,
+      .cbk mark.ex {
+        --bh: 100%;
+        animation: cbSweep 0.7s var(--mdl, 0.6s) both;
+      }
+      .cbk mark.m2 {
+        --bh: 42%;
+      }
+      .cbk mark.ex {
+        --bh: 100%;
+      }
+      @keyframes cbSweep {
+        from {
+          background-size: 0% var(--bh);
+        }
+        to {
+          background-size: 100% var(--bh);
+        }
+      }
+      .cbk mark.m1,
+      .cbk mark.m2 {
+        background-size: 100% var(--bh);
+      }
+      .cb-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 8px;
+      }
+      .cb-chip {
+        all: unset;
+        cursor: pointer;
+        font: 700 20px / 1 Caveat, cursive;
+        color: var(--pen);
+        padding: 3px 12px 5px;
+        border: 2px solid rgba(27, 24, 148, 0.5);
+        border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+        background: rgba(255, 255, 255, 0.55);
+        transition: transform 0.15s, background 0.15s;
+      }
+      .cb-chip:hover,
+      .cb-chip:focus-visible {
+        transform: rotate(-2deg) scale(1.05);
+        background: #fff3c4;
+      }
+      .cb-chip.num {
+        color: #166534;
+        border-color: rgba(22, 101, 52, 0.5);
+        cursor: default;
+      }
+      .cb-warn {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .cb-warn li {
+        position: relative;
+        padding: 4px 0 6px 26px;
+        font: 400 15px / 1.55 "Source Serif 4", Georgia, serif;
+        color: #3a1020;
+      }
+      .cb-warn li::before {
+        content: "!";
+        position: absolute;
+        left: 4px;
+        top: 3px;
+        font: 700 24px Caveat, cursive;
+        color: var(--penr);
+      }
+      .cb-empty {
+        padding: 30px 4px;
+        font: 700 30px / 1.2 Caveat, cursive;
+        color: var(--pen);
+      }
+      /* right page */
+      .cbk-pr .cbk-in {
+        padding-left: 40px;
+        padding-right: 30px;
+      }
+      .cb-tabs {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 4px 2px 8px;
+        scrollbar-width: none;
+      }
+      .cb-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .cb-tab {
+        all: unset;
+        flex: none;
+        cursor: pointer;
+        font: 700 12px Inter, sans-serif;
+        padding: 6px 12px 7px;
+        border-radius: 8px 8px 2px 2px;
+        background: color-mix(in srgb, var(--tc, #888) 14%, #fff);
+        color: color-mix(in srgb, var(--tc, #555) 70%, #000);
+        border-bottom: 3px solid var(--tc, #888);
+        white-space: nowrap;
+      }
+      .cb-tab.on {
+        background: var(--tc, #888);
+        color: #fff;
+      }
+      .cb-tab:focus-visible {
+        outline: 2px solid var(--navy);
+      }
+      #cbList {
+        transform-origin: left center;
+      }
+      #cbList.out {
+        transition: transform 0.26s ease-in, opacity 0.26s;
+        transform: perspective(1400px) rotateY(-75deg);
+        opacity: 0;
+      }
+      #cbList.in {
+        animation: cbTurnIn 0.42s ease-out;
+      }
+      @keyframes cbTurnIn {
+        from {
+          transform: perspective(1400px) rotateY(60deg);
+          opacity: 0;
+        }
+      }
+      .cbe {
+        padding: 12px 4px 12px 0;
+        border-bottom: 1px dashed rgba(27, 24, 148, 0.25);
+      }
+      .cbe h5 {
+        margin: 0;
+        font: 700 16px / 1.3 Inter, sans-serif;
+        color: var(--ink);
+      }
+      .cbe small {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 2px 0 4px;
+        font: 600 11.5px Inter, sans-serif;
+        color: #6b6f92;
+      }
+      .cbe small i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--tc, #888);
+        flex: none;
+      }
+      .cbe p.sn {
+        margin: 0;
+        font: 400 14.5px / 1.6 "Source Serif 4", Georgia, serif;
+        color: #25243f;
+      }
+      .qh {
+        background: linear-gradient(#ffe14d, #ffe14d) no-repeat 0 85% / 100% 55%;
+        border-radius: 2px;
+      }
+      .cbe .act {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .cbe .act button {
+        all: unset;
+        cursor: pointer;
+        font: 700 19px Caveat, cursive;
+        color: var(--navy);
+        border-bottom: 2px solid rgba(27, 24, 148, 0.35);
+      }
+      .cbe .act button:hover,
+      .cbe .act button:focus-visible {
+        color: var(--penr);
+        border-color: var(--penr);
+      }
+      .cbe .full {
+        margin-top: 10px;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid var(--ln);
+        border-radius: 10px;
+        font: 400 14.5px / 1.62 "Source Serif 4", Georgia, serif;
+        overflow-x: auto;
+      }
+      .cbe .full .hl-leg {
+        display: none;
+      }
+      .cbe .full img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin-top: 8px;
+        border: 1px solid var(--ln);
+        border-radius: 8px;
+        background: #fff;
+      }
+      .cbe .full .tw table {
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .cbe .full .tw th,
+      .cbe .full .tw td {
+        border: 1px solid var(--ln);
+        padding: 3px 7px;
+      }
+      .cb-pager {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 0 0;
+        font: 700 20px Caveat, cursive;
+        color: var(--pen);
+      }
+      .cb-pager button {
+        all: unset;
+        cursor: pointer;
+        padding: 2px 10px;
+        border: 2px solid rgba(27, 24, 148, 0.45);
+        border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      }
+      .cb-pager button[disabled] {
+        opacity: 0.3;
+        cursor: default;
+      }
+      .cb-mtabs {
+        display: none;
+      }
+      .cbk .hl-leg {
+        display: none;
+      }
+      @media (max-width: 820px) {
+        .cbk-stage {
+          width: 100vw;
+          height: 100vh;
+          height: 100dvh;
+        }
+        .cbk-book,
+        .cbk.flipped .cbk-book {
+          transform: none;
+        }
+        .cbk-pg {
+          width: 100%;
+          border-radius: 0;
+        }
+        .cbk-pl,
+        .cbk-pr {
+          display: none;
+          left: 0;
+          right: 0;
+          top: 52px;
+          bottom: 52px;
+        }
+        .cbk-pl::before,
+        .cbk-spine,
+        .cbk-edge {
+          display: none;
+        }
+        .cbk-pl .cbk-in {
+          padding-left: 22px;
+        }
+        .cbk.flipped.show-l .cbk-pl,
+        .cbk.flipped:not(.show-l) .cbk-pr {
+          display: block;
+        }
+        .cbk-flip {
+          width: 100%;
+          border-radius: 0;
+        }
+        .cbk.flipped .cbk-flip {
+          transform: rotateY(-100deg);
+          opacity: 0;
+          pointer-events: none;
+          transition: transform 0.9s cubic-bezier(0.55, 0.05, 0.25, 1), opacity 0.4s 0.5s;
+        }
+        .cbk-front {
+          border-radius: 0;
+        }
+        .cbk-find {
+          top: 8px;
+          width: calc(100% - 70px);
+          left: 12px;
+          transform: none;
+        }
+        .cbk-x {
+          top: 6px;
+          right: 10px;
+        }
+        .cb-mtabs {
+          display: flex;
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          height: 52px;
+          z-index: 20;
+          background: #fffdf6;
+          border-top: 1px solid var(--ln);
+        }
+        .cb-mtabs button {
+          all: unset;
+          flex: 1;
+          text-align: center;
+          cursor: pointer;
+          font: 700 22px / 52px Caveat, cursive;
+          color: var(--mut);
+        }
+        .cb-mtabs button.on {
+          color: var(--pen);
+          box-shadow: inset 0 -3px 0 var(--penr);
+        }
+        .cbk-in {
+          padding: 16px 16px 22px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cbk-book,
+        .cbk-flip,
+        .cbk-pl,
+        .cbk-find,
+        .cbk-edge,
+        .cbk-spine {
+          transition-duration: 0.01s !important;
+          transition-delay: 0s !important;
+        }
+        .cbk .w,
+        .cbk .draw path,
+        .cbk mark {
+          animation: none !important;
+        }
+        .cbk .draw path {
+          stroke-dashoffset: 0;
+        }
+      }
+      
+      .cbe .th {
+        float: right;
+        width: 74px;
+        height: 54px;
+        object-fit: cover;
+        margin: 0 0 6px 10px;
+        border: 1px solid var(--ln);
+        border-radius: 6px;
+        background: #fff;
+      }
+      .cb-note {
+        font: 700 20px Caveat, cursive;
+        color: var(--mut);
+        margin: 4px 0 2px;
+      }
+    
+      .cbk.open { display: flex; }
+      .cbk mark { color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(var(--mk), var(--mk)) no-repeat 0 82% / 100% 72%; }
+      .cbk mark.m1 { padding: 0 0.16em; border-radius: 3px; font-weight: 700; background-position: 0 60%; background-size: 100% 100%; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18); }
+      .cbk mark.m1::before { content: "★"; font-size: 0.72em; margin-right: 0.3em; color: #d0183c; vertical-align: 0.1em; }
+      .cbk mark.m2 { padding: 0 0.05em; background: linear-gradient(color-mix(in srgb, var(--mk) 75%, transparent), color-mix(in srgb, var(--mk) 75%, transparent)) no-repeat 0 100% / 100% 42%; }
+      .cbk mark.ex { background: #fecaca; box-shadow: inset 3px 0 0 #dc2626; }
+      .cbk b.nm { font-weight: 700; color: #1b1894; }
+      .cbk .hi { color: #166534; font-weight: 700; background: #dcfce7; border-radius: 3px; padding: 0 2px; }
+</style>
   </head>
   <body>
     <header class="topbar">
@@ -60,45 +779,405 @@
     </main>
     <footer style="padding:0 18px 28px;text-align:center;color:#8588a0;font:10px Inter,sans-serif">UVEA · Clear notes for focused revision.</footer>
     <iframe class="data-bridge" id="dataBridge" src="highlights.html?concept-search-data=1" title="NCERT notes search data" aria-hidden="true" tabindex="-1"></iframe>
-    <div class="book-overlay" id="bookOverlay" hidden>
-      <section class="concept-book" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
-        <button class="book-close" id="bookClose" type="button" aria-label="Close concept book">×</button>
-        <div class="book-pages">
-          <aside class="book-left" id="bookLeft"></aside>
-          <div class="book-right">
-            <div class="result-view" id="resultView"></div>
-            <div class="detail-view" id="detailView" hidden></div>
-          </div>
-          <div class="book-footer"><span>UVEA · CONCEPT SEARCH</span><b>Notes remain linked to their source chapters</b></div>
+        <div class="cbk" id="cbook" role="dialog" aria-modal="true" aria-label="Concept book">
+      <div class="cbk-stage">
+        <button type="button" class="cbk-x" data-close aria-label="Close concept book">×</button>
+        <div class="cbk-find">
+          <input id="cbQ" type="search" placeholder="Search a concept…" autocomplete="off" aria-label="Search the concept book" />
         </div>
-        <div class="book-cover" id="bookCover"><small>UVEA · CONCEPT ATLAS</small><span class="book-cover-mark">A page across your notes</span><h2 id="coverTitle"></h2><small>NCERT · CHAPTERS · CONNECTIONS</small></div>
-      </section>
+        <div class="cbk-book">
+          <div class="cbk-edge"></div>
+          <div class="cbk-pg cbk-pl"><div class="cbk-in" id="cbL" aria-live="polite"></div></div>
+          <div class="cbk-pg cbk-pr"><div class="cbk-in" id="cbR"></div></div>
+          <div class="cbk-spine"></div>
+          <div class="cbk-flip">
+            <div class="cbk-face cbk-front">
+              <small>UVEA · NCERT</small>
+              <b>CONCEPT<br />BOOK</b>
+              <small>everything on the site, on one page</small>
+              <div class="cbk-label" id="cbLabel">…</div>
+            </div>
+            <div class="cbk-face cbk-back"></div>
+          </div>
+        </div>
+        <div class="cb-mtabs" role="tablist">
+          <button type="button" data-cbt="l" class="on" role="tab">Concluded</button>
+          <button type="button" data-cbt="r" role="tab">NCERT says</button>
+        </div>
+      </div>
     </div>
+
     <script>
+      let CH = [], IMG = {};
+      const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+      const RM = matchMedia("(prefers-reduced-motion: reduce)");
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const go = (id) => { location.href = "highlights.html?point=" + encodeURIComponent(id); };
+(function () {
+        const bk = document.querySelector("#cbook"),
+          L = $("#cbL"),
+          R = $("#cbR"),
+          inp = $("#cbQ"),
+          label = $("#cbLabel");
+        const SUB = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9",
+          "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁺": "+", "⁻": "-" };
+        const STOP = new Set("a an the of in on and or to is are was for with what about from by its it as at be how why when which that this these those do does me my tell show all".split(" "));
+        const norm = (s) =>
+          s
+            .toLowerCase()
+            .replace(/[₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g, (c) => SUB[c])
+            .replace(/[^\p{L}\p{N}+°\s]/gu, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+        const plainOf = (h) =>
+          h
+            .replace(/<\/?(sub|sup)>/gi, "")
+            .replace(/<[^>]+>/g, " ")
+            .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
+            .replace(/\s+/g, " ")
+            .trim();
+        const rx = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+        let returnFocus = null,
+          idx = null,
+          vocab = null;
+        function build() {
+          if (idx) return idx;
+          idx = [];
+          const V = new Map();
+          CH.forEach((c, ci) =>
+            c.secs.forEach((s) =>
+              s.p.forEach((p) => {
+                const plain = plainOf(p.h + (p.x ? " " + p.x : ""));
+                const body = norm(plain);
+                const e = {
+                  id: p.id, ci, p, c, sec: s.t,
+                  t: plainOf(p.t), tt: norm(plainOf(p.t)), sc: norm(plainOf(s.t)), ch: norm(plainOf(c.name)),
+                  plain, body, comp: body.replace(/ /g, ""),
+                };
+                idx.push(e);
+                body.split(" ").forEach((w) => w.length > 3 && V.set(w, (V.get(w) || 0) + 1));
+              }),
+            ),
+          );
+          vocab = V;
+          return idx;
+        }
+        const ed = (a, b) => {
+          const m = a.length, n = b.length;
+          let prev = Array.from({ length: n + 1 }, (_, j) => j);
+          for (let i = 1; i <= m; i++) {
+            const cur = [i];
+            for (let j = 1; j <= n; j++)
+              cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+            prev = cur;
+          }
+          return prev[n];
+        };
+        const nearSub = (t, w) => {
+          if (t.length < 4 || w.length <= t.length || t.slice(0, 2) !== w.slice(0, 2)) return false;
+          for (let k = 2; k < t.length; k++) {
+            const u = t.slice(0, k) + t.slice(k + 1);
+            let i = 0;
+            for (let j = 0; j < w.length && i < u.length; j++) if (w[j] === u[i]) i++;
+            if (i === u.length) return true;
+          }
+          return false;
+        };
+        function fix(tok) {
+          let best = null, bs = -1;
+          for (const [w, f] of vocab) {
+            if (w[0] !== tok[0] || Math.abs(w.length - tok.length) > 4) continue;
+            const d = ed(tok, w);
+            const ok = d <= (tok.length <= 5 ? 1 : 2) || nearSub(tok, w);
+            if (!ok) continue;
+            const sc = f - d * 3;
+            if (sc > bs) { bs = sc; best = w; }
+          }
+          return best;
+        }
+        const tokenize = (q) => {
+          const all = norm(q).split(" ").filter(Boolean);
+          const t = all.filter((w) => !STOP.has(w));
+          return [...new Set(t.length ? t : all)];
+        };
+        const hit = (e, t) => e.body.includes(t) || e.tt.includes(t) || e.sc.includes(t) || e.ch.includes(t) || (/\d/.test(t) && t.length >= 3 && e.comp.includes(t));
+        function search(q) {
+          const I = build();
+          let toks = tokenize(q);
+          const fixed = [];
+          toks = toks.map((t) => {
+            if (I.some((e) => hit(e, t))) return t;
+            const f = t.length >= 3 ? fix(t) : null;
+            if (f) { fixed.push([t, f]); return f; }
+            return t;
+          });
+          toks = [...new Set(toks)];
+          if (!toks.length) return { toks, res: [], fixed, partial: false };
+          const phrase = norm(q);
+          const sc = (e, part) => {
+            let s = 0, n = 0;
+            for (const t of toks) {
+              const inB = e.body.includes(t) || (/\d/.test(t) && t.length >= 3 && e.comp.includes(t));
+              if (!(inB || e.tt.includes(t) || e.sc.includes(t) || e.ch.includes(t))) continue;
+              n++;
+              if (e.tt.includes(t)) s += 12;
+              if (e.sc.includes(t)) s += 6;
+              if (e.ch.includes(t)) s += 3;
+              if (inB) s += 2 + Math.min(5, e.body.split(t).length - 1);
+            }
+            if (phrase.length > 3 && toks.length > 1 && e.body.includes(phrase)) s += 10;
+            const hl = (e.p.h.match(/<mark[ >]|<b class="nm"/g) || []).length;
+            if (n) s += Math.min(3, hl) * (n ? 1.3 : 0);
+            return { s: s - (part ? (toks.length - n) * 6 : 0), n };
+          };
+          let res = I.map((e) => ({ e, ...sc(e, false) })).filter((r) => r.n === toks.length);
+          let partial = false;
+          if (res.length < 3 && toks.length > 1) {
+            res = I.map((e) => ({ e, ...sc(e, true) })).filter((r) => r.n > 0);
+            partial = true;
+          }
+          res.sort((a, b) => b.s - a.s);
+          return { toks, res: res.slice(0, 60), fixed, partial, total: res.length };
+        }
+
+        /* ---- summary helpers ---- */
+        const OKT = new Set(["MARK", "B", "SUB", "SUP", "I", "EM", "STRONG", "SPAN"]);
+        const OKC = new Set(["m1", "m2", "ex", "nm", "hi"]);
+        function clean(n) {
+          if (n.nodeType === 3) return esc(n.nodeValue);
+          if (n.nodeType !== 1) return "";
+          const inner = [...n.childNodes].map(clean).join("");
+          if (!OKT.has(n.tagName)) return inner;
+          const t = n.tagName.toLowerCase();
+          const c = [...n.classList].filter((x) => OKC.has(x));
+          if (t === "span" && !c.length) return inner;
+          return "<" + t + (c.length ? ' class="' + c.join(" ") + '"' : "") + ">" + inner + "</" + t + ">";
+        }
+        function lines(h) {
+          const d = new DOMParser().parseFromString("<div>" + h + "</div>", "text/html").body.firstChild;
+          d.querySelectorAll("table,svg,.hl-leg").forEach((x) => x.remove());
+          const out = [];
+          d.querySelectorAll("li,p").forEach((el) => {
+            if (el.tagName === "P" && el.closest("li")) return;
+            if (el.tagName === "LI" && el.querySelector("li")) return;
+            const html = clean(el);
+            const txt = plainOf(html);
+            if (txt.split(" ").length >= 4) out.push({ html, txt, n: txt.split(" ").length });
+          });
+          return { out, d };
+        }
+        function conclude(r, toks) {
+          const top = r.slice(0, 25);
+          const cand = [], terms = new Map(), warn = [], nums = [];
+          top.forEach((x, rank) => {
+            const { out, d } = lines(x.e.p.h);
+            out.forEach((l) => {
+              const nt = norm(l.txt);
+              const th = toks.filter((t) => nt.includes(t) || (/\d/.test(t) && nt.replace(/ /g, "").includes(t))).length;
+              const m1 = (l.html.match(/class="m1"/g) || []).length;
+              const m2 = (l.html.match(/class="m2"/g) || []).length;
+              const ex = /class="ex"/.test(l.html);
+              if (ex && (th || rank < 8)) warn.push({ l, x, th });
+              if (!(m1 || m2) || l.n > 60) return;
+              const s = th * 6 + m1 * 3 + m2 * 2 - Math.max(0, l.n - 40) * 0.2 - rank * 0.15;
+              if (th || x.e.tt.split(" ").some((w) => toks.includes(w))) cand.push({ l, x, s, nt });
+            });
+            d.querySelectorAll("b.nm").forEach((b) => {
+              const t = b.textContent.trim();
+              if (t.length < 3 || t.length > 28 || toks.includes(norm(t))) return;
+              terms.set(t, (terms.get(t) || 0) + 1);
+            });
+            if (rank < 15) d.querySelectorAll("span.hi").forEach((b) => {
+              const t = b.textContent.trim();
+              if (t && t.length < 24 && !nums.includes(t)) nums.push(t);
+            });
+          });
+          cand.sort((a, b) => b.s - a.s);
+          const pick = [];
+          for (const c of cand) {
+            const w = new Set(c.nt.split(" "));
+            if (pick.some((p) => { const v = new Set(p.nt.split(" ")); let i = 0; w.forEach((k) => v.has(k) && i++); return i / (w.size + v.size - i) > 0.7; })) continue;
+            pick.push(c);
+            if (pick.length === 6) break;
+          }
+          const wseen = [];
+          const W = warn.filter((w) => { const k = w.l.txt.slice(0, 40); if (wseen.includes(k)) return false; wseen.push(k); return true; }).slice(0, 3);
+          return {
+            pick, warn: W, nums: nums.slice(0, 8),
+            terms: [...terms].sort((a, b) => b[1] - a[1]).slice(0, 10).map((x) => x[0]),
+          };
+        }
+
+        /* ---- handwriting ---- */
+        function handwrite(root, start, span) {
+          if (RM.matches) return;
+          const ws = [];
+          const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: (n) => (n.parentElement.closest("svg,script,style") || !n.nodeValue.trim() ? 2 : 1),
+          });
+          const nodes = [];
+          while (tw.nextNode()) nodes.push(tw.currentNode);
+          nodes.forEach((n) => {
+            const parts = n.nodeValue.split(/(\s+)/);
+            const f = document.createDocumentFragment();
+            parts.forEach((p) => {
+              if (!p) return;
+              if (/^\s+$/.test(p)) { f.appendChild(document.createTextNode(p)); return; }
+              const s = document.createElement("span");
+              s.className = "w";
+              s.textContent = p;
+              ws.push(s);
+              f.appendChild(s);
+            });
+            n.parentNode.replaceChild(f, n);
+          });
+          const d = Math.min(0.07, span / Math.max(1, ws.length));
+          ws.forEach((s, i) => (s.style.animationDelay = start + i * d + "s"));
+          root.querySelectorAll("mark").forEach((m) => m.style.setProperty("--mdl", start + ws.length * d * 0.5 + 0.2 + "s"));
+          root.querySelectorAll(".draw path").forEach((p, i) => p.style.setProperty("--dl", start + Math.min(i * 0.35, 1.8) + "s"));
+        }
+        const UL = '<svg class="cb-ul draw" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 9 C 60 2, 120 13, 180 6 S 270 4, 298 8"/></svg>';
+        const CIRC = '<svg class="draw red" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M50 3 C 85 1, 99 12, 96 22 C 93 34, 65 39, 40 37 C 12 35, 2 26, 4 16 C 7 6, 30 3, 58 4"/></svg>';
+        const STAR = '<svg class="cb-star draw" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 2 L14.8 9 L22 9.6 L16.5 14.4 L18.2 21.6 L12 17.8 L5.8 21.6 L7.5 14.4 L2 9.6 L9.2 9 Z"/></svg>';
+        const TICK = '<svg class="cb-tick draw" viewBox="0 0 22 22" aria-hidden="true"><path pathLength="1" d="M3 12 L9 18 L19 4"/></svg>';
+
+        /* ---- state & paint ---- */
+        let S = { q: "", out: null, sum: null, chap: -1, page: 0 };
+        const PER = 5;
+        const hlSnip = (txt, toks) => {
+          let h = esc(txt);
+          toks.forEach((t) => {
+            const pat = t.split("").map((ch) => rx(ch)).join("\\s?");
+            h = h.replace(new RegExp("(" + pat + ")", "gi"), '<span class="qh">$1</span>');
+          });
+          return h.replace(/<span class="qh">([^<]*)<span class="qh">/g, "$1<span class=\"qh\">");
+        };
+        function snippet(e, toks) {
+          const ss = e.plain.split(/(?<=[.;:?!])\s+/).filter((s) => s.length > 3);
+          const scored = ss.map((s, i) => { const n = norm(s); return { s, i, v: toks.filter((t) => n.includes(t) || n.replace(/ /g, "").includes(t)).length }; });
+          scored.sort((a, b) => b.v - a.v || a.i - b.i);
+          const take = scored.filter((x) => x.v).slice(0, 2).sort((a, b) => a.i - b.i).map((x) => x.s);
+          let t = (take.length ? take : ss.slice(0, 2)).join(" ");
+          if (t.length > 260) t = t.slice(0, 257).replace(/\s\S*$/, "") + "…";
+          return t;
+        }
+        const imgSrc = (k) => (Array.isArray(IMG[k]) ? IMG[k][0] : IMG[k] || "");
+        function paintLeft() {
+          const { q, out, sum } = S;
+          if (!out.res.length) {
+            L.innerHTML = `<div class="cbk-kick">Concept book</div><h2 class="cbk-title">Nothing found</h2>${UL}<p class="cb-empty">Hmm, no page mentions “${esc(q)}”.<br>Try a shorter word, or one of these:</p><div class="cb-chips">${["SN2 reaction", "Hund's rule", "Arrhenius equation", "hybridisation"].map((x) => `<button type="button" class="cb-chip" data-cbq="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
+            handwrite(L, 0.1, 1.2);
+            return;
+          }
+          const nch = new Set(out.res.map((r) => r.e.ci)).size;
+          let h = `<div class="cbk-kick">Concept card</div><h2 class="cbk-title">${esc(q)}</h2>${UL}`;
+          h += `<div class="cb-sub"><span class="cb-circ">${out.res.length >= 60 ? "60+" : out.res.length} cards · ${nch} chapter${nch > 1 ? "s" : ""}${CIRC}</span></div>`;
+          if (out.fixed.length) h += `<div class="cb-dym">Did you mean “${esc(out.fixed.map((f) => f[1]).join(" "))}”? <s>${esc(out.fixed.map((f) => f[0]).join(" "))}</s></div>`;
+          if (out.partial) h += `<div class="cb-note">partial matches (not every word appears together)</div>`;
+          if (sum.pick.length) {
+            h += `<h4>${STAR}In short</h4><ol class="cb-tk">${sum.pick.map((c) => `<li>${TICK}${c.l.html}<span class="cb-src">${esc(c.x.e.c.name.replace(/<[^>]+>/g, ""))} · <button type="button" data-cbgo="${esc(c.x.e.id)}">${plainOf(c.x.e.p.t)}</button></span></li>`).join("")}</ol>`;
+          }
+          if (sum.terms.length) h += `<h4>Key terms</h4><div class="cb-chips">${sum.terms.map((t) => `<button type="button" class="cb-chip" data-cbq="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
+          if (sum.warn.length) h += `<h4>Watch out</h4><ul class="cb-warn">${sum.warn.map((w) => `<li>${w.l.html}</li>`).join("")}</ul>`;
+          if (sum.nums.length) h += `<h4>Numbers</h4><div class="cb-chips">${sum.nums.map((t) => `<span class="cb-chip num">${esc(t)}</span>`).join("")}</div>`;
+          L.innerHTML = h;
+          L.scrollTop = 0;
+          handwrite(L, 0.1, 2.4);
+        }
+        function paintRight(turn) {
+          const { out } = S;
+          if (!out.res.length) { R.innerHTML = '<div class="cbk-kick">NCERT says</div><p class="cb-empty">…nothing yet.</p>'; return; }
+          const chs = [];
+          out.res.forEach((r) => { if (!chs.some((c) => c.ci === r.e.ci)) chs.push({ ci: r.e.ci, c: r.e.c, n: 0 }); chs.find((c) => c.ci === r.e.ci).n++; });
+          const list = S.chap < 0 ? out.res : out.res.filter((r) => r.e.ci === S.chap);
+          const pages = Math.max(1, Math.ceil(list.length / PER));
+          S.page = Math.min(S.page, pages - 1);
+          const rows = list.slice(S.page * PER, S.page * PER + PER);
+          const head = `<div class="cbk-kick">NCERT says</div><div class="cb-tabs" role="tablist"><button type="button" class="cb-tab${S.chap < 0 ? " on" : ""}" data-cbc="-1">All (${out.res.length})</button>${chs.map((c) => `<button type="button" class="cb-tab${S.chap === c.ci ? " on" : ""}" style="--tc:${c.c.acc}" data-cbc="${c.ci}">${esc(plainOf(c.c.name))} (${c.n})</button>`).join("")}</div>`;
+          const body = rows.map((r) => {
+            const e = r.e, th = e.p.img && e.p.img[0] && imgSrc(e.p.img[0]);
+            return `<div class="cbe" style="--tc:${e.c.acc}">${th ? `<img class="th" loading="lazy" alt="" src="${esc(th)}">` : ""}<h5>${e.p.t}</h5><small><i></i>${esc(plainOf(e.c.name))} · ${esc(plainOf(e.sec))}</small><p class="sn">${hlSnip(snippet(e, out.toks), out.toks)}</p><div class="act"><button type="button" data-cbgo="${esc(e.id)}">open card →</button><button type="button" data-cbx="${esc(e.id)}" aria-expanded="false">read it here ▾</button></div><div class="full" hidden></div></div>`;
+          }).join("");
+          const pager = `<div class="cb-pager"><button type="button" data-cbp="-1"${S.page ? "" : " disabled"}>← back</button><span>page ${S.page + 1} of ${pages}</span><button type="button" data-cbp="1"${S.page < pages - 1 ? "" : " disabled"}>next →</button></div>`;
+          const wrap = `<div id="cbList">${body}</div>${pager}`;
+          if (!turn) { R.innerHTML = head + wrap; R.scrollTop = 0; handwrite(R.querySelector("#cbList"), 0.5, 1.6); return; }
+          const old = R.querySelector("#cbList");
+          if (!old || RM.matches) { R.innerHTML = head + wrap; R.scrollTop = 0; return; }
+          old.classList.add("out");
+          setTimeout(() => { R.innerHTML = head + wrap; R.scrollTop = 0; R.querySelector("#cbList").classList.add("in"); }, 260);
+        }
+        function run(q) {
+          S.q = q.trim();
+          S.chap = -1; S.page = 0;
+          if (S.q.length < 2) { L.innerHTML = '<div class="cbk-kick">Concept book</div><h2 class="cbk-title">Ask me anything</h2>' + UL + '<p class="cb-empty">Type a concept on the bookmark above, e.g. “SN2 reaction”.</p>'; R.innerHTML = ""; handwrite(L, 0.1, 1); return; }
+          S.out = search(S.q);
+          S.sum = conclude(S.out.res, S.out.toks);
+          paintLeft();
+          paintRight(false);
+        }
+        function open(q) {
+          q = (q || "").trim();
+          clearTimeout(open.t1); clearTimeout(open.t2);
+          bk.classList.remove("flipped", "show-l");
+          inp.value = q;
+          label.textContent = q || "Anything";
+          L.innerHTML = R.innerHTML = "";
+          $$(".cb-mtabs button").forEach((b) => b.classList.toggle("on", b.dataset.cbt === "l"));
+          bk.classList.add("show-l");
+          returnFocus = document.activeElement;
+          bk.classList.add("open");
+          document.body.style.overflow = "hidden";
+          const rm = RM.matches;
+          open.t1 = setTimeout(() => bk.classList.add("flipped"), rm ? 0 : 450);
+          open.t2 = setTimeout(() => { run(q); inp.focus(); }, rm ? 40 : 1250);
+        }
+        window.openConceptBook = open;
+        function close() {
+          if (!bk.classList.contains("open")) return;
+          bk.classList.remove("open");
+          document.body.style.overflow = "";
+          returnFocus && returnFocus.focus && returnFocus.focus();
+        }
+        bk.addEventListener("click", (e) => { if (e.target === bk || e.target.closest("[data-close]")) close(); });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bk.classList.contains("open")) { e.preventDefault(); close(); } });
+        window.UVEABook = { open, close, setData(c, i) { CH = c; IMG = i || {}; idx = null; } };
+        let dt;
+        inp.addEventListener("input", () => {
+          clearTimeout(dt);
+          dt = setTimeout(() => { label.textContent = inp.value.trim() || "Anything"; run(inp.value); }, 250);
+        });
+        inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { clearTimeout(dt); run(inp.value); } });
+        bk.addEventListener("click", (e) => {
+          const t = e.target;
+          let b;
+          if ((b = t.closest("[data-cbq]"))) { inp.value = b.dataset.cbq; run(b.dataset.cbq); }
+          else if ((b = t.closest("[data-cbgo]"))) { go(b.dataset.cbgo); }
+          else if ((b = t.closest("[data-cbc]"))) { S.chap = Number(b.dataset.cbc); S.page = 0; paintRight(true); }
+          else if ((b = t.closest("[data-cbp]"))) { S.page += Number(b.dataset.cbp); paintRight(true); }
+          else if ((b = t.closest("[data-cbt]"))) {
+            bk.classList.toggle("show-l", b.dataset.cbt === "l");
+            $$(".cb-mtabs button").forEach((x) => x.classList.toggle("on", x === b));
+          } else if ((b = t.closest("[data-cbx]"))) {
+            const box = b.closest(".cbe").querySelector(".full"), id = b.dataset.cbx;
+            if (box.hidden) {
+              if (!box.innerHTML) {
+                const e = build().find((x) => x.id == id), p = e.p;
+                const body = /^\s*<(p|ul|div class='tw')/.test(p.h) ? p.h : "<p>" + p.h + "</p>";
+                box.innerHTML = body + (p.x ? "<p><b>Beyond NCERT:</b> " + p.x + "</p>" : "") + (p.img || []).map((k) => '<img loading="lazy" alt="" src="' + esc(imgSrc(k)) + '">').join("");
+              }
+              box.hidden = false; b.textContent = "hide ▴"; b.setAttribute("aria-expanded", "true");
+            } else { box.hidden = true; b.textContent = "read it here ▾"; b.setAttribute("aria-expanded", "false"); }
+          }
+        });
+      })();
       (() => {
-        const input=document.querySelector("#conceptInput"),form=document.querySelector("#conceptForm"),status=document.querySelector("#searchStatus"),bridge=document.querySelector("#dataBridge"),overlay=document.querySelector("#bookOverlay"),cover=document.querySelector("#bookCover"),coverTitle=document.querySelector("#coverTitle"),bookLeft=document.querySelector("#bookLeft"),resultView=document.querySelector("#resultView"),detailView=document.querySelector("#detailView");
-        let chapters=[],index=[],ready=false,returnFocus=null,coverAnimation=null,activeCards=[];
-        const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-        function clean(html){const n=document.createElement("div");n.innerHTML=String(html||"").replace(/<\/?(?:sub|sup)\b[^>]*>/gi,"").replace(/<br\s*\/?>/gi," ").replace(/<\/(?:p|li|div|tr|h[1-6]|ul|ol|table|blockquote)\s*>/gi," ").replace(/<[^>]*>/g," ");return(n.textContent||"").replace(/\s+([.,;:!?])/g,"$1").replace(/\s+/g," ").trim()}
-        function norm(s){return String(s).replace(/\bSn\s*2\+?/g," ").toLowerCase().replace(/[₀-₉]/g,c=>String("₀₁₂₃₄₅₆₇₈₉".indexOf(c))).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>String("⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c))).replace(/⁺/g,"+").replace(/⁻/g,"−").replace(/[^a-z0-9+−-]+/g," ").replace(/\bs\s+n\s+([12])\b/g,"sn$1").replace(/\s+/g," ").trim()}
-        const tokens=q=>norm(q).split(" ").filter(Boolean).map(t=>({rxn:"reaction",reaxn:"reaction"}[t]||t));
-        const has=(text,term)=>text.split(" ").includes(term);
-        function makeIndex(){index=[];chapters.forEach((c,ci)=>(c.secs||[]).forEach(s=>(s.p||[]).forEach(p=>{const title=clean(p.t),section=clean(s.t),chapter=clean(c.name),body=clean(p.h),extra=clean(p.x||"");index.push({id:p.id,ci,title,section,chapter,body,text:norm([title,section,chapter,body,extra].join(" "))})})));ready=true;status.textContent=`Search is ready across ${chapters.length} chapters and ${index.length.toLocaleString()} note cards.`}
-        function receiveData(){if(ready)return;try{const w=bridge.contentWindow;if(typeof w.getUVEASearchChapters!=="function")throw Error("The notes index is not ready yet.");chapters=w.getUVEASearchChapters();makeIndex();const q=new URLSearchParams(location.search).get("q");if(q)input.value=q;if(input.value.trim())submit(input.value)}catch(e){status.textContent="The notes index could not be loaded. Refresh the page to try again.";console.error("Concept Search index unavailable",e)}}
-        bridge.addEventListener("load",receiveData);if(bridge.contentWindow.getUVEASearchChapters)setTimeout(receiveData,0);
-        function cardExcerpt(x){return x.body.length>285?x.body.slice(0,282).replace(/\s+\S*$/,"…"):x.body}
-        function openDetail(x){activeCards=[...activeCards];resultView.hidden=true;detailView.hidden=false;detailView.innerHTML=`<button class="detail-back" type="button" data-detail-back>← All matching cards</button><div class="hand-label">The note</div><h2 class="detail-title">${esc(x.title)}</h2><div class="detail-meta">${esc(x.chapter)} · ${esc(x.section)}</div><div class="detail-body">${esc(x.body||"This card has no text excerpt.")}</div><a class="detail-source" href="highlights.html?point=${encodeURIComponent(x.id)}">Open original NCERT note ↗</a>`;detailView.animate([{opacity:0,transform:"rotateY(-8deg) translateX(16px)"},{opacity:1,transform:"none"}],{duration:430,easing:"cubic-bezier(.2,.8,.2,1)"});detailView.querySelector("[data-detail-back]").focus()}
-        function renderBook(query){const ts=tokens(query);if(!ts.length)return;const ranked=index.map(x=>({...x,score:ts.reduce((n,t)=>n+(has(x.text,t)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.ci-b.ci);const exact=ranked.filter(x=>x.score===ts.length);const hits=exact.length?exact:ranked;activeCards=hits;const groups=new Map();hits.forEach(x=>{if(!groups.has(x.ci))groups.set(x.ci,[]);groups.get(x.ci).push(x)});
-          const sentences=hits.flatMap(x=>x.body.split(/(?<=[.!?])\s+/).filter(Boolean).map(s=>({s,score:ts.reduce((n,t)=>n+(has(norm(s),t)?1:0),0)}))).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.s.length-b.s.length).slice(0,3).map(x=>x.s.slice(0,250)).filter((x,i,a)=>a.indexOf(x)===i);const summary=sentences.join(" ")||"No matching notes yet. Try a chapter name, a shorter phrase, or a related term.";
-          bookLeft.innerHTML=`<div class="book-brand">UVEA · FIELD NOTES</div><h1 class="book-heading" id="bookTitle">${esc(query)}</h1><span class="book-count">${hits.length} card${hits.length===1?"":"s"} · ${groups.size} chapter${groups.size===1?"":"s"}</span><div class="hand-label">In short</div><p class="book-summary">${esc(summary)}</p><div class="hand-label">From the NCERT notes</div><p class="book-summary">Cards are gathered from the chapters below. Open a card to read its excerpt, then follow its source link back to the original note.</p>`;
-          resultView.hidden=false;detailView.hidden=true;resultView.innerHTML=hits.length?[...groups.entries()].map(([ci,items])=>`<section class="result-group"><div class="book-topline"><h2 class="book-results-title">${esc(chapters[ci].name)}</h2><span class="book-results-count">${items.length} card${items.length===1?"":"s"}</span></div>${items.map((x,j)=>`<button type="button" class="book-note" data-result="${j}" data-ci="${ci}"><i class="book-note-mark" aria-hidden="true"></i><span class="book-note-title">${esc(x.title)}</span><span class="book-note-section">${esc(x.section)}</span><span class="book-note-excerpt">${esc(cardExcerpt(x))}</span></button>`).join("")}</section>`).join(""):`<div class="book-empty">No note cards matched <b>${esc(query)}</b>.<br />Try a chapter, reaction name, reagent, or shorter phrase.</div>`;
-          coverTitle.textContent=query;openBook();}
-        function openBook(){returnFocus=document.activeElement;overlay.hidden=false;document.body.style.overflow="hidden";requestAnimationFrame(()=>overlay.classList.add("is-open"));const close=document.querySelector("#bookClose");close.focus();if(coverAnimation)coverAnimation.cancel();cover.hidden=false;cover.style.transform="";if(matchMedia("(prefers-reduced-motion:reduce)").matches){cover.hidden=true;return}coverAnimation=cover.animate([{transform:"rotateY(0deg)"},{transform:"rotateY(-155deg)"}],{duration:900,easing:"cubic-bezier(.2,.72,.2,1)"});coverAnimation.onfinish=()=>cover.hidden=true}
-        function closeBook(){if(overlay.hidden)return;overlay.classList.remove("is-open");overlay.hidden=true;document.body.style.overflow="";cover.hidden=false;if(coverAnimation)coverAnimation.cancel();returnFocus?.focus?.()}
-        function submit(q){q=(q??input.value).trim();if(!q)return;input.value=q;document.querySelector("#heroGlass").classList.add("is-searching");if(!ready){status.textContent="Still loading the chapter cards…";return}renderBook(q)}
+        const input=document.querySelector("#conceptInput"),form=document.querySelector("#conceptForm"),status=document.querySelector("#searchStatus"),bridge=document.querySelector("#dataBridge");
+        let ready=false;
+        function submit(q){q=(q??input.value).trim();if(!q)return;input.value=q;document.querySelector("#heroGlass").classList.add("is-searching");if(!ready){status.textContent="Still loading the chapter cards…";return}window.openConceptBook(q)}
+        function receiveData(){if(ready)return;try{const w=bridge.contentWindow;if(typeof w.getUVEASearchChapters!=="function")throw Error("The notes index is not ready yet.");const ch=w.getUVEASearchChapters();UVEABook.setData(ch,typeof w.getUVEASearchImages==="function"?w.getUVEASearchImages():{});ready=true;status.textContent="Ready · "+ch.reduce((n,c)=>n+c.secs.reduce((m,s)=>m+s.p.length,0),0)+" cards from "+ch.length+" chapters.";const q=new URLSearchParams(location.search).get("q");if(q)input.value=q;if(input.value.trim())submit(input.value)}catch(e){status.textContent="The notes index could not be loaded. Refresh the page to try again.";console.error("Concept Search index unavailable",e)}}
+        bridge.addEventListener("load",receiveData);if(bridge.contentWindow&&bridge.contentWindow.getUVEASearchChapters)setTimeout(receiveData,0);
         form.addEventListener("submit",e=>{e.preventDefault();submit()});document.querySelectorAll("[data-example]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.example;submit()}));
-        resultView.addEventListener("click",e=>{const b=e.target.closest("[data-result]");if(!b)return;const group=activeCards.filter(x=>x.ci===Number(b.dataset.ci));openDetail(group[Number(b.dataset.result)])});detailView.addEventListener("click",e=>{if(e.target.closest("[data-detail-back]")){detailView.hidden=true;resultView.hidden=false;resultView.querySelector("button")?.focus()}});
-        document.querySelector("#bookClose").addEventListener("click",closeBook);overlay.addEventListener("click",e=>{if(e.target===overlay)closeBook()});document.addEventListener("keydown",e=>{if(overlay.hidden)return;if(e.key==="Escape"){e.preventDefault();closeBook()}if(e.key==="Tab"){const f=[...overlay.querySelectorAll("button:not([disabled]),a[href]")].filter(x=>x.offsetParent);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
       })();
     </script>
   </body>

@@ -26,3 +26,4 @@
 * Test at laptop and phone width before reporting a UI change as done.
 * **Concept Search (`concept-search.html`)**: open a dedicated, dotted-paper search page with a prominent search field and magnifying-glass illustration. Results open as note cards inside a book over a blurred backdrop; use handwritten labels, page-turn motion, accessible dialog controls and reduced-motion handling. Each card links to its original note.
 * Keep the front-page feature panel, top navigation link, and notes-toolbar Concept button connected to `concept-search.html` (pass along an entered query when present). Check laptop and phone widths.
+* **Concept book content**: extractive only (no generated text), copy only inline tags (`mark`, `b.nm`, `sub`, `sup`, `.hi`) into the left page, Caveat handwriting with write-on under about 2.5 s, everything shown instantly under `prefers-reduced-motion`. Mobile uses one page with "Concluded" / "NCERT says" tabs.

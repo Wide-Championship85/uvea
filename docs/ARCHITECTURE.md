@@ -74,3 +74,4 @@ Editing `highlights.html` alone does *not* change what visitors see until the ow
 5. After every feature or content change, **add a line to `docs/CHANGELOG.md`** (and update this file if the logic changed).
 6. Never paste or ask for tokens/secret keys. Never commit `.env`.
 7. Test by rendering in a browser (Playwright is available in the sandbox) before telling the owner it works.
+* The book on `concept-search.html` (script `UVEABook`) is the only concept-book implementation. `build()` indexes every card of the chapters handed over by the bridge (plain text, normalised text, a space-free copy so "sn2" matches "S N 2", a vocabulary for typo correction); `search()` ANDs tokens and falls back to OR; `conclude()` parses the top 25 cards with `DOMParser` to extract the summary. `highlights.html` also exposes `getUVEASearchImages()` for figure thumbnails.
