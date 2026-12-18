@@ -32860,6 +32860,48 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
         qActive = -1;
       window.getUVEASearchChapters = () => CH;
       window.getUVEASearchImages = () => IMG;
+      function buildQIndex() {
+        if (qIndex) return qIndex;
+        qIndex = [];
+        CH.forEach((c, ci) =>
+          c.secs.forEach((s) =>
+            s.p.forEach((p) => {
+              const body = (p.h + " " + (p.x || "")).replace(/<\/?(sub|sup)>/gi, "").replace(/<[^>]+>/g, " ");
+              const raw = p.t + " " + s.t + " " + body;
+              qIndex.push({
+                id: p.id,
+                ci,
+                title: p.t,
+                section: s.t,
+                chapter: c.name,
+                raw,
+                text: (raw + " " + c.name).toLowerCase(),
+              });
+            }),
+          ),
+        );
+        return qIndex;
+      }
+      // SN1/SN2 (the mechanism: capital S and N) is a different thing from Sn2+ (tin ion), so those tokens are matched case-sensitively.
+      function qTokens(q) {
+        return q.toLowerCase().split(/\s+/).filter(Boolean);
+      }
+      function qHas(x, t) {
+        const m = /^sn([12])$/.exec(t);
+        return m ? new RegExp("S\\s?N\\s?" + m[1] + "(?![\\d+⁺²⁻])").test(x.raw) : x.text.includes(t);
+      }
+      function hideQSuggest() {
+        qSuggest.hidden = true;
+        qInput.setAttribute("aria-expanded", "false");
+        qInput.removeAttribute("aria-activedescendant");
+        qActive = -1;
+      }
+      function selectQSuggest(i) {
+        const item = qMatches[i];
+        if (!item) return;
+        hideQSuggest();
+        go(item.id);
+      }
       function paintQSuggest() {
         const q = qInput.value.trim().toLowerCase();
         if (q.length < 2) {
@@ -32877,7 +32919,7 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
                 : 3;
         const terms = qTokens(q);
         qMatches = buildQIndex()
-          .filter((x) => terms.every(t => qHas(x.text,t)))
+          .filter((x) => terms.every((t) => qHas(x, t)))
           .map((x) => ({ ...x, rank: rank(x) }))
           .sort((a, b) => a.rank - b.rank + (a.ci === cur ? -0.15 : 0) + (b.ci === cur ? 0.15 : 0))
           .slice(0, 8);
@@ -32888,7 +32930,7 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
         qSuggest.innerHTML = qMatches
           .map(
             (x, i) =>
-              `<button type="button" role="option" aria-selected="false" id="qSug${i}" data-q-sug="${i}"><span class="qst">${esc(x.title)}</span><small>${esc(x.chapter)} · ${esc(x.section)}</small></button>`,
+              `<button type="button" role="option" aria-selected="false" id="qSug${i}" data-q-sug="${i}"><span class="qst">${esc(x.title.replace(/<[^>]+>/g, ""))}</span><small>${esc(x.chapter.replace(/<[^>]+>/g, ""))} · ${esc(x.section.replace(/<[^>]+>/g, ""))}</small></button>`,
           )
           .join("") + `<button type="button" class="qbook-open-option" data-q-open="1"><span class="qst">Open concept book for “${esc(qInput.value.trim())}”</span><small>Search every chapter and read grouped note excerpts</small></button>`;
         qSuggest.hidden = false;

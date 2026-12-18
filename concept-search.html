@@ -1011,7 +1011,7 @@
                 const e = {
                   id: p.id, ci, p, c, sec: s.t,
                   t: plainOf(p.t), tt: norm(plainOf(p.t)), sc: norm(plainOf(s.t)), ch: norm(plainOf(c.name)),
-                  plain, body, comp: body.replace(/ /g, ""),
+                  plain, secp: plainOf(s.t), body, comp: body.replace(/ /g, ""),
                 };
                 idx.push(e);
                 body.split(" ").forEach((w) => w.length > 3 && V.set(w, (V.get(w) || 0) + 1));
@@ -1059,7 +1059,10 @@
           const t = all.filter((w) => !STOP.has(w));
           return [...new Set(t.length ? t : all)];
         };
-        const hit = (e, t) => e.body.includes(t) || e.tt.includes(t) || e.sc.includes(t) || e.ch.includes(t) || (/\d/.test(t) && t.length >= 3 && e.comp.includes(t));
+        /* SN1/SN2 (the mechanism, capital S and N) is not Sn2+ (tin ion): such tokens are matched case-sensitively on the raw text */
+        const mechRe = (t) => { const m = /^sn([12])$/.exec(t); return m ? new RegExp("S\\s?N\\s?" + m[1] + "(?![\\d+⁺²⁻])") : null; };
+        const hit = (e, t) => { const m = mechRe(t); return m ? m.test(e.plain) || m.test(e.t) || m.test(e.secp) : hit2(e, t); };
+        const hit2 = (e, t) => e.body.includes(t) || e.tt.includes(t) || e.sc.includes(t) || e.ch.includes(t) || (/\d/.test(t) && t.length >= 3 && e.comp.includes(t));
         function search(q) {
           const I = build();
           let toks = tokenize(q);
@@ -1076,13 +1079,15 @@
           const sc = (e, part) => {
             let s = 0, n = 0;
             for (const t of toks) {
-              const inB = e.body.includes(t) || (/\d/.test(t) && t.length >= 3 && e.comp.includes(t));
-              if (!(inB || e.tt.includes(t) || e.sc.includes(t) || e.ch.includes(t))) continue;
+              const MR = mechRe(t);
+              const inB = MR ? MR.test(e.plain) : e.body.includes(t) || (/\d/.test(t) && t.length >= 3 && e.comp.includes(t));
+              const inT = MR ? MR.test(e.t) : e.tt.includes(t), inS = MR ? MR.test(e.secp) : e.sc.includes(t), inC = MR ? false : e.ch.includes(t);
+              if (!(inB || inT || inS || inC)) continue;
               n++;
-              if (e.tt.includes(t)) s += 12;
-              if (e.sc.includes(t)) s += 6;
-              if (e.ch.includes(t)) s += 3;
-              if (inB) s += 2 + Math.min(5, e.body.split(t).length - 1);
+              if (inT) s += 12;
+              if (inS) s += 6;
+              if (inC) s += 3;
+              if (inB) s += 2 + Math.min(5, MR ? (e.plain.match(new RegExp(MR.source, "g")) || []).length : e.body.split(t).length - 1);
             }
             if (phrase.length > 3 && toks.length > 1 && e.body.includes(phrase)) s += 10;
             const hl = (e.p.h.match(/<mark[ >]|<b class="nm"/g) || []).length;
@@ -1132,7 +1137,7 @@
             const { out, d } = lines(x.e.p.h);
             out.forEach((l) => {
               const nt = norm(l.txt);
-              const th = toks.filter((t) => nt.includes(t) || (/\d/.test(t) && nt.replace(/ /g, "").includes(t))).length;
+              const th = toks.filter((t) => { const m = mechRe(t); return m ? m.test(l.txt) : nt.includes(t) || (/\d/.test(t) && nt.replace(/ /g, "").includes(t)); }).length;
               const m1 = (l.html.match(/class="m1"/g) || []).length;
               const m2 = (l.html.match(/class="m2"/g) || []).length;
               const ex = /class="ex"/.test(l.html);
@@ -1209,14 +1214,15 @@
         const hlSnip = (txt, toks) => {
           let h = esc(txt);
           toks.forEach((t) => {
+            const MR = mechRe(t);
             const pat = t.split("").map((ch) => rx(ch)).join("\\s?");
-            h = h.replace(new RegExp("(" + pat + ")", "gi"), '<span class="qh">$1</span>');
+            h = h.replace(MR ? new RegExp("(" + MR.source + ")", "g") : new RegExp("(" + pat + ")", "gi"), '<span class="qh">$1</span>');
           });
           return h.replace(/<span class="qh">([^<]*)<span class="qh">/g, "$1<span class=\"qh\">");
         };
         function snippet(e, toks) {
           const ss = e.plain.split(/(?<=[.;:?!])\s+/).filter((s) => s.length > 3);
-          const scored = ss.map((s, i) => { const n = norm(s); return { s, i, v: toks.filter((t) => n.includes(t) || n.replace(/ /g, "").includes(t)).length }; });
+          const scored = ss.map((s, i) => { const n = norm(s); return { s, i, v: toks.filter((t) => { const m = mechRe(t); return m ? m.test(s) : n.includes(t) || n.replace(/ /g, "").includes(t); }).length }; });
           scored.sort((a, b) => b.v - a.v || a.i - b.i);
           const take = scored.filter((x) => x.v).slice(0, 2).sort((a, b) => a.i - b.i).map((x) => x.s);
           let t = (take.length ? take : ss.slice(0, 2)).join(" ");

@@ -133,3 +133,7 @@
 
 ### 2026-12-18 — Concept Search page uses the real UVEA logo
 - Replaced the simplified logo on `concept-search.html` with the exact animated mark and "Uvea" wordmark from `index.html` (white page behind the U, red pen stroke that draws on, shine), enlarged (112 × 84 px, 72 × 54 px on phones) with a taller top bar. Reduced-motion settings show it still.
+
+### 2026-12-18 — SN2 (mechanism) is no longer confused with Sn²⁺ (tin ion); notes search suggestions repaired
+- Concept book: tokens `sn1`/`sn2` are matched case-sensitively against the raw text (capital S and N, optionally with a subscript, not followed by `+`/`²`), so "SN2 reaction" no longer lists the tin(II) cards (17 cards became 14), and searching "Sn2+" finds the tin cards instead. Highlighting, scoring and the "In short" lines use the same rule.
+- `highlights.html`: the notes search box suggestions were throwing `qTokens is not defined` (the earlier concept-search commit removed `buildQIndex`, `hideQSuggest` and `selectQSuggest` and referenced undefined `qTokens`/`qHas`). Restored them, applied the same SN1/SN2 rule, and stripped `<sub>` tags from suggestion titles. Verified in Chromium: suggestions show, clicking one opens the card, 0 page errors.
