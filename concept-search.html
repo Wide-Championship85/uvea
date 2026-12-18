@@ -927,22 +927,14 @@
           <div class="visual-caption"><b>Across the notes</b>Topic cards · sources · connections</div>
         </div>
       </section>
-      <section class="why-strip" aria-label="What Concept Search shows">
-        <div class="why-item"><span class="why-icon">01</span><div><b>Gathered by concept</b><span>Relevant notes from different chapters, together.</span></div></div>
-        <div class="why-item"><span class="why-icon">02</span><div><b>Kept in context</b><span>Each card keeps its chapter and section source.</span></div></div>
-        <div class="why-item"><span class="why-icon">03</span><div><b>Back to the original</b><span>Open the source note whenever you need detail.</span></div></div>
-      </section>
     </main>
 
     <section class="cs-ov" id="csOverview" aria-labelledby="csOvTitle">
-      <div class="cs-sky" aria-hidden="true"><i class="cs-stars"></i><i class="cs-aur a1"></i><i class="cs-aur a2"></i><i class="cs-aur a3"></i><i class="cs-moon"></i><i class="cs-ring"></i><i class="cs-floor"></i></div>
       <div class="cs-head">
-        <span class="cs-pill"><i aria-hidden="true"></i> Overview</span>
-        <h2 id="csOvTitle">The whole feature, running live.</h2>
-        <p>Not a screenshot. This is the real Concept Search on that screen: typing a concept, opening the book, filtering chapters and reading cards, all on its own.</p>
+        <span class="pill">Overview</span>
+        <h2 id="csOvTitle">See Concept Search run live.</h2>
       </div>
       <div class="cs-stage" id="csStage" aria-label="Live, self-playing preview of Concept Search on a laptop">
-        <div class="cs-halo" aria-hidden="true"></div>
         <div class="cs-orbit" id="csOrbit" aria-hidden="true"></div>
         <div class="cs-hover" id="csHover"><div class="cs-levit">
           <div class="cs-cam" id="csCam">
@@ -958,7 +950,6 @@
               <div class="mb-edge"></div>
             </div>
           </div>
-          <div class="cs-glow" aria-hidden="true"></div>
         </div></div>
       </div>
       <ol class="cs-steps" id="csSteps" aria-label="What the demo shows">
@@ -969,8 +960,6 @@
         <li><span>5</span><em>Read it in place</em></li>
         <li><span>6</span><em>Search again, live</em></li>
       </ol>
-      <p class="cs-sub" id="csSub" role="status" aria-live="polite"><b>Type a concept</b>Any reaction, reagent or idea: SN2, Hund’s rule, Arrhenius.</p>
-      <a class="cs-cta" href="#conceptInput" id="csTry">Try it yourself <span aria-hidden="true">↑</span></a>
     </section>
     <footer style="padding:0 18px 28px;text-align:center;color:#8588a0;font:10px Inter,sans-serif">UVEA · Clear notes for focused revision.</footer>
     <iframe class="data-bridge" id="dataBridge" data-src="highlights.html?concept-search-data=1" title="NCERT notes search data" aria-hidden="true" tabindex="-1"></iframe>
@@ -1349,7 +1338,57 @@
         }
         bk.addEventListener("click", (e) => { if (e.target === bk || e.target.closest("[data-close]")) close(); });
         document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bk.classList.contains("open")) { e.preventDefault(); close(); } });
-        window.UVEABook = { open, close, isReady: false, setData(c, i) { CH = c; IMG = i || {}; idx = null; this.isReady = true; setTimeout(() => document.dispatchEvent(new Event("uvea-ready")), 0); } };
+        /* ---- keyword suggestions: built from real card titles, section titles, chapter names and the notes' own vocabulary ---- */
+        let SG = null;
+        const SGSTOP = new Set("their there where other also have been will than then into more such used each both only some when form called known given same between during after before about being could would should while under over very much many most these those which what with from that this they them then thus here".split(" "));
+        const KR = { Card: 0, Topic: 1, Chapter: 2, Keyword: 3 };
+        function buildSG() {
+          if (SG) return SG;
+          build();
+          const m = new Map();
+          const add = (text, kind, w) => {
+            text = (text || "").replace(/\s+/g, " ").replace(/^\d+(\.\d+)*\s+/, "").split(" · ")[0].replace(/[:;,\s]+$/, "").trim();
+            if (text.length < 3 || text.length > 58) return;
+            const n = norm(text);
+            if (n.length < 3) return;
+            const o = m.get(n);
+            if (o) { o.w += w; if (KR[kind] < KR[o.kind]) { o.kind = kind; o.text = text; } }
+            else m.set(n, { text, n, ws: n.split(" "), kind, w });
+          };
+          idx.forEach((e) => { add(e.t, "Card", 2); add(e.secp, "Topic", 1); });
+          CH.forEach((c) => add(plainOf(c.name), "Chapter", 1));
+          vocab.forEach((f, w) => { if (f >= 4 && w.length >= 5 && !SGSTOP.has(w) && !/\d/.test(w)) add(w, "Keyword", Math.min(8, f * 0.08)); });
+          SG = { list: [...m.values()] };
+          return SG;
+        }
+        function suggest(q, n) {
+          n = n || 7;
+          const nq = norm(q || "");
+          if (nq.length < 2 || !window.UVEABook.isReady) return [];
+          const toks = nq.split(" "), out = [];
+          for (const o of buildSG().list) {
+            const nt = o.n;
+            if (nt === nq) continue;
+            let sc;
+            if (nt.startsWith(nq)) sc = 100;
+            else if (nt.includes(" " + nq)) sc = 86;
+            else if (toks.every((t) => o.ws.some((w) => w.startsWith(t)))) sc = 66;
+            else if (nq.length >= 3 && nt.includes(nq)) sc = 40;
+            else continue;
+            sc += Math.min(10, o.w) - nt.length * 0.1 - (o.kind === "Keyword" ? 3 : 0) + (o.kind === "Keyword" && toks.length === 1 && nt.startsWith(nq) ? 14 : 0);
+            out.push([sc, o]);
+          }
+          out.sort((a, b) => b[0] - a[0]);
+          const cap = { Card: 5, Topic: 2, Chapter: 1, Keyword: 3 }, used = { Card: 0, Topic: 0, Chapter: 0, Keyword: 0 }, res = [];
+          for (const [, o] of out) {
+            if (used[o.kind] >= cap[o.kind]) continue;
+            used[o.kind]++;
+            res.push({ text: o.text, kind: o.kind });
+            if (res.length >= n) break;
+          }
+          return res;
+        }
+        window.UVEABook = { open, close, suggest, isReady: false, setData(c, i) { CH = c; IMG = i || {}; idx = null; this.isReady = true; setTimeout(() => document.dispatchEvent(new Event("uvea-ready")), 0); } };
         let dt;
         inp.addEventListener("input", () => {
           clearTimeout(dt);
@@ -1468,6 +1507,40 @@
 .mb-notch{position:absolute;left:42%;right:42%;bottom:0;height:2.6%;border-radius:0 0 999px 999px;background:#3e4357}
 .mb-edge{position:absolute;left:0;top:100%;width:100%;height:calc(var(--w)*.011);transform:translateZ(calc(var(--w)*.6));background:linear-gradient(#8b91a8,#4a4f63);border-radius:0 0 calc(var(--w)*.03) calc(var(--w)*.03)/0 0 calc(var(--w)*.008) calc(var(--w)*.008)}
 .mb-shadow{position:absolute;left:-7%;top:100%;width:114%;height:calc(var(--w)*.68);transform-origin:50% 0;transform:rotateX(90deg) translateZ(calc(var(--w)*-.012));background:radial-gradient(closest-side,rgba(120,130,255,.55) 0,rgba(120,130,255,.3) 30%,rgba(120,130,255,.1) 68%,rgba(120,130,255,0) 100%);pointer-events:none}
+
+      html:not(.uvea-demo-mode) .hero{min-height:0;padding-bottom:12px}
+      @media(max-width:800px){html:not(.uvea-demo-mode) .hero{padding-bottom:6px}}
+      /* ===== Overview, restyled to match the site (original paper background, index-style heading) ===== */
+      .cs-ov{--w:min(88vw,860px,calc((100svh - 150px)*1.3));max-width:none;margin:0 auto;padding:34px 20px 40px;overflow:visible;border-radius:0;background:none;box-shadow:none;color:var(--ink)}
+      .cs-ov .pill{display:inline-block;padding:3px 14px;border-radius:99px;background:#e4e8fb;color:var(--navy);font:500 13px Inter,sans-serif}
+      .cs-head{max-width:760px}.cs-head h2{margin:10px 0 0;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font:800 clamp(26px,3.3vw,40px)/1.08 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.035em}
+      .cs-stage{margin-top:34px;min-height:calc(var(--w)*.8)}
+      .cs-orb{border-color:var(--ln);background:#ffffffe6;color:var(--ink);backdrop-filter:none;box-shadow:0 8px 22px -14px #19194c66}
+      .cs-ov .mb-shadow{background:radial-gradient(closest-side,rgba(22,20,74,.34) 0,rgba(22,20,74,.24) 30%,rgba(22,20,74,.1) 68%,rgba(22,20,74,0) 100%)}
+      .cs-steps{gap:6px 22px;max-width:900px;margin:56px auto 0}.cs-steps li{gap:5px}
+      .cs-steps li{padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#777a94;font:500 13px Inter,sans-serif;transform:none}
+      .cs-steps li span{display:inline;width:auto;height:auto;background:none;color:inherit;font:600 13px Inter,sans-serif}.cs-steps li span:after{content:"."}
+      .cs-steps li.on{transform:none;border:0;background:none;box-shadow:none;color:var(--ink);font-weight:700}
+      .cs-steps li.on em{background:linear-gradient(transparent 62%,var(--yellow) 62%)}.cs-steps li.on span{background:none;color:var(--ink)}
+      @media(max-width:720px){.cs-ov{--w:min(94vw,520px,calc((100svh - 200px)*1.3));margin:0;padding:22px 14px 30px}.cs-stage{margin-top:22px}.cs-steps li:not(.on) em{display:inline}}
+    </style>
+    <style id="concept-suggest">
+      .sg{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:80;padding:7px;border:1px solid #d6dbee;border-radius:16px;background:#fff;box-shadow:0 26px 54px -22px #12144378,0 0 0 4px #ffffffb0;transform-origin:50% 0;animation:sgIn .16s ease-out}
+      .sg[hidden]{display:none}
+      @keyframes sgIn{from{opacity:0;transform:translateY(-6px) scale(.985)}}
+      .sg-h{display:flex;align-items:center;gap:6px;padding:7px 10px 5px;color:#8588a6;font:700 10.5px Inter,sans-serif;letter-spacing:.11em;text-transform:uppercase}
+      .sg-h svg{flex:none;width:13px;height:13px}
+      .sg-i{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;color:#16144a;font:500 14.5px Inter,sans-serif;cursor:pointer;user-select:none}
+      .sg-i svg{flex:none;width:17px;height:17px;color:#9a9dc0}
+      .sg-i .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .sg-i b{font-weight:800;color:#1b1894;background:linear-gradient(transparent 62%,#ffe14d99 62%)}
+      .sg-i .tg{flex:none;padding:2px 8px;border-radius:999px;background:#f0f2fb;color:#6a6d92;font:600 10px Inter,sans-serif;letter-spacing:.04em}
+      .sg-i .tg.Keyword{background:#fff4c2;color:#7a5a00}.sg-i .tg.Chapter{background:#e4f6f1;color:#0b6a54}.sg-i .tg.Topic{background:#e9e7ff;color:#3b35a8}
+      .sg-i.on,.sg-i:hover{background:#f1f3ff}.sg-i.on svg{color:#1b1894}
+      .sg-i kbd{flex:none;padding:1px 6px;border:1px solid #d5d9ee;border-radius:5px;background:#fff;color:#6a6d92;font:600 10px Inter,sans-serif;opacity:0}.sg-i.on kbd{opacity:1}
+      .sg.bk{left:7%;right:7%;top:calc(100% + 8px);background:#fffdf6;border-color:#ead9a8;box-shadow:0 24px 50px -14px #000a}
+      @media(max-width:520px){.sg-i{font-size:13.5px;padding:9px 8px}.sg-i kbd{display:none}.sg-i .tg{display:none}}
+      @media(prefers-reduced-motion:reduce){.sg{animation:none}}
     </style>
     <style id="concept-demo-mode">
       html.uvea-demo-mode,html.uvea-demo-mode body{overflow:hidden!important;height:100%}
@@ -1633,17 +1706,6 @@
         /* load the live demo before it scrolls into view */
         (function () { var warm = function () { frame.setAttribute("loading", "eager"); io && io.disconnect(); }, io = null; if ("IntersectionObserver" in window) { io = new IntersectionObserver(function (es) { es.some(function (e) { e.isIntersecting && warm(); }); }, { rootMargin: "2600px 0px" }); io.observe(sec); } else warm(); })();
 
-        /* dust: floating words and page shards that drift upward */
-        var words = ["SN2", "pKa", "Cu⁺", "ΔG°", "sp³", "Kc", "Hund’s rule", "Ea", "Le Chatelier", "e⁻", "π bond", "NCERT"];
-        for (var k = 0; k < (small.matches ? 7 : 16); k++) {
-          var m = document.createElement("i"), pg = k % 3 === 2;
-          m.className = "cs-mote" + (pg ? " pg" : "");
-          m.setAttribute("aria-hidden", "true");
-          m.style.cssText = "--x:" + (4 + (k * 61) % 92) + "%;--t:" + (11 + (k * 7) % 10) + "s;--d:-" + ((k * 3.3) % 15).toFixed(1) + "s;--dx:" + (((k * 37) % 120) - 60) + "px;--r:" + (((k * 53) % 160) - 80) + "deg;--s:" + (pg ? 12 + (k % 3) * 5 : 15 + (k % 4) * 4) + "px";
-          if (!pg) m.textContent = words[k % words.length];
-          sec.appendChild(m);
-        }
-
         /* orbiting concept chips: pass behind the lid, then in front of the keyboard */
         var chips = [["SN2 reaction", "#ffe14d"], ["Hund’s rule", "#2be3b9"], ["Arrhenius", "#ff6b8b"], ["hybridisation", "#9b92ff"], ["Le Chatelier", "#ffb35c"], ["pKa", "#5ad1ff"], ["Cu⁺", "#ff6b8b"], ["Gibbs energy", "#2be3b9"]];
         if (small.matches) chips = chips.slice(0, 5);
@@ -1699,7 +1761,7 @@
         }
 
         /* captions follow the demo */
-        var items = [].slice.call(document.querySelectorAll("#csSteps li")), sub = document.getElementById("csSub");
+        var items = [].slice.call(document.querySelectorAll("#csSteps li"));
         var T = [
           ["Type a concept", "Any reaction, reagent or idea: SN2, Hund’s rule, Arrhenius."],
           ["The book opens", "Every card that mentions it, from every chapter, is gathered into one concept book. The left page concludes it."],
@@ -1711,12 +1773,87 @@
         function setStep(i) {
           if (i === now || i < 0 || i >= T.length) return; now = i;
           items.forEach(function (li, k) { li.classList.toggle("on", k === i); });
-          sub.classList.add("swap");
-          setTimeout(function () { sub.innerHTML = "<b>" + T[i][0] + "</b>" + T[i][1]; sub.classList.remove("swap"); }, 300);
+          
         }
         setStep(0);
         addEventListener("message", function (e) { if (e.source === frame.contentWindow && e.data && e.data.uveaConcept === "step") setStep(e.data.i); });
-        document.getElementById("csTry").addEventListener("click", function (e) { e.preventDefault(); scrollTo({ top: 0, behavior: RMq.matches ? "auto" : "smooth" }); setTimeout(function () { var i = document.getElementById("conceptInput"); i && i.focus({ preventScroll: true }); }, 500); });
+      })();
+    </script>
+    <script id="concept-suggest-js">
+      (function () {
+        var POP = ["SN2 reaction", "Hund's rule", "Arrhenius equation", "hybridisation", "equilibrium", "Le Chatelier's principle"];
+        var RK = "uvea-concept-recent", DEMO = !!window.UVEA_DEMO;
+        var ICON = {
+          Card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>',
+          Topic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h13"/></svg>',
+          Chapter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5c3.2-.9 6-.3 9 1.8v12c-3-2-5.8-2.7-9-1.8zM21 5.5c-3.2-.9-6-.3-9 1.8v12c3-2 5.8-2.7 9-1.8z"/></svg>',
+          Keyword: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>',
+          Popular: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>',
+          Recent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'
+        };
+        var E = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+        function recent() { if (DEMO) return []; try { return JSON.parse(localStorage.getItem(RK) || "[]"); } catch (e) { return []; } }
+        function remember(q) {
+          q = (q || "").trim(); if (DEMO || q.length < 2) return;
+          try { var r = recent().filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); }); r.unshift(q); localStorage.setItem(RK, JSON.stringify(r.slice(0, 5))); } catch (e) {}
+        }
+        function mark(text, q) {
+          var t = E(text), toks = q.toLowerCase().split(/\s+/).filter(Boolean).map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+          if (!toks.length) return t;
+          try { return t.replace(new RegExp("(" + toks.map(E).join("|") + ")", "ig"), "<b>$1</b>"); } catch (e) { return t; }
+        }
+        function attach(input, host, o) {
+          var box = document.createElement("div"); box.className = "sg" + (o.cls ? " " + o.cls : ""); box.id = o.id; box.setAttribute("role", "listbox"); box.hidden = true; host.appendChild(box);
+          input.setAttribute("role", "combobox"); input.setAttribute("aria-autocomplete", "list"); input.setAttribute("aria-expanded", "false"); input.setAttribute("aria-controls", o.id);
+          var items = [], act = -1, quiet = false;
+          function hide() { box.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); act = -1; }
+          function setAct(i) {
+            act = i; [].forEach.call(box.querySelectorAll(".sg-i"), function (n, k) { n.classList.toggle("on", k === i); n.setAttribute("aria-selected", k === i ? "true" : "false"); });
+            if (i >= 0) input.setAttribute("aria-activedescendant", o.id + "-" + i); else input.removeAttribute("aria-activedescendant");
+          }
+          function paint(list, label, q, labelKind) {
+            items = list;
+            if (!list.length) return hide();
+            box.innerHTML = '<div class="sg-h">' + ICON[labelKind] + label + "</div>" + list.map(function (it, i) {
+              return '<div class="sg-i" role="option" id="' + o.id + "-" + i + '" data-i="' + i + '">' + ICON[it.kind === "Popular" || it.kind === "Recent" ? it.kind : it.kind] + '<span class="tx">' + (q ? mark(it.text, q) : E(it.text)) + "</span>" + (it.kind !== "Popular" && it.kind !== "Recent" ? '<span class="tg ' + it.kind + '">' + it.kind + "</span>" : "") + "<kbd>↵</kbd></div>";
+            }).join("");
+            box.hidden = false; input.setAttribute("aria-expanded", "true"); act = -1;
+          }
+          function show(force) {
+            var v = input.value.trim();
+            if (!v) {
+              if (!force) return hide();
+              var r = recent().slice(0, 3).map(function (t) { return { text: t, kind: "Recent" }; });
+              var pop = POP.filter(function (t) { return !r.some(function (x) { return x.text.toLowerCase() === t.toLowerCase(); }); }).slice(0, o.max - r.length).map(function (t) { return { text: t, kind: "Popular" }; });
+              return paint(r.concat(pop), r.length ? "Recent &amp; popular" : "Popular searches", "", r.length ? "Recent" : "Popular");
+            }
+            var list = window.UVEABook && window.UVEABook.suggest ? window.UVEABook.suggest(v, o.max) : [];
+            paint(list, "Suggestions", v, "Keyword");
+          }
+          function pick(i) { var it = items[i]; if (!it) return; input.value = it.text; hide(); remember(it.text); quiet = true; try { o.onPick(it.text); } finally { quiet = false; } }
+          input.addEventListener("input", function () { if (!quiet) show(false); });
+          input.addEventListener("click", function () { if (box.hidden) show(true); });
+          input.addEventListener("blur", function () { setTimeout(hide, 130); });
+          input.addEventListener("keydown", function (e) {
+            var open = !box.hidden;
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              if (!open) { show(true); return; }
+              e.preventDefault(); var n = items.length; setAct(e.key === "ArrowDown" ? (act + 1) % n : (act - 1 + n) % n);
+            } else if (e.key === "Enter" && open && act >= 0) { e.preventDefault(); e.stopPropagation(); pick(act); }
+            else if (e.key === "Escape" && open) { e.preventDefault(); e.stopPropagation(); hide(); }
+          }, true);
+          box.addEventListener("pointerdown", function (e) { e.preventDefault(); });
+          box.addEventListener("click", function (e) { var n = e.target.closest(".sg-i"); n && pick(Number(n.dataset.i)); });
+          box.addEventListener("pointermove", function (e) { var n = e.target.closest(".sg-i"); n && setAct(Number(n.dataset.i)); });
+          return { hide: hide };
+        }
+        var form = document.getElementById("conceptForm"), hero = document.getElementById("conceptInput");
+        if (form && hero) {
+          var h = attach(hero, form, { id: "sgHero", max: 7, onPick: function () { form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true })); } });
+          form.addEventListener("submit", function () { h.hide(); remember(hero.value); });
+        }
+        var bq = document.getElementById("cbQ"), bf = bq && bq.closest(".cbk-find");
+        if (bq && bf && !DEMO) attach(bq, bf, { id: "sgBook", cls: "bk", max: 5, onPick: function () { bq.dispatchEvent(new Event("input", { bubbles: true })); } });
       })();
     </script>
     <script id="concept-demo">
