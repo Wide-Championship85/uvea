@@ -1361,6 +1361,7 @@
       .tour-next{background:#1b1894;color:#fff}.tour-back{background:#eef0fa;color:#1b1894}.tour-skip{background:none;color:#6b6f92;padding:8px 4px!important}
       .tour-pop button:focus-visible{outline:3px solid #625de0;outline-offset:2px}
       .tour-help{font:inherit;cursor:pointer}
+      .tour-hole.trk,.tour-pop.trk{transition:none}
       @media(prefers-reduced-motion:reduce){.tour-hole,.tour-pop{transition:none}}
     </style>
     <script>
@@ -1396,21 +1397,41 @@
           var L2 = Math.min(Math.max(8, best[0]), vw - pw - 8);
           pop.style.left = L2 + "px"; pop.style.top = best[1] + "px";
         }
+        var cur = null, tok = 0, raf = 0, settle = 0, lastKey = "";
+        function track() {
+          cancelAnimationFrame(raf);
+          (function f() {
+            if (!on) return;
+            if (cur) {
+              if (!cur.isConnected) { var q = $(steps[i].sel); if (q) cur = q; }
+              var r = cur.getBoundingClientRect(), k = [r.left, r.top, r.width, r.height].map(Math.round).join();
+              if (k !== lastKey) {
+                lastKey = k;
+                if (Date.now() > settle) { hole.classList.add("trk"); pop.classList.add("trk"); }
+                place(cur);
+              }
+            }
+            raf = requestAnimationFrame(f);
+          })();
+        }
         async function show() {
-          var s = steps[i];
-          pop.classList.add("swap");
-          if (s.book && !openedBook) { UVEABook.open(s.book); openedBook = true; await wait("#cbL .cb-tk li", 6000); await new Promise(function (r) { setTimeout(r, 1900); }); }
-          if (mobile.matches && s.page) { var tb = $('[data-cbt="' + s.page + '"]'); tb && tb.click(); await new Promise(function (r) { setTimeout(r, 120); }); }
+          var my = ++tok, s = steps[i], sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+          pop.classList.add("swap"); hole.classList.remove("trk"); pop.classList.remove("trk");
+          if (s.book && !openedBook) { UVEABook.open(s.book); openedBook = true; await wait("#cbL .cb-tk li", 6000); if (my !== tok || !on) return; await sleep(1900); if (my !== tok || !on) return; }
+          if (mobile.matches && s.page) { var tb = $('[data-cbt="' + s.page + '"]'); tb && tb.click(); await sleep(120); if (my !== tok || !on) return; }
           var el = await wait(s.sel, 1200);
+          if (my !== tok || !on) return;
           if (!el) { if (s.opt) return step(dir || 1); el = $(".cbk-stage") || document.body; }
           el.scrollIntoView({ block: "nearest", inline: "nearest" });
-          var last = i === steps.length - 1;
-          pop.innerHTML = '<div class="tour-step">Step ' + (i + 1) + " of " + steps.length + "</div><h3>" + s.t + "</h3><p>" + s.x + '</p><div class="tour-row"><div class="tour-dots">' + steps.map(function (_, k) { return '<i class="' + (k === i ? "on" : "") + '"></i>'; }).join("") + "</div>" + (last ? "" : '<button class="tour-skip" type="button" data-t="skip">Skip</button>') + (i ? '<button class="tour-back" type="button" data-t="back">Back</button>' : "") + '<button class="tour-next" type="button" data-t="next">' + (last ? "Got it" : "Next") + "</button></div>";
-          place(el); pop.classList.remove("swap");
+          var isLast = i === steps.length - 1;
+          pop.innerHTML = '<div class="tour-step">Step ' + (i + 1) + " of " + steps.length + "</div><h3>" + s.t + "</h3><p>" + s.x + '</p><div class="tour-row"><div class="tour-dots">' + steps.map(function (_, k) { return '<i class="' + (k === i ? "on" : "") + '"></i>'; }).join("") + "</div>" + (isLast ? "" : '<button class="tour-skip" type="button" data-t="skip">Skip</button>') + (i ? '<button class="tour-back" type="button" data-t="back">Back</button>' : "") + '<button class="tour-next" type="button" data-t="next">' + (isLast ? "Got it" : "Next") + "</button></div>";
+          cur = el; settle = Date.now() + 520; place(el);
+          var r0 = el.getBoundingClientRect(); lastKey = [r0.left, r0.top, r0.width, r0.height].map(Math.round).join();
+          pop.classList.remove("swap");
           var nb = pop.querySelector(".tour-next"); nb && nb.focus({ preventScroll: true });
-          cur = el;
+          track();
         }
-        var cur = null, dir = 1;
+        var dir = 1;
         function step(d) {
           dir = d; var n = i + d;
           if (n < 0) return;
@@ -1420,7 +1441,7 @@
           show();
         }
         function end() {
-          if (!on) return; on = false;
+          if (!on) return; on = false; tok++; cancelAnimationFrame(raf);
           try { localStorage.setItem(KEY, "1"); } catch (e) {}
           [block, hole, pop].forEach(function (n) { n && n.remove(); });
           document.removeEventListener("keydown", key, true); removeEventListener("resize", re);
