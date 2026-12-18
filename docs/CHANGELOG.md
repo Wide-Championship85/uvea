@@ -130,3 +130,6 @@
 
 ### 2026-12-18 — Transition from `index.html` into the concept book
 - Clicking the Concept Search card or the nav link on `index.html` now grows the book cover from the card (or the link) to fill the screen, then `concept-search.html` shows the same cover and swings it open to reveal the search page, whose title, search box, magnifier and tiles rise in one after another. The handoff uses a `sessionStorage` flag (`uvea-cb-tr`); plain visits to `concept-search.html` and modified clicks (new tab) skip it. Reduced-motion settings skip it entirely.
+
+### 2026-12-18 — Concept Search page uses the real UVEA logo
+- Replaced the simplified logo on `concept-search.html` with the exact animated mark and "Uvea" wordmark from `index.html` (white page behind the U, red pen stroke that draws on, shine), enlarged (112 × 84 px, 72 × 54 px on phones) with a taller top bar. Reduced-motion settings show it still.

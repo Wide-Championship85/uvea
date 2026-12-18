@@ -886,10 +886,21 @@
         setTimeout(function(){w.remove();h.classList.remove("cbx-in")},2800);
       })();
     </script>
+    <style id="concept-logo">
+      .topbar{height:92px}
+      .brand{gap:10px}.brand .logo-mark{width:112px;height:84px;overflow:visible;transition:transform .25s}.brand:hover .logo-mark{transform:translateY(-1px) rotate(-2deg)}
+      .logo-sheet{filter:drop-shadow(0 2px 2px rgba(22,20,74,.14))}
+      .logo-clip{stroke-dasharray:95;animation:lt 5.2s ease-in-out infinite}.logo-shine{animation:ls 5.2s ease-in-out infinite}
+      @keyframes lt{0%,12%{stroke-dashoffset:95}48%,100%{stroke-dashoffset:0}}@keyframes ls{0%,42%,100%{opacity:0}52%{opacity:.9}62%{opacity:0}}
+      .uvea-word{font:800 38px/1 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.04em;color:var(--ink);animation:uin 1s cubic-bezier(.2,.8,.2,1) both .2s}
+      @keyframes uin{from{opacity:0;transform:translateX(-12px)}}
+      @media(max-width:520px){.topbar{height:72px}.brand .logo-mark{width:72px;height:54px}.uvea-word{font-size:28px}}
+      @media(prefers-reduced-motion:reduce){.logo-clip,.logo-shine,.uvea-word{animation:none}.logo-clip{stroke-dashoffset:0}}
+    </style>
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="index.html" aria-label="UVEA home"><svg class="brand-mark" viewBox="0 0 64 48" fill="none" aria-hidden="true"><path d="M5 6 24 39q4 8 8 0L49 6" stroke="#16144a" stroke-width="8" stroke-linecap="round"/><path d="m43 16-7 17q-3 8 4 9 7 2 10-6l7-20" stroke="#ffe14d" stroke-width="9" stroke-linecap="round"/><path d="m43 16-7 17q-3 8 4 9 7 2 10-6l7-20" stroke="#d0183c" stroke-width="4" stroke-linecap="round"/></svg><span>UVEA</span></a>
+      <a class="brand" href="index.html" aria-label="Uvea home"><svg class="logo-mark" viewBox="0 0 64 48" aria-hidden="true"><path d="M5 6 24 39q4 8 8 0L49 6" fill="none" stroke="#16144a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g class="logo-sheet"><path d="M32 10 55 4 44 42q-2 4-7 4H30" fill="#fff" stroke="#16144a" stroke-width="3.5" stroke-linejoin="round"/><path d="m39 17 12-3M37 23l12-3M35 29l12-3" stroke="#16144a" stroke-width="1.8" stroke-linecap="round"/><path d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#ffe14d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-clip" d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#d0183c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-shine" d="m52 8 2-3" stroke="#ffe14d" stroke-width="2" stroke-linecap="round"/></g></svg><span class="uvea-word">Uvea</span></a>
       <span class="topbar-spacer"></span>
       <a class="top-link" href="highlights.html" title="Browse chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 5.5c3.2-.9 6-.3 9 1.8v12c-3-2-5.8-2.7-9-1.8zM21 5.5c-3.2-.9-6-.3-9 1.8v12c3-2 5.8-2.7 9-1.8z"/></svg>All chapters</a>
     </header>
