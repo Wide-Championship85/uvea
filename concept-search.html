@@ -7,6 +7,7 @@
     <title>Concept Search · UVEA</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fafbfd'/%3E%3Cpath d='M8 11 25 49q3 7 6 0L51 11' fill='none' stroke='%2316144a' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
     <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet" />
+    <script>var UVEA_DEMO=/[?&]uvea-demo=1/.test(location.search);if(UVEA_DEMO)document.documentElement.classList.add("uvea-demo-mode")</script>
     <script src="supabase-config.js"></script>
     <script src="published-loader.js"></script>
     <style>
@@ -878,7 +879,7 @@
     <script>
       (function(){
         var go=false;try{go=sessionStorage.getItem("uvea-cb-tr")==="1";sessionStorage.removeItem("uvea-cb-tr")}catch(e){}
-        if(!go||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+        if(UVEA_DEMO||!go||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
         var h=document.documentElement;h.classList.add("cbx-in");
         var w=document.createElement("div");w.className="cbx-wrap";w.setAttribute("aria-hidden","true");
         w.innerHTML='<div class="cbx-cv"><small>UVEA · NCERT</small><b>CONCEPT<br>BOOK</b></div><div class="cbx-shadow"></div>';
@@ -932,8 +933,48 @@
         <div class="why-item"><span class="why-icon">03</span><div><b>Back to the original</b><span>Open the source note whenever you need detail.</span></div></div>
       </section>
     </main>
+
+    <section class="cs-ov" id="csOverview" aria-labelledby="csOvTitle">
+      <div class="cs-sky" aria-hidden="true"><i class="cs-stars"></i><i class="cs-aur a1"></i><i class="cs-aur a2"></i><i class="cs-aur a3"></i><i class="cs-moon"></i><i class="cs-ring"></i><i class="cs-floor"></i></div>
+      <div class="cs-head">
+        <span class="cs-pill"><i aria-hidden="true"></i> Overview</span>
+        <h2 id="csOvTitle">The whole feature, running live.</h2>
+        <p>Not a screenshot. This is the real Concept Search on that screen: typing a concept, opening the book, filtering chapters and reading cards, all on its own.</p>
+      </div>
+      <div class="cs-stage" id="csStage" aria-label="Live, self-playing preview of Concept Search on a laptop">
+        <div class="cs-halo" aria-hidden="true"></div>
+        <div class="cs-orbit" id="csOrbit" aria-hidden="true"></div>
+        <div class="cs-hover" id="csHover"><div class="cs-levit">
+          <div class="cs-cam" id="csCam">
+            <div class="mb">
+              <div class="mb-lid">
+                <div class="mb-lid-front"><i class="mb-cam"></i><i class="mb-lglow"></i>
+                  <div class="cs-screen"><iframe id="csFrame" title="Live Concept Search demo" src="concept-search.html?uvea-demo=1&amp;v=1" loading="lazy" tabindex="-1"></iframe><i class="mb-sheen"></i></div>
+                </div>
+                <div class="mb-lid-back"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M5 6 24 39q4 8 8 0L49 6" fill="none" stroke="#eef0fa" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#ffe14d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#d0183c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+              <div class="mb-shadow"></div>
+              <div class="mb-deck"><i class="mb-dglow"></i><i class="mb-grille l"></i><i class="mb-grille r"></i><div class="mb-keys"><svg viewBox="0 0 273 112" preserveAspectRatio="none" aria-hidden="true"><g fill="#0f1119"><rect x="0.9" y="2" width="25.5" height="8.5" rx="2.2"/><rect x="28.2" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="46.4" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="64.6" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="82.8" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="101.0" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="119.2" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="137.4" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="155.6" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="173.8" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="192.0" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="210.2" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="228.4" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="246.6" y="2" width="25.5" height="8.5" rx="2.2"/><rect x="0.9" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="19.1" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="37.3" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="55.5" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="73.7" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="91.9" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="110.1" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="128.3" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="146.5" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="164.7" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="182.9" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="201.1" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="219.3" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="237.5" y="13.5" width="34.6" height="15" rx="2.2"/><rect x="0.9" y="30.1" width="25.5" height="15" rx="2.2"/><rect x="28.2" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="46.4" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="64.6" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="82.8" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="101.0" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="119.2" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="137.4" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="155.6" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="173.8" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="192.0" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="210.2" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="228.4" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="246.6" y="30.1" width="25.5" height="15" rx="2.2"/><rect x="0.9" y="46.7" width="30.0" height="15" rx="2.2"/><rect x="32.8" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="50.9" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="69.2" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="87.4" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="105.6" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="123.8" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="142.0" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="160.2" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="178.3" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="196.5" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="214.7" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="232.9" y="46.7" width="39.1" height="15" rx="2.2"/><rect x="0.9" y="63.300000000000004" width="39.1" height="15" rx="2.2"/><rect x="41.8" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="60.0" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="78.2" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="96.5" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="114.7" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="132.8" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="151.0" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="169.2" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="187.4" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="205.6" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="223.8" y="63.300000000000004" width="48.2" height="15" rx="2.2"/><rect x="0.9" y="79.9" width="16.4" height="15" rx="2.2"/><rect x="19.1" y="79.9" width="16.4" height="15" rx="2.2"/><rect x="37.3" y="79.9" width="16.4" height="15" rx="2.2"/><rect x="55.5" y="79.9" width="20.9" height="15" rx="2.2"/><rect x="78.2" y="79.9" width="89.2" height="15" rx="2.2"/><rect x="169.2" y="79.9" width="20.9" height="15" rx="2.2"/><rect x="192.0" y="79.9" width="16.4" height="15" rx="2.2"/><rect x="210.2" y="79.9" width="16.4" height="15" rx="2.2"/><rect x="228.4" y="79.9" width="16.4" height="7" rx="2.2"/><rect x="228.4" y="87.9" width="16.4" height="7" rx="2.2"/><rect x="246.6" y="79.9" width="16.4" height="15" rx="2.2"/></g></svg></div><div class="mb-pad"></div><div class="mb-notch"></div></div>
+              <div class="mb-edge"></div>
+            </div>
+          </div>
+          <div class="cs-glow" aria-hidden="true"></div>
+        </div></div>
+      </div>
+      <ol class="cs-steps" id="csSteps" aria-label="What the demo shows">
+        <li><span>1</span><em>Type a concept</em></li>
+        <li><span>2</span><em>The book opens</em></li>
+        <li><span>3</span><em>Filter by chapter</em></li>
+        <li><span>4</span><em>Turn the pages</em></li>
+        <li><span>5</span><em>Read it in place</em></li>
+        <li><span>6</span><em>Search again, live</em></li>
+      </ol>
+      <p class="cs-sub" id="csSub" role="status" aria-live="polite"><b>Type a concept</b>Any reaction, reagent or idea: SN2, Hund’s rule, Arrhenius.</p>
+      <a class="cs-cta" href="#conceptInput" id="csTry">Try it yourself <span aria-hidden="true">↑</span></a>
+    </section>
     <footer style="padding:0 18px 28px;text-align:center;color:#8588a0;font:10px Inter,sans-serif">UVEA · Clear notes for focused revision.</footer>
-    <iframe class="data-bridge" id="dataBridge" src="highlights.html?concept-search-data=1" title="NCERT notes search data" aria-hidden="true" tabindex="-1"></iframe>
+    <iframe class="data-bridge" id="dataBridge" data-src="highlights.html?concept-search-data=1" title="NCERT notes search data" aria-hidden="true" tabindex="-1"></iframe>
+    <script>(function(){var b=document.getElementById("dataBridge");if(!UVEA_DEMO)b.src=b.dataset.src})()</script>
         <div class="cbk" id="cbook" role="dialog" aria-modal="true" aria-label="Concept book">
       <div class="cbk-stage">
         <button type="button" class="cbk-x" data-close aria-label="Close concept book">×</button>
@@ -1342,11 +1383,103 @@
         const input=document.querySelector("#conceptInput"),form=document.querySelector("#conceptForm"),status=document.querySelector("#searchStatus"),bridge=document.querySelector("#dataBridge");
         let ready=false;
         function submit(q){q=(q??input.value).trim();if(!q)return;input.value=q;document.querySelector("#heroGlass").classList.add("is-searching");if(!ready){status.textContent="Still loading the chapter cards…";return}window.openConceptBook(q)}
-        function receiveData(){if(ready)return;try{const w=bridge.contentWindow;if(typeof w.getUVEASearchChapters!=="function")throw Error("The notes index is not ready yet.");const ch=w.getUVEASearchChapters();UVEABook.setData(ch,typeof w.getUVEASearchImages==="function"?w.getUVEASearchImages():{});ready=true;status.textContent="Ready · "+ch.reduce((n,c)=>n+c.secs.reduce((m,s)=>m+s.p.length,0),0)+" cards from "+ch.length+" chapters.";const q=new URLSearchParams(location.search).get("q");if(q)input.value=q;if(input.value.trim())submit(input.value)}catch(e){status.textContent="The notes index could not be loaded. Refresh the page to try again.";console.error("Concept Search index unavailable",e)}}
+        function receiveData(){if(ready)return;try{const w=(UVEA_DEMO&&demoWin())||bridge.contentWindow;if(typeof w.getUVEASearchChapters!=="function")throw Error("The notes index is not ready yet.");const ch=w.getUVEASearchChapters();UVEABook.setData(ch,typeof w.getUVEASearchImages==="function"?w.getUVEASearchImages():{});ready=true;status.textContent="Ready · "+ch.reduce((n,c)=>n+c.secs.reduce((m,s)=>m+s.p.length,0),0)+" cards from "+ch.length+" chapters.";const q=new URLSearchParams(location.search).get("q");if(q)input.value=q;if(input.value.trim())submit(input.value)}catch(e){status.textContent="The notes index could not be loaded. Refresh the page to try again.";console.error("Concept Search index unavailable",e)}}
+        function demoWin(){try{var pw=parent.document.getElementById("dataBridge").contentWindow;return typeof pw.getUVEASearchChapters==="function"?pw:null}catch(e){return null}}
+        if(UVEA_DEMO){var t0=Date.now(),fb=false;(function poll(){if(ready)return;if(demoWin())return receiveData();if(!fb&&Date.now()-t0>15000){fb=true;bridge.src=bridge.dataset.src;return}setTimeout(poll,400)})()}
         bridge.addEventListener("load",receiveData);if(bridge.contentWindow&&bridge.contentWindow.getUVEASearchChapters)setTimeout(receiveData,0);
         form.addEventListener("submit",e=>{e.preventDefault();submit()});document.querySelectorAll("[data-example]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.example;submit()}));
       })();
     </script>
+  
+
+    <style id="concept-overview">
+      /* ===== Overview: the whole feature, running live (surreal night scene) ===== */
+      .cs-ov{--w:min(86vw,880px,calc((100svh - 190px)*1.3));position:relative;isolation:isolate;max-width:1320px;margin:10px auto 54px;padding:78px 24px 96px;overflow:hidden;border-radius:34px;color:#eef0ff;text-align:center;background:radial-gradient(120% 70% at 50% -8%,#3b2a9a 0%,#1d1666 34%,#0c0a35 66%,#060520 100%);box-shadow:0 40px 90px -46px #0c0a4a,inset 0 0 0 1px #ffffff14}
+      .cs-ov *{box-sizing:border-box}
+      .cs-sky,.cs-sky i{position:absolute;pointer-events:none}.cs-sky{inset:0;z-index:0;overflow:hidden}
+      .cs-stars{inset:0;background:radial-gradient(1.2px 1.2px at 8% 22%,#fff9,transparent),radial-gradient(1px 1px at 17% 64%,#fff8,transparent),radial-gradient(1.4px 1.4px at 29% 12%,#ffe9a8cc,transparent),radial-gradient(1px 1px at 41% 38%,#fff7,transparent),radial-gradient(1.3px 1.3px at 53% 8%,#fff9,transparent),radial-gradient(1px 1px at 66% 30%,#cfd2ffaa,transparent),radial-gradient(1.5px 1.5px at 78% 14%,#fff9,transparent),radial-gradient(1px 1px at 88% 48%,#fff8,transparent),radial-gradient(1.2px 1.2px at 94% 20%,#ffe9a8bb,transparent),radial-gradient(1px 1px at 12% 84%,#fff6,transparent),radial-gradient(1px 1px at 72% 76%,#fff6,transparent),radial-gradient(1.2px 1.2px at 35% 90%,#cfd2ff88,transparent);animation:csTw 5s ease-in-out infinite}
+      @keyframes csTw{50%{opacity:.45}}
+      .cs-aur{width:60%;height:55%;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;opacity:.55;animation:csDrift 16s ease-in-out infinite}
+      .cs-aur.a1{left:-12%;top:8%;background:#0fb5a0}.cs-aur.a2{right:-14%;top:2%;background:#d0183c;animation-delay:-5s;opacity:.4}.cs-aur.a3{left:26%;top:38%;background:#6a5cff;animation-delay:-9s;opacity:.5}
+      @keyframes csDrift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(7%,9%) scale(1.15)}66%{transform:translate(-6%,3%) scale(.92)}}
+      .cs-moon{left:50%;top:16%;width:min(560px,74vw);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 36% 30%,#fff1c2 0,#ffd067 22%,#f0795c 52%,#a02a6b 70%,transparent 72%);opacity:.3;box-shadow:0 0 120px 30px #ff9f5a33;animation:csMoon 12s ease-in-out infinite}
+      @keyframes csMoon{50%{transform:translateX(-50%) translateY(-14px) scale(1.03);opacity:.38}}
+      .cs-ring{left:50%;top:16%;width:min(760px,96vw);aspect-ratio:1;margin-left:calc(min(760px,96vw)/-2);margin-top:calc(min(760px,96vw)/-2 + min(560px,74vw)/2);border:1px dashed #ffffff30;border-radius:50%;animation:csSpin 70s linear infinite}
+      .cs-ring:after{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#ffe14d;box-shadow:0 0 18px 4px #ffe14d99}
+      @keyframes csSpin{to{transform:rotate(360deg)}}
+      .cs-floor{left:-30%;right:-30%;bottom:-2%;height:44%;transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;background:repeating-linear-gradient(90deg,#8f86ff3d 0 1px,transparent 1px 72px),repeating-linear-gradient(0deg,#8f86ff3d 0 1px,transparent 1px 72px);-webkit-mask-image:linear-gradient(to top,#000 5%,transparent 92%);mask-image:linear-gradient(to top,#000 5%,transparent 92%);animation:csFloor 2.6s linear infinite}
+      @keyframes csFloor{to{background-position:0 72px,0 72px}}
+      .cs-mote{position:absolute;bottom:-30px;left:var(--x);z-index:1;pointer-events:none;color:#ffe9a8;font:700 var(--s,13px)/1 Caveat,cursive;white-space:nowrap;opacity:0;text-shadow:0 0 12px #ffe14d99;animation:csRise var(--t) linear var(--d) infinite}
+      .cs-mote.pg{width:calc(var(--s)*1.6);height:calc(var(--s)*2.1);border-radius:3px;background:#ffffff22;border:1px solid #ffffff44;box-shadow:inset 0 6px 0 -4px #ffffff55,inset 0 12px 0 -10px #ffffff40;text-shadow:none}
+      @keyframes csRise{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}12%{opacity:.85}85%{opacity:.6}100%{opacity:0;transform:translate3d(var(--dx),-112vh,0) rotate(var(--r))}}
+      .cs-head{position:relative;z-index:5;max-width:760px;margin:0 auto}
+      .cs-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid #ffffff2e;border-radius:999px;background:#ffffff12;color:#ffe9a8;font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(6px)}
+      .cs-pill i{width:7px;height:7px;border-radius:50%;background:#2be3b9;box-shadow:0 0 0 0 #2be3b9aa;animation:csPing 2s ease-out infinite}
+      @keyframes csPing{to{box-shadow:0 0 0 9px #2be3b900}}
+      .cs-head h2{margin:16px 0 12px;font:800 clamp(30px,4.6vw,54px)/1.04 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.035em;background:linear-gradient(100deg,#fff 10%,#ffe9a8 45%,#b7b0ff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .cs-head p{margin:0 auto;max-width:600px;color:#c9ccf2;font:400 17px/1.65 'Source Serif 4',serif}
+      .cs-stage{position:relative;z-index:2;width:100%;margin-top:44px;min-height:calc(var(--w)*.84);display:flex;align-items:center;justify-content:center}
+      .cs-hover{position:relative;transform:perspective(1500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+      .cs-levit{animation:csLevit 7s ease-in-out infinite}
+      @keyframes csLevit{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(.5deg)}}
+      .cs-halo{position:absolute;left:50%;top:44%;width:130%;aspect-ratio:1.5;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#7d73ff55,#ffd06622 55%,transparent 72%);filter:blur(10px);pointer-events:none;animation:csHalo 6s ease-in-out infinite}
+      @keyframes csHalo{50%{opacity:.6;transform:translate(-50%,-50%) scale(1.07)}}
+      .cs-glow{position:absolute;left:50%;bottom:-3%;width:96%;height:11%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,#9b92ffaa,transparent);filter:blur(12px);animation:csGl 7s ease-in-out infinite;pointer-events:none}
+      @keyframes csGl{50%{transform:translateX(-50%) scale(.82);opacity:.55}}
+      .cs-orbit{position:absolute;inset:0;pointer-events:none}
+      .cs-orb{position:absolute;left:0;top:0;padding:8px 15px;border:1px solid #ffffff40;border-radius:999px;background:linear-gradient(135deg,#ffffff2e,#ffffff0d);backdrop-filter:blur(8px);color:#fff;font:600 13px Inter,sans-serif;white-space:nowrap;box-shadow:0 10px 30px -10px #0008,inset 0 1px 0 #ffffff44;will-change:transform}
+      .cs-orb b{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+      .cs-cam{--on:1}
+      .cs-ov .cs-screen{background:#fafbfd}
+      .cs-steps{position:relative;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:900px;margin:58px auto 0;padding:0;list-style:none}
+      .cs-steps li{display:flex;align-items:center;gap:8px;padding:8px 13px 8px 9px;border:1px solid #ffffff22;border-radius:999px;background:#ffffff0d;color:#aeb2e0;font:600 12.5px Inter,sans-serif;transition:background .4s,color .4s,border-color .4s,transform .4s,box-shadow .4s}
+      .cs-steps li em{font-style:normal}.cs-steps li span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ffffff1a;font:700 11px Inter,sans-serif;transition:background .4s,color .4s}
+      .cs-steps li.on{transform:translateY(-3px);border-color:#ffe14d88;background:#ffe14d22;color:#fff;box-shadow:0 10px 26px -12px #ffe14d88}
+      .cs-steps li.on span{background:#ffe14d;color:#16144a}
+      .cs-sub{position:relative;z-index:5;min-height:3.4em;max-width:640px;margin:20px auto 0;color:#d6d8f6;font:400 17px/1.55 'Source Serif 4',serif;transition:opacity .35s}
+      .cs-sub b{display:block;margin-bottom:3px;color:#ffe9a8;font:700 30px/1.05 Caveat,cursive}
+      .cs-sub.swap{opacity:0}
+      .cs-cta{position:relative;z-index:5;display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:13px 20px;border-radius:12px;background:#ffe14d;color:#16144a;text-decoration:none;font:700 14px Inter,sans-serif;box-shadow:0 12px 30px -10px #ffe14daa;transition:transform .2s,box-shadow .2s}
+      .cs-cta:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px #ffe14dcc}
+      @media(max-width:720px){.cs-ov{--w:min(78vw,430px,calc((100svh - 240px)*1.3));margin:8px 12px 40px;padding:54px 12px 64px;border-radius:24px}.cs-stage{margin-top:26px}.cs-head p{font-size:15px}.cs-steps{margin-top:40px;gap:6px}.cs-steps li{font-size:11.5px;padding:7px 10px 7px 7px}.cs-steps li:not(.on) em{display:none}.cs-orb{font-size:11px;padding:6px 11px}.cs-sub{font-size:15px}.cs-sub b{font-size:26px}.cs-mote{animation-name:csRiseSm}}
+      @keyframes csRiseSm{0%{opacity:0}15%{opacity:.5}85%{opacity:.35}100%{opacity:0;transform:translate3d(var(--dx),-112vh,0)}}
+      @media(prefers-reduced-motion:reduce){.cs-ov *,.cs-ov *:before,.cs-ov *:after{animation:none!important}.cs-mote{display:none}}
+.cs-cam{position:relative;width:var(--w);padding-bottom:calc(var(--w)*.08);perspective:5200px;perspective-origin:50% 30%;--on:1}
+.mb{position:relative;width:100%;transform-style:preserve-3d;transform:translateY(calc(var(--w)*-.06)) scale(1.18) rotateX(-4deg);will-change:transform}
+.mb-lid{position:relative;width:100%;transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateX(4deg) translateZ(-2px);will-change:transform}
+.mb-lid-front,.mb-lid-back{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:calc(var(--w)*.018) calc(var(--w)*.018) calc(var(--w)*.005) calc(var(--w)*.005)}
+.mb-lid-front{position:relative;padding:1.1% 1.1% 1.9%;background:#07080d;box-shadow:inset 0 0 0 1px #4a4f63,inset 0 0 0 2px #23263a}
+.mb-lid-front .cs-screen{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:0;border-radius:calc(var(--w)*.004);background:#000}
+.mb-lid-front .mb-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.04) 28%,transparent 46%)}
+.mb-lid-front iframe{display:block;width:100%;height:100%;border:0;background:#fafbfd;pointer-events:none}
+.mb-cam{position:absolute;left:50%;top:.45%;width:.5%;aspect-ratio:1;margin-left:-.25%;border-radius:50%;background:#171a28;box-shadow:inset 0 0 0 1px #2d3146}
+.mb-lid-back{position:absolute;inset:0;transform:rotateY(180deg);display:grid;place-items:center;background:linear-gradient(158deg,#7a8097 0,#565b72 46%,#6a7087 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.25)}
+.mb-lid-back svg{width:9%;height:auto;opacity:.95;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.mb-deck{position:absolute;left:0;top:100%;width:100%;height:calc(var(--w)*.6);transform-origin:50% 0;transform:rotateX(90deg);background:linear-gradient(180deg,#4b5066 0,#6c7288 10%,#5f647b 55%,#585d73 100%);border-radius:calc(var(--w)*.005) calc(var(--w)*.005) calc(var(--w)*.03) calc(var(--w)*.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.mb-deck .mb-dglow{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(75% 80% at 50% 0,rgba(130,165,255,.38),transparent 70%);pointer-events:none}
+.mb-lid-front .mb-lglow{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 calc(var(--w)*.07) rgba(110,140,255,.22);pointer-events:none}
+.cs-cam{transform-origin:50% 10%}
+.cs-cam.moving,.cs-cam.moving .mb,.cs-cam.moving .mb-lid{will-change:transform}
+.mb-grille{position:absolute;top:6%;bottom:42%;width:3.2%;background:radial-gradient(circle,#232637 28%,transparent 32%) 0 0/calc(var(--w)*.0065) calc(var(--w)*.0065)}
+.mb-grille.l{left:1.2%}.mb-grille.r{right:1.2%}
+.mb-keys{position:absolute;left:5.2%;right:5.2%;top:7%;height:46%;border-radius:calc(var(--w)*.006);background:#0b0c12;padding:calc(var(--w)*.004);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.18)}
+.mb-keys svg{display:block;width:100%;height:100%}
+.mb-pad{position:absolute;left:31%;right:31%;bottom:7%;height:29%;border-radius:calc(var(--w)*.009);background:linear-gradient(#6b7188,#5d6379);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.3)}
+.mb-notch{position:absolute;left:42%;right:42%;bottom:0;height:2.6%;border-radius:0 0 999px 999px;background:#3e4357}
+.mb-edge{position:absolute;left:0;top:100%;width:100%;height:calc(var(--w)*.011);transform:translateZ(calc(var(--w)*.6));background:linear-gradient(#8b91a8,#4a4f63);border-radius:0 0 calc(var(--w)*.03) calc(var(--w)*.03)/0 0 calc(var(--w)*.008) calc(var(--w)*.008)}
+.mb-shadow{position:absolute;left:-7%;top:100%;width:114%;height:calc(var(--w)*.68);transform-origin:50% 0;transform:rotateX(90deg) translateZ(calc(var(--w)*-.012));background:radial-gradient(closest-side,rgba(120,130,255,.55) 0,rgba(120,130,255,.3) 30%,rgba(120,130,255,.1) 68%,rgba(120,130,255,0) 100%);pointer-events:none}
+    </style>
+    <style id="concept-demo-mode">
+      html.uvea-demo-mode,html.uvea-demo-mode body{overflow:hidden!important;height:100%}
+      html.uvea-demo-mode .why-strip,html.uvea-demo-mode footer,html.uvea-demo-mode #csOverview,html.uvea-demo-mode .tour-help,html.uvea-demo-mode .topbar .top-link{display:none!important}
+      html.uvea-demo-mode .topbar{height:70px}html.uvea-demo-mode .brand .logo-mark{width:84px;height:62px}html.uvea-demo-mode .uvea-word{font-size:30px}
+      html.uvea-demo-mode .hero{min-height:calc(100vh - 70px);padding-top:16px;padding-bottom:30px}
+      .demo-cur{position:fixed;left:0;top:0;z-index:900;width:30px;height:30px;margin:-3px 0 0 -4px;pointer-events:none;opacity:0;transform:translate(-60px,-60px);transition:transform .75s cubic-bezier(.45,.05,.2,1),opacity .3s;filter:drop-shadow(0 3px 5px rgba(10,8,60,.4))}
+      .demo-cur.on{opacity:1}.demo-cur svg{display:block;width:100%;height:100%;transition:transform .12s}.demo-cur.press svg{transform:scale(.8)}
+      .demo-cur:after{content:"";position:absolute;left:1px;top:1px;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #ffe14d;border-radius:50%;opacity:0;transform:scale(.3)}
+      .demo-cur.press:after{animation:demoRip .55s ease-out}
+      @keyframes demoRip{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
+    </style>
       <style id="concept-tour">
       .tour-block{position:fixed;inset:0;z-index:400}
       .tour-hole{position:fixed;z-index:401;pointer-events:none;border-radius:14px;box-shadow:0 0 0 9999px rgba(14,12,60,.62),0 0 0 3px #ffe14d,0 0 26px 4px rgba(255,225,77,.45);transition:left .45s cubic-bezier(.3,.8,.2,1),top .45s cubic-bezier(.3,.8,.2,1),width .45s cubic-bezier(.3,.8,.2,1),height .45s cubic-bezier(.3,.8,.2,1)}
@@ -1472,13 +1605,172 @@
         var tb = $(".topbar"); tb && tb.insertBefore(hb, $(".top-link"));
         document.addEventListener("uvea-ready", function () {
           var seen = false; try { seen = localStorage.getItem(KEY) === "1"; } catch (e) {}
-          if (seen || /[?&]q=/.test(location.search)) return;
+          if (UVEA_DEMO || seen || /[?&]q=/.test(location.search)) return;
           var t0 = Date.now();
           (function go() {
             if (on || $("#cbook.open") || $("#conceptInput").value.trim()) return;
             if (document.documentElement.classList.contains("cbx-in") && Date.now() - t0 < 5000) return setTimeout(go, 400);
             setTimeout(function () { if (!on && !$("#cbook.open") && !$("#conceptInput").value.trim()) start(); }, 900);
           })();
+        });
+      })();
+    </script>
+    <script id="concept-overview-js">
+      (function () {
+        var sec = document.getElementById("csOverview"), frame = document.getElementById("csFrame");
+        if (!sec || !frame || window.UVEA_DEMO) return;
+        var screen = frame.closest(".cs-screen"), cam = document.getElementById("csCam"), mb = sec.querySelector(".mb"), lid = sec.querySelector(".mb-lid"), stage = document.getElementById("csStage");
+        var hover = document.getElementById("csHover"), orbit = document.getElementById("csOrbit");
+        var RMq = matchMedia("(prefers-reduced-motion: reduce)"), small = matchMedia("(max-width: 720px)");
+        var clamp = function (v, a, b) { return Math.min(b == null ? 1 : b, Math.max(a == null ? 0 : a, v)); };
+        var soft = function (t) { return t * t * t * (t * (t * 6 - 15) + 10); };
+
+        /* fit the 1120x630 demo page into the screen */
+        var W = 1120, H = 630;
+        function fit() { var s = screen.clientWidth / W; frame.style.width = W + "px"; frame.style.height = H + "px"; frame.style.maxWidth = "none"; frame.style.transformOrigin = "top left"; frame.style.transform = "scale(" + s + ")"; }
+        fit(); addEventListener("resize", fit, { passive: true });
+        if ("ResizeObserver" in window) new ResizeObserver(fit).observe(screen);
+        /* load the live demo before it scrolls into view */
+        (function () { var warm = function () { frame.setAttribute("loading", "eager"); io && io.disconnect(); }, io = null; if ("IntersectionObserver" in window) { io = new IntersectionObserver(function (es) { es.some(function (e) { e.isIntersecting && warm(); }); }, { rootMargin: "2600px 0px" }); io.observe(sec); } else warm(); })();
+
+        /* dust: floating words and page shards that drift upward */
+        var words = ["SN2", "pKa", "Cu⁺", "ΔG°", "sp³", "Kc", "Hund’s rule", "Ea", "Le Chatelier", "e⁻", "π bond", "NCERT"];
+        for (var k = 0; k < (small.matches ? 7 : 16); k++) {
+          var m = document.createElement("i"), pg = k % 3 === 2;
+          m.className = "cs-mote" + (pg ? " pg" : "");
+          m.setAttribute("aria-hidden", "true");
+          m.style.cssText = "--x:" + (4 + (k * 61) % 92) + "%;--t:" + (11 + (k * 7) % 10) + "s;--d:-" + ((k * 3.3) % 15).toFixed(1) + "s;--dx:" + (((k * 37) % 120) - 60) + "px;--r:" + (((k * 53) % 160) - 80) + "deg;--s:" + (pg ? 12 + (k % 3) * 5 : 15 + (k % 4) * 4) + "px";
+          if (!pg) m.textContent = words[k % words.length];
+          sec.appendChild(m);
+        }
+
+        /* orbiting concept chips: pass behind the lid, then in front of the keyboard */
+        var chips = [["SN2 reaction", "#ffe14d"], ["Hund’s rule", "#2be3b9"], ["Arrhenius", "#ff6b8b"], ["hybridisation", "#9b92ff"], ["Le Chatelier", "#ffb35c"], ["pKa", "#5ad1ff"], ["Cu⁺", "#ff6b8b"], ["Gibbs energy", "#2be3b9"]];
+        if (small.matches) chips = chips.slice(0, 5);
+        var orbs = chips.map(function (c) { var e = document.createElement("div"); e.className = "cs-orb"; e.style.setProperty("--c", c[1]); e.innerHTML = "<b></b>" + c[0]; orbit.appendChild(e); return e; });
+        var lidOpen = 0;
+        function orb(t) {
+          var Wd = orbit.clientWidth, Hd = orbit.clientHeight, cx = Wd / 2, cy = Hd * .66, rx = Math.min(Wd * .54, 640), ry = Hd * .16;
+          for (var i = 0; i < orbs.length; i++) {
+            var a = t * .00016 + i * 6.2832 / orbs.length, s = Math.sin(a), depth = (s + 1) / 2, e = orbs[i];
+            e.style.transform = "translate(" + (cx + Math.cos(a) * rx).toFixed(1) + "px," + (cy + s * ry).toFixed(1) + "px) translate(-50%,-50%) scale(" + (.72 + depth * .4).toFixed(3) + ")";
+            e.style.opacity = ((.28 + depth * .72) * (.2 + lidOpen * .8)).toFixed(3);
+            e.style.zIndex = depth > .5 ? 4 : 1;
+            e.style.filter = depth < .45 ? "blur(" + ((.45 - depth) * 3.2).toFixed(2) + "px)" : "none";
+          }
+        }
+
+        /* lid: critically damped spring, driven by scroll position */
+        var lastOn = -1;
+        function render(p) {
+          var e = soft(clamp(p / .72)), z = soft(clamp(p / .7)), on = soft(clamp((p - .72) / .28));
+          lid.style.transform = "rotateX(" + (-90 + e * 104 - z * 10).toFixed(2) + "deg) translateZ(-2px)";
+          mb.style.transform = "translateY(calc(var(--w)*" + (-.2 + e * .14 - z * .01).toFixed(4) + ")) scale(" + (.92 + e * .06 + z * .03).toFixed(4) + ") rotateX(" + (-17 + e * 3 + z * 11).toFixed(2) + "deg)";
+          cam.style.scale = (1 + z * (innerWidth > 720 ? .12 : .02)).toFixed(4);
+          lidOpen = e;
+          if (Math.abs(on - lastOn) > .002 || on === 0 || on === 1) {
+            lastOn = on; var o = on.toFixed(3);
+            [frame, sec.querySelector(".mb-sheen"), sec.querySelector(".mb-lglow"), sec.querySelector(".mb-dglow")].forEach(function (n) { n && (n.style.opacity = o); });
+            frame.style.visibility = on < .01 ? "hidden" : "";
+          }
+        }
+        render(0);
+        var p = 0, v = 0, target = 0, raf = 0, t0 = 0, visible = false, rx = 0, ry = 0, trx = 0, try_ = 0;
+        function loop(now) {
+          raf = 0; if (!visible) return;
+          var dt = Math.min(.05, (now - t0) / 1000); t0 = now;
+          var w = target > p ? 6 : 7.6, h = 1 / 240;
+          while (dt > 0) { var d = Math.min(h, dt); dt -= d; var acc = -w * w * (p - target) - 2 * w * v; v += acc * d; p += v * d; }
+          if (Math.abs(p - target) < 4e-4 && Math.abs(v) < 4e-3) { p = target; v = 0; }
+          render(clamp(p, -.02, 1.02));
+          rx += (trx - rx) * .06; ry += (try_ - ry) * .06;
+          hover.style.setProperty("--rx", rx.toFixed(2) + "deg"); hover.style.setProperty("--ry", ry.toFixed(2) + "deg");
+          orb(now);
+          raf = requestAnimationFrame(loop);
+        }
+        function kick() { if (!raf && visible) { t0 = performance.now(); raf = requestAnimationFrame(loop); } }
+        if (RMq.matches) { render(1); cam.style.scale = "1"; orb(0); }
+        else {
+          if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); else cancelAnimationFrame(raf), raf = 0; }, { rootMargin: "120px" }).observe(sec); else { visible = true; kick(); }
+          var check = function () { var r = stage.getBoundingClientRect(), vh = innerHeight, ratio = (Math.min(r.bottom, vh) - Math.max(r.top, 0)) / Math.min(r.height, vh); if (ratio >= .45) target = 1; else if (r.top > 0) target = 0; kick(); };
+          addEventListener("scroll", function () { requestAnimationFrame(check); }, { passive: true }); addEventListener("resize", check, { passive: true }); check(); setTimeout(check, 600);
+          sec.addEventListener("pointermove", function (e) { var b = sec.getBoundingClientRect(); trx = -((e.clientY - b.top) / b.height - .5) * 7; try_ = ((e.clientX - b.left) / b.width - .5) * 11; }, { passive: true });
+          sec.addEventListener("pointerleave", function () { trx = try_ = 0; });
+        }
+
+        /* captions follow the demo */
+        var items = [].slice.call(document.querySelectorAll("#csSteps li")), sub = document.getElementById("csSub");
+        var T = [
+          ["Type a concept", "Any reaction, reagent or idea: SN2, Hund’s rule, Arrhenius."],
+          ["The book opens", "Every card that mentions it, from every chapter, is gathered into one concept book. The left page concludes it."],
+          ["Filter by chapter", "The right page shows which chapters mention the concept. Tap one to narrow the list."],
+          ["Turn the pages", "Back and next sit at the top, so you never have to scroll for them."],
+          ["Read it in place", "“Read it here” opens the full card without leaving the book. “Open card” jumps to the original note."],
+          ["Search again, live", "Type on the bookmark and both pages rewrite themselves. No reload."]
+        ], now = -1;
+        function setStep(i) {
+          if (i === now || i < 0 || i >= T.length) return; now = i;
+          items.forEach(function (li, k) { li.classList.toggle("on", k === i); });
+          sub.classList.add("swap");
+          setTimeout(function () { sub.innerHTML = "<b>" + T[i][0] + "</b>" + T[i][1]; sub.classList.remove("swap"); }, 300);
+        }
+        setStep(0);
+        addEventListener("message", function (e) { if (e.source === frame.contentWindow && e.data && e.data.uveaConcept === "step") setStep(e.data.i); });
+        document.getElementById("csTry").addEventListener("click", function (e) { e.preventDefault(); scrollTo({ top: 0, behavior: RMq.matches ? "auto" : "smooth" }); setTimeout(function () { var i = document.getElementById("conceptInput"); i && i.focus({ preventScroll: true }); }, 500); });
+      })();
+    </script>
+    <script id="concept-demo">
+      /* Self-playing demo of the whole Concept Search flow. Only runs inside the Overview laptop (?uvea-demo=1). */
+      (function () {
+        if (!window.UVEA_DEMO) return;
+        var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+        var $ = function (s) { return document.querySelector(s); };
+        var cur = document.createElement("div"); cur.className = "demo-cur"; cur.setAttribute("aria-hidden", "true");
+        cur.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 2l17 8.2-7.2 2.2L10 20z" fill="#fff" stroke="#16144a" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+        document.body.appendChild(cur);
+        var step = function (i) { try { parent !== window && parent.postMessage({ uveaConcept: "step", i: i }, "*"); } catch (e) {} };
+        var until = function (sel, ms) { return new Promise(function (r) { var t0 = Date.now(); (function p() { var e = $(sel); if (e && e.offsetParent !== null) return r(e); if (Date.now() - t0 > ms) return r(null); setTimeout(p, 120); })(); }); };
+        async function point(el, fx, fy) {
+          if (!el) return;
+          var r = el.getBoundingClientRect();
+          cur.classList.add("on");
+          cur.style.transform = "translate(" + Math.round(r.left + r.width * (fx == null ? .5 : fx)) + "px," + Math.round(r.top + r.height * (fy == null ? .5 : fy)) + "px)";
+          await sleep(820);
+        }
+        async function tap(el, fx, fy) { if (!el) return; await point(el, fx, fy); cur.classList.add("press"); await sleep(160); cur.classList.remove("press"); el.click(); }
+        async function typeInto(inp, text, ms) {
+          inp.value = "";
+          for (var k = 0; k < text.length; k++) { inp.value += text[k]; inp.dispatchEvent(new Event("input", { bubbles: true })); await sleep(ms || 95); }
+        }
+        async function scene(first, second, tabNo) {
+          var inp = $("#conceptInput");
+          step(0);
+          await tap(inp, .35, .5); inp.focus({ preventScroll: true });
+          await typeInto(inp, first, 105); await sleep(500);
+          step(1);
+          await tap($(".search-submit"));
+          await until("#cbL .cb-tk li, #cbL .cb-empty", 9000); await sleep(3400);
+          var tab = document.querySelectorAll(".cb-tab")[tabNo] || document.querySelectorAll(".cb-tab")[1];
+          if (tab) {
+            step(2); await tap(tab); await sleep(1900);
+            var all = document.querySelector('.cb-tab[data-cbc="-1"]'); all && (await tap(all)); await sleep(900);
+          }
+          var nx = $('.cb-pager [data-cbp="1"]:not([disabled])');
+          if (nx) { step(3); await tap(nx); await sleep(1600); var bk = $('.cb-pager [data-cbp="-1"]:not([disabled])'); bk && (await tap(bk)); await sleep(900); }
+          var rd = $("#cbR [data-cbx]");
+          if (rd) { step(4); await tap(rd); await sleep(2600); await tap(rd); await sleep(700); }
+          var q = $("#cbQ");
+          if (q) {
+            step(5); await tap(q, .4, .5);
+            await typeInto(q, second, 110); await sleep(3600);
+          }
+          await tap($(".cbk-x")); await sleep(1300);
+          var gl = $("#heroGlass"); gl && gl.classList.remove("is-searching"); inp.value = "";
+        }
+        document.addEventListener("uvea-ready", async function () {
+          await sleep(1200);
+          var plan = [["SN2 reaction", "Arrhenius equation", 1], ["Hund's rule", "equilibrium", 1]], n = 0;
+          for (;;) { try { var p = plan[n++ % plan.length]; await scene(p[0], p[1], p[2]); } catch (e) { console.error(e); await sleep(2000); UVEABook.close(); } }
         });
       })();
     </script>

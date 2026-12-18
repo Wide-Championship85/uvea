@@ -1161,7 +1161,51 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
 .concept-feature h2{max-width:670px;margin:18px 0 12px;font:800 clamp(30px,4.4vw,48px)/1.08 'Bricolage Grotesque',sans-serif;letter-spacing:-.035em}.concept-feature p{max-width:680px;margin:0 0 22px;color:var(--mut);font:400 17px/1.65 'Source Serif 4',serif}.concept-feature-cta{display:inline-flex;align-items:center;gap:12px;padding:12px 17px;border-radius:11px;background:var(--navy);color:#fff;text-decoration:none;font:600 14px Inter,sans-serif;box-shadow:0 8px 18px rgba(27,24,148,.2);transition:transform .2s,box-shadow .2s}.concept-feature-cta:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(27,24,148,.25)}.concept-feature-cta span{font-size:19px;line-height:1}
 .concept-feature-art{position:relative;display:grid;min-height:244px;place-items:center}.concept-book-visual{position:relative;width:178px;height:210px;border:1px solid #39365f;border-radius:8px 18px 18px 8px;background:linear-gradient(135deg,#33305e,#171832);box-shadow:inset 10px 0 #ffffff12,0 22px 38px #11122b26;transform:rotate(-5deg)}.concept-book-visual:before{content:"";position:absolute;inset:10px 10px 10px 18px;border:1px solid #ffffff24;border-radius:3px 12px 12px 3px}.concept-book-spine{position:absolute;left:22px;top:0;bottom:0;border-left:1px solid #ffffff2b}.concept-page-line{position:absolute;left:55px;right:30px;height:2px;border-radius:3px;background:#c8c8df80}.concept-page-line.l1{top:54px}.concept-page-line.l2{top:66px;right:44px}.concept-page-line.l3{top:78px;right:38px}.concept-ink{position:absolute;left:54px;top:95px;color:#ffe28a;font:700 38px Caveat,cursive}.concept-underline{position:absolute;left:55px;top:140px;width:78px;border-top:2px solid #f5cf62;transform:rotate(-4deg)}.concept-search-chip,.concept-source-chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid #dde1ee;border-radius:11px;background:#fff;box-shadow:0 12px 26px #1b205119;font:12px Inter,sans-serif}.concept-search-chip{top:18px;right:0}.concept-search-chip>span{color:#4d4a7e;font-size:23px;line-height:1}.concept-search-chip b{font-weight:700}.concept-search-chip i{color:var(--mut);font-style:normal}.concept-source-chip{bottom:13px;left:0;display:grid;gap:4px}.concept-source-chip b{color:#4f4a76}.concept-source-chip span{color:var(--mut);font-size:11px}
 .nav-short{display:none}@media(max-width:860px){.concept-feature{grid-template-columns:1fr;gap:8px;margin:0 20px 62px}.concept-feature-copy{max-width:680px}.concept-feature-art{min-height:210px}.concept-book-visual{width:150px;height:180px}.concept-search-chip{right:4%;top:6px}.concept-source-chip{left:4%;bottom:0}}@media(max-width:600px){.nav-long{display:none}.nav-short{display:inline}.concept-feature{margin:0 14px 48px;padding:25px 19px 20px;border-radius:18px;gap:0}.concept-feature h2{margin-top:14px;font-size:30px}.concept-feature p{font-size:15px}.concept-feature-art{min-height:190px;margin-top:6px}.concept-book-visual{width:132px;height:160px}.concept-search-chip{right:-4px;top:6px;padding:9px 10px}.concept-search-chip i{display:none}.concept-source-chip{left:-4px;bottom:0;padding:9px 10px}.concept-source-chip span{font-size:10px}.header-actions{gap:6px}.header-actions .concept-nav{padding:7px 8px;font-size:11px}}
-@media(prefers-reduced-motion:reduce){.concept-feature-cta{transition:none}}
+/* Concept Search banner animation (loops every 7s; pauses off-screen via .idle) */
+.concept-feature-art{--cf:7s}
+.concept-book-visual{animation:cfFloat 6s ease-in-out infinite}
+@keyframes cfFloat{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-3.2deg) translateY(-9px)}}
+.concept-book-visual:after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 0 rgba(255,225,77,0);animation:cfGlow var(--cf) ease-out infinite}
+@keyframes cfGlow{0%,17%,100%{box-shadow:0 0 0 0 rgba(255,225,77,0)}22%{box-shadow:0 0 0 7px rgba(255,225,77,.35),0 0 34px 6px rgba(255,225,77,.35)}32%{box-shadow:0 0 0 0 rgba(255,225,77,0)}36%{box-shadow:0 0 0 7px rgba(255,225,77,.3),0 0 30px 5px rgba(255,225,77,.3)}46%{box-shadow:0 0 0 0 rgba(255,225,77,0)}50%{box-shadow:0 0 0 7px rgba(255,225,77,.3),0 0 30px 5px rgba(255,225,77,.3)}60%{box-shadow:0 0 0 0 rgba(255,225,77,0)}}
+.concept-page-line{transform-origin:left center;animation:cfLine var(--cf) cubic-bezier(.3,.8,.2,1) infinite backwards}
+.concept-page-line.l2{animation-delay:.12s}.concept-page-line.l3{animation-delay:.24s}
+@keyframes cfLine{0%{transform:scaleX(0);opacity:0}6%{opacity:1}16%,88%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(0);opacity:0}}
+.concept-ink{animation:cfInk var(--cf) linear infinite;text-shadow:0 0 0 rgba(255,226,138,0)}
+@keyframes cfInk{0%,50%{clip-path:inset(-4px 100% -8px 0);text-shadow:0 0 0 rgba(255,226,138,0)}64%{clip-path:inset(-4px 0 -8px 0);text-shadow:0 0 12px rgba(255,226,138,.85)}72%,88%{clip-path:inset(-4px 0 -8px 0);text-shadow:0 0 0 rgba(255,226,138,0)}96%,100%{clip-path:inset(-4px 100% -8px 0)}}
+.concept-underline{transform-origin:left center;animation:cfUnder var(--cf) cubic-bezier(.3,.8,.2,1) infinite}
+@keyframes cfUnder{0%,64%{transform:rotate(-4deg) scaleX(0);opacity:1}74%,88%{transform:rotate(-4deg) scaleX(1);opacity:1}96%,100%{transform:rotate(-4deg) scaleX(0);opacity:0}}
+.concept-fly{position:absolute;left:50%;top:50%;width:46px;height:30px;margin:-15px 0 0 -23px;border-radius:6px;background:#fff;border:1px solid #dde1ee;border-left:4px solid var(--c);box-shadow:0 8px 18px #1b205122;opacity:0;pointer-events:none;animation:cfFly var(--cf) cubic-bezier(.5,0,.3,1) infinite;animation-delay:var(--d)}
+.concept-fly:before{content:"";position:absolute;left:8px;right:9px;top:8px;height:3px;border-radius:2px;background:#c8c8df}
+.concept-fly:after{content:"";position:absolute;left:8px;right:17px;top:15px;height:3px;border-radius:2px;background:#dfe1f0}
+.concept-fly.f1{--c:#0b6a84;--fx:-122px;--fy:-70px;--fr:-14deg;--d:0s}
+.concept-fly.f2{--c:#1b1894;--fx:128px;--fy:78px;--fr:12deg;--d:1s}
+.concept-fly.f3{--c:#d0183c;--fx:-110px;--fy:88px;--fr:-8deg;--d:2s}
+@keyframes cfFly{0%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr)) scale(1)}6%{opacity:1}18%{opacity:1;transform:translate(-8px,-4px) rotate(-5deg) scale(.45)}22%,100%{opacity:0;transform:translate(-8px,-4px) rotate(-5deg) scale(.2)}}
+.concept-spark{position:absolute;color:#f1b800;font-size:16px;line-height:1;opacity:0;pointer-events:none;animation:cfSpark 3.2s ease-in-out infinite}
+.concept-spark.k1{left:-30px;top:-22px;animation-delay:.2s}.concept-spark.k2{right:-26px;bottom:20px;font-size:12px;animation-delay:1.3s}.concept-spark.k3{right:-14px;top:-34px;font-size:10px;color:#7772d1;animation-delay:2.2s}
+@keyframes cfSpark{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(90deg)}}
+.concept-search-chip{animation:cfChip 5s ease-in-out infinite}.concept-source-chip{animation:cfChip 5.6s ease-in-out -2s infinite}
+@keyframes cfChip{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.concept-search-chip>span{position:relative;display:grid;place-items:center;width:24px;height:24px;animation:cfIcon 2.4s ease-in-out infinite}
+.concept-search-chip>span:before{content:"";position:absolute;inset:-4px;border:2px solid #1b189455;border-radius:50%;opacity:0;animation:cfPing 2.4s ease-out infinite}
+@keyframes cfIcon{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg) scale(1.1)}}
+@keyframes cfPing{0%{transform:scale(.6);opacity:.9}80%,100%{transform:scale(1.9);opacity:0}}
+.concept-search-chip b{display:inline-block;white-space:nowrap;animation:cfType var(--cf) steps(12,end) infinite}
+.concept-search-chip b:after{content:"";display:inline-block;width:1.5px;height:12px;margin-left:2px;vertical-align:-2px;background:#1b1894;animation:cfCaret .9s steps(1) infinite}
+@keyframes cfType{0%{clip-path:inset(0 100% 0 0)}14%,88%{clip-path:inset(0 -6px 0 0)}96%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes cfCaret{50%{opacity:0}}
+.concept-search-chip i{animation:cfCount var(--cf) ease infinite}
+@keyframes cfCount{0%,14%{opacity:0;transform:translateX(-6px)}24%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+.concept-source-chip span{background:linear-gradient(90deg,transparent 0,#ffe14d99 0) no-repeat left 85%/0 38%;animation:cfHl var(--cf) ease-in-out infinite}
+@keyframes cfHl{0%,40%{background-size:0 38%}58%,88%{background-size:100% 38%}96%,100%{background-size:0 38%}}
+.concept-feature-kicker i{animation:cfDot 2s ease-in-out infinite}
+@keyframes cfDot{50%{box-shadow:0 0 0 7px #0b8a7400;transform:scale(.85)}}
+.concept-feature-cta span{display:inline-block;animation:cfArrow 1.5s ease-in-out infinite}
+@keyframes cfArrow{50%{transform:translateX(6px)}}
+.concept-feature:before{background-size:100% 200%;background-image:linear-gradient(#1b1894,#7772d1,#1b1894);animation:cfBar 5s linear infinite}
+@keyframes cfBar{to{background-position:0 -200%}}
+.concept-feature.idle *,.concept-feature.idle:before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.concept-feature-cta{transition:none}.concept-feature *,.concept-feature:before,.concept-book-visual:after{animation:none!important}.concept-fly{display:none}.concept-ink{clip-path:none}}
 </style>
 <style id="concept-transition">
 .cbx-grow{position:fixed;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;color:#ffe9a8;text-align:center;border-radius:8px 18px 18px 8px;background:radial-gradient(120% 90% at 20% 10%,#ffffff24,transparent 55%),linear-gradient(135deg,#2a26b8,#14126a 60%,#0b0a45);box-shadow:inset 0 0 0 10px #ffffff0a,inset 0 0 0 11px #ffd67899,0 30px 70px -20px #0009;transition:left .62s cubic-bezier(.65,0,.25,1),top .62s cubic-bezier(.65,0,.25,1),width .62s cubic-bezier(.65,0,.25,1),height .62s cubic-bezier(.65,0,.25,1),border-radius .62s,transform .62s cubic-bezier(.65,0,.25,1)}
@@ -1223,6 +1267,8 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
   </div>
   <div class="concept-feature-art" aria-hidden="true">
     <div class="concept-book-visual"><span class="concept-book-spine"></span><span class="concept-page-line l1"></span><span class="concept-page-line l2"></span><span class="concept-page-line l3"></span><span class="concept-ink">SN2</span><span class="concept-underline"></span></div>
+    <span class="concept-fly f1"></span><span class="concept-fly f2"></span><span class="concept-fly f3"></span>
+    <span class="concept-spark k1">✦</span><span class="concept-spark k2">✦</span><span class="concept-spark k3">✦</span>
     <div class="concept-search-chip"><span>⌕</span><b>SN2 reaction</b><i>Across 5 chapters</i></div>
     <div class="concept-source-chip"><b>From your notes</b><span>Mechanism · Haloalkanes · Ethers</span></div>
   </div>
@@ -1667,6 +1713,10 @@ addEventListener('pageshow',e=>{if(e.persisted){go=false;$('#tr').classList.remo
   addEventListener('pointercancel',release,{passive:true});
   addEventListener('blur',release);
 })();
+</script>
+<script>
+/* Pause the Concept Search banner animation while it is off-screen. */
+(function(){var f=document.querySelector(".concept-feature");if(!f||!("IntersectionObserver"in window))return;new IntersectionObserver(function(e){f.classList.toggle("idle",!e[0].isIntersecting)},{threshold:.05}).observe(f)})();
 </script>
 <script>
 /* Concept Search transition: the book cover grows to fill the screen, then concept-search.html opens it (see concept-search.html). */
