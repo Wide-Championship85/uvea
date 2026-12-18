@@ -856,6 +856,36 @@
       .cbk b.nm { font-weight: 700; color: #1b1894; }
       .cbk .hi { color: #166534; font-weight: 700; background: #dcfce7; border-radius: 3px; padding: 0 2px; }
 </style>
+    <style id="concept-arrive">
+      @view-transition{navigation:auto}
+      ::view-transition-old(root){animation:uveaOut .15s ease both}
+      ::view-transition-new(root){animation:uveaIn .15s ease both}
+      @keyframes uveaOut{to{opacity:0}}
+      @keyframes uveaIn{from{opacity:0}}
+      .cbx-wrap{position:fixed;inset:0;z-index:300;perspective:2400px;pointer-events:none;overflow:hidden}
+      .cbx-cv{position:absolute;inset:0;transform-origin:left center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#ffe9a8;text-align:center;background:radial-gradient(120% 90% at 20% 10%,#ffffff24,transparent 55%),linear-gradient(135deg,#2a26b8,#14126a 60%,#0b0a45);box-shadow:inset 0 0 0 10px #ffffff0a,inset 0 0 0 11px #ffd67899;animation:cbxOpen 1.05s .4s cubic-bezier(.6,.02,.2,1) forwards}
+      .cbx-cv b{font:800 clamp(30px,6vw,64px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:.08em}
+      .cbx-cv small{font:600 clamp(10px,1.4vw,13px) Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+      @keyframes cbxOpen{0%{transform:rotateY(0)}70%{opacity:1}100%{transform:rotateY(-118deg);opacity:0}}
+      .cbx-shadow{position:absolute;inset:0;background:linear-gradient(90deg,#0b0a4555,transparent 40%);opacity:0;animation:cbxSh 1.05s .4s ease-out forwards}
+      @keyframes cbxSh{40%{opacity:1}100%{opacity:0}}
+      html.cbx-in .topbar,html.cbx-in .hero-copy>*,html.cbx-in .hero-visual,html.cbx-in .why-item{animation:cbxUp .75s cubic-bezier(.2,.8,.2,1) both}
+      html.cbx-in .hero-copy>*:nth-child(1){animation-delay:.85s}html.cbx-in .hero-copy>*:nth-child(2){animation-delay:.95s}html.cbx-in .hero-copy>*:nth-child(3){animation-delay:1.05s}html.cbx-in .hero-copy>*:nth-child(n+4){animation-delay:1.15s}
+      html.cbx-in .hero-visual{animation-delay:1s}html.cbx-in .why-item{animation-delay:1.25s}html.cbx-in .topbar{animation-delay:.8s}
+      @keyframes cbxUp{from{opacity:0;transform:translateY(26px)}}
+      @media(prefers-reduced-motion:reduce){.cbx-wrap{display:none}html.cbx-in *{animation:none!important}}
+    </style>
+    <script>
+      (function(){
+        var go=false;try{go=sessionStorage.getItem("uvea-cb-tr")==="1";sessionStorage.removeItem("uvea-cb-tr")}catch(e){}
+        if(!go||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+        var h=document.documentElement;h.classList.add("cbx-in");
+        var w=document.createElement("div");w.className="cbx-wrap";w.setAttribute("aria-hidden","true");
+        w.innerHTML='<div class="cbx-cv"><small>UVEA · NCERT</small><b>CONCEPT<br>BOOK</b></div><div class="cbx-shadow"></div>';
+        h.appendChild(w);
+        setTimeout(function(){w.remove();h.classList.remove("cbx-in")},2800);
+      })();
+    </script>
   </head>
   <body>
     <header class="topbar">

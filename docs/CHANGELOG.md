@@ -127,3 +127,6 @@
 - Left page "Numbers" replaced by "Key values": only measurements with a real unit (e.g. 52.897 kJ mol⁻¹) from cards that match the search, each with its card title; orbital labels, page ranges and lists are dropped, and the section is hidden when nothing qualifies.
 - Page back/next moved to the top of the right page and kept sticky while scrolling.
 - Opening: the book rises in with a tilt, the cover title pops and a gold shine sweeps over it, then the cover opens and three loose pages riffle past before the handwriting starts (all skipped for reduced motion; riffle hidden on phones).
+
+### 2026-12-18 — Transition from `index.html` into the concept book
+- Clicking the Concept Search card or the nav link on `index.html` now grows the book cover from the card (or the link) to fill the screen, then `concept-search.html` shows the same cover and swings it open to reveal the search page, whose title, search box, magnifier and tiles rise in one after another. The handoff uses a `sessionStorage` flag (`uvea-cb-tr`); plain visits to `concept-search.html` and modified clicks (new tab) skip it. Reduced-motion settings skip it entirely.

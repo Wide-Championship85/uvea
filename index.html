@@ -1163,6 +1163,15 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
 .nav-short{display:none}@media(max-width:860px){.concept-feature{grid-template-columns:1fr;gap:8px;margin:0 20px 62px}.concept-feature-copy{max-width:680px}.concept-feature-art{min-height:210px}.concept-book-visual{width:150px;height:180px}.concept-search-chip{right:4%;top:6px}.concept-source-chip{left:4%;bottom:0}}@media(max-width:600px){.nav-long{display:none}.nav-short{display:inline}.concept-feature{margin:0 14px 48px;padding:25px 19px 20px;border-radius:18px;gap:0}.concept-feature h2{margin-top:14px;font-size:30px}.concept-feature p{font-size:15px}.concept-feature-art{min-height:190px;margin-top:6px}.concept-book-visual{width:132px;height:160px}.concept-search-chip{right:-4px;top:6px;padding:9px 10px}.concept-search-chip i{display:none}.concept-source-chip{left:-4px;bottom:0;padding:9px 10px}.concept-source-chip span{font-size:10px}.header-actions{gap:6px}.header-actions .concept-nav{padding:7px 8px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.concept-feature-cta{transition:none}}
 </style>
+<style id="concept-transition">
+.cbx-grow{position:fixed;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;color:#ffe9a8;text-align:center;border-radius:8px 18px 18px 8px;background:radial-gradient(120% 90% at 20% 10%,#ffffff24,transparent 55%),linear-gradient(135deg,#2a26b8,#14126a 60%,#0b0a45);box-shadow:inset 0 0 0 10px #ffffff0a,inset 0 0 0 11px #ffd67899,0 30px 70px -20px #0009;transition:left .62s cubic-bezier(.65,0,.25,1),top .62s cubic-bezier(.65,0,.25,1),width .62s cubic-bezier(.65,0,.25,1),height .62s cubic-bezier(.65,0,.25,1),border-radius .62s,transform .62s cubic-bezier(.65,0,.25,1)}
+.cbx-grow b{font:800 clamp(30px,6vw,64px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:.08em;opacity:0;transform:scale(.7);transition:opacity .35s .25s,transform .5s .2s cubic-bezier(.2,1.4,.4,1)}
+.cbx-grow small{font:600 clamp(10px,1.4vw,13px) Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:0;transition:opacity .35s .35s}
+.cbx-grow.go{left:0!important;top:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;transform:none!important}
+.cbx-grow.go b{opacity:1;transform:none}.cbx-grow.go small{opacity:.85}
+.cbx-grow:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffe9a880 50%,transparent 65%);transform:translateX(-120%)}.cbx-grow.go:after{transition:transform .8s .15s ease-in-out;transform:translateX(120%)}
+@media(prefers-reduced-motion:reduce){.cbx-grow,.cbx-grow *{transition:none!important}}
+</style>
 </head><body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <header><div class="hbar"><a class="logo" href="#" id="logo" aria-label="Uvea home">
@@ -1657,6 +1666,30 @@ addEventListener('pageshow',e=>{if(e.persisted){go=false;$('#tr').classList.remo
   addEventListener('pointerup',release,{passive:true});
   addEventListener('pointercancel',release,{passive:true});
   addEventListener('blur',release);
+})();
+</script>
+<script>
+/* Concept Search transition: the book cover grows to fill the screen, then concept-search.html opens it (see concept-search.html). */
+(function(){
+  var RM=matchMedia("(prefers-reduced-motion: reduce)");
+  function start(e){
+    var a=e.currentTarget;
+    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==="_blank"||RM.matches)return;
+    e.preventDefault();
+    var src=a.closest(".concept-feature")&&document.querySelector(".concept-book-visual")||a;
+    var r=src.getBoundingClientRect();
+    var o=document.createElement("div");o.className="cbx-grow";o.setAttribute("aria-hidden","true");
+    o.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px";
+    if(src!==a)o.style.transform="rotate(-5deg)";
+    o.innerHTML="<small>UVEA · NCERT</small><b>CONCEPT<br>BOOK</b>";
+    document.body.appendChild(o);
+    try{sessionStorage.setItem("uvea-cb-tr","1")}catch(x){}
+    o.getBoundingClientRect();
+    requestAnimationFrame(function(){o.classList.add("go")});
+    var href=a.href;setTimeout(function(){location.href=href},700);
+  }
+  document.querySelectorAll('a[href^="concept-search.html"]').forEach(function(a){a.addEventListener("click",start)});
+  addEventListener("pageshow",function(e){if(e.persisted)document.querySelectorAll(".cbx-grow").forEach(function(x){x.remove()})});
 })();
 </script>
 </body></html>
