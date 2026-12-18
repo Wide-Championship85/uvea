@@ -1043,6 +1043,7 @@
                   t: plainOf(p.t), tt: norm(plainOf(p.t)), sc: norm(plainOf(s.t)), ch: norm(plainOf(c.name)),
                   plain, secp: plainOf(s.t), body, comp: body.replace(/ /g, ""),
                 };
+                e.bw = wordsOf(plain); e.tw = wordsOf(e.t); e.sw = wordsOf(e.secp); e.cw = wordsOf(plainOf(c.name));
                 idx.push(e);
                 body.split(" ").forEach((w) => w.length > 3 && V.set(w, (V.get(w) || 0) + 1));
               }),
@@ -1084,54 +1085,100 @@
           }
           return best;
         }
+        /* ---- the "brain": tight, weighted relevance ---- */
+        /* "non-essential" is one concept, so "non " is glued to the next word; single letters and filler words never count */
+        const normN = (s) => norm(s).replace(/\bnon (?=[a-z])/g, "non");
+        const FILLER = new Set("vs versus between difference differences define definition explain explanation meaning mean overview short note notes concept".split(" "));
+        const stem = (w) => {
+          if (w.length <= 4) return w;
+          const x = w.replace(/(ically|ations?|ities|ity|ical|ic|ing|ed|ies|es|s)$/, (m) => (m === "ies" ? "y" : ""));
+          return x.length < 3 ? w : x;
+        };
+        const smatch = (a, b) => a === b || (a.length >= 3 && b.length >= 3 && (a.length > b.length ? a.length - b.length <= 2 && a.startsWith(b) : b.length - a.length <= 2 && b.startsWith(a)));
+        const wordsOf = (s) => normN(s).split(" ").filter((w) => w && (w.length > 1 || /\d/.test(w))).map(stem);
+        const cntW = (arr, ts) => { let n = 0; for (let i = 0; i < arr.length; i++) if (smatch(arr[i], ts)) n++; return n; };
+        const hasSeq = (arr, seq) => {
+          if (seq.length < 2) return false;
+          for (let i = 0; i + seq.length <= arr.length; i++) { let ok = true; for (let j = 0; j < seq.length; j++) if (!smatch(arr[i + j], seq[j])) { ok = false; break; } if (ok) return true; }
+          return false;
+        };
         const tokenize = (q) => {
-          const all = norm(q).split(" ").filter(Boolean);
-          const t = all.filter((w) => !STOP.has(w));
-          return [...new Set(t.length ? t : all)];
+          const all = normN(q).split(" ").filter(Boolean);
+          let t = all.filter((w) => !STOP.has(w) && !FILLER.has(w) && (w.length > 1 || /\d/.test(w)));
+          if (!t.length) t = all.filter((w) => !STOP.has(w));
+          if (!t.length) t = all;
+          return [...new Set(t)];
         };
         /* SN1/SN2 (the mechanism, capital S and N) is not Sn2+ (tin ion): such tokens are matched case-sensitively on the raw text */
         const mechRe = (t) => { const m = /^sn([12])$/.exec(t); return m ? new RegExp("S\\s?N\\s?" + m[1] + "(?![\\d+⁺²⁻])") : null; };
-        const hit = (e, t) => { const m = mechRe(t); return m ? m.test(e.plain) || m.test(e.t) || m.test(e.secp) : hit2(e, t); };
-        const hit2 = (e, t) => e.body.includes(t) || e.tt.includes(t) || e.sc.includes(t) || e.ch.includes(t) || (/\d/.test(t) && t.length >= 3 && e.comp.includes(t));
+        const isSym = (t) => /[\d+°]/.test(t);
+        function flags(e, t, ts) {
+          const MR = mechRe(t);
+          if (MR) { const B = MR.test(e.plain); return { B, T: MR.test(e.t), S: MR.test(e.secp), C: false, n: B ? (e.plain.match(new RegExp(MR.source, "g")) || []).length : 0 }; }
+          if (isSym(t)) return { B: e.body.includes(t) || (t.length >= 3 && e.comp.includes(t)), T: e.tt.includes(t), S: e.sc.includes(t), C: e.ch.includes(t), n: e.body.split(t).length - 1 };
+          const nT = cntW(e.tw, ts), nB = cntW(e.bw, ts);
+          return { B: nT + nB > 0, T: nT > 0, S: cntW(e.sw, ts) > 0, C: cntW(e.cw, ts) > 0, n: nT + nB };
+        }
+        const anyHit = (f) => f.B || f.T || f.S || f.C;
         function search(q) {
           const I = build();
           let toks = tokenize(q);
           const fixed = [];
           toks = toks.map((t) => {
-            if (I.some((e) => hit(e, t))) return t;
+            const ts = stem(t);
+            if (I.some((e) => anyHit(flags(e, t, ts)))) return t;
             const f = t.length >= 3 ? fix(t) : null;
             if (f) { fixed.push([t, f]); return f; }
             return t;
           });
           toks = [...new Set(toks)];
-          if (!toks.length) return { toks, res: [], fixed, partial: false };
-          const phrase = norm(q);
-          const sc = (e, part) => {
-            let s = 0, n = 0;
-            for (const t of toks) {
-              const MR = mechRe(t);
-              const inB = MR ? MR.test(e.plain) : e.body.includes(t) || (/\d/.test(t) && t.length >= 3 && e.comp.includes(t));
-              const inT = MR ? MR.test(e.t) : e.tt.includes(t), inS = MR ? MR.test(e.secp) : e.sc.includes(t), inC = MR ? false : e.ch.includes(t);
-              if (!(inB || inT || inS || inC)) continue;
-              n++;
-              if (inT) s += 12;
-              if (inS) s += 6;
-              if (inC) s += 3;
-              if (inB) s += 2 + Math.min(5, MR ? (e.plain.match(new RegExp(MR.source, "g")) || []).length : e.body.split(t).length - 1);
-            }
-            if (phrase.length > 3 && toks.length > 1 && e.body.includes(phrase)) s += 10;
+          const empty = { toks, ts: [], w: [], res: [], fixed, partial: false, total: 0 };
+          if (!toks.length) return empty;
+          let ts = toks.map(stem);
+          let F = I.map((e) => toks.map((t, i) => flags(e, t, ts[i])));
+          let df = toks.map((_, i) => F.reduce((a, f) => a + (anyHit(f[i]) ? 1 : 0), 0));
+          /* words the notes never use are ignored rather than allowed to sink the whole search */
+          const keep = toks.map((_, i) => df[i] > 0);
+          if (!keep.some(Boolean)) return empty;
+          if (keep.some((k) => !k)) { toks = toks.filter((_, i) => keep[i]); ts = ts.filter((_, i) => keep[i]); F = F.map((f) => f.filter((_, i) => keep[i])); df = df.filter((_, i) => keep[i]); }
+          const N = I.length;
+          /* rare words carry the meaning ("non-essential"), common ones ("acids") carry little */
+          const w = df.map((d) => Math.max(0.35, Math.log((N + 1) / (d + 1))));
+          const wmax = Math.max(...w), wsum = w.reduce((a, b) => a + b, 0), anchor = w.indexOf(wmax);
+          const rows = I.map((e, k) => {
+            let s = 0, cw = 0, n = 0;
+            toks.forEach((t, i) => {
+              const f = F[k][i];
+              if (!anyHit(f)) return;
+              n++; cw += w[i];
+              let x = 0;
+              if (f.T) x += 12;
+              if (f.S) x += 6;
+              if (f.C) x += 3;
+              if (f.B) x += 2 + Math.min(5, f.n);
+              s += x * (0.4 + w[i] / wmax);
+            });
             const hl = (e.p.h.match(/<mark[ >]|<b class="nm"/g) || []).length;
-            if (n) s += Math.min(3, hl) * (n ? 1.3 : 0);
-            return { s: s - (part ? (toks.length - n) * 6 : 0), n };
-          };
-          let res = I.map((e) => ({ e, ...sc(e, false) })).filter((r) => r.n === toks.length);
-          let partial = false;
+            if (n) s += Math.min(3, hl) * 1.3;
+            const s0 = s;
+            let phr = false;
+            if (n && toks.length > 1) { if (hasSeq(e.tw, ts)) { s += 30; phr = true; } else if (hasSeq(e.bw, ts)) { s += 12; phr = true; } }
+            return { e, s, s0, n, phr, cov: cw / wsum, anc: anyHit(F[k][anchor]) };
+          });
+          let res = rows.filter((r) => r.n === toks.length), partial = false, ext = [];
+          /* drop the tail: anything far weaker than the best card is noise, unless it states the exact phrase */
+          const trim = (list) => { if (!list.length) return list; const top = Math.max(...list.map((r) => r.s0)); return list.filter((r) => r.phr || r.s0 >= top * 0.3); };
+          res = trim(res);
           if (res.length < 3 && toks.length > 1) {
-            res = I.map((e) => ({ e, ...sc(e, true) })).filter((r) => r.n > 0);
-            partial = true;
+            /* near-misses must still carry at least 55% of the query's meaning by weight, so generic words alone can never qualify a card */
+            ext = trim(rows.filter((r) => r.n < toks.length && r.n > 0 && r.cov >= 0.55));
+            ext.forEach((r) => { r.s *= r.cov * r.cov; });
+            if (ext.length) partial = true;
           }
           res.sort((a, b) => b.s - a.s);
-          return { toks, res: res.slice(0, 60), fixed, partial, total: res.length };
+          ext.sort((a, b) => b.s - a.s);
+          res = res.concat(ext);
+          return { toks, ts, w, anchor, wsum, res: res.slice(0, 60), fixed, partial, total: res.length };
         }
 
         /* ---- summary helpers ---- */
@@ -1160,48 +1207,67 @@
           });
           return { out, d };
         }
-        function conclude(r, toks) {
+        function conclude(r, out) {
+          const { toks, ts, w, anchor, wsum } = out;
           const top = r.slice(0, 25);
-          const cand = [], terms = new Map(), warn = [], nums = [];
+          const cand = [], loose = [], terms = new Map(), warn = [], nums = [];
+          /* how well does one line cover the query? (weighted, must contain the rarest word) */
+          const cover = (txt) => {
+            const lw = wordsOf(txt), nl = norm(txt), cm = nl.replace(/ /g, "");
+            let cw = 0, all = true, anc = false;
+            toks.forEach((t, i) => {
+              const MR = mechRe(t);
+              const h = MR ? MR.test(txt) : isSym(t) ? nl.includes(t) || (t.length >= 3 && cm.includes(t)) : cntW(lw, ts[i]) > 0;
+              if (h) { cw += w[i]; if (i === anchor) anc = true; } else all = false;
+            });
+            return { cov: cw / wsum, all, anc, seq: toks.length > 1 && hasSeq(lw, ts) };
+          };
+          const okLine = (c) => (toks.length === 1 ? c.anc : toks.length === 2 ? c.all : c.cov >= 0.55);
+          const junk = /^(for|in|ex\.?|exercise|q\.?|ans\.?)\s*\d+\.\d+|\banswers? (is|are)\b|\brespectively\b/i;
           top.forEach((x, rank) => {
-            const { out, d } = lines(x.e.p.h);
-            out.forEach((l) => {
-              const nt = norm(l.txt);
-              const th = toks.filter((t) => { const m = mechRe(t); return m ? m.test(l.txt) : nt.includes(t) || (/\d/.test(t) && nt.replace(/ /g, "").includes(t)); }).length;
+            const { out: ls, d } = lines(x.e.p.h);
+            const titleAll = toks.every((t, i) => anyHit(flags(x.e, t, ts[i])) && (flags(x.e, t, ts[i]).T || flags(x.e, t, ts[i]).S));
+            ls.forEach((l) => {
+              const c = cover(l.txt);
               const m1 = (l.html.match(/class="m1"/g) || []).length;
               const m2 = (l.html.match(/class="m2"/g) || []).length;
-              const ex = /class="ex"/.test(l.html);
-              if (ex && (th || rank < 8)) warn.push({ l, x, th });
-              if (!(m1 || m2) || l.n > 60) return;
-              const s = th * 6 + m1 * 3 + m2 * 2 - Math.max(0, l.n - 40) * 0.2 - rank * 0.15;
-              if (th || x.e.tt.split(" ").some((w) => toks.includes(w))) cand.push({ l, x, s, nt });
+              const mk = (l.html.match(/<mark/g) || []).length, ex = /class="ex"/.test(l.html);
+              if (ex && c.all) warn.push({ l, x });
+              const viaTitle = titleAll && rank < 6 && (m1 || m2 || mk) && c.cov > 0;
+              if (!(okLine(c) || viaTitle) || junk.test(l.txt) || l.n > 60) return;
+              const s = c.cov * 10 + (c.seq ? 6 : 0) + (c.all ? 3 : 0) + m1 * 3 + m2 * 2 + Math.min(2, mk) * 1.5 + (titleAll ? 3 : 0) - Math.max(0, l.n - 40) * 0.2 - rank * 0.15;
+              const nt = norm(l.txt);
+              if (m1 || m2 || mk) cand.push({ l, x, s, nt });
+              else if (l.n <= 45) loose.push({ l, x, s: s - 2, nt });
             });
-            d.querySelectorAll("b.nm").forEach((b) => {
-              const t = b.textContent.trim();
-              if (t.length < 3 || t.length > 28 || toks.includes(norm(t))) return;
+            if (rank < 4 || (titleAll && rank < 8)) d.querySelectorAll("b.nm").forEach((b) => {
+              const t = b.textContent.trim(), tw = wordsOf(t);
+              if (t.length < 3 || t.length > 28 || /\band\b|,|\/|^\d/.test(t) || tw.every((k) => ts.some((q) => smatch(k, q)))) return;
               terms.set(t, (terms.get(t) || 0) + 1);
             });
             if (rank < 10) d.querySelectorAll("span.hi").forEach((b) => {
               const t = b.textContent.replace(/\s+/g, " ").trim();
               const unit = /\d\s*(kJ|J|K|mol|pm|nm|Å|eV|atm|bar|Pa|L|dm|mL|kg|min|%|°C|M|Hz|cm)(?![a-z²])/.test(t);
               if (!unit || t.length < 5 || t.length > 40 || /\band\b|,|[<>()]|^\d+[spdf]\d*$/.test(t) || nums.some((n) => n.v === t)) return;
-              if (!toks.some((k) => x.e.body.includes(k))) return;
+              const par = b.closest("li,p"); if (!par || !okLine(cover(par.textContent))) return;
               nums.push({ v: t, from: plainOf(x.e.p.t) });
             });
           });
-          cand.sort((a, b) => b.s - a.s);
+          cand.sort((a, b) => b.s - a.s); loose.sort((a, b) => b.s - a.s);
           const pick = [];
-          for (const c of cand) {
-            const w = new Set(c.nt.split(" "));
-            if (pick.some((p) => { const v = new Set(p.nt.split(" ")); let i = 0; w.forEach((k) => v.has(k) && i++); return i / (w.size + v.size - i) > 0.7; })) continue;
+          const tryAdd = (c) => {
+            const wd = new Set(c.nt.split(" "));
+            if (pick.some((p) => { const v = new Set(p.nt.split(" ")); let i = 0; wd.forEach((k) => v.has(k) && i++); return i / (wd.size + v.size - i) > 0.6; })) return;
             pick.push(c);
-            if (pick.length === 6) break;
-          }
+          };
+          for (const c of cand) { if (pick.length === 6) break; tryAdd(c); }
+          for (const c of loose) { if (pick.length >= 3) break; tryAdd(c); }
           const wseen = [];
-          const W = warn.filter((w) => { const k = w.l.txt.slice(0, 40); if (wseen.includes(k)) return false; wseen.push(k); return true; }).slice(0, 3);
+          const W = warn.filter((q) => { const k = q.l.txt.slice(0, 40); if (wseen.includes(k)) return false; wseen.push(k); return true; }).slice(0, 2);
+          const minC = 1;
           return {
-            pick, warn: W, nums: nums.slice(0, 5),
-            terms: [...terms].sort((a, b) => b[1] - a[1]).slice(0, 10).map((x) => x[0]),
+            pick, warn: W, nums: nums.slice(0, 4),
+            terms: [...terms].filter((x) => x[1] >= minC).sort((a, b) => b[1] - a[1]).slice(0, 6).map((x) => x[0]),
           };
         }
 
@@ -1245,14 +1311,15 @@
           let h = esc(txt);
           toks.forEach((t) => {
             const MR = mechRe(t);
-            const pat = t.split("").map((ch) => rx(ch)).join("\\s?");
+            const pat = t.split("").map((ch) => rx(ch)).join("[\\s\\-]?").replace(/^non/, "non");
             h = h.replace(MR ? new RegExp("(" + MR.source + ")", "g") : new RegExp("(" + pat + ")", "gi"), '<span class="qh">$1</span>');
           });
           return h.replace(/<span class="qh">([^<]*)<span class="qh">/g, "$1<span class=\"qh\">");
         };
         function snippet(e, toks) {
           const ss = e.plain.split(/(?<=[.;:?!])\s+/).filter((s) => s.length > 3);
-          const scored = ss.map((s, i) => { const n = norm(s); return { s, i, v: toks.filter((t) => { const m = mechRe(t); return m ? m.test(s) : n.includes(t) || n.replace(/ /g, "").includes(t); }).length }; });
+          const tst = toks.map(stem);
+          const scored = ss.map((s, i) => { const n = normN(s), lw = wordsOf(s); return { s, i, v: toks.filter((t, k) => { const m = mechRe(t); return m ? m.test(s) : isSym(t) ? n.includes(t) || n.replace(/ /g, "").includes(t) : cntW(lw, tst[k]) > 0; }).length }; });
           scored.sort((a, b) => b.v - a.v || a.i - b.i);
           const take = scored.filter((x) => x.v).slice(0, 2).sort((a, b) => a.i - b.i).map((x) => x.s);
           let t = (take.length ? take : ss.slice(0, 2)).join(" ");
@@ -1271,7 +1338,7 @@
           let h = `<div class="cbk-kick">Concept card</div><h2 class="cbk-title">${esc(q)}</h2>${UL}`;
           h += `<div class="cb-sub"><span class="cb-circ">${out.res.length >= 60 ? "60+" : out.res.length} cards · ${nch} chapter${nch > 1 ? "s" : ""}${CIRC}</span></div>`;
           if (out.fixed.length) h += `<div class="cb-dym">Did you mean “${esc(out.fixed.map((f) => f[1]).join(" "))}”? <s>${esc(out.fixed.map((f) => f[0]).join(" "))}</s></div>`;
-          if (out.partial) h += `<div class="cb-note">partial matches (not every word appears together)</div>`;
+          if (out.partial) h += `<div class="cb-note">includes close matches: cards covering most of these words</div>`;
           if (sum.pick.length) {
             h += `<h4>${STAR}In short</h4><ol class="cb-tk">${sum.pick.map((c) => `<li>${TICK}${c.l.html}<span class="cb-src">${esc(c.x.e.c.name.replace(/<[^>]+>/g, ""))} · <button type="button" data-cbgo="${esc(c.x.e.id)}">${plainOf(c.x.e.p.t)}</button></span></li>`).join("")}</ol>`;
           }
@@ -1309,7 +1376,7 @@
           S.chap = -1; S.page = 0;
           if (S.q.length < 2) { L.innerHTML = '<div class="cbk-kick">Concept book</div><h2 class="cbk-title">Ask me anything</h2>' + UL + '<p class="cb-empty">Type a concept on the bookmark above, e.g. “SN2 reaction”.</p>'; R.innerHTML = ""; handwrite(L, 0.1, 1); return; }
           S.out = search(S.q);
-          S.sum = conclude(S.out.res, S.out.toks);
+          S.sum = conclude(S.out.res, S.out);
           paintLeft();
           paintRight(false);
         }
@@ -1458,8 +1525,8 @@
       .cs-head h2{margin:16px 0 12px;font:800 clamp(30px,4.6vw,54px)/1.04 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.035em;background:linear-gradient(100deg,#fff 10%,#ffe9a8 45%,#b7b0ff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
       .cs-head p{margin:0 auto;max-width:600px;color:#c9ccf2;font:400 17px/1.65 'Source Serif 4',serif}
       .cs-stage{position:relative;z-index:2;width:100%;margin-top:44px;min-height:calc(var(--w)*.84);display:flex;align-items:center;justify-content:center}
-      .cs-hover{position:relative;transform:perspective(1500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
-      .cs-levit{animation:csLevit 7s ease-in-out infinite}
+      .cs-hover{position:relative}
+      .cs-levit{animation:none}
       @keyframes csLevit{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(.5deg)}}
       .cs-halo{position:absolute;left:50%;top:44%;width:130%;aspect-ratio:1.5;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#7d73ff55,#ffd06622 55%,transparent 72%);filter:blur(10px);pointer-events:none;animation:csHalo 6s ease-in-out infinite}
       @keyframes csHalo{50%{opacity:.6;transform:translate(-50%,-50%) scale(1.07)}}
@@ -1515,7 +1582,7 @@
       .cs-ov .pill{display:inline-block;padding:3px 14px;border-radius:99px;background:#e4e8fb;color:var(--navy);font:500 13px Inter,sans-serif}
       .cs-head{max-width:760px}.cs-head h2{margin:10px 0 0;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font:800 clamp(26px,3.3vw,40px)/1.08 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.035em}
       .cs-stage{margin-top:34px;min-height:calc(var(--w)*.8)}
-      .cs-orb{border-color:var(--ln);background:#ffffffe6;color:var(--ink);backdrop-filter:none;box-shadow:0 8px 22px -14px #19194c66}
+      .cs-orb{will-change:transform,opacity;border-color:var(--ln);background:#ffffffe6;color:var(--ink);backdrop-filter:none;box-shadow:0 8px 22px -14px #19194c66}
       .cs-ov .mb-shadow{background:radial-gradient(closest-side,rgba(22,20,74,.34) 0,rgba(22,20,74,.24) 30%,rgba(22,20,74,.1) 68%,rgba(22,20,74,0) 100%)}
       .cs-steps{gap:6px 22px;max-width:900px;margin:56px auto 0}.cs-steps li{gap:5px}
       .cs-steps li{padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#777a94;font:500 13px Inter,sans-serif;transform:none}
@@ -1715,20 +1782,18 @@
           var Wd = orbit.clientWidth, Hd = orbit.clientHeight, cx = Wd / 2, cy = Hd * .66, rx = Math.min(Wd * .54, 640), ry = Hd * .16;
           for (var i = 0; i < orbs.length; i++) {
             var a = t * .00016 + i * 6.2832 / orbs.length, s = Math.sin(a), depth = (s + 1) / 2, e = orbs[i];
-            e.style.transform = "translate(" + (cx + Math.cos(a) * rx).toFixed(1) + "px," + (cy + s * ry).toFixed(1) + "px) translate(-50%,-50%) scale(" + (.72 + depth * .4).toFixed(3) + ")";
+            e.style.transform = "translate3d(" + (cx + Math.cos(a) * rx).toFixed(1) + "px," + (cy + s * ry).toFixed(1) + "px,0) translate(-50%,-50%) scale(" + (.72 + depth * .4).toFixed(3) + ")";
             e.style.opacity = ((.28 + depth * .72) * (.2 + lidOpen * .8)).toFixed(3);
-            e.style.zIndex = depth > .5 ? 4 : 1;
-            e.style.filter = depth < .45 ? "blur(" + ((.45 - depth) * 3.2).toFixed(2) + "px)" : "none";
+            var zi = depth > .5 ? 4 : 1; if (e._z !== zi) { e._z = zi; e.style.zIndex = zi; }
           }
         }
 
-        /* lid: critically damped spring, driven by scroll position */
+        /* lid: opens once, on a fixed timeline, when the laptop first comes into view. Nothing here is tied to scroll position, so scrolling never moves it. */
         var lastOn = -1;
         function render(p) {
           var e = soft(clamp(p / .72)), z = soft(clamp(p / .7)), on = soft(clamp((p - .72) / .28));
           lid.style.transform = "rotateX(" + (-90 + e * 104 - z * 10).toFixed(2) + "deg) translateZ(-2px)";
           mb.style.transform = "translateY(calc(var(--w)*" + (-.2 + e * .14 - z * .01).toFixed(4) + ")) scale(" + (.92 + e * .06 + z * .03).toFixed(4) + ") rotateX(" + (-17 + e * 3 + z * 11).toFixed(2) + "deg)";
-          cam.style.scale = (1 + z * (innerWidth > 720 ? .12 : .02)).toFixed(4);
           lidOpen = e;
           if (Math.abs(on - lastOn) > .002 || on === 0 || on === 1) {
             lastOn = on; var o = on.toFixed(3);
@@ -1737,27 +1802,20 @@
           }
         }
         render(0);
-        var p = 0, v = 0, target = 0, raf = 0, t0 = 0, visible = false, rx = 0, ry = 0, trx = 0, try_ = 0;
+        var p = 0, target = 0, raf = 0, t0 = 0, visible = false, lastP = -1;
         function loop(now) {
           raf = 0; if (!visible) return;
           var dt = Math.min(.05, (now - t0) / 1000); t0 = now;
-          var w = target > p ? 6 : 7.6, h = 1 / 240;
-          while (dt > 0) { var d = Math.min(h, dt); dt -= d; var acc = -w * w * (p - target) - 2 * w * v; v += acc * d; p += v * d; }
-          if (Math.abs(p - target) < 4e-4 && Math.abs(v) < 4e-3) { p = target; v = 0; }
-          render(clamp(p, -.02, 1.02));
-          rx += (trx - rx) * .06; ry += (try_ - ry) * .06;
-          hover.style.setProperty("--rx", rx.toFixed(2) + "deg"); hover.style.setProperty("--ry", ry.toFixed(2) + "deg");
+          if (p < target) p = Math.min(target, p + dt / 2.6);
+          if (p !== lastP) { lastP = p; render(p); }
           orb(now);
           raf = requestAnimationFrame(loop);
         }
         function kick() { if (!raf && visible) { t0 = performance.now(); raf = requestAnimationFrame(loop); } }
-        if (RMq.matches) { render(1); cam.style.scale = "1"; orb(0); }
+        if (RMq.matches) { render(1); orb(0); }
         else {
-          if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) kick(); else cancelAnimationFrame(raf), raf = 0; }, { rootMargin: "120px" }).observe(sec); else { visible = true; kick(); }
-          var check = function () { var r = stage.getBoundingClientRect(), vh = innerHeight, ratio = (Math.min(r.bottom, vh) - Math.max(r.top, 0)) / Math.min(r.height, vh); if (ratio >= .45) target = 1; else if (r.top > 0) target = 0; kick(); };
-          addEventListener("scroll", function () { requestAnimationFrame(check); }, { passive: true }); addEventListener("resize", check, { passive: true }); check(); setTimeout(check, 600);
-          sec.addEventListener("pointermove", function (e) { var b = sec.getBoundingClientRect(); trx = -((e.clientY - b.top) / b.height - .5) * 7; try_ = ((e.clientX - b.left) / b.width - .5) * 11; }, { passive: true });
-          sec.addEventListener("pointerleave", function () { trx = try_ = 0; });
+          if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) { if (es[0].intersectionRatio > .35) target = 1; kick(); } else { cancelAnimationFrame(raf); raf = 0; } }, { threshold: [0, .35, .6], rootMargin: "120px 0px" }).observe(stage);
+          else { visible = true; target = 1; kick(); }
         }
 
         /* captions follow the demo */
