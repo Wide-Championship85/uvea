@@ -122,3 +122,8 @@
 - Search: all-token match with fallback to partial matches, `SN2` = `S<sub>N</sub>2`, sub/superscripts normalised, typo correction ("sn2 reaxn" finds "reaction"). Extractive only; no AI at run time.
 - `highlights.html` now also exposes `getUVEASearchImages()` (the figure map) next to `getUVEASearchChapters()`.
 - Tested in headless Chromium at 1366 px and 390 px: page loads 2517 cards from 26 chapters, Enter opens the book, `?q=` preloads it, open card navigates to the card, Escape closes, 0 page errors. Supabase and the live site are unreachable from the sandbox.
+
+### 2026-12-18 — Concept book: key values, top pager, richer opening (`concept-search.html`)
+- Left page "Numbers" replaced by "Key values": only measurements with a real unit (e.g. 52.897 kJ mol⁻¹) from cards that match the search, each with its card title; orbital labels, page ranges and lists are dropped, and the section is hidden when nothing qualifies.
+- Page back/next moved to the top of the right page and kept sticky while scrolling.
+- Opening: the book rises in with a tilt, the cover title pops and a gold shine sweeps over it, then the cover opens and three loose pages riffle past before the handwriting starts (all skipped for reduced motion; riffle hidden on phones).

@@ -55,6 +55,87 @@
       .cbk.flipped .cbk-book {
         transform: none;
       }
+      .cbk.open .cbk-stage {
+        animation: cbRise 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      @keyframes cbRise {
+        from {
+          opacity: 0;
+          transform: translateY(70px) rotateX(24deg) scale(0.86);
+          filter: blur(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          filter: none;
+        }
+      }
+      .cbk.open {
+        animation: cbFade 0.5s ease both;
+      }
+      @keyframes cbFade {
+        from {
+          background-color: rgba(14, 12, 60, 0);
+        }
+      }
+      .cbk-front::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(105deg, transparent 35%, rgba(255, 233, 168, 0.5) 50%, transparent 65%);
+        transform: translateX(-120%);
+        pointer-events: none;
+      }
+      .cbk.open:not(.flipped) .cbk-front::before {
+        animation: cbShine 1.1s 0.5s ease-in-out both;
+      }
+      @keyframes cbShine {
+        to {
+          transform: translateX(120%);
+        }
+      }
+      .cbk.open:not(.flipped) .cbk-front b {
+        animation: cbPop 0.8s 0.25s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+      }
+      @keyframes cbPop {
+        from {
+          opacity: 0;
+          transform: scale(0.7);
+          letter-spacing: 0.4em;
+        }
+      }
+      .cbk-leaf {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        z-index: 5;
+        transform-origin: left center;
+        background: linear-gradient(90deg, #efe9d4, var(--page) 12%);
+        border-radius: 3px 12px 12px 3px;
+        box-shadow: 0 0 14px rgba(40, 30, 10, 0.25);
+        opacity: 0;
+        pointer-events: none;
+        transition: none;
+      }
+      .cbk.flipped .cbk-leaf {
+        animation: cbLeaf 0.85s var(--ld) cubic-bezier(0.55, 0.05, 0.25, 1) both;
+      }
+      @keyframes cbLeaf {
+        0% {
+          opacity: 1;
+          transform: rotateY(0);
+        }
+        85% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: rotateY(-178deg);
+        }
+      }
       .cbk-edge {
         position: absolute;
         inset: 8px -6px -8px;
@@ -592,9 +673,32 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 12px 0 0;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        margin: 0 -4px;
+        padding: 6px 4px 8px;
+        background: linear-gradient(var(--page) 82%, transparent);
         font: 700 20px Caveat, cursive;
         color: var(--pen);
+      }
+      ul.cb-vals {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      ul.cb-vals li {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        padding: 4px 0;
+        font: 600 12px Inter, sans-serif;
+        color: #6b6f92;
+      }
+      ul.cb-vals b.hi {
+        font: 700 20px Caveat, cursive;
+        padding: 0 8px;
       }
       .cb-pager button {
         all: unset;
@@ -637,6 +741,7 @@
         }
         .cbk-pl::before,
         .cbk-spine,
+        .cbk-leaf,
         .cbk-edge {
           display: none;
         }
@@ -706,6 +811,15 @@
         .cbk-spine {
           transition-duration: 0.01s !important;
           transition-delay: 0s !important;
+        }
+        .cbk-leaf {
+          display: none;
+        }
+        .cbk.open,
+        .cbk.open .cbk-stage,
+        .cbk.open .cbk-front::before,
+        .cbk.open .cbk-front b {
+          animation: none !important;
         }
         .cbk .w,
         .cbk .draw path,
@@ -790,6 +904,9 @@
           <div class="cbk-pg cbk-pl"><div class="cbk-in" id="cbL" aria-live="polite"></div></div>
           <div class="cbk-pg cbk-pr"><div class="cbk-in" id="cbR"></div></div>
           <div class="cbk-spine"></div>
+          <div class="cbk-leaf" style="--ld:0.12s"></div>
+          <div class="cbk-leaf" style="--ld:0.24s"></div>
+          <div class="cbk-leaf" style="--ld:0.36s"></div>
           <div class="cbk-flip">
             <div class="cbk-face cbk-front">
               <small>UVEA · NCERT</small>
@@ -988,9 +1105,12 @@
               if (t.length < 3 || t.length > 28 || toks.includes(norm(t))) return;
               terms.set(t, (terms.get(t) || 0) + 1);
             });
-            if (rank < 15) d.querySelectorAll("span.hi").forEach((b) => {
-              const t = b.textContent.trim();
-              if (t && t.length < 24 && !nums.includes(t)) nums.push(t);
+            if (rank < 10) d.querySelectorAll("span.hi").forEach((b) => {
+              const t = b.textContent.replace(/\s+/g, " ").trim();
+              const unit = /\d\s*(kJ|J|K|mol|pm|nm|Å|eV|atm|bar|Pa|L|dm|mL|kg|min|%|°C|M|Hz|cm)(?![a-z²])/.test(t);
+              if (!unit || t.length < 5 || t.length > 40 || /\band\b|,|[<>()]|^\d+[spdf]\d*$/.test(t) || nums.some((n) => n.v === t)) return;
+              if (!toks.some((k) => x.e.body.includes(k))) return;
+              nums.push({ v: t, from: plainOf(x.e.p.t) });
             });
           });
           cand.sort((a, b) => b.s - a.s);
@@ -1004,7 +1124,7 @@
           const wseen = [];
           const W = warn.filter((w) => { const k = w.l.txt.slice(0, 40); if (wseen.includes(k)) return false; wseen.push(k); return true; }).slice(0, 3);
           return {
-            pick, warn: W, nums: nums.slice(0, 8),
+            pick, warn: W, nums: nums.slice(0, 5),
             terms: [...terms].sort((a, b) => b[1] - a[1]).slice(0, 10).map((x) => x[0]),
           };
         }
@@ -1080,7 +1200,7 @@
           }
           if (sum.terms.length) h += `<h4>Key terms</h4><div class="cb-chips">${sum.terms.map((t) => `<button type="button" class="cb-chip" data-cbq="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
           if (sum.warn.length) h += `<h4>Watch out</h4><ul class="cb-warn">${sum.warn.map((w) => `<li>${w.l.html}</li>`).join("")}</ul>`;
-          if (sum.nums.length) h += `<h4>Numbers</h4><div class="cb-chips">${sum.nums.map((t) => `<span class="cb-chip num">${esc(t)}</span>`).join("")}</div>`;
+          if (sum.nums.length) h += `<h4>Key values</h4><ul class="cb-vals">${sum.nums.map((n) => `<li><b class="hi">${esc(n.v)}</b><span>${esc(n.from)}</span></li>`).join("")}</ul>`;
           L.innerHTML = h;
           L.scrollTop = 0;
           handwrite(L, 0.1, 2.4);
@@ -1100,12 +1220,12 @@
             return `<div class="cbe" style="--tc:${e.c.acc}">${th ? `<img class="th" loading="lazy" alt="" src="${esc(th)}">` : ""}<h5>${e.p.t}</h5><small><i></i>${esc(plainOf(e.c.name))} · ${esc(plainOf(e.sec))}</small><p class="sn">${hlSnip(snippet(e, out.toks), out.toks)}</p><div class="act"><button type="button" data-cbgo="${esc(e.id)}">open card →</button><button type="button" data-cbx="${esc(e.id)}" aria-expanded="false">read it here ▾</button></div><div class="full" hidden></div></div>`;
           }).join("");
           const pager = `<div class="cb-pager"><button type="button" data-cbp="-1"${S.page ? "" : " disabled"}>← back</button><span>page ${S.page + 1} of ${pages}</span><button type="button" data-cbp="1"${S.page < pages - 1 ? "" : " disabled"}>next →</button></div>`;
-          const wrap = `<div id="cbList">${body}</div>${pager}`;
-          if (!turn) { R.innerHTML = head + wrap; R.scrollTop = 0; handwrite(R.querySelector("#cbList"), 0.5, 1.6); return; }
+          const wrap = `<div id="cbList">${body}</div>`;
+          if (!turn) { R.innerHTML = head + pager + wrap; R.scrollTop = 0; handwrite(R.querySelector("#cbList"), 0.5, 1.6); return; }
           const old = R.querySelector("#cbList");
-          if (!old || RM.matches) { R.innerHTML = head + wrap; R.scrollTop = 0; return; }
+          if (!old || RM.matches) { R.innerHTML = head + pager + wrap; R.scrollTop = 0; return; }
           old.classList.add("out");
-          setTimeout(() => { R.innerHTML = head + wrap; R.scrollTop = 0; R.querySelector("#cbList").classList.add("in"); }, 260);
+          setTimeout(() => { R.innerHTML = head + pager + wrap; R.scrollTop = 0; R.querySelector("#cbList").classList.add("in"); }, 260);
         }
         function run(q) {
           S.q = q.trim();
@@ -1130,7 +1250,7 @@
           document.body.style.overflow = "hidden";
           const rm = RM.matches;
           open.t1 = setTimeout(() => bk.classList.add("flipped"), rm ? 0 : 450);
-          open.t2 = setTimeout(() => { run(q); inp.focus(); }, rm ? 40 : 1250);
+          open.t2 = setTimeout(() => { run(q); inp.focus(); }, rm ? 40 : 1500);
         }
         window.openConceptBook = open;
         function close() {
