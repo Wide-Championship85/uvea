@@ -192,3 +192,6 @@
 
 ### 2026-12-19 — Original UVEA logo as the browser-tab icon
 - `index.html`, `concept-search.html` and `highlights.html` now use the real logo (navy pen-V, notes sheet, yellow/red U) as the tab icon, on a light rounded tile so it stays visible on dark tab bars. The old tab icon was a simplified V.
+
+### 2026-12-19 — Chapter tabs on the book's right page were hidden
+- The upward shadow I added to keep scrolled cards from peeking above the sticky back/next bar also painted over the chapter tabs sitting just above it, so the chapter filter vanished. The tabs and the back/next bar now live in one sticky container (`.cb-sticky`), so both stay visible while the cards scroll under them.

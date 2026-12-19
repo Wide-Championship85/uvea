@@ -764,18 +764,22 @@
         border: 1px solid var(--ln);
         padding: 3px 7px;
       }
-      .cb-pager {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+      /* chapter tabs + back/next stay together at the top while the cards scroll under them */
+      .cb-sticky {
         position: sticky;
         top: 0;
         z-index: 5;
         margin: 0 -4px;
-        padding: 6px 4px 8px;
+        padding: 6px 4px 0;
         background: var(--page);
         /* the upward shadow paints over the page's top padding, so scrolled cards never peek out above the bar */
         box-shadow: 0 -40px 0 0 var(--page), 0 6px 8px -8px rgba(40, 30, 10, 0.4);
+      }
+      .cb-pager {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2px 0 8px;
         font: 700 20px Caveat, cursive;
         color: var(--pen);
       }
@@ -1689,19 +1693,20 @@
           const pages = Math.max(1, Math.ceil(list.length / PER));
           S.page = Math.min(S.page, pages - 1);
           const rows = list.slice(S.page * PER, S.page * PER + PER);
-          const head = `<div class="cbk-kick">NCERT cards</div><div class="cb-tabs" role="tablist"><button type="button" class="cb-tab${S.chap < 0 ? " on" : ""}" data-cbc="-1">All (${out.res.length})</button>${chs.map((c) => `<button type="button" class="cb-tab${S.chap === c.ci ? " on" : ""}" style="--tc:${c.c.acc}" data-cbc="${c.ci}">${esc(plainOf(c.c.name))} (${c.n})</button>`).join("")}</div>`;
+          const tabs = `<div class="cb-tabs" role="tablist"><button type="button" class="cb-tab${S.chap < 0 ? " on" : ""}" data-cbc="-1">All (${out.res.length})</button>${chs.map((c) => `<button type="button" class="cb-tab${S.chap === c.ci ? " on" : ""}" style="--tc:${c.c.acc}" data-cbc="${c.ci}">${esc(plainOf(c.c.name))} (${c.n})</button>`).join("")}</div>`;
           const body = rows.map((r) => {
             const e = r.e, th = e.p.img && e.p.img[0] && imgSrc(e.p.img[0]);
             const sn = snipSents(e, out.toks, out.ts).map((s) => `<li>${typeset(hlHtml(s, out.toks))}</li>`).join("");
             return `<div class="cbe" data-id="${esc(e.id)}" style="--tc:${e.c.acc}">${th ? `<img class="th" loading="lazy" alt="" src="${esc(th)}">` : ""}<h5><span class="num">${S.num.get(e.id)}</span><span class="tt">${e.p.t}</span></h5><small><i></i>${esc(plainOf(e.c.name))} · ${esc(plainOf(e.sec))}</small><ul class="sn">${sn}</ul><div class="act"><button type="button" data-cbgo="${esc(e.id)}">open card →</button><button type="button" data-cbx="${esc(e.id)}" aria-expanded="false">read it here ▾</button></div><div class="full" hidden></div></div>`;
           }).join("");
           const pager = `<div class="cb-pager"><button type="button" data-cbp="-1"${S.page ? "" : " disabled"}>← back</button><span>page ${S.page + 1} of ${pages}</span><button type="button" data-cbp="1"${S.page < pages - 1 ? "" : " disabled"}>next →</button></div>`;
+          const head = `<div class="cbk-kick">NCERT cards</div>`, bar = `<div class="cb-sticky">${tabs}${pager}</div>`;
           const wrap = `<div id="cbList">${body}</div>`;
-          if (!turn) { R.innerHTML = head + pager + wrap; R.scrollTop = 0; if (ink !== false) handwrite(R.querySelector("#cbList"), 0.5, 1.6); return; }
+          if (!turn) { R.innerHTML = head + bar + wrap; R.scrollTop = 0; if (ink !== false) handwrite(R.querySelector("#cbList"), 0.5, 1.6); return; }
           const old = R.querySelector("#cbList");
-          if (!old || RM.matches) { R.innerHTML = head + pager + wrap; R.scrollTop = 0; return; }
+          if (!old || RM.matches) { R.innerHTML = head + bar + wrap; R.scrollTop = 0; return; }
           old.classList.add("out");
-          setTimeout(() => { R.innerHTML = head + pager + wrap; R.scrollTop = 0; R.querySelector("#cbList").classList.add("in"); }, 260);
+          setTimeout(() => { R.innerHTML = head + bar + wrap; R.scrollTop = 0; R.querySelector("#cbList").classList.add("in"); }, 260);
         }
         function run(q) {
           S.q = q.trim();
