@@ -183,3 +183,9 @@
 
 ### 2026-12-19 — "Search the whole site" pill removed from the home page Concept Search card
 - `index.html`: removed the small green-dot kicker tile above the card heading; the heading now leads the card.
+
+### 2026-12-19 — Concept sheet never shows a sentence without its context
+- A sentence that leans on an earlier one (starts with Thus/Hence/However/But/Also…, or contains this/these/it/its/they/such/the same/the above/the following/respectively) is no longer shown alone. It is shown together with the sentence(s) it leans on (up to two back, across list items, ≤ 62 words); if there is nothing to lean on in that card it is dropped from the left page.
+- If the sentence it leans on is an equation, it becomes a note under that equation block (e.g. "The E° value for this reaction is favourable, so Cu⁺ is not stable in water" now sits under 2Cu⁺ → Cu²⁺ + Cu), and if it follows a (i)(ii)(iii) list it is dropped.
+- Right-page snippets follow the same rule: a picked sentence brings the sentence before it when it depends on it.
+- Duplicate check also drops a sentence that is largely contained in one already shown.

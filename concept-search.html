@@ -650,6 +650,7 @@
       .cb-eq { margin: 6px 0; padding: 9px 14px; background: rgba(255, 255, 255, 0.75); border: 1px solid var(--ln); border-left: 4px solid var(--navy); border-radius: 4px 12px 12px 4px; font: 400 17px / 1.7 "Source Serif 4", Georgia, serif; color: #14123a; overflow-wrap: anywhere; }
       .cb-eq .eq-l { font: 700 11.5px Inter, sans-serif; color: #6b6f92; line-height: 1.4; margin-bottom: 2px; }
       .cb-eq .arr { display: inline-block; margin: 0 0.25em; color: var(--penr); font-weight: 700; font-size: 1.2em; line-height: 1; transform: scaleX(1.2); }
+      .cb-eq .eq-n { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--ln); font: 400 14.5px / 1.55 "Source Serif 4", Georgia, serif; color: #2f2e52; }
       .cb-eq .pl { color: #6b6f92; margin: 0 0.1em; }
       .cb-stp { margin: 8px 0; }
       .cb-stp p { margin: 0 0 4px; font: 400 15.5px / 1.6 "Source Serif 4", Georgia, serif; }
@@ -1433,6 +1434,8 @@
           return "term";
         }
         const COP = /\b(is|are|means|refers to|defined as|called|known as|termed)\b(?!\s+(?:due|not|also|found|used|more|less|obtained|formed|prepared|stable|unstable|favour\w*|the (?:most|least)|because|only|always|usually|generally)\b)/i;
+        /* a sentence that leans on an earlier one ("this reaction", "It …", "Hence …") can only be shown together with that earlier sentence */
+        const CTX = /^(Thus|Hence|Therefore|So|But|Also|Moreover|Furthermore|Further|Similarly|Likewise|However|Then|Here|Now|And|Yet|Still|Consequently|Accordingly|In contrast|On the other hand|In addition|For this|Because of this)\b|\b(this|these|those|such\b(?!\s+as)|it|its|they|their|them|the former|the latter|the same|the above|the following|aforementioned|respectively)\b/i;
         const STATE = /\b(states?|stated|says|according to|proposed|postulates?)\b|^(If|When|In an?|For an?|Any)\b/;
         function conclude(r, out, q) {
           const { toks, ts, w, anchor, wsum } = out;
@@ -1467,7 +1470,9 @@
               const src = imgSrc(x.e.p.img[0]);
               if (src && !figs.some((f) => f.src === src)) figs.push({ src, x });
             }
-            ls.forEach((l) => {
+            const flat = [], skip = new Set();
+            ls.forEach((l, li) => sentences(l.html).forEach((sh) => { const html = sh.replace(LEAD, ""); flat.push({ html, txt: plainOf(html), li }); }));
+            ls.forEach((l, li) => {
               const lc = cover(l.txt);
               if (kind === "eq" && rank < 4 && titleAll) {
                 const mm = [...l.html.matchAll(/<mark[^>]*>([\s\S]*?)<\/mark>/g)].map((m0) => m0[1]).filter((t0) => /=/.test(plainOf(t0)) && plainOf(t0).length <= 70);
@@ -1480,12 +1485,31 @@
               }
               if (/\(\s*(?:i|a|1)\s*\)/i.test(l.txt) && /\(\s*(?:ii|b|2)\s*\)/i.test(l.txt) && l.n <= 100 && rank < 8 && (okLine(lc) || (titleAll && rank < 5))) {
                 const so = stepsOf(l.html);
-                if (so && stp.length < 2) { stp.push({ ...so, x }); return; }
+                if (so && stp.length < 2) { stp.push({ ...so, x }); skip.add(li); return; }
               }
-              sentences(l.html).forEach((sh) => {
-                const html = sh.replace(LEAD, "");
-                const txt = plainOf(html), n = txt.split(" ").length;
-                if (n < 5 || n > 45 || JUNK.test(txt) || /[?:]$/.test(txt) || /\bis:$/.test(txt)) return;
+            });
+            flat.forEach((f, fi) => {
+                if (skip.has(f.li)) return;
+                let html = f.html, txt = f.txt, glued = false;
+                if (CTX.test(txt)) {
+                  /* find the sentence(s) it leans on; no antecedent in this card, or an equation/step list in the way, means it cannot stand alone */
+                  const parts = []; let j = fi - 1, ok = false;
+                  for (let hop = 0; hop < 2 && j >= 0; hop++, j--) {
+                    const pv = flat[j];
+                    if (skip.has(pv.li)) break;
+                    if (ARR.test(pv.txt)) {
+                      const eq0 = eqs.find((e0) => e0.x === x && plainOf(e0.html) === pv.txt);
+                      if (eq0 && !eq0.note && !ARR.test(txt)) eq0.note = html;
+                      break;
+                    }
+                    parts.unshift(pv.html);
+                    if (!CTX.test(pv.txt)) { ok = true; break; }
+                  }
+                  if (!ok) return;
+                  html = parts.join(" ") + " " + html; txt = plainOf(html); glued = true;
+                }
+                const n = txt.split(" ").length;
+                if (n < 5 || n > (glued ? 62 : 45) || JUNK.test(txt) || /[?:]$/.test(txt) || /\bis:$/.test(txt)) return;
                 const c = cover(txt);
                 const m1 = (html.match(/class="m1"/g) || []).length, m2 = (html.match(/class="m2"/g) || []).length;
                 const mk = (html.match(/<mark/g) || []).length, ex = /class="ex"/.test(html);
@@ -1505,7 +1529,6 @@
                 if (ARR.test(txt)) return;
                 if (!(okLine(c) || viaTitle)) return;
                 if (m1 || m2 || mk) cand.push(o); else if (n <= 36) loose.push({ ...o, s: s - 2 });
-              });
             });
             if (rank < 4 || (titleAll && rank < 8)) d.querySelectorAll("b.nm").forEach((b) => {
               const t = b.textContent.trim(), tw = wordsOf(t);
@@ -1527,7 +1550,7 @@
           const tryAdd = (c, capCh) => {
             if ((perCard.get(c.id) || 0) >= 2 || (multi && capCh && (perCh.get(c.ci) || 0) >= capCh)) return false;
             const wd = new Set(c.nt.split(" "));
-            if (chosen.some((p) => { const v = new Set(p.nt.split(" ")); let i = 0; wd.forEach((k) => v.has(k) && i++); return i / (wd.size + v.size - i) > 0.5; })) return false;
+            if (chosen.some((p) => { const v = new Set(p.nt.split(" ")); let i = 0; wd.forEach((k) => v.has(k) && i++); return i / (wd.size + v.size - i) > 0.5 || i / Math.min(wd.size, v.size) > 0.8; })) return false;
             chosen.push(c); perCard.set(c.id, (perCard.get(c.id) || 0) + 1); perCh.set(c.ci, (perCh.get(c.ci) || 0) + 1);
             return true;
           };
@@ -1602,7 +1625,11 @@
             if (txt.split(" ").length >= 3) all.push({ html, txt, i: all.length });
           }));
           const sc = all.map((s) => { const n = normN(s.txt), lw = wordsOf(s.txt); return { ...s, v: toks.filter((t, k) => { const m = mechRe(t); return m ? m.test(s.txt) : isSym(t) ? n.includes(t) || n.replace(/ /g, "").includes(t) : cntW(lw, ts[k]) > 0; }).length }; });
-          const hit = sc.filter((x) => x.v).sort((a, b) => b.v - a.v || a.i - b.i).slice(0, 3).sort((a, b) => a.i - b.i);
+          let hit = sc.filter((x) => x.v).sort((a, b) => b.v - a.v || a.i - b.i).slice(0, 3);
+          /* a sentence that leans on an earlier one comes with it */
+          const have = new Set(hit.map((x) => x.i));
+          hit.slice().forEach((x) => { let j = x.i; for (let hop = 0; hop < 2 && CTX.test(sc[j].txt) && j > 0; hop++) { j--; have.add(j); } });
+          hit = [...have].sort((a, b) => a - b).map((i) => sc[i]).slice(0, 5);
           return (hit.length ? hit : sc.slice(0, 2)).map((x) => x.html);
         }
         const imgSrc = (k) => (Array.isArray(IMG[k]) ? IMG[k][0] : IMG[k] || "");
@@ -1628,7 +1655,7 @@
           if (sum.eqn.length) B.eqn = () => sec("The equation", true) + sum.eqn.map((c) => `<div class="cb-eq">${c.lab ? '<div class="eq-l">' + esc(c.lab) + '</div><div class="eq-b">' + typeset(c.html) + " " + ref(c) + "</div>" : eqHtml(c.html).replace(/<\/div>$/, " " + ref(c) + "</div>")}</div>`).join("");
           if (sum.pick.length) B.pts = () => sec(kd === "species" ? "Key facts" : kd === "eq" ? "What it tells us" : "Key points", !sum.crux && !sum.eqn.length) + `<ul class="cb-pts cb-tk">${sum.pick.map((c) => `<li>${/class="m1"/.test(c.l.html) ? '<i class="cb-st">★</i>' : ""}${typeset(c.l.html)} ${ref(c)}</li>`).join("")}</ul>`;
           if (sum.rx.length || sum.steps.length) B.rx = () => sec(kd === "rx" ? "Reaction & mechanism" : "Reactions & steps", kd === "rx") +
-            sum.rx.map((c) => `<div class="cb-eq">${eqHtml(c.html).replace(/<\/div>$/, " " + ref(c) + "</div>")}</div>`).join("") +
+            sum.rx.map((c) => `<div class="cb-eq">${eqHtml(c.html).replace(/<\/div>$/, " " + ref(c) + "</div>")}${c.note ? `<div class="eq-n">${typeset(c.note)}</div>` : ""}</div>`).join("") +
             sum.steps.map((s0) => `<div class="cb-stp">${s0.intro ? `<p>${typeset(s0.intro)} ${ref(s0)}</p>` : ""}<ol>${s0.st.map((t) => `<li>${typeset(t)}</li>`).join("")}</ol></div>`).join("");
           if (sum.figs.length) B.fig = () => sec(kd === "rx" ? "Mechanism picture" : kd === "eq" ? "Graph" : "Picture") + sum.figs.map((f) => `<figure class="cb-fig"><img loading="lazy" alt="" src="${esc(f.src)}"><figcaption>${plainOf(f.x.e.p.t)} ${ref(f)}</figcaption></figure>`).join("");
           if (sum.tbl) B.tbl = () => sec("At a glance") + `<figure class="cb-tbl"><figcaption>${plainOf(sum.tbl.x.e.p.t)} ${ref(sum.tbl)}</figcaption><div class="ov"><table>${sum.tbl.rows.map((r) => "<tr>" + r.map((c) => `<${c.th ? "th" : "td"}${c.cs > 1 ? ` colspan="${c.cs}"` : ""}>${typeset(c.h)}</${c.th ? "th" : "td"}>`).join("") + "</tr>").join("")}</table></div></figure>`;
