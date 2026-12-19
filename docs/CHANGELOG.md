@@ -189,3 +189,6 @@
 - If the sentence it leans on is an equation, it becomes a note under that equation block (e.g. "The E° value for this reaction is favourable, so Cu⁺ is not stable in water" now sits under 2Cu⁺ → Cu²⁺ + Cu), and if it follows a (i)(ii)(iii) list it is dropped.
 - Right-page snippets follow the same rule: a picked sentence brings the sentence before it when it depends on it.
 - Duplicate check also drops a sentence that is largely contained in one already shown.
+
+### 2026-12-19 — Original UVEA logo as the browser-tab icon
+- `index.html`, `concept-search.html` and `highlights.html` now use the real logo (navy pen-V, notes sheet, yellow/red U) as the tab icon, on a light rounded tile so it stays visible on dark tab bars. The old tab icon was a simplified V.
