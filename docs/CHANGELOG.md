@@ -177,3 +177,6 @@
 
 ### 2026-12-19 — Search panel removed from the chapter header
 - `highlights.html`: the "Search any point…" box in the header is hidden (`.srch[hidden]`). The input stays in the DOM, unused, so the code that reads it (`$("#q")`) keeps working; Concept Search is reached through the "Concept" button. The "HIGHLIGHTED NCERT" title is no longer squeezed.
+
+### 2026-12-19 — Home page sections no longer fade in on scroll
+- `index.html`: removed the scroll-reveal (`.rv` / `rv-in` and its IntersectionObserver script). The intro, About, contributors and footer sections are visible straight away instead of fading up as they scroll into view.
