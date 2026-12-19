@@ -2269,7 +2269,7 @@
         function loop(now) {
           raf = 0; if (!visible) return;
           var dt = Math.min(.05, (now - t0) / 1000); t0 = now;
-          if (p < target) p = Math.min(target, p + dt / 2.6);
+          if (p < target) p = Math.min(target, p + dt / 1.8);
           if (p !== lastP) { lastP = p; render(p); }
           orb(now);
           raf = requestAnimationFrame(loop);

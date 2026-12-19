@@ -210,3 +210,6 @@
 
 ### 2026-12-19 — Right-page card thumbnails no longer overlap the chapter line
 - A card with a picture is now a two-column grid (`.cbe.hasth`): heading and chapter/section line on the left (the line wraps), the thumbnail in its own right column (88×64, whole picture shown, click to zoom). Previously the floated thumbnail sat over the end of the "Chapter · Section" line.
+
+### 2026-12-19 — Laptop lid in the Concept Search overview opens faster
+- `concept-search.html`: the overview laptop's lid-opening timeline is 1.8 s instead of 2.6 s (the screen content and the demo that starts afterwards follow it, so the whole intro is ~0.8 s quicker).
