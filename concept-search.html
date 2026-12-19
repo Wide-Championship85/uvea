@@ -2112,7 +2112,7 @@
             var a = t * .00016 + i * 6.2832 / orbs.length, s = Math.sin(a), depth = (s + 1) / 2, e = orbs[i];
             e.style.transform = "translate3d(" + (cx + Math.cos(a) * rx).toFixed(1) + "px," + (cy + s * ry).toFixed(1) + "px,0) translate(-50%,-50%) scale(" + (.72 + depth * .4).toFixed(3) + ")";
             e.style.opacity = ((.28 + depth * .72) * (.2 + lidOpen * .8)).toFixed(3);
-            var zi = depth > .5 ? 4 : 1; if (e._z !== zi) { e._z = zi; e.style.zIndex = zi; }
+            var zi = depth > .5 ? 4 : -1; if (e._z !== zi) { e._z = zi; e.style.zIndex = zi; }
           }
         }
 

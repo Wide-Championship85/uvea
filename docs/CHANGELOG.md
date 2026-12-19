@@ -167,3 +167,6 @@
 - Equation searches pull the highlighted equations from the matching card (e.g. k = A e^(−Ea/RT)) and show them in display style.
 - **Pictures**: up to two NCERT pictures (mechanism scheme, graph, diagram) from the best-matching cards are shown on the left page with a numbered reference to their card; a picture that fails to load removes its figure.
 - Tour selector for the left page updated (`.cb-crux, .cb-pts`). UI only; no Studio publish needed.
+
+### 2026-12-19 — Floating concept tiles now pass behind the laptop
+- Overview section (`concept-search.html`): tiles on the far side of the orbit used `z-index: 1`, which painted them over the laptop screen. They now use `z-index: -1` inside the stage, so they disappear behind the laptop and re-emerge at the sides; tiles on the near side still float in front of the keyboard.
