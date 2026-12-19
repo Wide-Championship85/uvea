@@ -238,7 +238,12 @@
         transform: rotateY(-180deg);
         opacity: 0;
         pointer-events: none;
-        transition: transform 1.15s cubic-bezier(0.55, 0.05, 0.25, 1), opacity 0.2s 1.05s;
+        transition: transform 1.15s cubic-bezier(0.55, 0.05, 0.25, 1), opacity 0.12s 0.4s;
+      }
+      .cbk-face *,
+      .cbk-face::before {
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
       }
       .cbk-face {
         position: absolute;
@@ -851,7 +856,7 @@
           transform: rotateY(-100deg);
           opacity: 0;
           pointer-events: none;
-          transition: transform 0.9s cubic-bezier(0.55, 0.05, 0.25, 1), opacity 0.4s 0.5s;
+          transition: transform 0.9s cubic-bezier(0.55, 0.05, 0.25, 1), opacity 0.1s 0.46s;
         }
         .cbk-front {
           border-radius: 0;
@@ -954,6 +959,7 @@
       @keyframes uveaOut{to{opacity:0}}
       @keyframes uveaIn{from{opacity:0}}
       .cbx-wrap{position:fixed;inset:0;z-index:300;perspective:2400px;pointer-events:none;overflow:hidden}
+      .cbx-cv,.cbx-cv *{backface-visibility:hidden;-webkit-backface-visibility:hidden}
       .cbx-cv{position:absolute;inset:0;transform-origin:left center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#ffe9a8;text-align:center;background:radial-gradient(120% 90% at 20% 10%,#ffffff24,transparent 55%),linear-gradient(135deg,#2a26b8,#14126a 60%,#0b0a45);box-shadow:inset 0 0 0 10px #ffffff0a,inset 0 0 0 11px #ffd67899;animation:cbxOpen 1.05s .4s cubic-bezier(.6,.02,.2,1) forwards}
       .cbx-cv b{font:800 clamp(30px,6vw,64px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:.08em}
       .cbx-cv small{font:600 clamp(10px,1.4vw,13px) Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.85}

@@ -170,3 +170,7 @@
 
 ### 2026-12-19 — Floating concept tiles now pass behind the laptop
 - Overview section (`concept-search.html`): tiles on the far side of the orbit used `z-index: 1`, which painted them over the laptop screen. They now use `z-index: -1` inside the stage, so they disappear behind the laptop and re-emerge at the sides; tiles on the near side still float in front of the keyboard.
+
+### 2026-12-19 — No mirrored "CONCEPT BOOK" cover while the book opens
+- `concept-search.html`: the book cover swings open about its spine, and past 90° its back showed the cover text mirrored. The cover (`.cbk-flip`) now fades out between ~0.4 s and ~0.52 s of the swing, so it is gone before it turns edge-on (mobile: before 90° of its shorter swing). Measured: opacity 0 by the time the rotation passes 90°.
+- Also set `backface-visibility: hidden` on the arrival cover (`.cbx-cv`, shown when coming from the home page) and on everything inside the book cover.
