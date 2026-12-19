@@ -160,3 +160,10 @@
 - The notes index and suggestions are built in idle time right after the data arrives, and the search + summary for the typed concept is computed at 120 ms into the opening animation instead of after it. The left page now fills in at ~1.0 s (was ~1.45 s) as the cover swings past, with no long main-thread task during the opening.
 - `index.html`: sticky header no longer uses `backdrop-filter`; the index→book transition fades a plain colour instead of animating a 22 px backdrop blur.
 - Measured in headless Chromium (software rendering): scrolling the left page 14 fps → 60 fps; longest task during the opening 345 ms → none over 50 ms.
+
+### 2026-12-18 — Concept sheet adapts to the kind of concept; key pictures added
+- `kindOf(query)` sorts a search into term, reaction/mechanism, law/rule, equation/formula, species (ion/compound symbol like Cu⁺) or trend/comparison, and each kind gets its own sections and order (e.g. species: Key facts → Reactions → Exceptions; equation: The equation → Graph → What it tells us; reaction: Definition → Reaction & mechanism → Mechanism picture → Key points).
+- The **Definition / Statement** box only appears when a sentence really defines the concept (subject before "is/means/refers to…" covers the query, not a causal "is due to…") or states the law; otherwise that sentence is simply the first key point. Section numbers are dynamic.
+- Equation searches pull the highlighted equations from the matching card (e.g. k = A e^(−Ea/RT)) and show them in display style.
+- **Pictures**: up to two NCERT pictures (mechanism scheme, graph, diagram) from the best-matching cards are shown on the left page with a numbered reference to their card; a picture that fails to load removes its figure.
+- Tour selector for the left page updated (`.cb-crux, .cb-pts`). UI only; no Studio publish needed.

@@ -651,6 +651,9 @@
       .cb-stp ol { margin: 0; padding: 0; list-style: none; counter-reset: st; }
       .cb-stp li { counter-increment: st; position: relative; padding: 4px 0 6px 32px; font: 400 15.5px / 1.6 "Source Serif 4", Georgia, serif; }
       .cb-stp li::before { content: counter(st); position: absolute; left: 2px; top: 5px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--navy); color: var(--navy); font: 700 12px/18px Inter, sans-serif; text-align: center; }
+      .cb-fig { margin: 6px 0 10px; padding: 8px; background: #fff; border: 1px solid var(--ln); border-radius: 10px; }
+      .cb-fig img { display: block; width: 100%; max-height: 260px; object-fit: contain; }
+      .cb-fig figcaption { margin-top: 6px; font: 600 12px Inter, sans-serif; color: #6b6f92; }
       .cb-tbl { margin: 4px 0; }
       .cb-tbl figcaption { font: 600 12px Inter, sans-serif; color: #6b6f92; margin-bottom: 4px; }
       .cb-tbl .ov { overflow-x: auto; }
@@ -1413,11 +1416,24 @@
         const DEFN = /\b(is|are|means|refers to|defined as|called|known as|termed|states that|consists? of|polymers? of|obtained|formed|gives?|yields?)\b/i;
         const JUNK = /^(for|in|ex\.?|exercise|q\.?|ans\.?)\s*\d+\.\d+|\banswers? (is|are)\b|\brespectively\b|^(note|example|e\.g)\b/i;
         const EXC = /\b(except(?:ion|ions)?|however|unlike|anomal\w*|not (?:possible|follow\w*|obey\w*|show\w*|react\w*)|fails?|cannot|only (?:if|when)|special case|irregular|abnormal|contrary|whereas|no longer)\b/i;
-        function conclude(r, out) {
+        /* what kind of concept is this? decides which sections the sheet needs */
+        function kindOf(q) {
+          const t = " " + q.toLowerCase().replace(/[^a-z0-9+−\s'-]/g, " ") + " ";
+          if (/\b(equation|formula|expression)\b/.test(t)) return "eq";
+          if (/(^|\s)(?!s[nN][12]\b)([A-Z][a-z]?\d*(\([IVX]+\))?[+−]|[A-Z][a-z]?\d+|[A-Z][a-z]?[A-Z][a-z]?\d*)(\s|$)/.test(" " + q + " ") && !/\b(reaction|mechanism)\b/i.test(q) && !/^\s*s[nN][12]\b/i.test(q)) return "species";
+          if (/\b(rule|law|principle|postulates?|theorem)\b/.test(t)) return "law";
+          if (/\b(reaction|mechanism|synthesis|rearrangement|condensation|test|process|polymeri[sz]ation|hydrolysis|halogenation|nitration|sulphonation|coupling|sn1|sn2|e1|e2)\b/.test(t)) return "rx";
+          if (/\b(trend|order|vs|versus|difference|comparison|compare|stability|strength|series|variation)\b/.test(t)) return "trend";
+          return "term";
+        }
+        const COP = /\b(is|are|means|refers to|defined as|called|known as|termed)\b(?!\s+(?:due|not|also|found|used|more|less|obtained|formed|prepared|stable|unstable|favour\w*|the (?:most|least)|because|only|always|usually|generally)\b)/i;
+        const STATE = /\b(states?|stated|says|according to|proposed|postulates?)\b|^(If|When|In an?|For an?|Any)\b/;
+        function conclude(r, out, q) {
           const { toks, ts, w, anchor, wsum } = out;
           const top = r.slice(0, 25);
-          const cand = [], loose = [], excs = [], terms = new Map(), nums = [], eqs = [], stp = [];
-          let tbl = null;
+          const cand = [], loose = [], excs = [], terms = new Map(), nums = [], eqs = [], stp = [], eqn = [], figs = [];
+          let tbl = null, top0All = false;
+          const kind = kindOf(q || toks.join(" "));
           /* how well does one sentence cover the query? (weighted; the rarest word must be there) */
           const cover = (txt) => {
             const lw = wordsOf(txt), nl = norm(txt), cm = nl.replace(/ /g, "");
@@ -1436,12 +1452,22 @@
             const fl = toks.map((t, i) => flags(x.e, t, ts[i]));
             const titleAll = fl.every((f) => f.T || f.S);
             const titleAny = fl.some((f) => f.T);
+            if (rank === 0) top0All = titleAll;
             if (!tbl && tb && rank < 8 && (titleAll || (titleAny && rank < 4))) {
               const nc = Math.max(...tb.map((r0) => r0.reduce((a, c) => a + c.cs, 0))), chars = tb.reduce((a, r0) => a + r0.reduce((b, c) => b + plainOf(c.h).length, 0), 0);
               if (tb.length >= 2 && tb.length <= 9 && nc >= 2 && nc <= 5 && chars <= 900) tbl = { rows: tb, x };
             }
+            if (figs.length < 2 && x.e.p.img && x.e.p.img[0] && rank < 8 && ((titleAll && rank < 6) || (titleAny && rank < 4) || rank < 2)) {
+              const src = imgSrc(x.e.p.img[0]);
+              if (src && !figs.some((f) => f.src === src)) figs.push({ src, x });
+            }
             ls.forEach((l) => {
               const lc = cover(l.txt);
+              if (kind === "eq" && rank < 4 && titleAll) {
+                const mm = [...l.html.matchAll(/<mark[^>]*>([\s\S]*?)<\/mark>/g)].map((m0) => m0[1]).filter((t0) => /=/.test(plainOf(t0)) && plainOf(t0).length <= 70);
+                mm.forEach((t0) => { if (eqn.length < 3 && !eqn.some((e0) => norm(plainOf(e0.html)) === norm(plainOf(t0)))) eqn.push({ html: t0, lab: plainOf(x.e.p.t), x, rank }); });
+              }
+              if (kind === "eq" && /=/.test(l.txt) && !ARR.test(l.txt) && l.n <= 32 && rank < 6 && ((titleAll && rank < 4) || lc.cov >= 0.55) && eqn.length < 3 && !eqn.some((e0) => norm(plainOf(e0.html)) === norm(l.txt)) && !eqn.some((e0) => e0.x === x)) eqn.push({ html: l.html, x, rank });
               if (ARR.test(l.txt) && l.n <= 40 && rank < 14 && ((titleAll && rank < 8) || (titleAny && rank < 5) || lc.cov >= 0.55 || (rank < 14 && x.n === toks.length))) {
                 const k = norm(l.txt);
                 if (!eqSeen.has(k) && (eqCard.get(x.e.id) || 0) < 3) { eqSeen.add(k); eqCard.set(x.e.id, (eqCard.get(x.e.id) || 0) + 1); eqs.push({ html: l.html, x, rank }); }
@@ -1458,7 +1484,7 @@
                 const m1 = (html.match(/class="m1"/g) || []).length, m2 = (html.match(/class="m2"/g) || []).length;
                 const mk = (html.match(/<mark/g) || []).length, ex = /class="ex"/.test(html);
                 const isEx = ex || EXC.test(txt);
-                const viaTitle = titleAll && rank < 6 && (m1 || m2 || mk) && c.cov > 0;
+                const viaTitle = titleAll && ((rank < 6 && c.cov > 0) || rank < 2) && (m1 || m2 || mk);
                 const head = norm(txt.split(" ").slice(0, 7).join(" "));
                 const topic = toks.some((t, i) => (isSym(t) ? head.includes(t) : cntW(wordsOf(head), ts[i]) > 0)) ? 3 : 0;
                 let s = c.cov * 10 + (c.seq ? 6 : 0) + (c.all ? 3 : 0) + m1 * 3 + m2 * 2 + Math.min(2, mk) * 1.5 + (titleAll ? 3 : titleAny ? 1 : 0);
@@ -1501,7 +1527,8 @@
           };
           /* the definition: the best sentence that states the idea (covers every word, names it near its start) */
           let crux = null;
-          const cx = [...cand].filter((c) => c.all).sort((a, b) => b.cs - a.cs)[0] || cand[0] || null;
+          const head0 = top0All ? cand.filter((c) => c.x === top[0] && /class="m1"/.test(c.l.html)).sort((a, b) => b.cs - a.cs)[0] : null;
+          const cx = head0 || [...cand].filter((c) => c.all).sort((a, b) => b.cs - a.cs)[0] || cand[0] || null;
           if (cx && tryAdd(cx, 3)) crux = cx;
           const rest = [];
           for (const c of cand) { if (rest.length === 6) break; if (c !== crux && tryAdd(c, 3)) rest.push(c); }
@@ -1509,8 +1536,16 @@
           const exc = [];
           perCard.clear(); perCh.clear();
           for (const c of excs) { if (exc.length === 5) break; if (tryAdd(c, 0)) exc.push(c); }
+          /* the definition box only appears when a sentence really defines the concept (or states the law); otherwise that sentence is just the first key point */
+          let defCard = null;
+          if (crux && kind !== "species" && kind !== "eq" && kind !== "trend") {
+            const m = COP.exec(crux.l.txt);
+            const ok = kind === "law" ? (crux.x === top[0] && /class="m1"/.test(crux.l.html)) || STATE.test(crux.l.txt) || (m && cover(crux.l.txt.slice(0, m.index)).anc) : m && m.index > 0 && cover(crux.l.txt.slice(0, m.index)).anc && !PRON.test(crux.l.txt);
+            if (ok) defCard = crux;
+          }
+          if (crux && !defCard) rest.unshift(crux);
           return {
-            crux, pick: rest, exc, rx: eqs.slice(0, 6), steps: stp, tbl,
+            kind, crux: defCard, pick: rest.slice(0, 7), eqn, figs, exc, rx: eqs.slice(0, 6), steps: stp, tbl,
             nums: nums.slice(0, 4),
             terms: [...terms].sort((a, b) => b[1] - a[1]).slice(0, 6).map((x) => x[0]),
           };
@@ -1574,27 +1609,40 @@
           }
           const nch = new Set(out.res.map((r) => r.e.ci)).size;
           const ref = (c) => { const id = c.x.e.id, n = S.num.get(id); return n ? `<button type="button" class="cb-ref" data-cbref="${esc(id)}" title="${esc(plainOf(c.x.e.c.name) + " · " + plainOf(c.x.e.p.t))}">${n}</button>` : ""; };
-          let sn = 0;
-          const sec = (t, star) => `<h4>${star ? STAR : ""}${/^\d · /.test(t) ? ++sn + t.slice(1) : t}</h4>`;
           let h = `<div class="cbk-kick">Concept sheet</div><h2 class="cbk-title">${esc(out.shown || q)}</h2>${UL}`;
           h += `<div class="cb-sub"><span class="cb-circ">${out.res.length >= 60 ? "60+" : out.res.length} cards · ${nch} chapter${nch > 1 ? "s" : ""}${CIRC}</span></div>`;
           if (out.fixed.length) h += `<div class="cb-dym">Showing results for <b>“${esc(out.shown)}”</b><span>you typed “${esc(q)}”</span></div>`;
           if (out.partial) h += `<div class="cb-note">includes close matches: cards covering most of these words</div>`;
-          if (sum.crux) h += sec("1 · Definition", true) + `<div class="cb-crux">${typeset(sum.crux.l.html)} ${ref(sum.crux)}<span class="cb-src">${esc(plainOf(sum.crux.x.e.c.name))} · ${esc(plainOf(sum.crux.x.e.p.t))}</span></div>`;
-          if (sum.pick.length) h += sec("2 · Key points") + `<ul class="cb-pts cb-tk">${sum.pick.map((c) => `<li>${/class="m1"/.test(c.l.html) ? '<i class="cb-st">★</i>' : ""}${typeset(c.l.html)} ${ref(c)}</li>`).join("")}</ul>`;
-          if (sum.rx.length || sum.steps.length) {
-            h += sec("3 · Reactions &amp; steps");
-            h += sum.rx.map((c) => `<div class="cb-eq">${eqHtml(c.html).replace(/<\/div>$/, " " + ref(c) + "</div>")}</div>`).join("");
-            h += sum.steps.map((s) => `<div class="cb-stp">${s.intro ? `<p>${typeset(s.intro)} ${ref(s)}</p>` : ""}<ol>${s.st.map((t) => `<li>${typeset(t)}</li>`).join("")}</ol></div>`).join("");
-          }
-          if (sum.tbl) h += sec("4 · At a glance") + `<figure class="cb-tbl"><figcaption>${plainOf(sum.tbl.x.e.p.t)} ${ref(sum.tbl)}</figcaption><div class="ov"><table>${sum.tbl.rows.map((r) => "<tr>" + r.map((c) => `<${c.th ? "th" : "td"}${c.cs > 1 ? ` colspan="${c.cs}"` : ""}>${typeset(c.h)}</${c.th ? "th" : "td"}>`).join("") + "</tr>").join("")}</table></div></figure>`;
-          if (sum.exc.length) h += sec("5 · Exceptions &amp; special cases") + `<ul class="cb-pts cb-ex">${sum.exc.map((c) => `<li>${typeset(c.l.html)} ${ref(c)}</li>`).join("")}</ul>`;
+          let sn = 0;
+          const sec = (t, star) => `<h4>${star ? STAR : ""}${++sn} · ${t}</h4>`;
+          const kd = sum.kind;
+          const pass = [];
+          const B = {};
+          if (sum.crux) B.def = () => sec(kd === "law" ? "Statement" : "Definition", true) + `<div class="cb-crux">${typeset(sum.crux.l.html)} ${ref(sum.crux)}<span class="cb-src">${esc(plainOf(sum.crux.x.e.c.name))} · ${esc(plainOf(sum.crux.x.e.p.t))}</span></div>`;
+          if (sum.eqn.length) B.eqn = () => sec("The equation", true) + sum.eqn.map((c) => `<div class="cb-eq">${c.lab ? '<div class="eq-l">' + esc(c.lab) + '</div><div class="eq-b">' + typeset(c.html) + " " + ref(c) + "</div>" : eqHtml(c.html).replace(/<\/div>$/, " " + ref(c) + "</div>")}</div>`).join("");
+          if (sum.pick.length) B.pts = () => sec(kd === "species" ? "Key facts" : kd === "eq" ? "What it tells us" : "Key points", !sum.crux && !sum.eqn.length) + `<ul class="cb-pts cb-tk">${sum.pick.map((c) => `<li>${/class="m1"/.test(c.l.html) ? '<i class="cb-st">★</i>' : ""}${typeset(c.l.html)} ${ref(c)}</li>`).join("")}</ul>`;
+          if (sum.rx.length || sum.steps.length) B.rx = () => sec(kd === "rx" ? "Reaction & mechanism" : "Reactions & steps", kd === "rx") +
+            sum.rx.map((c) => `<div class="cb-eq">${eqHtml(c.html).replace(/<\/div>$/, " " + ref(c) + "</div>")}</div>`).join("") +
+            sum.steps.map((s0) => `<div class="cb-stp">${s0.intro ? `<p>${typeset(s0.intro)} ${ref(s0)}</p>` : ""}<ol>${s0.st.map((t) => `<li>${typeset(t)}</li>`).join("")}</ol></div>`).join("");
+          if (sum.figs.length) B.fig = () => sec(kd === "rx" ? "Mechanism picture" : kd === "eq" ? "Graph" : "Picture") + sum.figs.map((f) => `<figure class="cb-fig"><img loading="lazy" alt="" src="${esc(f.src)}"><figcaption>${plainOf(f.x.e.p.t)} ${ref(f)}</figcaption></figure>`).join("");
+          if (sum.tbl) B.tbl = () => sec("At a glance") + `<figure class="cb-tbl"><figcaption>${plainOf(sum.tbl.x.e.p.t)} ${ref(sum.tbl)}</figcaption><div class="ov"><table>${sum.tbl.rows.map((r) => "<tr>" + r.map((c) => `<${c.th ? "th" : "td"}${c.cs > 1 ? ` colspan="${c.cs}"` : ""}>${typeset(c.h)}</${c.th ? "th" : "td"}>`).join("") + "</tr>").join("")}</table></div></figure>`;
+          if (sum.exc.length) B.exc = () => sec("Exceptions & special cases") + `<ul class="cb-pts cb-ex">${sum.exc.map((c) => `<li>${typeset(c.l.html)} ${ref(c)}</li>`).join("")}</ul>`;
+          /* each kind of concept needs a different sheet */
+          const ORDER = {
+            term: ["def", "pts", "rx", "fig", "tbl", "exc"],
+            rx: ["def", "rx", "fig", "pts", "tbl", "exc"],
+            law: ["def", "pts", "rx", "fig", "tbl", "exc"],
+            eq: ["eqn", "fig", "pts", "rx", "tbl", "exc"],
+            species: ["pts", "rx", "exc", "fig", "tbl"],
+            trend: ["pts", "tbl", "fig", "rx", "exc"],
+          }[kd] || ["def", "pts", "rx", "fig", "tbl", "exc"];
+          ORDER.forEach((k) => { if (B[k]) h += B[k](); });
           /* where it shows up: the cards grouped by chapter, each a numbered reference */
           const g = [];
           out.res.forEach((r) => { let o = g.find((x) => x.ci === r.e.ci); if (!o) g.push((o = { ci: r.e.ci, c: r.e.c, l: [] })); o.l.push(r); });
-          h += sec("6 · Where it shows up") + `<div class="cb-where">${g.map((o) => `<div class="cw" style="--tc:${o.c.acc}"><b><i></i>${esc(plainOf(o.c.name))}<em>${o.l.length} card${o.l.length > 1 ? "s" : ""}</em></b><div>${o.l.slice(0, 4).map((r) => `<button type="button" class="cb-wchip" data-cbref="${esc(r.e.id)}"><u>${S.num.get(r.e.id)}</u>${esc(plainOf(r.e.p.t))}</button>`).join("")}${o.l.length > 4 ? `<button type="button" class="cb-wchip more" data-cbc="${o.ci}">+${o.l.length - 4} more</button>` : ""}</div></div>`).join("")}</div>`;
-          if (sum.terms.length) h += sec("Related terms") + `<div class="cb-chips">${sum.terms.map((t) => `<button type="button" class="cb-chip" data-cbq="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
-          if (sum.nums.length) h += sec("Key values") + `<ul class="cb-vals">${sum.nums.map((n) => `<li><b class="hi">${esc(n.v)}</b><span>${esc(n.from)}</span></li>`).join("")}</ul>`;
+          h += sec("Where it shows up") + `<div class="cb-where">${g.map((o) => `<div class="cw" style="--tc:${o.c.acc}"><b><i></i>${esc(plainOf(o.c.name))}<em>${o.l.length} card${o.l.length > 1 ? "s" : ""}</em></b><div>${o.l.slice(0, 4).map((r) => `<button type="button" class="cb-wchip" data-cbref="${esc(r.e.id)}"><u>${S.num.get(r.e.id)}</u>${esc(plainOf(r.e.p.t))}</button>`).join("")}${o.l.length > 4 ? `<button type="button" class="cb-wchip more" data-cbc="${o.ci}">+${o.l.length - 4} more</button>` : ""}</div></div>`).join("")}</div>`;
+          if (sum.terms.length) h += `<h4>Related terms</h4><div class="cb-chips">${sum.terms.map((t) => `<button type="button" class="cb-chip" data-cbq="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
+          if (sum.nums.length) h += `<h4>Key values</h4>` + `<ul class="cb-vals">${sum.nums.map((n) => `<li><b class="hi">${esc(n.v)}</b><span>${esc(n.from)}</span></li>`).join("")}</ul>`;
           L.innerHTML = h;
           L.scrollTop = 0;
           handwrite(L, 0.1, 2.4);
@@ -1631,7 +1679,7 @@
           else {
             S.out = search(S.q);
             S.num = new Map(S.out.res.map((x, i) => [x.e.id, i + 1]));
-            S.sum = conclude(S.out.res, S.out);
+            S.sum = conclude(S.out.res, S.out, S.q);
           }
           paintLeft();
           paintRight(false);
@@ -1653,7 +1701,7 @@
           document.body.style.overflow = "hidden";
           const rm = RM.matches;
           open.t1 = setTimeout(() => bk.classList.add("flipped"), rm ? 0 : 450);
-          open.t4 = setTimeout(() => { if (q.trim().length >= 2) { open.pre = { q: q.trim(), out: search(q.trim()) }; open.pre.sum = conclude(open.pre.out.res, open.pre.out); } }, rm ? 0 : 120);
+          open.t4 = setTimeout(() => { if (q.trim().length >= 2) { open.pre = { q: q.trim(), out: search(q.trim()) }; open.pre.sum = conclude(open.pre.out.res, open.pre.out, open.pre.q); } }, rm ? 0 : 120);
           open.t2 = setTimeout(() => { run(q); inp.focus(); }, rm ? 40 : 1000);
           /* once the opening is over, drop every 3D layer so the pages scroll and render like plain text */
           open.t3 = setTimeout(() => { bk.classList.add("settled"); document.documentElement.classList.add("cb-hide"); }, rm ? 0 : 2400);
@@ -1667,7 +1715,7 @@
           returnFocus && returnFocus.focus && returnFocus.focus();
         }
         bk.addEventListener("click", (e) => { if (e.target === bk || e.target.closest("[data-close]")) close(); });
-        bk.addEventListener("error", (e) => { if (e.target.tagName === "IMG") e.target.remove(); }, true);
+        bk.addEventListener("error", (e) => { if (e.target.tagName === "IMG") { const f = e.target.closest(".cb-fig"); (f || e.target).remove(); } }, true);
         document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bk.classList.contains("open")) { e.preventDefault(); close(); } });
         /* ---- keyword suggestions: built from real card titles, section titles, chapter names and the notes' own vocabulary ---- */
         let SG = null;
@@ -1915,7 +1963,7 @@
         var steps = [
           { sel: "#conceptForm", t: "Search anything", x: "Type a reaction, reagent or idea: SN2, Hund’s rule, Arrhenius. Press Enter to open your concept book." },
           { sel: ".examples", t: "Not sure what to type?", x: "Tap an example. We’ll open one now so you can see how the book works." },
-          { sel: "#cbL .cb-crux", page: "l", book: "SN2 reaction", t: "Left page: the concept sheet", x: "Definition first, then fundamentals, reactions, exceptions and where it appears, all written from the NCERT notes. The small numbered buttons are card references: tap one to jump to that card on the right." },
+          { sel: "#cbL .cb-crux, #cbL .cb-pts", page: "l", book: "SN2 reaction", t: "Left page: the concept sheet", x: "Definition first, then fundamentals, reactions, exceptions and where it appears, all written from the NCERT notes. The small numbered buttons are card references: tap one to jump to that card on the right." },
           { sel: "#cbL .cb-tk", page: "l", opt: true, t: "Key points", x: "The fundamentals as pointers, each ending with the number of the card it came from. Related-term chips at the bottom search straight away." },
           { sel: ".cb-tabs", page: "r", t: "Right page: filter by chapter", x: "See which chapters mention the concept and tap one to narrow the list." },
           { sel: ".cb-pager", page: "r", t: "Turn the pages", x: "Back and next are right here at the top, so you never have to scroll for them." },
@@ -1967,7 +2015,7 @@
             pop.innerHTML = '<div class="tour-step">Step ' + (i + 1) + " of " + steps.length + '</div><h3>Opening a sample book…</h3><p>Searching every chapter for “' + s.book + '”.</p>';
             pop.style.left = Math.max(12, (innerWidth - Math.min(330, innerWidth - 24)) / 2) + "px"; pop.style.top = Math.max(12, innerHeight / 2 - 60) + "px"; pop.classList.remove("swap");
             UVEABook.open(s.book); openedBook = true;
-            await wait("#cbL .cb-crux, #cbL .cb-tk li", 8000); if (my !== tok || !on) return; await sleep(2000); if (my !== tok || !on) return;
+            await wait("#cbL .cb-crux, #cbL .cb-pts li", 8000); if (my !== tok || !on) return; await sleep(2000); if (my !== tok || !on) return;
             pop.classList.add("swap");
           }
           hole.style.opacity = "1";
