@@ -174,3 +174,6 @@
 ### 2026-12-19 — No mirrored "CONCEPT BOOK" cover while the book opens
 - `concept-search.html`: the book cover swings open about its spine, and past 90° its back showed the cover text mirrored. The cover (`.cbk-flip`) now fades out between ~0.4 s and ~0.52 s of the swing, so it is gone before it turns edge-on (mobile: before 90° of its shorter swing). Measured: opacity 0 by the time the rotation passes 90°.
 - Also set `backface-visibility: hidden` on the arrival cover (`.cbx-cv`, shown when coming from the home page) and on everything inside the book cover.
+
+### 2026-12-19 — Search panel removed from the chapter header
+- `highlights.html`: the "Search any point…" box in the header is hidden (`.srch[hidden]`). The input stays in the DOM, unused, so the code that reads it (`$("#q")`) keeps working; Concept Search is reached through the "Concept" button. The "HIGHLIGHTED NCERT" title is no longer squeezed.

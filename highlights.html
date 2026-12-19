@@ -366,6 +366,9 @@
         border-radius: 12px;
         box-shadow: 0 14px 34px rgba(20, 18, 74, 0.16);
       }
+      .srch[hidden] {
+        display: none !important;
+      }
       #qSuggest[hidden] {
         display: none;
       }
@@ -5245,7 +5248,7 @@ mark{background-size:100% 72%;transition:none}mark.m1{background-size:100% 100%}
           ><span class="car">▾</span>
         </button>
         <span class="hsp"></span>
-        <div class="srch">
+        <div class="srch" hidden>
           <input
             id="q"
             type="search"
