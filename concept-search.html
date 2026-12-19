@@ -944,6 +944,12 @@
         }
       }
       
+      /* a card with a picture: heading + chapter line on the left, the thumbnail in its own column (never over the text) */
+      .cbe.hasth { display: grid; grid-template-columns: minmax(0, 1fr) 88px; column-gap: 12px; align-items: start; }
+      .cbe.hasth > * { grid-column: 1 / -1; min-width: 0; }
+      .cbe.hasth > h5 { grid-column: 1; grid-row: 1; }
+      .cbe.hasth > small { grid-column: 1; grid-row: 2; flex-wrap: wrap; }
+      .cbe.hasth > .th { grid-column: 2; grid-row: 1 / span 2; float: none; width: 88px; height: 64px; margin: 0; object-fit: contain; }
       .cbe .th {
         float: right;
         width: 74px;
@@ -1788,7 +1794,7 @@
           const body = rows.map((r) => {
             const e = r.e, th = e.p.img && e.p.img[0] && imgSrc(e.p.img[0]);
             const sn = snipSents(e, out.toks, out.ts).map((s) => `<li>${typeset(hlHtml(s, out.toks))}</li>`).join("");
-            return `<div class="cbe" data-id="${esc(e.id)}" style="--tc:${e.c.acc}">${th ? `<img class="th" loading="lazy" alt="" src="${esc(th)}">` : ""}<h5><span class="num">${S.num.get(e.id)}</span><span class="tt">${e.p.t}</span></h5><small><i></i>${esc(plainOf(e.c.name))} · ${esc(plainOf(e.sec))}</small><ul class="sn">${sn}</ul><div class="act"><button type="button" data-cbgo="${esc(e.id)}">open card →</button><button type="button" data-cbx="${esc(e.id)}" aria-expanded="false">read it here ▾</button></div><div class="full" hidden></div></div>`;
+            return `<div class="cbe${th ? " hasth" : ""}" data-id="${esc(e.id)}" style="--tc:${e.c.acc}">${th ? `<img class="th" loading="lazy" alt="" src="${esc(th)}">` : ""}<h5><span class="num">${S.num.get(e.id)}</span><span class="tt">${e.p.t}</span></h5><small><i></i>${esc(plainOf(e.c.name))} · ${esc(plainOf(e.sec))}</small><ul class="sn">${sn}</ul><div class="act"><button type="button" data-cbgo="${esc(e.id)}">open card →</button><button type="button" data-cbx="${esc(e.id)}" aria-expanded="false">read it here ▾</button></div><div class="full" hidden></div></div>`;
           }).join("");
           const pager = `<div class="cb-pager"><button type="button" data-cbp="-1"${S.page ? "" : " disabled"}>← back</button><span>page ${S.page + 1} of ${pages}</span><button type="button" data-cbp="1"${S.page < pages - 1 ? "" : " disabled"}>next →</button></div>`;
           const head = `<div class="cbk-kick">NCERT cards</div>`, bar = `<div class="cb-sticky">${tabs}${pager}</div>`;

@@ -207,3 +207,6 @@
 - A picture section is no longer called "Picture". Each picture gets its own heading, the title of the card it comes from (e.g. "Fig. 3.10: ln k against 1/T"), and a caption with chapter · section and its card number.
 - A picture is only shown when its card's title or section covers every word of the search (top 6 cards), so loosely related figures (e.g. a gas-solubility derivation under "Le Chatelier") no longer appear.
 - Every picture inside the book (left-page figures, right-page thumbnails, pictures in "read it here") opens a zoom viewer with the same behaviour as the chapter pages: wheel zoom, pinch, drag to pan, tap to toggle 150%, − / + / Reset toolbar, keys + − 0, Esc closes only the picture (not the book), click outside to close.
+
+### 2026-12-19 — Right-page card thumbnails no longer overlap the chapter line
+- A card with a picture is now a two-column grid (`.cbe.hasth`): heading and chapter/section line on the left (the line wraps), the thumbnail in its own right column (88×64, whole picture shown, click to zoom). Previously the floated thumbnail sat over the end of the "Chapter · Section" line.
