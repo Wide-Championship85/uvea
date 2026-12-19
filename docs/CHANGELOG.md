@@ -195,3 +195,7 @@
 
 ### 2026-12-19 — Chapter tabs on the book's right page were hidden
 - The upward shadow I added to keep scrolled cards from peeking above the sticky back/next bar also painted over the chapter tabs sitting just above it, so the chapter filter vanished. The tabs and the back/next bar now live in one sticky container (`.cb-sticky`), so both stay visible while the cards scroll under them.
+
+### 2026-12-19 — Home page Concept Search card: magnifier cursor, whole card is clickable
+- `index.html`: while the pointer is over the Concept Search card (mouse/trackpad devices) the cursor becomes a small hand-drawn SVG magnifying glass (navy lens, white outline, yellow handle accent; hotspot at the lens centre), no emoji.
+- Clicking (or tapping) anywhere on the card, not only the "Explore Concept Search" button, now opens Concept Search with the same cover-grow transition. Links, buttons and a text selection inside the card are left alone.

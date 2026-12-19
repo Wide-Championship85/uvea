@@ -1597,6 +1597,10 @@ addEventListener('pageshow',e=>{if(e.persisted){go=false;$('#tr').classList.remo
  document.fonts.ready.then(()=>setTimeout(build,500));let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,300)});
 })();
 </script>
+<style id="concept-card-cursor">
+/* hovering the Concept Search card shows a small magnifying glass; the whole card opens Concept Search */
+@media (hover:hover) and (pointer:fine){.concept-feature,.concept-feature *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2732%27%20height=%2732%27%20viewBox=%270%200%2032%2032%27%3E%3Cg%20fill=%27none%27%20stroke-linecap=%27round%27%3E%3Ccircle%20cx=%2713%27%20cy=%2713%27%20r=%278.2%27%20stroke=%27%23fff%27%20stroke-width=%276.5%27/%3E%3Cpath%20d=%27M19.2%2019.2%2028%2028%27%20stroke=%27%23fff%27%20stroke-width=%278%27/%3E%3Ccircle%20cx=%2713%27%20cy=%2713%27%20r=%278.2%27%20stroke=%27%231b1894%27%20stroke-width=%273%27%20fill=%27%23ffffff%27%20fill-opacity=%27.55%27/%3E%3Cpath%20d=%27M19.2%2019.2%2028%2028%27%20stroke=%27%231b1894%27%20stroke-width=%274.6%27/%3E%3Cpath%20d=%27M22%2022%2026%2026%27%20stroke=%27%23ffe14d%27%20stroke-width=%271.8%27/%3E%3Cpath%20d=%27M8.6%2011.6a5%205%200%200%201%203.4-3.2%27%20stroke=%27%23fff%27%20stroke-width=%271.6%27/%3E%3C/g%3E%3C/svg%3E") 13 13,pointer}}
+</style>
 <style id="tt-cursor-css">
 /* native cursor: no JavaScript trailing */
 @media (hover:hover) and (pointer:fine){.pick,.pick *{cursor:var(--ttcur,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2764%27%20height%3D%2764%27%3E%3Cg%20transform%3D%27translate%2814%208%29%20rotate%28-32%29%27%3E%3Cpath%20d%3D%27M-6%200V42a6%206%200%200%200%2012%200V0z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M-6%2020V42a6%206%200%200%200%2012%200V20z%27%20fill%3D%27%23ffd21f%27/%3E%3Cpath%20d%3D%27M-6%200V42a6%206%200%200%200%2012%200V0M-8%200H8%27%20fill%3D%27none%27%20stroke%3D%27%2316144a%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3C/svg%3E") 14 8, pointer)!important}}
@@ -1729,6 +1733,8 @@ addEventListener('pageshow',e=>{if(e.persisted){go=false;$('#tr').classList.remo
     var href=a.href;setTimeout(function(){location.href=href},700);
   }
   document.querySelectorAll('a[href^="concept-search.html"]').forEach(function(a){a.addEventListener("click",start)});
+  var card=document.querySelector(".concept-feature"),cta=card&&card.querySelector("a.concept-feature-cta");
+  if(card&&cta)card.addEventListener("click",function(e){if(e.defaultPrevented||e.target.closest("a,button"))return;var sel=getSelection&&getSelection().toString();if(sel)return;cta.click()});
   addEventListener("pageshow",function(e){if(e.persisted)document.querySelectorAll(".cbx-grow").forEach(function(x){x.remove()})});
 })();
 </script>
