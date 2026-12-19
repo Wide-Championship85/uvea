@@ -39,7 +39,7 @@
         --page: #fffdf6;
       }
       /* while the book is open the page behind is invisible anyway: stop painting it and its animations */
-      html.cb-hide body > *:not(#cbook):not(.tour-block):not(.tour-hole):not(.tour-pop) { visibility: hidden !important; }
+      html.cb-hide body > *:not(#cbook):not(#cbLb):not(.tour-block):not(.tour-hole):not(.tour-pop) { visibility: hidden !important; }
       .cbk-stage {
         position: relative;
         margin: auto;
@@ -658,7 +658,19 @@
       .cb-stp li { counter-increment: st; position: relative; padding: 4px 0 6px 32px; font: 400 15.5px / 1.6 "Source Serif 4", Georgia, serif; }
       .cb-stp li::before { content: counter(st); position: absolute; left: 2px; top: 5px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--navy); color: var(--navy); font: 700 12px/18px Inter, sans-serif; text-align: center; }
       .cb-fig { margin: 6px 0 10px; padding: 8px; background: #fff; border: 1px solid var(--ln); border-radius: 10px; }
-      .cb-fig img { display: block; width: 100%; max-height: 260px; object-fit: contain; }
+      .cb-fig img { display: block; width: 100%; max-height: 260px; object-fit: contain; cursor: zoom-in; }
+      .cb-zm { float: right; font-weight: 600; color: #9a9db8; }
+      .cbe .full img, .cbe .th { cursor: zoom-in; }
+      /* zoom viewer (same behaviour as the chapter pages) */
+      .cblb { position: fixed; inset: 0; z-index: 140; display: none; align-items: center; justify-content: center; background: rgba(12, 10, 52, 0.97); overscroll-behavior: contain; }
+      .cblb.open { display: flex; }
+      .cblb img { max-width: 94vw; max-height: 84vh; border-radius: 10px; background: #fff; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; transform-origin: center center; cursor: zoom-in; }
+      .cblb .x { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 16px); right: 16px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: #16144a; font: 600 24px/1 Inter, sans-serif; cursor: pointer; }
+      .cblb .tb { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 99px; background: #fff; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5); font: 600 14px Inter, sans-serif; color: #16144a; }
+      .cblb .tb button { border: 0; background: transparent; border-radius: 99px; min-width: 38px; height: 34px; padding: 0 10px; font: 600 18px/1 Inter, sans-serif; cursor: pointer; color: inherit; }
+      .cblb .tb button.rs { font-size: 13px; }
+      .cblb .tb button:hover { background: #eef0fb; }
+      .cblb .tb .lz { min-width: 48px; text-align: center; color: #6b6f92; font-size: 13px; }
       .cb-fig figcaption { margin-top: 6px; font: 600 12px Inter, sans-serif; color: #6b6f92; }
       .cb-tbl { margin: 4px 0; }
       .cb-tbl figcaption { font: 600 12px Inter, sans-serif; color: #6b6f92; margin-bottom: 4px; }
@@ -1065,6 +1077,7 @@
     <footer style="padding:0 18px 28px;text-align:center;color:#8588a0;font:10px Inter,sans-serif">UVEA · Clear notes for focused revision.</footer>
     <iframe class="data-bridge" id="dataBridge" data-src="highlights.html?concept-search-data=1" title="NCERT notes search data" aria-hidden="true" tabindex="-1"></iframe>
     <script>(function(){var b=document.getElementById("dataBridge");if(!UVEA_DEMO)b.src=b.dataset.src})()</script>
+        <div class="cblb" id="cbLb" role="dialog" aria-modal="true" aria-label="Enlarged picture"><button type="button" class="x" data-lbx aria-label="Close picture">×</button><img id="cbLbImg" alt="Enlarged picture" draggable="false"><div class="tb" id="cbLbTb" role="toolbar" aria-label="Zoom"><button type="button" data-z="out" aria-label="Zoom out">−</button><span class="lz" id="cbLbZ">100%</span><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" class="rs" data-z="reset">Reset</button></div></div>
         <div class="cbk" id="cbook" role="dialog" aria-modal="true" aria-label="Concept book">
       <div class="cbk-stage">
         <button type="button" class="cbk-x" data-close aria-label="Close concept book">×</button>
@@ -1096,6 +1109,84 @@
       </div>
     </div>
 
+    <script id="concept-zoom-js">
+      (function () {
+        var lb = document.getElementById("cbLb"), im = document.getElementById("cbLbImg"), zl = document.getElementById("cbLbZ");
+        if (!lb || !im) return;
+        var s = 1, x = 0, y = 0, MAX = 8, ptr = new Map(), pinch = null, pan = null, moved = false, ret = null;
+        function clamp() {
+          if (s <= 1) { s = 1; x = 0; y = 0; return; }
+          var mx = (im.offsetWidth * s) / 2, my = (im.offsetHeight * s) / 2;
+          x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
+        }
+        function ap(mode) {
+          clamp();
+          im.style.transition = mode == "smooth" ? "transform .38s cubic-bezier(.22,.7,.2,1)" : mode == "wheel" ? "transform .18s ease-out" : "none";
+          im.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")";
+          im.style.cursor = s > 1 ? "grab" : "zoom-in";
+          zl.textContent = Math.round(s * 100) + "%";
+        }
+        function zoomAt(ns, cx, cy, mode) {
+          var cap = Math.max(1.5, Math.min(MAX, im.naturalWidth / Math.max(1, im.offsetWidth), im.naturalHeight / Math.max(1, im.offsetHeight)));
+          ns = Math.max(1, Math.min(cap, ns));
+          var r = im.getBoundingClientRect(), lcx = r.left + r.width / 2 - x, lcy = r.top + r.height / 2 - y, qx = (cx - lcx - x) / s, qy = (cy - lcy - y) / s;
+          s = ns; x = cx - lcx - qx * s; y = cy - lcy - qy * s; ap(mode);
+        }
+        function reset(instant) { s = 1; x = 0; y = 0; ap(instant === true ? "" : "smooth"); }
+        function mid() { return { x: innerWidth / 2, y: innerHeight / 2 }; }
+        function open(src, from) { ret = from || null; im.src = src; lb.classList.add("open"); reset(true); lb.querySelector(".x").focus(); }
+        function close() { if (!lb.classList.contains("open")) return; lb.classList.remove("open"); im.removeAttribute("src"); ret && ret.focus && ret.focus(); }
+        im.addEventListener("load", function () { reset(true); });
+        lb.addEventListener("wheel", function (e) { if (!lb.classList.contains("open")) return; e.preventDefault(); zoomAt(s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.006 : 0.0009)), e.clientX, e.clientY, "wheel"); }, { passive: false });
+        im.addEventListener("pointerdown", function (e) {
+          moved = false; im.setPointerCapture && im.setPointerCapture(e.pointerId);
+          ptr.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY });
+          if (ptr.size == 2) { var a = [...ptr.values()]; pinch = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), s: s }; pan = null; }
+          else if (ptr.size == 1) pan = { x: e.clientX, y: e.clientY, ox: x, oy: y };
+        });
+        im.addEventListener("pointermove", function (e) {
+          var p = ptr.get(e.pointerId); if (!p) return;
+          p.x = e.clientX; p.y = e.clientY;
+          if (Math.hypot(p.x - p.sx, p.y - p.sy) > 5) moved = true;
+          if (ptr.size == 2 && pinch) { var a = [...ptr.values()], d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); zoomAt((pinch.s * d) / pinch.d, (a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2); moved = true; }
+          else if (ptr.size == 1 && pan && s > 1) { x = pan.ox + (e.clientX - pan.x); y = pan.oy + (e.clientY - pan.y); im.style.cursor = "grabbing"; ap(); }
+        });
+        function up(e) {
+          var p = ptr.get(e.pointerId); ptr.delete(e.pointerId);
+          if (ptr.size < 2) pinch = null;
+          if (ptr.size == 1) { var q = [...ptr.values()][0]; pan = { x: q.x, y: q.y, ox: x, oy: y }; } else if (!ptr.size) pan = null;
+          if (p && !moved && e.type == "pointerup") { if (s > 1) reset(); else zoomAt(1.5, e.clientX, e.clientY, "smooth"); }
+          im.style.cursor = s > 1 ? "grab" : "zoom-in";
+        }
+        im.addEventListener("pointerup", up); im.addEventListener("pointercancel", up);
+        lb.addEventListener("click", function (e) {
+          if (e.target.closest("[data-lbx]")) return close();
+          if (e.target === lb) { if (moved) { moved = false; return; } close(); }
+        });
+        document.getElementById("cbLbTb").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-z]"); if (!b) return; e.stopPropagation();
+          var m = mid(), k = b.dataset.z;
+          if (k == "in") zoomAt(s * 1.15, m.x, m.y, "smooth"); else if (k == "out") zoomAt(s / 1.15, m.x, m.y, "smooth"); else reset();
+        });
+        /* while the viewer is open it owns the keyboard: Esc closes only the picture, not the book */
+        document.addEventListener("keydown", function (e) {
+          if (!lb.classList.contains("open")) return;
+          var m = mid();
+          if (e.key == "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close(); }
+          else if (e.key == "+" || e.key == "=") zoomAt(s * 1.15, m.x, m.y, "smooth");
+          else if (e.key == "-" || e.key == "_") zoomAt(s / 1.15, m.x, m.y, "smooth");
+          else if (e.key == "0") reset();
+        }, true);
+        /* every picture inside the book opens the viewer */
+        document.addEventListener("click", function (e) {
+          var g = e.target && e.target.closest && e.target.closest("#cbook img");
+          if (!g || g.closest("button,a")) return;
+          var src = g.currentSrc || g.src; if (!src) return;
+          e.preventDefault(); e.stopPropagation(); open(src, g);
+        }, true);
+        window.UVEAZoom = { open: open, close: close };
+      })();
+      </script>
     <script>
       let CH = [], IMG = {};
       const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -1470,7 +1561,7 @@
               const nc = Math.max(...tb.map((r0) => r0.reduce((a, c) => a + c.cs, 0))), chars = tb.reduce((a, r0) => a + r0.reduce((b, c) => b + plainOf(c.h).length, 0), 0);
               if (tb.length >= 2 && tb.length <= 9 && nc >= 2 && nc <= 5 && chars <= 900) tbl = { rows: tb, x };
             }
-            if (figs.length < 2 && x.e.p.img && x.e.p.img[0] && rank < 8 && ((titleAll && rank < 6) || (titleAny && rank < 4) || rank < 2)) {
+            if (figs.length < 2 && x.e.p.img && x.e.p.img[0] && rank < 6 && titleAll) {
               const src = imgSrc(x.e.p.img[0]);
               if (src && !figs.some((f) => f.src === src)) figs.push({ src, x });
             }
@@ -1661,7 +1752,7 @@
           if (sum.rx.length || sum.steps.length) B.rx = () => sec(kd === "rx" ? "Reaction & mechanism" : "Reactions & steps", kd === "rx") +
             sum.rx.map((c) => `<div class="cb-eq">${eqHtml(c.html).replace(/<\/div>$/, " " + ref(c) + "</div>")}${c.note ? `<div class="eq-n">${typeset(c.note)}</div>` : ""}</div>`).join("") +
             sum.steps.map((s0) => `<div class="cb-stp">${s0.intro ? `<p>${typeset(s0.intro)} ${ref(s0)}</p>` : ""}<ol>${s0.st.map((t) => `<li>${typeset(t)}</li>`).join("")}</ol></div>`).join("");
-          if (sum.figs.length) B.fig = () => sec(kd === "rx" ? "Mechanism picture" : kd === "eq" ? "Graph" : "Picture") + sum.figs.map((f) => `<figure class="cb-fig"><img loading="lazy" alt="" src="${esc(f.src)}"><figcaption>${plainOf(f.x.e.p.t)} ${ref(f)}</figcaption></figure>`).join("");
+          if (sum.figs.length) B.fig = () => sum.figs.map((f) => sec(plainOf(f.x.e.p.t)) + `<figure class="cb-fig"><img loading="lazy" alt="${esc(plainOf(f.x.e.p.t))}" src="${esc(f.src)}" title="Click to zoom"><figcaption>${esc(plainOf(f.x.e.c.name))} · ${esc(plainOf(f.x.e.sec))} ${ref(f)}<span class="cb-zm">click to zoom</span></figcaption></figure>`).join("");
           if (sum.tbl) B.tbl = () => sec("At a glance") + `<figure class="cb-tbl"><figcaption>${plainOf(sum.tbl.x.e.p.t)} ${ref(sum.tbl)}</figcaption><div class="ov"><table>${sum.tbl.rows.map((r) => "<tr>" + r.map((c) => `<${c.th ? "th" : "td"}${c.cs > 1 ? ` colspan="${c.cs}"` : ""}>${typeset(c.h)}</${c.th ? "th" : "td"}>`).join("") + "</tr>").join("")}</table></div></figure>`;
           if (sum.exc.length) B.exc = () => sec("Exceptions & special cases") + `<ul class="cb-pts cb-ex">${sum.exc.map((c) => `<li>${typeset(c.l.html)} ${ref(c)}</li>`).join("")}</ul>`;
           /* each kind of concept needs a different sheet */

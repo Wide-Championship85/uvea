@@ -202,3 +202,8 @@
 
 ### 2026-12-19 — Concept Search card lifts on hover like the book cards
 - `index.html`: hovering the Concept Search card now lifts it 8 px with a deeper shadow and a navy border, the same hover as the "Explore books" cards (`.pick:hover`). Only on mouse/trackpad devices; off with reduced motion.
+
+### 2026-12-19 — Concept sheet pictures: contextual headings, tighter matching, zoom viewer
+- A picture section is no longer called "Picture". Each picture gets its own heading, the title of the card it comes from (e.g. "Fig. 3.10: ln k against 1/T"), and a caption with chapter · section and its card number.
+- A picture is only shown when its card's title or section covers every word of the search (top 6 cards), so loosely related figures (e.g. a gas-solubility derivation under "Le Chatelier") no longer appear.
+- Every picture inside the book (left-page figures, right-page thumbnails, pictures in "read it here") opens a zoom viewer with the same behaviour as the chapter pages: wheel zoom, pinch, drag to pan, tap to toggle 150%, − / + / Reset toolbar, keys + − 0, Esc closes only the picture (not the book), click outside to close.
