@@ -180,3 +180,6 @@
 
 ### 2026-12-19 — Home page sections no longer fade in on scroll
 - `index.html`: removed the scroll-reveal (`.rv` / `rv-in` and its IntersectionObserver script). The intro, About, contributors and footer sections are visible straight away instead of fading up as they scroll into view.
+
+### 2026-12-19 — "Search the whole site" pill removed from the home page Concept Search card
+- `index.html`: removed the small green-dot kicker tile above the card heading; the heading now leads the card.
