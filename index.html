@@ -1600,6 +1600,8 @@ addEventListener('pageshow',e=>{if(e.persisted){go=false;$('#tr').classList.remo
 <style id="concept-card-cursor">
 /* hovering the Concept Search card shows a small magnifying glass; the whole card opens Concept Search */
 @media (hover:hover) and (pointer:fine){.concept-feature,.concept-feature *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2732%27%20height=%2732%27%20viewBox=%270%200%2032%2032%27%3E%3Cg%20fill=%27none%27%20stroke-linecap=%27round%27%3E%3Ccircle%20cx=%2713%27%20cy=%2713%27%20r=%278.2%27%20stroke=%27%23fff%27%20stroke-width=%276.5%27/%3E%3Cpath%20d=%27M19.2%2019.2%2028%2028%27%20stroke=%27%23fff%27%20stroke-width=%278%27/%3E%3Ccircle%20cx=%2713%27%20cy=%2713%27%20r=%278.2%27%20stroke=%27%231b1894%27%20stroke-width=%273%27%20fill=%27%23ffffff%27%20fill-opacity=%27.55%27/%3E%3Cpath%20d=%27M19.2%2019.2%2028%2028%27%20stroke=%27%231b1894%27%20stroke-width=%274.6%27/%3E%3Cpath%20d=%27M22%2022%2026%2026%27%20stroke=%27%23ffe14d%27%20stroke-width=%271.8%27/%3E%3Cpath%20d=%27M8.6%2011.6a5%205%200%200%201%203.4-3.2%27%20stroke=%27%23fff%27%20stroke-width=%271.6%27/%3E%3C/g%3E%3C/svg%3E") 13 13,pointer}}
+@media (hover:hover) and (pointer:fine){.concept-feature{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .3s}.concept-feature:hover{transform:translateY(-8px);box-shadow:0 30px 60px -28px rgba(22,20,74,.55);border-color:var(--navy)}}
+@media(prefers-reduced-motion:reduce){.concept-feature,.concept-feature:hover{transition:none;transform:none}}
 </style>
 <style id="tt-cursor-css">
 /* native cursor: no JavaScript trailing */
