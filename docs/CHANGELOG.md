@@ -218,3 +218,8 @@
 - Rebuilt chapter `sa` per STRICT_RULES: 33 sections, 175 points, 36 tight 240-dpi crops (`ncert-images/sa-*.png`, keys `nc_sa_*`; every figure, table, flow chart, the specimen record and both Discussion Questions pages), every table rebuilt with `<thead>`, comparison tables, 36 discussion questions answered in "Selected NCERT Exercises: Quick Answers", Summary Wrap-Up Points.
 - Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. `check_chapter.py sa`: RESULT: PASS (highlighted 18.7 %). Rendered with Playwright: 175 cards, 36 images loaded, 0 page errors.
 - Studio publish needed after push (chapter data).
+
+## 2026-12-20 — Voice audio generator (`tools/make_audio.py`, `docs/VOICE.md`)
+- New offline tool that writes spoken wording and Gemini TTS audio once per card, with hash-based caching and resume. No site change yet (Interactive mode is a later step).
+- Tested with a local stub server: script and audio stages, Opus `.webm` output, zero calls on rerun, only changed cards regenerated, validation retry then fallback, `--limit`, `--card`. The real Gemini call is untested (sandbox cannot reach it).
+- No chapter data changed, so no Studio publish is needed.
