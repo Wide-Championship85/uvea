@@ -32,6 +32,8 @@ PCM_RATE = 24000  # Gemini TTS returns 16-bit mono PCM at 24 kHz
 TTS_DIRECTION = (
     "Read the TRANSCRIPT below aloud, word for word. Do not read these notes aloud. "
     "Do not add, drop, repeat or reorder any word.\n"
+    "Accent: a young Indian woman speaking clear Indian English, like a friendly teacher from India. "
+    "Natural Indian intonation, not an American or British imitation.\n"
     "Voice: a warm, patient chemistry teacher explaining to one Class 12 student sitting next to them. "
     "Natural and conversational, with a light smile in the voice. Never theatrical, never sing-song, never salesy.\n"
     "Pace: steady, about 150 words per minute. Slow down a little and lean on the sentence that starts with "
@@ -398,7 +400,7 @@ def main():
             for attempt in range(2):
                 pcm, rate, mime = make_audio_bytes(spoken, a.voice, key, a.tts_model); calls += 1
                 secs = len(pcm) / (rate * 2)
-                if words / 4.4 <= secs <= words / 1.5:
+                if words / 4.4 <= secs <= words / 0.6:
                     break
                 print(f"   odd length {secs:.1f}s for {words} words (format: {mime or 'unknown'}), retrying" if attempt == 0 else "   still odd length; NOT saved in audio/sa")
                 if attempt == 1:
