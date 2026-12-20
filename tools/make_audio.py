@@ -237,10 +237,16 @@ def write_script(card_ctx, marked, plain, key, text_model, lo, hi):
     return fallback_script(marked), True
 
 
-def make_audio_bytes(spoken, voice, key, tts_model):
-    body = {"contents": [{"parts": [{"text": TTS_DIRECTION + ":\n\n" + spoken}]}],
+def make_audio_bytes(spoken, voice, key, tts_model, direction="plain"):
+    # plain  = send ONLY the card text (safe: nothing but the content can be spoken)
+    # system = direction goes in systemInstruction, not in the text
+    # prefix = direction written before the text (the model may read it aloud!)
+    text = TTS_DIRECTION + ":\n\n" + spoken if direction == "prefix" else spoken
+    body = {"contents": [{"parts": [{"text": text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    if direction == "system":
+        body["systemInstruction"] = {"parts": [{"text": TTS_DIRECTION}]}
     r = api(f"/v1beta/models/{tts_model}:generateContent", body, key, timeout=300)
     try:
         part = r["candidates"][0]["content"]["parts"][0]["inlineData"]
@@ -303,6 +309,8 @@ def main():
     ap.add_argument("--stage", choices=["script", "audio", "both"], default="both")
     ap.add_argument("--dry-run", action="store_true", help="no network: show wording input and what would be called")
     ap.add_argument("--voice", default=DEFAULT_VOICE)
+    ap.add_argument("--direction", choices=["plain", "system", "prefix"], default="plain",
+                    help="how the voice style is sent (default plain = text only, nothing else can be read aloud)")
     ap.add_argument("--tts-model", default=DEFAULT_TTS_MODEL)
     ap.add_argument("--text-model", default=DEFAULT_TEXT_MODEL)
     ap.add_argument("--source", default=os.path.join(ROOT, "seed-chapters.json"), help="chapter data file (default seed-chapters.json)")
@@ -377,7 +385,7 @@ def main():
                 done += need_script
                 continue
             spoken = sc["spoken"]
-            ahash = sha(PROMPT_VERSION, TTS_DIRECTION, a.voice, a.tts_model, spoken)
+            ahash = sha(PROMPT_VERSION, TTS_DIRECTION if a.direction != "plain" else "", a.direction, a.voice, a.tts_model, spoken)
             rec = manifest["cards"].get(c["id"])
             out = os.path.join(ROOT, "audio", a.chapter, c["id"] + ".webm")
             if rec and rec.get("hash") == ahash and os.path.exists(out):
@@ -389,7 +397,7 @@ def main():
             words = len(plain_words(spoken))
             pcm = None
             for attempt in range(2):
-                pcm, rate, mime = make_audio_bytes(spoken, a.voice, key, a.tts_model); calls += 1
+                pcm, rate, mime = make_audio_bytes(spoken, a.voice, key, a.tts_model, a.direction); calls += 1
                 secs = len(pcm) / (rate * 2)
                 if words / 4.4 <= secs <= words / 1.2:
                     break
