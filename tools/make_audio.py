@@ -251,17 +251,18 @@ def make_audio_bytes(spoken, voice, key, tts_model):
     r = api(f"/v1beta/models/{tts_model}:generateContent", body, key, timeout=300)
     try:
         part = r["candidates"][0]["content"]["parts"][0]["inlineData"]
-        return base64.b64decode(part["data"])
+        m = re.search(r"rate=(\d+)", part.get("mimeType", "") or "")
+        return base64.b64decode(part["data"]), int(m.group(1)) if m else PCM_RATE, part.get("mimeType", "")
     except Exception:
         raise SystemExit("Gemini returned no audio. Check the model name with --list-models. Reply: " + json.dumps(r)[:300])
 
 
-def to_opus(pcm, out_path):
+def to_opus(pcm, out_path, rate=PCM_RATE):
     with tempfile.NamedTemporaryFile(suffix=".pcm", delete=False) as f:
         f.write(pcm); tmp = f.name
     tmp_out = out_path + ".part"
     try:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(PCM_RATE), "-ac", "1", "-i", tmp,
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", tmp,
                         "-c:a", "libopus", "-b:a", "20k", "-application", "voip", "-f", "webm", tmp_out], check=True)
         os.replace(tmp_out, out_path)
     finally:
@@ -395,18 +396,23 @@ def main():
             words = len(plain_words(spoken))
             pcm = None
             for attempt in range(2):
-                pcm = make_audio_bytes(spoken, a.voice, key, a.tts_model); calls += 1
-                secs = len(pcm) / (PCM_RATE * 2)
+                pcm, rate, mime = make_audio_bytes(spoken, a.voice, key, a.tts_model); calls += 1
+                secs = len(pcm) / (rate * 2)
                 if words / 4.4 <= secs <= words / 1.5:
                     break
-                print(f"   odd length {secs:.1f}s for {words} words, retrying" if attempt == 0 else "   still odd length; NOT saved")
+                print(f"   odd length {secs:.1f}s for {words} words (format: {mime or 'unknown'}), retrying" if attempt == 0 else "   still odd length; NOT saved in audio/sa")
+                if attempt == 1:
+                    sus = os.path.join(ROOT, "audio", "_suspect", f"{c['id']}.webm")
+                    os.makedirs(os.path.dirname(sus), exist_ok=True)
+                    to_opus(pcm, sus, rate)
+                    print(f"   kept a copy to listen to: audio/_suspect/{c['id']}.webm")
                 pcm = None
                 time.sleep(a.delay)
             if pcm is None:
                 summary["suspect"] += 1
                 continue
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            to_opus(pcm, out)
+            to_opus(pcm, out, rate)
             manifest["cards"][c["id"]] = {"hash": ahash, "file": f"audio/{a.chapter}/{c['id']}.webm", "seconds": round(secs, 1),
                                           "bytes": os.path.getsize(out), "words": words, "fallback": bool(sc.get("fallback")),
                                           "voice": a.voice, "model": a.tts_model}
