@@ -30,17 +30,8 @@ PCM_RATE = 24000  # Gemini TTS returns 16-bit mono PCM at 24 kHz
 
 # ---------------------------------------------------------------- tight prompts
 TTS_DIRECTION = (
-    "Read the TRANSCRIPT below aloud, word for word. Do not read these notes aloud. "
-    "Do not add, drop, repeat or reorder any word.\n"
-    "Accent: a young Indian woman speaking clear Indian English, like a friendly teacher from India. "
-    "Natural Indian intonation, not an American or British imitation.\n"
-    "Voice: a warm, patient chemistry teacher explaining to one Class 12 student sitting next to them. "
-    "Natural and conversational, with a light smile in the voice. Never theatrical, never sing-song, never salesy.\n"
-    "Pace: steady, about 150 words per minute. Slow down a little and lean on the sentence that starts with "
-    "'Remember this' or 'Note this'. Sound slightly more careful on a sentence that starts with 'Careful' or 'Watch out'.\n"
-    "Pauses: short at commas, a little longer at full stops and at '...'.\n"
-    "Pronunciation: spell hyphenated letters one by one, so 'H-two-S-O-four' is said 'H two S O four'. "
-    "Say chemical names as ordinary words."
+    "Say the following the way a warm, patient young Indian woman teacher would, in clear Indian English, "
+    "calm and conversational, at a steady medium pace with short pauses, slowing slightly after the words 'Remember this'"
 )
 
 WORDING_RULES = """You turn ONE revision-notes card into the exact words a teacher says aloud to one student.
@@ -55,7 +46,7 @@ Follow every rule.
 8. OUTPUT. JSON only: {{"spoken": "..."}}"""
 
 BANNED = ["as an ai", "certainly", "let's dive", "delve", "in conclusion", "great question", "welcome", "hello", "hi there",
-          "fascinating", "next card", "this card", "in this section", "markdown", "[[", "]]"]
+          "fascinating", "you are a", "class 12", "medium pace", "indian english", "next card", "this card", "in this section", "markdown", "[[", "]]"]
 
 # ---------------------------------------------------------------- pronunciation layer
 NUM = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten", "12": "twelve"}
@@ -247,7 +238,7 @@ def write_script(card_ctx, marked, plain, key, text_model, lo, hi):
 
 
 def make_audio_bytes(spoken, voice, key, tts_model):
-    body = {"contents": [{"parts": [{"text": TTS_DIRECTION + "\n\nTRANSCRIPT:\n" + spoken}]}],
+    body = {"contents": [{"parts": [{"text": TTS_DIRECTION + ":\n\n" + spoken}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     r = api(f"/v1beta/models/{tts_model}:generateContent", body, key, timeout=300)
@@ -400,7 +391,7 @@ def main():
             for attempt in range(2):
                 pcm, rate, mime = make_audio_bytes(spoken, a.voice, key, a.tts_model); calls += 1
                 secs = len(pcm) / (rate * 2)
-                if words / 4.4 <= secs <= words / 0.6:
+                if words / 4.4 <= secs <= words / 1.2:
                     break
                 print(f"   odd length {secs:.1f}s for {words} words (format: {mime or 'unknown'}), retrying" if attempt == 0 else "   still odd length; NOT saved in audio/sa")
                 if attempt == 1:
