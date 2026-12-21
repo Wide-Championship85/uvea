@@ -233,3 +233,7 @@
 - Text lines now sit on the ruled lines (subscripts no longer stretch line height, list gaps removed). Script cache-bust `interactive.js?v=2`.
 - Opening animation for Interactive mode (notebook cover with the chapter name swings open, click to skip, skipped for reduced motion). Colour legend card now shows in full; green key numbers match the Read page. Cache-bust `interactive.js?v=4`.
 - Interactive mode: section headings with subscripts/superscripts (e.g. CO₃²⁻) were printed as raw tags; now rendered properly in the page heading and the top bar (`interactive.js?v=6`).
+
+## 2026-12-21 — Interactive mode for every chapter, bulk audio workflow
+- `interactive.js` now offers Read / Interactive for all 26 chapters (`SUPPORTED = null`). Tested first, middle and last card of every chapter: 0 page errors, no missing pictures. Fixed picture captions showing raw `<sub>` tags (`interactive.js?v=8`).
+- `tools/make_audio.py all` runs chapter after chapter and exits with code 3 at the daily limit; `.github/workflows/make-audio.yml` runs it from GitHub (secret `GEMINI_API_KEY`) and commits the audio. The workflow is untested (cannot run GitHub Actions here).

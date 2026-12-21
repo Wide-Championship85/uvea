@@ -24,3 +24,11 @@ Wording is validated (length, banned phrases, every number kept, highlighted ide
 
 ## Tested
 Only against a local stub server. The real Gemini call was not tested from the sandbox, so run one card first and report the result.
+
+## Making all chapters (no terminal)
+1. On GitHub: Settings > Secrets and variables > Actions > New repository secret. Name `GEMINI_API_KEY`, value = your key. Type it only there.
+2. Actions tab > "Make voice audio" > Run workflow. Leave chapter as `all` (or type one id such as `sa`). Optional: a limit.
+3. It makes audio, then saves it into the repo (`audio/`). When Gemini's daily limit is hit it stops cleanly and still saves what it made. Run it again later and it carries on.
+4. Terminal alternative: `python3 tools/make_audio.py all` (same behaviour).
+
+Size and limits: about 2,600 cards over 26 chapters, two Gemini calls per card. The free tier will need many daily runs, or billing. Audio is roughly 100 KB per card at 20 kbps.

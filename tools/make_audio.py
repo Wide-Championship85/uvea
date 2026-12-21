@@ -337,6 +337,19 @@ def main():
     if a.stage != "script" and not a.dry_run and not subprocess.run(["ffmpeg", "-version"], capture_output=True).returncode == 0:
         raise SystemExit("ffmpeg not found. Install it first, then check that 'ffmpeg -version' works.")
 
+    if a.chapter == "all":
+        # one chapter after another; stops at the daily limit, safe to run again (finished cards are skipped)
+        os.environ["GEMINI_API_KEY"] = key or ""
+        ids = [c["id"] for c in load_json(a.source, [])]
+        rest = [x for x in sys.argv[1:] if x != "all"]
+        for cid in ids:
+            print(f"\n===== chapter {cid} =====", flush=True)
+            rc = subprocess.run([sys.executable, os.path.abspath(__file__), cid] + rest).returncode
+            if rc == 3:
+                raise SystemExit("Stopped at the daily limit. Run it again later; it carries on where it stopped.")
+            if rc not in (0,):
+                raise SystemExit(f"Chapter {cid} failed (exit {rc}).")
+        return
     cards = cards_of(a.chapter, a.source)
     if a.card:
         cards = [c for c in cards if c["id"] in a.card]
@@ -351,6 +364,7 @@ def main():
     full = cards_of(a.chapter, a.source)
     idx = {c["id"]: i for i, c in enumerate(full)}
     done = calls = 0
+    quota_hit = False
     summary = {"script": 0, "audio": 0, "skipped": 0, "fallback": 0, "suspect": 0}
     try:
         for c in cards:
@@ -427,7 +441,10 @@ def main():
             time.sleep(a.delay)
     except Quota as e:
         print("\nSTOPPED:", e)
+        quota_hit = True
     print("\nDone.", json.dumps(summary), f"Gemini calls this run: {calls}")
+    if quota_hit:
+        sys.exit(3)
 
 
 if __name__ == "__main__":

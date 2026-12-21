@@ -1,0 +1,54 @@
+# Makes the saved voice files (audio/) with Gemini. Run it by hand: GitHub > Actions > "Make voice audio" > Run workflow.
+# Needs ONE repository secret named GEMINI_API_KEY (Settings > Secrets and variables > Actions). Never put the key anywhere else.
+# It is safe to run again and again: finished cards are skipped, and it stops cleanly at Gemini's daily limit.
+name: Make voice audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      chapter:
+        description: "Chapter id (for example sa) or all"
+        default: "all"
+      limit:
+        description: "Stop after this many cards (leave empty for no limit)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-audio
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the key is set
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "Add the repository secret GEMINI_API_KEY first (Settings > Secrets and variables > Actions)."; exit 1; fi
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Make audio
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CHAPTER: ${{ inputs.chapter }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          args=("$CHAPTER")
+          if [ -n "$LIMIT" ]; then args+=(--limit "$LIMIT"); fi
+          python3 tools/make_audio.py "${args[@]}" || { rc=$?; if [ $rc -eq 3 ]; then echo "Stopped at the daily limit. Run again later."; else exit $rc; fi; }
+      - name: Save the new audio to the repo
+        if: always()
+        run: |
+          git config user.name "uvea-audio"
+          git config user.email "uvea-audio@users.noreply.github.com"
+          git add audio
+          if git diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi
+          git commit -m "Add voice audio (made by the Make voice audio workflow)"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -5,7 +5,8 @@
 (function () {
   "use strict";
   if (new URLSearchParams(location.search).get("uvea-demo") === "1") return;
-  var SUPPORTED = ["sa"]; // chapters that offer the Read / Interactive choice
+  var SUPPORTED = null; // null = every chapter offers the Read / Interactive choice; or list ids, e.g. ["sa"]
+  function supported(id) { return !SUPPORTED || SUPPORTED.indexOf(id) >= 0; }
   var RM = matchMedia("(prefers-reduced-motion: reduce)");
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -126,7 +127,7 @@
     var cv = e.target.closest && e.target.closest(".cv");
     if (!cv) return;
     var c = chapters()[+cv.dataset.ch];
-    if (!c || SUPPORTED.indexOf(c.id) < 0) return;
+    if (!c || !supported(c.id)) return;
     e.stopPropagation(); e.preventDefault();
     var pk = $("#pick"); pk && pk.classList.remove("open");
     openChooser(+cv.dataset.ch);
@@ -137,7 +138,7 @@
   pill.className = "iv-pill"; pill.type = "button"; pill.innerHTML = "▶ Interactive"; pill.title = "Listen to this chapter, starting from the card on screen";
   document.body.appendChild(pill);
   function currentChapter() { var h = location.hash.slice(1); return chapterById(h) || null; }
-  function refreshPill() { var c = currentChapter(); pill.classList.toggle("show", !!c && SUPPORTED.indexOf(c.id) >= 0 && !ov.classList.contains("open")); }
+  function refreshPill() { var c = currentChapter(); pill.classList.toggle("show", !!c && supported(c.id) && !ov.classList.contains("open")); }
   function visibleCardId() {
     var cards = $$(".pt[data-id]"), best = null;
     for (var k = 0; k < cards.length; k++) { var r = cards[k].getBoundingClientRect(); if (r.bottom > 80) { best = cards[k]; break; } }
@@ -192,7 +193,7 @@
     if (p.img && p.img.length && typeof IMG !== "undefined") {
       figs = '<div class="iv-figs" id="ivFigs">' + p.img.map(function (k) {
         var src = Array.isArray(IMG[k]) ? IMG[k][0] : IMG[k] || "";
-        return src ? '<figure style="margin:0"><img alt="' + esc(p.imgAlt || String(k).replace(/_/g, " ")) + '" src="' + esc(src) + '">' + (p.imgLabel ? "<figcaption>" + esc(p.imgLabel) + "</figcaption>" : "") + "</figure>" : "";
+        return src ? '<figure style="margin:0"><img alt="' + esc(p.imgAlt || plain(p.imgLabel || "") || String(k).replace(/_/g, " ")) + '" src="' + esc(src) + '">' + (p.imgLabel ? "<figcaption>" + p.imgLabel + "</figcaption>" : "") + "</figure>" : "";
       }).join("") + "</div>";
     }
     return '<div class="iv-kick">' + item.sec + '</div><h2 class="iv-title">' + p.t + '</h2><div class="iv-body" id="ivBody">' + body + "</div>" + figs +
