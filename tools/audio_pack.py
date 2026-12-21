@@ -63,7 +63,7 @@ def export(a):
         chunks.append(items)
         name = f"chunk-{len(chunks):02d}.txt"
         with open(os.path.join(out, name), "w", encoding="utf-8") as f:
-            f.write("\n\n".join(i["text"] for i in items) + "\n")
+            f.write(("\n\n" + a.sep + "\n\n" if a.sep else "\n\n").join(i["text"] for i in items) + "\n")
     with open(os.path.join(out, "STYLE.txt"), "w", encoding="utf-8") as f:
         f.write(STYLE + "\n")
     M.save_json(idxp, {"chapter": a.chapter, "chunks": [[{"id": i["id"], "title": i["title"], "words": len(i["text"].split()), "text": i["text"]} for i in c] for c in chunks]})
@@ -175,7 +175,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("export"); e.add_argument("chapter"); e.add_argument("--per", type=int, default=8)
-    e.add_argument("--force", action="store_true"); e.add_argument("--source", default=os.path.join(ROOT, "seed-chapters.json"))
+    e.add_argument("--force", action="store_true"); e.add_argument("--sep", default="", help="text placed between cards, e.g. \"[long pause]\" (AI Studio tag)"); e.add_argument("--source", default=os.path.join(ROOT, "seed-chapters.json"))
     i = sub.add_parser("import"); i.add_argument("chapter"); i.add_argument("chunk", type=int); i.add_argument("audio")
     i.add_argument("--accept", action="store_true")
     a = ap.parse_args()
