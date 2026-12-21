@@ -65,8 +65,7 @@
     ".iv-body .tw{overflow-x:auto;margin:6px 0 12px}.iv-body table{border-collapse:collapse;background:#fff;line-height:1.35;font-size:.9em}",
     ".iv-body th,.iv-body td{border:1px solid #cdd3ea;padding:6px 9px;text-align:left;vertical-align:top}.iv-body th{background:#eceefb;font:700 .85em Inter,sans-serif}",
     ".iv-body .nt{padding:6px 10px;background:#fff7d6;border-left:3px solid #e0a800;border-radius:4px;line-height:1.4;margin:6px 0 10px}",
-    ".iv-figs{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}",
-    ".iv-figs.on{opacity:1;transform:none}",
+    ".iv-figs{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px}",
     ".iv-figs img{max-width:100%;max-height:340px;border:6px solid #fff;border-radius:4px;box-shadow:0 6px 16px -8px #0006;background:#fff;transform:rotate(-.6deg)}",
     ".iv-figs figcaption{font:600 12px Inter,sans-serif;color:#565a7c;margin-top:4px}",
     ".iv-extra{margin-top:12px;padding:8px 12px;border-left:3px solid #0b6a84;background:#e7f6f8;font:14px/1.45 Inter,sans-serif;border-radius:4px}",
@@ -200,10 +199,16 @@
       (p.x ? '<div class="iv-extra"><b>Beyond NCERT:</b> ' + p.x + "</div>" : "") +
       '<button class="iv-tap" id="ivTap">Tap to continue ▶</button><div class="iv-note" id="ivNote"></div>';
   }
+  function preload(i) {
+    for (var k = i; k < Math.min(S.cards.length, i + 3); k++) {
+      var p = S.cards[k].p;
+      if (p.img && typeof IMG !== "undefined") p.img.forEach(function (key) { var u = Array.isArray(IMG[key]) ? IMG[key][0] : IMG[key]; if (u) { var im = new Image(); im.src = u; } });
+    }
+  }
   function show(i, first) {
     if (i < 0 || i >= S.cards.length) { if (i >= S.cards.length) finish(); return; }
     var tok = ++S.token; stopClock();
-    var item = S.cards[i]; S.i = i; S.ended = false; S.elapsed = 0;
+    var item = S.cards[i]; S.i = i; S.ended = false; S.elapsed = 0; preload(i);
     var old = $(".iv-page", stage);
     var build = function () {
       if (tok !== S.token) return;
@@ -235,9 +240,8 @@
       if (S.playing && !S.hasAudio) S.elapsed += dt * S.rate;
       var f = progress();
       S.marks.forEach(function (m) { if (f >= Math.max(0, m.at - 0.04) || S.ended) m.el.classList.add("on"); });
-      if (S.figs && (f > 0.35 || S.ended)) S.figs.classList.add("on");
       var done = S.hasAudio ? S.ended : f >= 1;
-      if (done && S.playing) { S.marks.forEach(function (m) { m.el.classList.add("on"); }); if (S.figs) S.figs.classList.add("on"); advance(tok); return; }
+      if (done && S.playing) { S.marks.forEach(function (m) { m.el.classList.add("on"); }); advance(tok); return; }
       S.raf = requestAnimationFrame(step);
     })(performance.now());
   }
