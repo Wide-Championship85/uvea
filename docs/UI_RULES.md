@@ -31,3 +31,9 @@
 * **Concept Search tour**: first visit only (`localStorage` key `uvea-concept-tour`), replayable from the "Tour" button. If you add, rename or move a part of the concept book that a step points at (`#conceptForm`, `.examples`, `#cbL .cb-tk`, `.cb-tabs`, `.cb-pager`, `.cbe .act`, `.cbk-find`), update the `steps` list in `concept-search.html`.
 
 - **Concept book left page**: fixed section order (Definition, Key points, Reactions & steps, At a glance, Exceptions, Where it shows up); every point must end with a numbered card reference that jumps to the same-numbered card on the right; never truncate a sentence with “…”.
+
+## Interactive mode (`interactive.js`)
+- Chapters listed in `SUPPORTED` (currently only `sa`) show a Read / Interactive chooser when picked. Read is the unchanged notes page. Other chapters open straight into Read.
+- In Read mode a floating "Interactive" pill starts the lesson from the card on screen. In Interactive, "Switch to Read" returns to the same card.
+- Always available: Back, Next, previous/next section, Pause, speed, Exit, Esc, arrow keys. Auto-advance is on by default; "Tap to continue" is optional. Both settings are remembered per browser.
+- Voice files come from `audio/manifest.json`. A card without a file is shown as a silent timed page. Highlights are revealed by position in the text as the audio plays (phrase level, no word timing).

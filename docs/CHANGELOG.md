@@ -223,3 +223,7 @@
 - New offline tool that writes spoken wording and Gemini TTS audio once per card, with hash-based caching and resume. No site change yet (Interactive mode is a later step).
 - Tested with a local stub server: script and audio stages, Opus `.webm` output, zero calls on rerun, only changed cards regenerated, validation retry then fallback, `--limit`, `--card`. The real Gemini call is untested (sandbox cannot reach it).
 - No chapter data changed, so no Studio publish is needed.
+
+## 2026-12-21 — Interactive mode (Salt Analysis only)
+- New `interactive.js`, loaded from `highlights.html`: a Read / Interactive chooser for `sa`, a notebook-style full-screen lesson (page turn, written title, highlights that appear as the voice plays, images that fade in, tables), controls (back, next, section skip, pause, speed, switch to Read, exit) and a mobile layout.
+- Tested in Chromium with a placeholder audio file and with no audio (timed mode): 0 page errors, desktop and 390 px screenshots checked. Real Gemini voice files are not in the repo yet. No chapter data changed, so no Studio publish is needed.
