@@ -244,3 +244,6 @@
 - New `tools/audio_pack.py` (export scripts for AI Studio, import and cut the audio into one clip per card). Tested with synthetic audio: correct cuts, a truncated recording is refused. Real AI Studio audio is untested.
 - `make_audio.py`: bare `<mark>` (yellow important highlight) is now treated as an important idea, so it gets a "Remember this" cue; cards marked `manual` are never regenerated.
 - Chapter `bc`: spoken wording written by hand for the 28 cards without audio and locked in `audio/scripts/bc.json` (checked with the validator; remaining flags are source glitches such as flattened superscripts). Chunks in `audio/pack/bc/`.
+
+## 2026-12-21 — Voice changed to Sulafat
+- Default voice is now `Sulafat` in `tools/make_audio.py` (the voice is part of each card's audio hash, so cards made earlier with Kore are remade on the next run; cards made by hand via `audio_pack.py` stay). Chunks for AI Studio use `<long pause>` between cards.

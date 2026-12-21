@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROMPT_VERSION = "v1"
 DEFAULT_TTS_MODEL = "gemini-3.8-flash-tts"
 DEFAULT_TEXT_MODEL = "gemini-3.8-flash"
-DEFAULT_VOICE = "Kore"
+DEFAULT_VOICE = "Sulafat"
 BASE = os.environ.get("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com")
 PCM_RATE = 24000  # Gemini TTS returns 16-bit mono PCM at 24 kHz
 
