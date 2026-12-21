@@ -9,6 +9,26 @@
    "seconds": 7.9,
    "voice": "Kore",
    "words": 23
+  },
+  "bc0-1": {
+   "bytes": 38867,
+   "fallback": false,
+   "file": "audio/bc/bc0-1.webm",
+   "hash": "f98b01f6f8a63312f1e9",
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 13.5,
+   "voice": "Kore",
+   "words": 32
+  },
+  "bc0-2": {
+   "bytes": 19642,
+   "fallback": false,
+   "file": "audio/bc/bc0-2.webm",
+   "hash": "5fa2da2bddee35365428",
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 7.0,
+   "voice": "Kore",
+   "words": 14
   }
  },
  "tts_model": "gemini-3.8-flash-tts",
