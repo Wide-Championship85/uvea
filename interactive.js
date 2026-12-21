@@ -53,8 +53,8 @@
     ".iv-title{margin:0 0 10px;font:700 clamp(32px,5vw,46px)/1.05 Caveat,'Segoe Script',cursive;color:#1b1894;clip-path:inset(0 100% 0 0);animation:ivw 1.1s .15s ease forwards}",
     "@keyframes ivw{to{clip-path:inset(0 0 0 0)}}",
     ".iv-body{font-size:clamp(17px,2.1vw,20px);line-height:34px;color:#1f1d4d}",
-    ".iv-body p,.iv-body ul,.iv-body ol{margin:0 0 10px}.iv-body ul,.iv-body ol{padding-left:22px}",
-    ".iv-body li{margin:0 0 4px}",
+    ".iv-body p,.iv-body ul,.iv-body ol{margin:0}.iv-body ul,.iv-body ol{padding-left:22px}",
+    ".iv-body li{margin:0}.iv-body sub,.iv-body sup{line-height:0}",
     ".iv-body mark{color:inherit;border-radius:3px;padding:0 .08em;background:linear-gradient(var(--mk,#ffe680),var(--mk,#ffe680)) no-repeat 0 88%/0% 55%;transition:background-size .7s ease}",
     ".iv-body mark.on{background-size:100% 55%}",
     ".iv-body mark.m1{font-weight:700;background-position:0 70%;background-size:0% 80%}.iv-body mark.m1.on{background-size:100% 80%}",
@@ -173,7 +173,7 @@
   function pageHTML(item) {
     var p = item.p, body = /^\s*<(p|ul|ol|div)/.test(p.h) ? p.h : "<p>" + p.h + "</p>";
     var figs = "";
-    if (p.img && p.img.length && window.IMG) {
+    if (p.img && p.img.length && typeof IMG !== "undefined") {
       figs = '<div class="iv-figs" id="ivFigs">' + p.img.map(function (k) {
         var src = Array.isArray(IMG[k]) ? IMG[k][0] : IMG[k] || "";
         return src ? '<figure style="margin:0"><img alt="' + esc(p.imgAlt || String(k).replace(/_/g, " ")) + '" src="' + esc(src) + '">' + (p.imgLabel ? "<figcaption>" + esc(p.imgLabel) + "</figcaption>" : "") + "</figure>" : "";

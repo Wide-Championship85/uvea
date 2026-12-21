@@ -227,3 +227,7 @@
 ## 2026-12-21 — Interactive mode (Salt Analysis only)
 - New `interactive.js`, loaded from `highlights.html`: a Read / Interactive chooser for `sa`, a notebook-style full-screen lesson (page turn, written title, highlights that appear as the voice plays, images that fade in, tables), controls (back, next, section skip, pause, speed, switch to Read, exit) and a mobile layout.
 - Tested in Chromium with a placeholder audio file and with no audio (timed mode): 0 page errors, desktop and 390 px screenshots checked. Real Gemini voice files are not in the repo yet. No chapter data changed, so no Studio publish is needed.
+
+## 2026-12-21 — Interactive mode fixes
+- Pictures were missing in Interactive mode (`IMG` is not on `window`); fixed, checked on cards `sa3-1` and `sa5-0`.
+- Text lines now sit on the ruled lines (subscripts no longer stretch line height, list gaps removed). Script cache-bust `interactive.js?v=2`.
