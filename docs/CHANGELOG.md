@@ -238,3 +238,4 @@
 - `interactive.js` now offers Read / Interactive for all 26 chapters (`SUPPORTED = null`). Tested first, middle and last card of every chapter: 0 page errors, no missing pictures. Fixed picture captions showing raw `<sub>` tags (`interactive.js?v=8`).
 - `tools/make_audio.py all` runs chapter after chapter and exits with code 3 at the daily limit; `.github/workflows/make-audio.yml` runs it from GitHub (secret `GEMINI_API_KEY`) and commits the audio. The workflow is untested (cannot run GitHub Actions here).
 - Interactive mode: pictures now show instantly with the card (no fade or delay), and the next three cards' pictures are preloaded (`interactive.js?v=9`).
+- `tools/make_audio.py`: network errors and read timeouts (e.g. `TimeoutError`) now wait and retry instead of crashing the run; after repeated failures the run stops cleanly like a quota stop. Found from a failed `bc` workflow run (it saved 4 cards before the timeout).

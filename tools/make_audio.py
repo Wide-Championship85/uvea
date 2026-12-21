@@ -18,7 +18,7 @@ Usage (from the repo root):
 The key is asked in the terminal (hidden) or read from GEMINI_API_KEY. It is never written to disk or printed.
 """
 import argparse, base64, getpass, hashlib, html, json, os, re, subprocess, sys, tempfile, time
-import urllib.error, urllib.request
+import http.client, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROMPT_VERSION = "v1"
@@ -208,8 +208,8 @@ def api(path, body, key, method="POST", timeout=180):
                 print(f"   (Gemini busy/limit, waiting {wait:.0f}s)")
                 time.sleep(wait); last = txt; continue
             raise SystemExit(f"Gemini error {e.code}: {txt[:400]}")
-        except urllib.error.URLError as e:
-            last = str(e); time.sleep(3 * (attempt + 1))
+        except (urllib.error.URLError, OSError, http.client.HTTPException) as e:  # includes read timeouts and dropped connections
+            last = f"{type(e).__name__}: {e}"; print(f"   (network problem, retrying: {last[:80]})"); time.sleep(5 * (attempt + 1))
     raise Quota("Gemini kept refusing or timing out; saved work is safe, run again later. Last: " + str(last)[:200])
 
 
