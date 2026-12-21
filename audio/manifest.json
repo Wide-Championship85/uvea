@@ -1,0 +1,17 @@
+{
+ "cards": {
+  "bc0-0": {
+   "bytes": 22816,
+   "fallback": false,
+   "file": "audio/bc/bc0-0.webm",
+   "hash": "3566418abab473a51b72",
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 7.9,
+   "voice": "Kore",
+   "words": 23
+  }
+ },
+ "tts_model": "gemini-3.8-flash-tts",
+ "version": 1,
+ "voice": "Kore"
+}
