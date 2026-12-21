@@ -239,3 +239,8 @@
 - `tools/make_audio.py all` runs chapter after chapter and exits with code 3 at the daily limit; `.github/workflows/make-audio.yml` runs it from GitHub (secret `GEMINI_API_KEY`) and commits the audio. The workflow is untested (cannot run GitHub Actions here).
 - Interactive mode: pictures now show instantly with the card (no fade or delay), and the next three cards' pictures are preloaded (`interactive.js?v=9`).
 - `tools/make_audio.py`: network errors and read timeouts (e.g. `TimeoutError`) now wait and retry instead of crashing the run; after repeated failures the run stops cleanly like a quota stop. Found from a failed `bc` workflow run (it saved 4 cards before the timeout).
+
+## 2026-12-21 — Manual voice route and `bc` spoken scripts
+- New `tools/audio_pack.py` (export scripts for AI Studio, import and cut the audio into one clip per card). Tested with synthetic audio: correct cuts, a truncated recording is refused. Real AI Studio audio is untested.
+- `make_audio.py`: bare `<mark>` (yellow important highlight) is now treated as an important idea, so it gets a "Remember this" cue; cards marked `manual` are never regenerated.
+- Chapter `bc`: spoken wording written by hand for the 28 cards without audio and locked in `audio/scripts/bc.json` (checked with the validator; remaining flags are source glitches such as flattened superscripts). Chunks in `audio/pack/bc/`.

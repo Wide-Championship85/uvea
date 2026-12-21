@@ -123,8 +123,8 @@ def prepare(h):
     h = re.sub(r"</li>\s*<li[^>]*>", " ¶ ", h)
     h = re.sub(r"</?(?:thead|tbody|ul|li|tr|th|td|table|div|p)[^>]*>", " ", h)
     parts, pos = [], 0
-    for m in re.finditer(r'<mark class="(m1|m2|ex)">(.*?)</mark>', h, flags=re.S):
-        parts.append(("plain", h[pos:m.start()])); parts.append((m.group(1), m.group(2))); pos = m.end()
+    for m in re.finditer(r'<mark(?: class="(m1|m2|ex)")?>(.*?)</mark>', h, flags=re.S):  # a bare <mark> is the yellow "important" highlight
+        parts.append(("plain", h[pos:m.start()])); parts.append((m.group(1) or "m2", m.group(2))); pos = m.end()
     parts.append(("plain", h[pos:]))
     marked, plain = [], []
     for k, t in parts:
@@ -405,6 +405,9 @@ def main():
             ahash = sha(PROMPT_VERSION, TTS_DIRECTION if a.direction != "plain" else "", a.direction, a.lang, a.voice, a.tts_model, spoken)
             rec = manifest["cards"].get(c["id"])
             out = os.path.join(ROOT, "audio", a.chapter, c["id"] + ".webm")
+            if rec and rec.get("manual") and os.path.exists(out):  # made by hand via audio_pack.py: never overwrite
+                summary["skipped"] += 1
+                continue
             if rec and rec.get("hash") == ahash and os.path.exists(out):
                 summary["skipped"] += 1
                 continue

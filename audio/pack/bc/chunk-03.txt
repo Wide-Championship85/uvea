@@ -1,0 +1,9 @@
+Now the rule for addition and subtraction. Careful here. The result cannot have more digits to the right of the decimal point than either of the original numbers.
+
+And for multiplication and division. Watch out. The final result must be reported with no more significant figures than the number with the fewest significant figures.
+
+Now, atomic theory. Remember this one. Dalton published A New System of Chemical Philosophy in 1808, proposing four ideas. First, matter consists of indivisible atoms. Second, all atoms of a given element have identical properties, including identical mass, while atoms of different elements differ in mass. Third, compounds are formed when atoms of different elements combine in a fixed ratio. And fourth, chemical reactions involve reorganisation of atoms. Atoms are neither created nor destroyed in a chemical reaction.
+
+What did this theory achieve? Dalton's theory explained the laws of chemical combination. But it could not explain the laws of combining volumes of gases, or inter-atomic forces.
+
+Next, the atomic mass unit. Remember this one. One atomic mass unit, a-m-u, now replaced by unified mass, small u, is defined as a mass exactly equal to one-twelfth, 1 by 12, of the mass of one carbon-12 atom. And 1 u equals 1.66056 times 10 to the power minus 24 grams.

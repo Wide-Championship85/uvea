@@ -1,0 +1,185 @@
+{
+ "chapter": "bc",
+ "chunks": [
+  [
+   {
+    "id": "bc0-4",
+    "text": "Remember this one. Chemical classification starts with mixtures. A mixture contains two or more substances, elements, compounds, or both, in any ratio. If the components mix completely and the composition is uniform throughout, it's a homogeneous mixture. Sugar solution and air are examples. If the composition is not uniform, and sometimes you can see the different components, it's a heterogeneous mixture, like salt and sugar mixed together, or grains and pulses with dirt. Now, pure substances. They have a fixed composition, and you cannot separate their constituents by simple physical methods. Elements consist of only one type of atoms, which may be single atoms or molecules. For example, N-a, C-u, A-g, H-two, O-two and O-three. Compounds form when atoms of different elements combine in a fixed and definite ratio. Water, ammonia and C-H-four are examples. The properties of a compound are different from those of its constituent elements.",
+    "title": "Chemical Classification",
+    "words": 148
+   },
+   {
+    "id": "bc1-0",
+    "text": "Now, properties of matter. Remember this one. Physical properties are those properties which can be measured or observed without changing the identity or the composition of the substance. For example, colour, odour, melting point, boiling point and density.",
+    "title": "Physical properties are those properties",
+    "words": 38
+   },
+   {
+    "id": "bc1-1",
+    "text": "Chemical properties are different. Note this. Chemical properties are characteristic reactions that give identity to a substance. For example, acidity or basicity, combustibility, and reactivity with acids and bases.",
+    "title": "Chemical properties are characteristic reactions",
+    "words": 29
+   },
+   {
+    "id": "bc1-2",
+    "text": "Next, the S-I base units. Memorise these. Length, symbol small l, is measured in metre, small m. Mass, symbol small m, is in kilogram, k-g. Time, t, is in second, small s. Electric current, capital I, is in ampere, capital A. Thermodynamic temperature, capital T, is in kelvin, capital K. Amount of substance, n, is in mole, m-o-l. And luminous intensity, I-v, is in candela, c-d.",
+    "title": "SI Base Units (Memorise)",
+    "words": 66
+   },
+   {
+    "id": "bc1-3",
+    "text": "Don't mix up mass and weight. The mass of a substance is constant, and it is the amount of matter present in it. Weight is the force exerted by gravity on an object, so it varies from place to place. Volume has units of length cubed, so in S-I units it is metre cubed. Also, 1 litre equals 1000 millilitres, which equals 1000 centimetre cubed, which equals 1 decimetre cubed.",
+    "title": "Mass vs weight",
+    "words": 70
+   }
+  ],
+  [
+   {
+    "id": "bc1-4",
+    "text": "Two temperature conversions. Remember this one. To get kelvin, add 273.15 to the temperature in degrees Celsius. To get Fahrenheit, multiply the Celsius value by nine fifths, and then add 32.",
+    "title": "Temperature Conversions",
+    "words": 31
+   },
+   {
+    "id": "bc2-0",
+    "text": "Now, precision and accuracy. Remember this one. Precision refers to the closeness of various measurements for the same quantity.",
+    "title": "Precision",
+    "words": 19
+   },
+   {
+    "id": "bc2-1",
+    "text": "And accuracy. Note this. Accuracy is the agreement of a particular value to the true value of the result.",
+    "title": "Accuracy",
+    "words": 19
+   },
+   {
+    "id": "bc3-0",
+    "text": "Next, significant figures. Remember this one. Significant figures are the meaningful digits which are known with certainty, plus one which is estimated or uncertain.",
+    "title": "Significant figures are meaningful digits",
+    "words": 24
+   },
+   {
+    "id": "bc3-1",
+    "text": "Here are the key rules for counting significant figures. Remember this one. All non-zero digits are significant. For example, 285 cm has 3 significant figures. Careful here. Zeros preceding the first non-zero digit are not significant, because they only show the position of the decimal point. So 0.03 has 1 significant figure, and 0.0052 has 2. Note this. Zeros between two non-zero digits are significant. For example, 2.005 has 4 significant figures. Watch out. Zeros at the end of a number are significant only if they are on the right side of the decimal point. So 0.200 g has 3 significant figures, and so does 200. with the decimal point. But terminal zeros in a number without a decimal point are not significant, unless it is written in scientific notation. So 100 has 1 significant figure, but 1.00 times 10 to the power 2 has 3. Finally, remember this. Exact numbers, like 2 balls or 20 eggs, have an infinite number of significant figures.",
+    "title": "Key Rules",
+    "words": 164
+   }
+  ],
+  [
+   {
+    "id": "bc3-2",
+    "text": "Now the rule for addition and subtraction. Careful here. The result cannot have more digits to the right of the decimal point than either of the original numbers.",
+    "title": "Addition / Subtraction Rule",
+    "words": 28
+   },
+   {
+    "id": "bc3-3",
+    "text": "And for multiplication and division. Watch out. The final result must be reported with no more significant figures than the number with the fewest significant figures.",
+    "title": "Multiplication / Division Rule",
+    "words": 26
+   },
+   {
+    "id": "bc4-0",
+    "text": "Now, atomic theory. Remember this one. Dalton published A New System of Chemical Philosophy in 1808, proposing four ideas. First, matter consists of indivisible atoms. Second, all atoms of a given element have identical properties, including identical mass, while atoms of different elements differ in mass. Third, compounds are formed when atoms of different elements combine in a fixed ratio. And fourth, chemical reactions involve reorganisation of atoms. Atoms are neither created nor destroyed in a chemical reaction.",
+    "title": "Dalton’s atomic theory (1808)",
+    "words": 78
+   },
+   {
+    "id": "bc4-1",
+    "text": "What did this theory achieve? Dalton's theory explained the laws of chemical combination. But it could not explain the laws of combining volumes of gases, or inter-atomic forces.",
+    "title": "What Dalton’s theory explained and could not",
+    "words": 28
+   },
+   {
+    "id": "bc5-0",
+    "text": "Next, the atomic mass unit. Remember this one. One atomic mass unit, a-m-u, now replaced by unified mass, small u, is defined as a mass exactly equal to one-twelfth, 1 by 12, of the mass of one carbon-12 atom. And 1 u equals 1.66056 times 10 to the power minus 24 grams.",
+    "title": "One atomic mass unit",
+    "words": 52
+   }
+  ],
+  [
+   {
+    "id": "bc5-1",
+    "text": "Today, carbon-12 is the most abundant isotope of carbon, and it has been chosen as the standard. One atom of carbon-12 has a mass of 12 u.",
+    "title": "Carbon-12 as the atomic mass standard",
+    "words": 27
+   },
+   {
+    "id": "bc5-2",
+    "text": "Many naturally occurring elements exist as more than one isotope. Remember this one. The average atomic mass of an element is the weighted average of the masses of its isotopes, based on their natural abundances. Average atomic mass equals the sum of fractional abundance times atomic mass for each isotope. If you use percentages, divide by 100.",
+    "title": "Average atomic mass",
+    "words": 57
+   },
+   {
+    "id": "bc6-0",
+    "text": "Now, molecular mass. Remember this one. Molecular mass is the sum of the atomic masses of the elements present in a molecule. You get it by multiplying the atomic mass of each element by the number of its atoms, and adding them together. For example, water is 18.02 u, and C-H-four is 16.04 u.",
+    "title": "Molecular mass is the sum of atomic masses of the elements present in a molecule",
+    "words": 54
+   },
+   {
+    "id": "bc6-1",
+    "text": "Careful here. Formula mass is used instead of molecular mass for substances that do not exist as discrete molecules as a single entity. Sodium chloride is one, with a 3D solid structure of sodium and chloride ions. Its formula mass is 23.0, plus 35.5, which gives 58.5 u.",
+    "title": "Formula mass is used instead of molecular mass for substances that do not exist as discrete molecules as a single entity, such as sodium chloride",
+    "words": 48
+   },
+   {
+    "id": "bc7-0",
+    "text": "Now, the mole. Remember this one. One mole is the amount of a substance that contains as many particles or entities as there are atoms in exactly 12 g, that is 0.012 kg, of the carbon-12 isotope. Think of the mole as a counting bridge. Mass in grams divided by molar mass gives the amount in moles. Multiply the moles by N-A to get the number of particles.",
+    "title": "One mole is the amount of a substance",
+    "words": 68
+   }
+  ],
+  [
+   {
+    "id": "bc7-1",
+    "text": "The number of entities in 1 mole is so important that it has its own name and symbol. Note this. It is known as the Avogadro constant, denoted by N-A. N-A equals 6.0221367 times 10 to the power 23 per mole, commonly 6.022 times 10 to the power 23.",
+    "title": "The number of entities in 1 mol is so important",
+    "words": 49
+   },
+   {
+    "id": "bc7-2",
+    "text": "Next, molar mass. Remember this one. The mass of one mole of a substance, in grams, is called its molar mass. And the molar mass in grams is numerically equal to the atomic, molecular or formula mass in u.",
+    "title": "Molar mass",
+    "words": 39
+   },
+   {
+    "id": "bc8-0",
+    "text": "Now, percentage composition. Remember this one. The mass per cent of an element equals the mass of that element in the compound, divided by the molar mass of the compound, multiplied by 100.",
+    "title": "Formula",
+    "words": 33
+   },
+   {
+    "id": "bc8-1",
+    "text": "Next, two kinds of formula. Remember this one. An empirical formula represents the simplest whole number ratio of the various atoms present in a compound. The molecular formula shows the exact number of different types of atoms present in a molecule of a compound. So the empirical formula gives the simplest ratio, and multiplying it by a whole number gives the molecular formula.",
+    "title": "Empirical vs molecular formula",
+    "words": 63
+   },
+   {
+    "id": "bc8-2",
+    "text": "And here's how you connect them. Remember this one. Molecular formula equals n times the empirical formula, where n equals the molar mass divided by the empirical formula mass.",
+    "title": "Formula",
+    "words": 29
+   }
+  ],
+  [
+   {
+    "id": "bc9-0",
+    "text": "Now, stoichiometry. Remember this one. Stoichiometry deals with the calculations of masses, sometimes volumes also, of the reactants and the products involved in a chemical reaction.",
+    "title": "Stoichiometry deals with the calculations of masses",
+    "words": 26
+   },
+   {
+    "id": "bc9-1",
+    "text": "Next, the limiting reagent. Remember this one. Careful here. It is the reactant which gets consumed first, and so limits the amount of product formed, when the reactants are not present in the exact stoichiometric amounts required by the balanced chemical equation. The other reactants, present in excess, are called excess reagents.",
+    "title": "Limiting reagent",
+    "words": 52
+   },
+   {
+    "id": "bc9-2",
+    "text": "Concentration terms, in summary. Remember this one. Mass per cent, w by w, is the mass of solute divided by the mass of solution, times 100. Mole fraction of A is the number of moles of A divided by the total number of moles in the solution. Molarity, M, is the number of moles of solute divided by the volume of solution in litres, in moles per litre, which depends on temperature. Molality, small m, is the number of moles of solute divided by the mass of solvent in kilograms, in moles per kilogram, independent of temperature.",
+    "title": "Concentration Terms (Summary)",
+    "words": 97
+   }
+  ]
+ ]
+}

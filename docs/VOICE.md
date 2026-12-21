@@ -32,3 +32,11 @@ Only against a local stub server. The real Gemini call was not tested from the s
 4. Terminal alternative: `python3 tools/make_audio.py all` (same behaviour).
 
 Size and limits: about 2,600 cards over 26 chapters, two Gemini calls per card. The free tier will need many daily runs, or billing. Audio is roughly 100 KB per card at 20 kbps.
+
+## Manual route (free, no key): Google AI Studio by hand
+Use this when the API's daily limit is the problem.
+1. `python3 tools/audio_pack.py export <chapter> --per 5` writes `audio/pack/<chapter>/STYLE.txt` and `chunk-01.txt`, `chunk-02.txt`, ... (one card per paragraph; cards that already have audio are left out).
+2. In AI Studio (speech generation): paste `STYLE.txt` into the style/director box, choose the voice (Kore), paste one chunk into the text box, generate, download the audio.
+3. `python3 tools/audio_pack.py import <chapter> <chunk number> <audio file>` cuts the chunk at the pauses between cards (ffmpeg silencedetect, matched to each card's word count), checks every clip's length, and saves one clip per card. If the pauses do not match the cards it saves nothing and says which chunk to redo (`--accept` overrides).
+4. Cards saved this way are marked `manual` in `audio/manifest.json`, so `make_audio.py` and the workflow never overwrite them.
+Spoken wording for a chapter can also be written by hand into `audio/scripts/<chapter>.json` (`"locked": true`); `bc` was done this way and checked with the same validator.
