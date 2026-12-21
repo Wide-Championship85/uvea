@@ -232,3 +232,4 @@
 - Pictures were missing in Interactive mode (`IMG` is not on `window`); fixed, checked on cards `sa3-1` and `sa5-0`.
 - Text lines now sit on the ruled lines (subscripts no longer stretch line height, list gaps removed). Script cache-bust `interactive.js?v=2`.
 - Opening animation for Interactive mode (notebook cover with the chapter name swings open, click to skip, skipped for reduced motion). Colour legend card now shows in full; green key numbers match the Read page. Cache-bust `interactive.js?v=4`.
+- Interactive mode: section headings with subscripts/superscripts (e.g. CO₃²⁻) were printed as raw tags; now rendered properly in the page heading and the top bar (`interactive.js?v=6`).

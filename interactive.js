@@ -163,6 +163,7 @@
     c.secs.forEach(function (sec) { sec.p.forEach(function (p) { out.push({ p: p, sec: sec.t }); }); });
     return out;
   }
+  function plain(h) { var d = document.createElement("div"); d.innerHTML = h; return d.textContent; }
   function plainLen(el) { return (el.textContent || "").length || 1; }
   function textBefore(root, el) {
     var n = 0, w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -194,7 +195,7 @@
         return src ? '<figure style="margin:0"><img alt="' + esc(p.imgAlt || String(k).replace(/_/g, " ")) + '" src="' + esc(src) + '">' + (p.imgLabel ? "<figcaption>" + esc(p.imgLabel) + "</figcaption>" : "") + "</figure>" : "";
       }).join("") + "</div>";
     }
-    return '<div class="iv-kick">' + esc(item.sec) + '</div><h2 class="iv-title">' + p.t + '</h2><div class="iv-body" id="ivBody">' + body + "</div>" + figs +
+    return '<div class="iv-kick">' + item.sec + '</div><h2 class="iv-title">' + p.t + '</h2><div class="iv-body" id="ivBody">' + body + "</div>" + figs +
       (p.x ? '<div class="iv-extra"><b>Beyond NCERT:</b> ' + p.x + "</div>" : "") +
       '<button class="iv-tap" id="ivTap">Tap to continue ▶</button><div class="iv-note" id="ivNote"></div>';
   }
@@ -209,7 +210,7 @@
       var body = $("#ivBody", stage), total = plainLen(body);
       S.marks = $$("mark", body).filter(function (m) { return !m.closest(".hl-leg"); }).map(function (m) { return { el: m, at: textBefore(body, m) / total }; });
       S.figs = $("#ivFigs", stage);
-      $("#ivWhere", ov).textContent = S.ch.name + " · " + item.sec + " · card " + (i + 1) + " of " + S.cards.length;
+      $("#ivWhere", ov).innerHTML = esc(S.ch.name) + " · " + item.sec + " · card " + (i + 1) + " of " + S.cards.length;
       $("#ivProg").style.width = ((i + 1) / S.cards.length * 100) + "%";
       try { store("iv-pos-" + S.ch.id, item.p.id); } catch (e) {}
       var rec = audioFor(S.ch.id, item.p.id);
