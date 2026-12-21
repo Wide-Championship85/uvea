@@ -60,7 +60,7 @@
     ".iv-body mark.m1{font-weight:700;background-position:0 70%;background-size:0% 80%}.iv-body mark.m1.on{background-size:100% 80%}",
     ".iv-body mark.m1:before{content:'★';font-size:.72em;margin-right:.25em;color:#d0183c}",
     ".iv-body mark.ex{--mk:#fecaca}",
-    ".iv-body b.nm{color:#1b1894}.iv-body .hi{background:linear-gradient(#bfe4ff,#bfe4ff) no-repeat 0 90%/0% 50%;transition:background-size .7s}.iv-body .hi.on{background-size:100% 50%}",
+    ".iv-body b.nm{color:#1b1894}.iv-body .hi{color:#166534;font-weight:700;background:#dcfce7;border-radius:3px;padding:0 3px}.iv-body .hl-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px;font:600 13px/26px Inter,sans-serif}.iv-body .hl-leg mark{background-size:100% 80%!important}",
     ".iv-body .tw{overflow-x:auto;margin:6px 0 12px}.iv-body table{border-collapse:collapse;background:#fff;line-height:1.35;font-size:.9em}",
     ".iv-body th,.iv-body td{border:1px solid #cdd3ea;padding:6px 9px;text-align:left;vertical-align:top}.iv-body th{background:#eceefb;font:700 .85em Inter,sans-serif}",
     ".iv-body .nt{padding:6px 10px;background:#fff7d6;border-left:3px solid #e0a800;border-radius:4px;line-height:1.4;margin:6px 0 10px}",
@@ -74,8 +74,16 @@
     ".iv-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #d6d3ee;flex:none}",
     ".iv-bar .play{background:#1b1894;color:#fff;border-color:#1b1894;min-width:92px}.iv-bar .play:hover{background:#302da8}",
     ".iv-bar label{display:inline-flex;align-items:center;gap:6px;font:600 12.5px Inter,sans-serif;color:#2c2a6e;cursor:pointer}",
+    ".iv-intro{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:#e9e6f6;perspective:1600px;cursor:pointer;animation:ivfade .5s 2.1s ease forwards}",
+    ".iv-pg0{position:absolute;width:min(420px,80vw);aspect-ratio:3/4;max-height:68vh;border-radius:6px 16px 16px 6px;background:#fffdf4 repeating-linear-gradient(transparent 0 31px,#dbe4f6 31px 32px);box-shadow:0 26px 60px -30px #1b1894aa}",
+    ".iv-cover{position:relative;width:min(420px,80vw);aspect-ratio:3/4;max-height:68vh;border-radius:6px 16px 16px 6px;background:linear-gradient(135deg,#1b1894,#3a37c4);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:26px;transform-origin:left center;backface-visibility:hidden;box-shadow:0 26px 60px -26px #1b1894,inset 10px 0 0 #0003;animation:ivcover 2.3s cubic-bezier(.5,0,.2,1) forwards}",
+    ".iv-cover small{font:700 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#cfd1ff}",
+    ".iv-cover b{font:700 clamp(30px,6vw,46px)/1.05 Caveat,'Segoe Script',cursive}",
+    ".iv-cover i{font:600 13px Inter,sans-serif;font-style:normal;padding:6px 14px;border:1px solid #fff8;border-radius:999px}",
+    "@keyframes ivcover{0%{opacity:0;transform:scale(.9) rotateY(0)}22%{opacity:1;transform:scale(1) rotateY(0)}52%{transform:scale(1) rotateY(0)}100%{transform:scale(1) rotateY(-165deg);opacity:1}}",
+    "@keyframes ivfade{to{opacity:0;visibility:hidden}}",
     "@media (max-width:640px){.iv-stage{padding:8px}.iv-page{padding:18px 14px 26px 44px;background-image:repeating-linear-gradient(transparent 0 31px,#dbe4f6 31px 32px)}.iv-page:before{left:32px}.iv-page:after{display:none}.iv-body{line-height:32px;font-size:17px}.ivc-row{grid-template-columns:1fr}.iv-bar button{padding:8px 10px}.iv-bar .opt{width:100%;justify-content:center;display:flex;gap:16px}.iv-top .sw{display:none}}",
-    "@media (prefers-reduced-motion:reduce){.iv-in,.iv-out{animation:none}.iv-title{animation:none;clip-path:none}.ivc-demo mark{animation:none;background-size:100% 55%}}"
+    "@media (prefers-reduced-motion:reduce){.iv-in,.iv-out{animation:none}.iv-intro{display:none}.iv-title{animation:none;clip-path:none}.ivc-demo mark{animation:none;background-size:100% 55%}}"
   ].join("\n");
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -166,7 +174,14 @@
     S.ch = c; S.cards = flatten(c);
     var i = typeof idOrIndex === "number" ? idOrIndex : Math.max(0, S.cards.findIndex(function (x) { return x.p.id === idOrIndex; }));
     ov.classList.add("open"); document.body.style.overflow = "hidden"; pill.classList.remove("show");
-    S.playing = true; loadManifest().then(function () { show(i, true); });
+    S.playing = true;
+    var go = function () { loadManifest().then(function () { show(i, true); }); };
+    if (RM.matches) { go(); return; }
+    var intro = document.createElement("div"); intro.className = "iv-intro"; intro.setAttribute("aria-hidden", "true");
+    intro.innerHTML = '<div class="iv-pg0"></div><div class="iv-cover"><small>' + esc(c.cls + " · " + c.unit) + "</small><b>" + esc(c.name) + "</b><i>Interactive lesson</i></div>";
+    stage.innerHTML = ""; ov.appendChild(intro);
+    var done = false, finish = function () { if (done) return; done = true; intro.remove(); go(); };
+    intro.addEventListener("click", finish); setTimeout(finish, 1500);
   }
   function stopClock() { cancelAnimationFrame(S.raf); audio.pause(); }
   function exit() { S.token++; stopClock(); ov.classList.remove("open"); document.body.style.overflow = ""; refreshPill(); }
@@ -192,7 +207,7 @@
       if (tok !== S.token) return;
       stage.innerHTML = '<div class="iv-page iv-in">' + pageHTML(item) + "</div>"; stage.scrollTop = 0;
       var body = $("#ivBody", stage), total = plainLen(body);
-      S.marks = $$("mark,b.nm,.hi", body).map(function (m) { return { el: m, at: textBefore(body, m) / total }; });
+      S.marks = $$("mark", body).filter(function (m) { return !m.closest(".hl-leg"); }).map(function (m) { return { el: m, at: textBefore(body, m) / total }; });
       S.figs = $("#ivFigs", stage);
       $("#ivWhere", ov).textContent = S.ch.name + " · " + item.sec + " · card " + (i + 1) + " of " + S.cards.length;
       $("#ivProg").style.width = ((i + 1) / S.cards.length * 100) + "%";
