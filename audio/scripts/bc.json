@@ -22,5 +22,11 @@
   "spoken": "Careful here. Under physical classification, solids have definite volume and definite shape. Liquids have definite volume but not definite shape, taking the shape of the container. Gases have neither definite volume nor definite shape, completely occupying the container.",
   "src_hash": "1a028629beb638a8cd1b",
   "title": "Physical Classification"
+ },
+ "bc0-4": {
+  "fallback": false,
+  "spoken": "For chemical classification, mixtures contain two or more substances, elements and or compounds, in any ratio. In homogeneous mixtures, components completely mix with each other and composition is uniform throughout. For example, sugar solution and air. In heterogeneous mixtures, composition is not uniform throughout and sometimes different components are visible. Examples are mixtures of salt and sugar, or grains and pulses with dirt. Pure substances have fixed composition. Their constituents cannot be separated by simple physical methods. Elements consist of only one type of atoms, which may be atoms or molecules. Examples are Na, Cu, Ag, H-two, O-two, and O-three. In compounds, two or more atoms of different elements combine in a fixed and definite ratio. Examples are water, ammonia, and C-H-four. Properties of a compound are different from those of its constituent elements.",
+  "src_hash": "7662d3ead75a7cfa2054",
+  "title": "Chemical Classification"
  }
 }
