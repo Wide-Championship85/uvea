@@ -29,6 +29,16 @@
    "seconds": 7.0,
    "voice": "Kore",
    "words": 14
+  },
+  "bc0-3": {
+   "bytes": 48912,
+   "fallback": false,
+   "file": "audio/bc/bc0-3.webm",
+   "hash": "6aa16265673c69935ded",
+   "model": "gemini-3.8-flash-tts",
+   "seconds": 17.3,
+   "voice": "Kore",
+   "words": 38
   }
  },
  "tts_model": "gemini-3.8-flash-tts",
