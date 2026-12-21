@@ -1,9 +1,17 @@
 The number of entities in 1 mole is so important that it has its own name and symbol. Note this. It is known as the Avogadro constant, denoted by N-A. N-A equals 6.0221367 times 10 to the power 23 per mole, commonly 6.022 times 10 to the power 23.
 
+<long pause>
+
 Next, molar mass. Remember this one. The mass of one mole of a substance, in grams, is called its molar mass. And the molar mass in grams is numerically equal to the atomic, molecular or formula mass in u.
+
+<long pause>
 
 Now, percentage composition. Remember this one. The mass per cent of an element equals the mass of that element in the compound, divided by the molar mass of the compound, multiplied by 100.
 
+<long pause>
+
 Next, two kinds of formula. Remember this one. An empirical formula represents the simplest whole number ratio of the various atoms present in a compound. The molecular formula shows the exact number of different types of atoms present in a molecule of a compound. So the empirical formula gives the simplest ratio, and multiplying it by a whole number gives the molecular formula.
+
+<long pause>
 
 And here's how you connect them. Remember this one. Molecular formula equals n times the empirical formula, where n equals the molar mass divided by the empirical formula mass.

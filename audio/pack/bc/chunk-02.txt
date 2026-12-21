@@ -1,9 +1,17 @@
 Two temperature conversions. Remember this one. To get kelvin, add 273.15 to the temperature in degrees Celsius. To get Fahrenheit, multiply the Celsius value by nine fifths, and then add 32.
 
+<long pause>
+
 Now, precision and accuracy. Remember this one. Precision refers to the closeness of various measurements for the same quantity.
+
+<long pause>
 
 And accuracy. Note this. Accuracy is the agreement of a particular value to the true value of the result.
 
+<long pause>
+
 Next, significant figures. Remember this one. Significant figures are the meaningful digits which are known with certainty, plus one which is estimated or uncertain.
+
+<long pause>
 
 Here are the key rules for counting significant figures. Remember this one. All non-zero digits are significant. For example, 285 cm has 3 significant figures. Careful here. Zeros preceding the first non-zero digit are not significant, because they only show the position of the decimal point. So 0.03 has 1 significant figure, and 0.0052 has 2. Note this. Zeros between two non-zero digits are significant. For example, 2.005 has 4 significant figures. Watch out. Zeros at the end of a number are significant only if they are on the right side of the decimal point. So 0.200 g has 3 significant figures, and so does 200. with the decimal point. But terminal zeros in a number without a decimal point are not significant, unless it is written in scientific notation. So 100 has 1 significant figure, but 1.00 times 10 to the power 2 has 3. Finally, remember this. Exact numbers, like 2 balls or 20 eggs, have an infinite number of significant figures.
