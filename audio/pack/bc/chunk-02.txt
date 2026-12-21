@@ -1,17 +1,17 @@
+Now, properties of matter. Remember this one. Physical properties are those properties which can be measured or observed without changing the identity or the composition of the substance. For example, colour, odour, melting point, boiling point and density.
+
+<long pause>
+
+Chemical properties are different. Note this. Chemical properties are characteristic reactions that give identity to a substance. For example, acidity or basicity, combustibility, and reactivity with acids and bases.
+
+<long pause>
+
+Next, the S-I base units. Memorise these. Length, symbol small l, is measured in metre, small m. Mass, symbol small m, is in kilogram, k-g. Time, t, is in second, small s. Electric current, capital I, is in ampere, capital A. Thermodynamic temperature, capital T, is in kelvin, capital K. Amount of substance, n, is in mole, m-o-l. And luminous intensity, I-v, is in candela, c-d.
+
+<long pause>
+
+Don't mix up mass and weight. The mass of a substance is constant, and it is the amount of matter present in it. Weight is the force exerted by gravity on an object, so it varies from place to place. Volume has units of length cubed, so in S-I units it is metre cubed. Also, 1 litre equals 1000 millilitres, which equals 1000 centimetre cubed, which equals 1 decimetre cubed.
+
+<long pause>
+
 Two temperature conversions. Remember this one. To get kelvin, add 273.15 to the temperature in degrees Celsius. To get Fahrenheit, multiply the Celsius value by nine fifths, and then add 32.
-
-<long pause>
-
-Now, precision and accuracy. Remember this one. Precision refers to the closeness of various measurements for the same quantity.
-
-<long pause>
-
-And accuracy. Note this. Accuracy is the agreement of a particular value to the true value of the result.
-
-<long pause>
-
-Next, significant figures. Remember this one. Significant figures are the meaningful digits which are known with certainty, plus one which is estimated or uncertain.
-
-<long pause>
-
-Here are the key rules for counting significant figures. Remember this one. All non-zero digits are significant. For example, 285 cm has 3 significant figures. Careful here. Zeros preceding the first non-zero digit are not significant, because they only show the position of the decimal point. So 0.03 has 1 significant figure, and 0.0052 has 2. Note this. Zeros between two non-zero digits are significant. For example, 2.005 has 4 significant figures. Watch out. Zeros at the end of a number are significant only if they are on the right side of the decimal point. So 0.200 g has 3 significant figures, and so does 200. with the decimal point. But terminal zeros in a number without a decimal point are not significant, unless it is written in scientific notation. So 100 has 1 significant figure, but 1.00 times 10 to the power 2 has 3. Finally, remember this. Exact numbers, like 2 balls or 20 eggs, have an infinite number of significant figures.

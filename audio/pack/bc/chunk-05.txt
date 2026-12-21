@@ -1,17 +1,17 @@
+Many naturally occurring elements exist as more than one isotope. Remember this one. The average atomic mass of an element is the weighted average of the masses of its isotopes, based on their natural abundances. Average atomic mass equals the sum of fractional abundance times atomic mass for each isotope. If you use percentages, divide by 100.
+
+<long pause>
+
+Now, molecular mass. Remember this one. Molecular mass is the sum of the atomic masses of the elements present in a molecule. You get it by multiplying the atomic mass of each element by the number of its atoms, and adding them together. For example, water is 18.02 u, and C-H-four is 16.04 u.
+
+<long pause>
+
+Careful here. Formula mass is used instead of molecular mass for substances that do not exist as discrete molecules as a single entity. Sodium chloride is one, with a 3D solid structure of sodium and chloride ions. Its formula mass is 23.0, plus 35.5, which gives 58.5 u.
+
+<long pause>
+
+Now, the mole. Remember this one. One mole is the amount of a substance that contains as many particles or entities as there are atoms in exactly 12 g, that is 0.012 kg, of the carbon-12 isotope. Think of the mole as a counting bridge. Mass in grams divided by molar mass gives the amount in moles. Multiply the moles by N-A to get the number of particles.
+
+<long pause>
+
 The number of entities in 1 mole is so important that it has its own name and symbol. Note this. It is known as the Avogadro constant, denoted by N-A. N-A equals 6.0221367 times 10 to the power 23 per mole, commonly 6.022 times 10 to the power 23.
-
-<long pause>
-
-Next, molar mass. Remember this one. The mass of one mole of a substance, in grams, is called its molar mass. And the molar mass in grams is numerically equal to the atomic, molecular or formula mass in u.
-
-<long pause>
-
-Now, percentage composition. Remember this one. The mass per cent of an element equals the mass of that element in the compound, divided by the molar mass of the compound, multiplied by 100.
-
-<long pause>
-
-Next, two kinds of formula. Remember this one. An empirical formula represents the simplest whole number ratio of the various atoms present in a compound. The molecular formula shows the exact number of different types of atoms present in a molecule of a compound. So the empirical formula gives the simplest ratio, and multiplying it by a whole number gives the molecular formula.
-
-<long pause>
-
-And here's how you connect them. Remember this one. Molecular formula equals n times the empirical formula, where n equals the molar mass divided by the empirical formula mass.

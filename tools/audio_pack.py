@@ -47,7 +47,7 @@ def export(a):
     cards = M.cards_of(a.chapter, a.source)
     scripts = jload(os.path.join(ROOT, "audio", "scripts", a.chapter + ".json"), {})
     manifest = jload(os.path.join(ROOT, "audio", "manifest.json"), {"cards": {}})
-    todo = [c for c in cards if c["id"] not in manifest.get("cards", {})]
+    todo = cards if a.all else [c for c in cards if c["id"] not in manifest.get("cards", {})]
     out = os.path.join(ROOT, "audio", "pack", a.chapter)
     idxp = os.path.join(out, "index.json")
     if os.path.exists(idxp) and not a.force:
@@ -67,7 +67,7 @@ def export(a):
     with open(os.path.join(out, "STYLE.txt"), "w", encoding="utf-8") as f:
         f.write(STYLE + "\n")
     M.save_json(idxp, {"chapter": a.chapter, "chunks": [[{"id": i["id"], "title": i["title"], "words": len(i["text"].split()), "text": i["text"]} for i in c] for c in chunks]})
-    print(f"{len(todo)} cards without audio -> {len(chunks)} chunks in {os.path.relpath(out, ROOT)}")
+    print(f"{len(todo)} cards -> {len(chunks)} chunks in {os.path.relpath(out, ROOT)}")
     print("STYLE.txt goes into AI Studio's style/director box; each chunk-NN.txt goes into the text box (one card per paragraph).")
 
 
@@ -175,7 +175,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("export"); e.add_argument("chapter"); e.add_argument("--per", type=int, default=8)
-    e.add_argument("--force", action="store_true"); e.add_argument("--sep", default="", help="text placed between cards, e.g. \"[long pause]\" (AI Studio tag)"); e.add_argument("--source", default=os.path.join(ROOT, "seed-chapters.json"))
+    e.add_argument("--force", action="store_true"); e.add_argument("--all", action="store_true", help="include cards that already have audio (to redo a whole chapter in a new voice)"); e.add_argument("--sep", default="", help="text placed between cards, e.g. \"[long pause]\" (AI Studio tag)"); e.add_argument("--source", default=os.path.join(ROOT, "seed-chapters.json"))
     i = sub.add_parser("import"); i.add_argument("chapter"); i.add_argument("chunk", type=int); i.add_argument("audio")
     i.add_argument("--accept", action="store_true")
     a = ap.parse_args()
