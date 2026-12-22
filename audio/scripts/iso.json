@@ -1,0 +1,226 @@
+{
+ "iso0-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Let's begin with the big picture. Remember this one. Isomerism is divided into structural isomerism and stereoisomerism.",
+  "src_hash": "manual-claude",
+  "title": "Isomerism is divided into Structural isomerism and Stereoisomerism"
+ },
+ "iso0-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Structural isomerism comprises chain, position, functional, metamerism, tautomerism, and ring-chain isomerism. In short, structural isomers differ in atom connectivity.",
+  "src_hash": "manual-claude",
+  "title": "Types of structural isomerism"
+ },
+ "iso0-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "And what about stereoisomerism? Remember this one. Stereoisomerism comprises configurational isomerism, which is geometrical and optical, and conformational isomerism.",
+  "src_hash": "manual-claude",
+  "title": "Stereoisomerism comprises Configurational (Geometrical and Optical) and Conformational isomerism"
+ },
+ "iso1-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Now, the definition. Remember this one. Isomerism is the existence of two or more compounds having the same molecular formula but different properties. Such compounds are called isomers.",
+  "src_hash": "manual-claude",
+  "title": "Isomerism"
+ },
+ "iso1-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Section 12.6.1 structural isomerism. Remember this one. These are compounds with the same molecular formula but different structures, that is, different manners in which the atoms are linked.",
+  "src_hash": "manual-claude",
+  "title": "Structural Isomerism"
+ },
+ "iso1-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "First type: chain isomerism. Remember this one. Chain isomers are compounds with the same molecular formula but different carbon skeletons. Example, C-five-H-twelve. Pentane, isopentane, which is 2-methylbutane, and neopentane, which is 2,2-dimethylpropane.",
+  "src_hash": "manual-claude",
+  "title": "Chain isomerism"
+ },
+ "iso1-3": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Next, position isomerism. Remember this one. These are compounds differing in the position of a substituent atom or functional group on the carbon skeleton. Example, C-three-H-eight-O. Propan-1-ol and propan-2-ol.",
+  "src_hash": "manual-claude",
+  "title": "Position isomerism"
+ },
+ "iso1-4": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Then, functional group isomerism. Remember this one. These are compounds with the same molecular formula but different functional groups. Example, C-three-H-six-O. Propanone, a ketone, and propanal, an aldehyde.",
+  "src_hash": "manual-claude",
+  "title": "Functional group isomerism"
+ },
+ "iso10-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Some examples of cis-trans pairs. Remember this one. Cis and trans 1,2-dichloroethene, and cis and trans 3,4-dimethylhex-3-ene.",
+  "src_hash": "manual-claude",
+  "title": "Examples of cis-trans pairs"
+ },
+ "iso10-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Now a condition check, Problem 13.11. Remember this one. C-six-H-five-C-H double bond C-H-C-H-three, and C-H-three-C-H double bond C-C-l-C-H-three, show cis-trans isomerism. But C-H-three-C double bond C-H-C-two-H-five, and C-H-two double bond C-B-r-two, do not. Careful here. The reason is that one of the doubly bonded carbons carries two identical groups.",
+  "src_hash": "manual-claude",
+  "title": "Condition check (Problem 13.11)"
+ },
+ "iso2-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Now, metamerism. Remember this one. It arises due to different alkyl chains on either side of a divalent functional group, such as the ether oxygen or the N-H group. Example, C-four-H-ten-O. Methoxypropane, C-H-three-O-C-three-H-seven, and ethoxyethane, C-two-H-five-O-C-two-H-five.",
+  "src_hash": "manual-claude",
+  "title": "Metamerism"
+ },
+ "iso3-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Let's check one more formula. Remember this one. The isomers of C-four-H-eight-O are two aldehydes, butanal and 2-methylpropanal, and one ketone, butan-2-one.",
+  "src_hash": "manual-claude",
+  "title": "Isomers of C4H8O: two aldehydes"
+ },
+ "iso3-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Section 12.6.2 stereoisomerism. Remember this one. These are compounds having the same constitution and sequence of covalent bonds, but differing in the relative positions of their atoms or groups in space. Careful here. The bonds are in the same order; only the arrangement in space differs. They are classified into geometrical and optical isomerism.",
+  "src_hash": "manual-claude",
+  "title": "Stereoisomerism"
+ },
+ "iso4-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Now, conformations. Remember this one. The electron distribution of the C-C sigma molecular orbital is symmetrical around the internuclear axis. So rotation about the C-C single bond is possible, producing different spatial arrangements that convert into one another. These are called conformations, or conformers, or rotamers.",
+  "src_hash": "manual-claude",
+  "title": "Symmetrical electron distribution of the C-C sigma"
+ },
+ "iso4-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Rotation around a C-C single bond is hindered by a small energy barrier of 1 to 20 kJ per mole. It is due to weak repulsive interaction between adjacent bonds, called torsional strain. Rotation about a sigma bond gives conformations. Staggered has lower torsional strain, and eclipsed has higher torsional strain.",
+  "src_hash": "manual-claude",
+  "title": "Rotation about C–C single bond"
+ },
+ "iso4-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Conformations of ethane, C-two-H-six. Remember this one. Infinite conformations exist. The two extreme cases are eclipsed, where the hydrogens on the two carbons are as close together as possible, and staggered, where they are as far apart as possible. Any intermediate arrangement is a skew conformation.",
+  "src_hash": "manual-claude",
+  "title": "Conformations of ethane (C2H6)"
+ },
+ "iso4-3": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "One thing stays constant. Remember this one. In all conformations, bond angles and bond lengths remain the same.",
+  "src_hash": "manual-claude",
+  "title": "Bond angles and lengths in conformations"
+ },
+ "iso5-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "There are two ways to draw conformations. Way 1, sawhorse projections. Remember this one. The molecule is viewed along the molecular axis. The central C-C bond is drawn as a longer diagonal line, with the lower end as the front carbon and the upper end as the rear carbon. Each carbon has three C-H lines, inclined at 120° to each other.",
+  "src_hash": "manual-claude",
+  "title": "Sawhorse projections"
+ },
+ "iso5-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Way 2, Newman projections. Remember this one. The molecule is viewed head-on along the C-C bond. The front carbon is a dot with three bonds at 120°, and the rear carbon is a circle with three shorter bonds at 120°.",
+  "src_hash": "manual-claude",
+  "title": "Newman projections"
+ },
+ "iso5-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. The angle of rotation about the C-C bond is called the dihedral angle, or torsional angle. Bond lengths and bond angles remain unchanged across conformers.",
+  "src_hash": "manual-claude",
+  "title": "Dihedral (torsional) angle"
+ },
+ "iso6-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Now, which conformation is preferred? Remember this one. In the staggered form of ethane, the C-H electron clouds are farthest apart. That gives minimum repulsion, minimum energy, least torsional strain, and maximum stability. So it is the preferred conformation.",
+  "src_hash": "manual-claude",
+  "title": "In the staggered form of ethane, C-H electron clouds are farthest apart, giving minimum repulsion, minimum energy, least torsional strain, and maximum stability"
+ },
+ "iso6-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "And the eclipsed form. Remember this one. Here the C-H electron clouds are closest, causing maximum torsional strain and lowest stability.",
+  "src_hash": "manual-claude",
+  "title": "Eclipsed conformation"
+ },
+ "iso6-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "How big is the difference? Remember this one. The energy difference between staggered and eclipsed ethane is 12.5 kJ per mole. This is easily overcome by thermal or kinetic energy, through intermolecular collisions at ordinary temperatures. So rotation is nearly free, and separate conformers cannot be isolated.",
+  "src_hash": "manual-claude",
+  "title": "Energy difference: staggered vs eclipsed ethane"
+ },
+ "iso7-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Now, alkenes. Careful here. Ethene, C-two-H-four, and propene, C-three-H-six, have only one structure. Remember this one. Higher alkenes show structural and geometrical isomerism.",
+  "src_hash": "manual-claude",
+  "title": "Ethene (C2H4) and propene (C3H6) have only one structure"
+ },
+ "iso7-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Structural isomers of C-four-H-eight. Remember this one. There are three: one, but-1-ene, two, but-2-ene, and three, 2-methylprop-1-ene. Isomers one and three, and two and three, are chain isomers. Isomers one and two are position isomers.",
+  "src_hash": "manual-claude",
+  "title": "Structural isomers of C4H8"
+ },
+ "iso7-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Now Problem 13.9. Remember this one. The structural isomers of C-five-H-ten are pent-1-ene, pent-2-ene, 2-methylbut-2-ene, 3-methylbut-1-ene, and 2-methylbut-1-ene.",
+  "src_hash": "manual-claude",
+  "title": "Structural isomers of C5H10 (Problem 13.9)"
+ },
+ "iso8-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Restricted rotation around the C double bond C gives rise to stereoisomers with different spatial geometries. These are called geometrical isomers. For example, alkenes of the type Y-X-C double bond C-X-Y.",
+  "src_hash": "manual-claude",
+  "title": "Restricted rotation around the C=C double bond gives rise to stereoisomers with different spatial geometries called geometrical isomers"
+ },
+ "iso8-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. In the cis isomer, two identical atoms or groups lie on the same side of the double bond.",
+  "src_hash": "manual-claude",
+  "title": "Cis-Isomer"
+ },
+ "iso8-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. In the trans isomer, two identical atoms or groups lie on opposite sides of the double bond.",
+  "src_hash": "manual-claude",
+  "title": "Trans-Isomer"
+ },
+ "iso9-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. The cis and trans isomers have the same structure but different spatial configuration. That results in different melting points, boiling points, dipole moments, and solubilities.",
+  "src_hash": "manual-claude",
+  "title": "cis and trans isomers"
+ },
+ "iso9-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Take but-2-ene. Remember this one. Cis-but-2-ene has a boiling point of 277 K and a dipole moment of 0.33 D, so it is polar. Trans-but-2-ene boils at 274 K and has a dipole moment of 0 D, so it is non-polar, because the opposite C-C-H-three bond dipoles cancel.",
+  "src_hash": "manual-claude",
+  "title": "But-2-ene"
+ },
+ "iso9-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. In solids, the trans isomer generally has a higher melting point than the cis isomer. Geometrical isomerism is also shown by alkenes of the type X-Y-C double bond C-X-Z, and X-Y-C double bond C-Z-W.",
+  "src_hash": "manual-claude",
+  "title": "Melting points and other geometrical isomers"
+ }
+}

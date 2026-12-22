@@ -255,3 +255,6 @@
 - `bc` chunk 5 (cards `bc5-2` to `bc7-1`) imported from AI Studio (Sulafat).
 - `bc` chunk 6 (merged, cards `bc7-2` to `bc9-2`) imported. Chapter `bc` is complete: all 32 cards have voice (Sulafat, AI Studio, 666 s). Checked in Chromium that the real files play in Interactive mode.
 - Interactive mode opening redone as a 3D book: rises in, light sweep over the gold-embossed cover, cover opens to the endpaper and a ruled page with a ribbon bookmark, two pages flip, then the camera moves into the first notebook page (about 2.3 s, click to skip, off for reduced motion). `interactive.js?v=11`.
+
+## Voice: Isomerism (`iso`) wording and chunks
+- Hand-written spoken wording for all 32 `iso` cards in `audio/scripts/iso.json` (locked), 6 AI Studio chunks in `audio/pack/iso/` (last two merged). Audio still to be recorded (Sulafat) and imported with `tools/audio_pack.py import iso <n> <file>`.

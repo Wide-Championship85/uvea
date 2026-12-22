@@ -1,0 +1,17 @@
+Section 12.6.2 stereoisomerism. Remember this one. These are compounds having the same constitution and sequence of covalent bonds, but differing in the relative positions of their atoms or groups in space. Careful here. The bonds are in the same order; only the arrangement in space differs. They are classified into geometrical and optical isomerism.
+
+<long pause>
+
+Now, conformations. Remember this one. The electron distribution of the C-C sigma molecular orbital is symmetrical around the internuclear axis. So rotation about the C-C single bond is possible, producing different spatial arrangements that convert into one another. These are called conformations, or conformers, or rotamers.
+
+<long pause>
+
+Remember this one. Rotation around a C-C single bond is hindered by a small energy barrier of 1 to 20 kJ per mole. It is due to weak repulsive interaction between adjacent bonds, called torsional strain. Rotation about a sigma bond gives conformations. Staggered has lower torsional strain, and eclipsed has higher torsional strain.
+
+<long pause>
+
+Conformations of ethane, C-two-H-six. Remember this one. Infinite conformations exist. The two extreme cases are eclipsed, where the hydrogens on the two carbons are as close together as possible, and staggered, where they are as far apart as possible. Any intermediate arrangement is a skew conformation.
+
+<long pause>
+
+One thing stays constant. Remember this one. In all conformations, bond angles and bond lengths remain the same.
