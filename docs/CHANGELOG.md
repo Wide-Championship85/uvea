@@ -252,3 +252,4 @@
 - `bc` chunk 3 (cards `bc2-0` to `bc3-2`) imported from AI Studio (Sulafat).
 - `bc` chunk 4 (cards `bc3-3` to `bc5-1`) imported from AI Studio (Sulafat).
 - `bc` chunks 6 and 7 merged into one chunk (7 cards) so they can be generated in a single AI Studio run.
+- `bc` chunk 5 (cards `bc5-2` to `bc7-1`) imported from AI Studio (Sulafat).

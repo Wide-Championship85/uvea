@@ -143,35 +143,35 @@
   "fallback": false,
   "locked": true,
   "spoken": "Many naturally occurring elements exist as more than one isotope. Remember this one. The average atomic mass of an element is the weighted average of the masses of its isotopes, based on their natural abundances. Average atomic mass equals the sum of fractional abundance times atomic mass for each isotope. If you use percentages, divide by 100.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Average atomic mass"
  },
  "bc6-0": {
   "fallback": false,
   "locked": true,
   "spoken": "Now, molecular mass. Remember this one. Molecular mass is the sum of the atomic masses of the elements present in a molecule. You get it by multiplying the atomic mass of each element by the number of its atoms, and adding them together. For example, water is 18.02 u, and C-H-four is 16.04 u.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Molecular mass is the sum of atomic masses of the elements present in a molecule"
  },
  "bc6-1": {
   "fallback": false,
   "locked": true,
   "spoken": "Careful here. Formula mass is used instead of molecular mass for substances that do not exist as discrete molecules as a single entity. Sodium chloride is one, with a 3D solid structure of sodium and chloride ions. Its formula mass is 23.0, plus 35.5, which gives 58.5 u.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Formula mass is used instead of molecular mass for substances that do not exist as discrete molecules as a single entity, such as sodium chloride"
  },
  "bc7-0": {
   "fallback": false,
   "locked": true,
   "spoken": "Now, the mole. Remember this one. One mole is the amount of a substance that contains as many particles or entities as there are atoms in exactly 12 g, that is 0.012 kg, of the carbon-12 isotope. Think of the mole as a counting bridge. Mass in grams divided by molar mass gives the amount in moles. Multiply the moles by N-A to get the number of particles.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "One mole is the amount of a substance"
  },
  "bc7-1": {
   "fallback": false,
   "locked": true,
   "spoken": "The number of entities in 1 mole is so important that it has its own name and symbol. Note this. It is known as the Avogadro constant, denoted by N-A. N-A equals 6.0221367 times 10 to the power 23 per mole, commonly 6.022 times 10 to the power 23.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "The number of entities in 1 mol is so important"
  },
  "bc7-2": {
