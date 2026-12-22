@@ -268,3 +268,6 @@
 
 ## Voice: Aromatic Hydrocarbons (`ar`) wording and chunks
 - Hand-written spoken wording for all 32 `ar` cards in `audio/scripts/ar.json` (locked) and AI Studio chunks in `audio/pack/ar/`. Audio still to be recorded (Sulafat) and imported with `tools/audio_pack.py import ar <n> <file>`.
+
+## Voice: Aromatic Hydrocarbons complete (32 cards)
+- All 32 `ar` cards cut from one whole-chapter AI Studio recording (Sulafat, manual), matched by clip length vs word count (pauses were 0.6-3 s). Speaking rates 0.39-0.65 s/word; not yet listened to (longest vs word count: ar9-0, ar7-0, ar5-5).

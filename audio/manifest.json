@@ -1,5 +1,293 @@
 {
  "cards": {
+  "ar0-0": {
+   "bytes": 55545,
+   "file": "audio/ar/ar0-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.0,
+   "voice": "AI Studio (manual)",
+   "words": 50
+  },
+  "ar0-1": {
+   "bytes": 61328,
+   "file": "audio/ar/ar0-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 22.2,
+   "voice": "AI Studio (manual)",
+   "words": 41
+  },
+  "ar0-2": {
+   "bytes": 106805,
+   "file": "audio/ar/ar0-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 38.9,
+   "voice": "AI Studio (manual)",
+   "words": 74
+  },
+  "ar0-3": {
+   "bytes": 65178,
+   "file": "audio/ar/ar0-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 23.5,
+   "voice": "AI Studio (manual)",
+   "words": 52
+  },
+  "ar1-0": {
+   "bytes": 78943,
+   "file": "audio/ar/ar1-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 28.8,
+   "voice": "AI Studio (manual)",
+   "words": 54
+  },
+  "ar2-0": {
+   "bytes": 54251,
+   "file": "audio/ar/ar2-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.5,
+   "voice": "AI Studio (manual)",
+   "words": 43
+  },
+  "ar2-1": {
+   "bytes": 60124,
+   "file": "audio/ar/ar2-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 21.7,
+   "voice": "AI Studio (manual)",
+   "words": 48
+  },
+  "ar2-2": {
+   "bytes": 40675,
+   "file": "audio/ar/ar2-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 14.5,
+   "voice": "AI Studio (manual)",
+   "words": 36
+  },
+  "ar2-3": {
+   "bytes": 48169,
+   "file": "audio/ar/ar2-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.4,
+   "voice": "AI Studio (manual)",
+   "words": 42
+  },
+  "ar2-4": {
+   "bytes": 72678,
+   "file": "audio/ar/ar2-4.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 26.2,
+   "voice": "AI Studio (manual)",
+   "words": 68
+  },
+  "ar2-5": {
+   "bytes": 78970,
+   "file": "audio/ar/ar2-5.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 28.3,
+   "voice": "AI Studio (manual)",
+   "words": 71
+  },
+  "ar3-0": {
+   "bytes": 57614,
+   "file": "audio/ar/ar3-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 21.2,
+   "voice": "AI Studio (manual)",
+   "words": 42
+  },
+  "ar3-1": {
+   "bytes": 56060,
+   "file": "audio/ar/ar3-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.3,
+   "voice": "AI Studio (manual)",
+   "words": 42
+  },
+  "ar4-0": {
+   "bytes": 85405,
+   "file": "audio/ar/ar4-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 31.1,
+   "voice": "AI Studio (manual)",
+   "words": 58
+  },
+  "ar4-1": {
+   "bytes": 64137,
+   "file": "audio/ar/ar4-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 23.3,
+   "voice": "AI Studio (manual)",
+   "words": 43
+  },
+  "ar5-0": {
+   "bytes": 49667,
+   "file": "audio/ar/ar5-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.0,
+   "voice": "AI Studio (manual)",
+   "words": 36
+  },
+  "ar5-1": {
+   "bytes": 33965,
+   "file": "audio/ar/ar5-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.1,
+   "voice": "AI Studio (manual)",
+   "words": 24
+  },
+  "ar5-2": {
+   "bytes": 30984,
+   "file": "audio/ar/ar5-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 11.1,
+   "voice": "AI Studio (manual)",
+   "words": 22
+  },
+  "ar5-3": {
+   "bytes": 34243,
+   "file": "audio/ar/ar5-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.3,
+   "voice": "AI Studio (manual)",
+   "words": 24
+  },
+  "ar5-4": {
+   "bytes": 34292,
+   "file": "audio/ar/ar5-4.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.1,
+   "voice": "AI Studio (manual)",
+   "words": 22
+  },
+  "ar5-5": {
+   "bytes": 58673,
+   "file": "audio/ar/ar5-5.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 21.2,
+   "voice": "AI Studio (manual)",
+   "words": 35
+  },
+  "ar5-6": {
+   "bytes": 36277,
+   "file": "audio/ar/ar5-6.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.9,
+   "voice": "AI Studio (manual)",
+   "words": 26
+  },
+  "ar6-0": {
+   "bytes": 75562,
+   "file": "audio/ar/ar6-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 27.2,
+   "voice": "AI Studio (manual)",
+   "words": 54
+  },
+  "ar6-1": {
+   "bytes": 64553,
+   "file": "audio/ar/ar6-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 23.1,
+   "voice": "AI Studio (manual)",
+   "words": 46
+  },
+  "ar6-2": {
+   "bytes": 41051,
+   "file": "audio/ar/ar6-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 14.6,
+   "voice": "AI Studio (manual)",
+   "words": 29
+  },
+  "ar7-0": {
+   "bytes": 60857,
+   "file": "audio/ar/ar7-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 22.1,
+   "voice": "AI Studio (manual)",
+   "words": 37
+  },
+  "ar7-1": {
+   "bytes": 51691,
+   "file": "audio/ar/ar7-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.7,
+   "voice": "AI Studio (manual)",
+   "words": 40
+  },
+  "ar8-0": {
+   "bytes": 30928,
+   "file": "audio/ar/ar8-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 11.2,
+   "voice": "AI Studio (manual)",
+   "words": 26
+  },
+  "ar8-1": {
+   "bytes": 51529,
+   "file": "audio/ar/ar8-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.6,
+   "voice": "AI Studio (manual)",
+   "words": 41
+  },
+  "ar8-2": {
+   "bytes": 42001,
+   "file": "audio/ar/ar8-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 15.0,
+   "voice": "AI Studio (manual)",
+   "words": 36
+  },
+  "ar8-3": {
+   "bytes": 54882,
+   "file": "audio/ar/ar8-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.9,
+   "voice": "AI Studio (manual)",
+   "words": 41
+  },
+  "ar9-0": {
+   "bytes": 74073,
+   "file": "audio/ar/ar9-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 26.7,
+   "voice": "AI Studio (manual)",
+   "words": 41
+  },
   "bc0-0": {
    "bytes": 31243,
    "file": "audio/bc/bc0-0.webm",
