@@ -131,46 +131,34 @@
   ],
   [
    {
-    "id": "ar7-0",
-    "text": "Remember this one. Addition reactions. Benzene plus 3 hydrogen, with nickel, heat and high temperature and pressure, gives cyclohexane. Benzene plus 3 chlorine, under U-V light at 500 K, gives benzene hexachloride, B-H-C, also called gammaxane, C-six-H-six-C-l-six.",
-    "title": "Addition (vigorous conditions)",
-    "words": 37
+    "id": "ar5-5",
+    "text": "Remember this one. Friedel-Crafts acylation: benzene with acetyl chloride and anhydrous A-l-C-l-three, on heating, gives acetophenone plus hydrochloric acid. With the acetic anhydride route, and anhydrous A-l-C-l-three on heating, benzene gives acetophenone plus acetic acid.",
+    "title": "Friedel–Crafts acylation",
+    "words": 35
    },
    {
-    "id": "ar7-1",
-    "text": "Remember this one. Combustion: C-six-H-six plus 15 by 2 oxygen gives 6 carbon dioxide plus 3 water, with a sooty flame. In general, C-x-H-y plus x plus y by 4 oxygen gives x carbon dioxide plus y by 2 water.",
-    "title": "Combustion",
-    "words": 40
-   },
-   {
-    "id": "ar8-0",
-    "text": "Careful here. Orientation depends on the group already present on the ring, not on the entering group. Either ortho and para products, or meta products, dominate.",
-    "title": "Basis of directive influence",
+    "id": "ar5-6",
+    "text": "Remember this one. Benzene plus 6 chlorine, in excess, with anhydrous A-l-C-l-three, in the dark and cold, gives C-six-C-l-six plus 6 hydrochloric acid, by successive substitution.",
+    "title": "Excess reagent: hexachlorobenzene",
     "words": 26
    },
    {
-    "id": "ar8-1",
-    "text": "Remember this one. The O-H group has a plus R effect that raises electron density at the ortho and para positions, outweighing its minus I effect. So it activates the ring. Other activators are N-H-two, N-H-R, N-H-C-O-C-H-three, O-C-H-three, C-H-three and C-two-H-five.",
-    "title": "o/p-directing activating groups (–OH)",
-    "words": 41
+    "id": "ar6-0",
+    "text": "Remember this one. Anhydrous A-l-C-l-three, a Lewis acid, generates the chloronium ion, the carbocation R plus, and the acylium ion R-C-O plus, along with A-l-C-l-four minus. For nitration, sulphuric acid, the acid, protonates nitric acid, the base, giving the nitronium ion, N-O-two plus, plus water, plus H-S-O-four minus. It is a simple acid-base equilibrium.",
+    "title": "Step (a): Generation of electrophile",
+    "words": 54
    },
    {
-    "id": "ar8-2",
-    "text": "Remember this one. Halogens have a strong minus I effect that lowers overall ring electron density, which gives moderately deactivating. The plus R effect keeps the ortho and para positions richer than meta, which gives o/p-directing.",
-    "title": "Halogens: deactivating yet o/p-directing",
-    "words": 36
+    "id": "ar6-1",
+    "text": "Remember this one. The electrophile E plus attacks the ring and gives the sigma complex, the arenium ion, with one s-p-three carbon, stabilised by 3 resonance structures. The arenium ion loses aromaticity, because delocalisation stops at the s-p-three carbon. Aromaticity is restored after the electrophile substitution.",
+    "title": "Step (b): Arenium ion (σ-complex)",
+    "words": 46
    },
    {
-    "id": "ar8-3",
-    "text": "Remember this one. The meta-directing groups are nitrogen dioxide, C-N, C-H-O, C-O-R, C-O-O-H, C-O-O-R and S-O-three-H. Strong minus I and minus R effects lower the ring density. Ortho and para become poorer than meta, so the electrophile attacks the meta position.",
-    "title": "Meta-directing deactivating groups",
-    "words": 41
-   },
-   {
-    "id": "ar9-0",
-    "text": "Remember this one. Benzene and polynuclear aromatic hydrocarbons, P-A-H-s, with more than two fused benzene rings are toxic and carcinogenic. They form by incomplete combustion of tobacco, coal and petroleum, and they damage D-N-A. Examples: 1,2-benzanthracene, 3-methylcholanthrene, 1,2-benzpyrene, 1,2,5,6-dibenzanthracene, and 9,10-dimethyl-1,2-benzanthracene.",
-    "title": "Carcinogenic polynuclear hydrocarbons",
-    "words": 41
+    "id": "ar6-2",
+    "text": "Remember this one. A-l-C-l-four minus, in halogenation, alkylation and acylation, or H-S-O-four minus, in nitration, removes H plus from the s-p-three carbon. This restores aromaticity and regenerates the catalyst.",
+    "title": "Step (c): Removal of proton",
+    "words": 29
    }
   ],
   [
