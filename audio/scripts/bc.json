@@ -38,35 +38,35 @@
   "fallback": false,
   "locked": true,
   "spoken": "Now, properties of matter. Remember this one. Physical properties are those properties which can be measured or observed without changing the identity or the composition of the substance. For example, colour, odour, melting point, boiling point and density.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Physical properties are those properties"
  },
  "bc1-1": {
   "fallback": false,
   "locked": true,
   "spoken": "Chemical properties are different. Note this. Chemical properties are characteristic reactions that give identity to a substance. For example, acidity or basicity, combustibility, and reactivity with acids and bases.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Chemical properties are characteristic reactions"
  },
  "bc1-2": {
   "fallback": false,
   "locked": true,
   "spoken": "Next, the S-I base units. Memorise these. Length, symbol small l, is measured in metre, small m. Mass, symbol small m, is in kilogram, k-g. Time, t, is in second, small s. Electric current, capital I, is in ampere, capital A. Thermodynamic temperature, capital T, is in kelvin, capital K. Amount of substance, n, is in mole, m-o-l. And luminous intensity, I-v, is in candela, c-d.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "SI Base Units (Memorise)"
  },
  "bc1-3": {
   "fallback": false,
   "locked": true,
   "spoken": "Don't mix up mass and weight. The mass of a substance is constant, and it is the amount of matter present in it. Weight is the force exerted by gravity on an object, so it varies from place to place. Volume has units of length cubed, so in S-I units it is metre cubed. Also, 1 litre equals 1000 millilitres, which equals 1000 centimetre cubed, which equals 1 decimetre cubed.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Mass vs weight"
  },
  "bc1-4": {
   "fallback": false,
   "locked": true,
   "spoken": "Two temperature conversions. Remember this one. To get kelvin, add 273.15 to the temperature in degrees Celsius. To get Fahrenheit, multiply the Celsius value by nine fifths, and then add 32.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Temperature Conversions"
  },
  "bc2-0": {
