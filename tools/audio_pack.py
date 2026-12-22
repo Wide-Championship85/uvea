@@ -122,7 +122,7 @@ def choose_cuts(gs, words, total):
     for k in range(n - 1, -1, -1):
         cuts[k] = j; j = bk[k][j]
     chosen = [gs[j] for j in cuts]
-    return [c[0] for c in chosen], min(c[1] for c in chosen)
+    return chosen, min(c[1] for c in chosen)
 
 
 def do_import(a):
@@ -139,7 +139,22 @@ def do_import(a):
     if cuts is None:
         raise SystemExit(f"Found {len(gs)} pauses but need {len(items) - 1} between {len(items)} cards. Nothing saved. "
                          "Redo this chunk in AI Studio with a longer pause between paragraphs (see STYLE.txt), or use fewer cards per chunk.")
-    bounds = [0.0] + cuts + [total]
+    PAD_IN, PAD_OUT = 0.12, 0.20  # keep a little air around the speech
+    cut_mid = [c[0] for c in cuts]
+    bounds = [0.0] + cut_mid + [total]  # used only for the length checks below
+    starts, ends = [], []
+    for k in range(len(items)):
+        if k == 0:
+            first = gs[0] if gs and gs[0][0] - gs[0][1] / 2 < 0.05 else None  # silence at the very start
+            st = max(0.0, first[0] + first[1] / 2 - PAD_IN) if first else 0.0
+        else:
+            st = cuts[k - 1][0] + cuts[k - 1][1] / 2 - PAD_IN
+        if k == len(items) - 1:
+            last = gs[-1] if gs and gs[-1][0] + gs[-1][1] / 2 > total - 0.05 else None  # silence at the very end
+            en = min(total, last[0] - last[1] / 2 + PAD_OUT) if last else total
+        else:
+            en = cuts[k][0] - cuts[k][1] / 2 + PAD_OUT
+        starts.append(st); ends.append(en)
     problems = []
     for k, it in enumerate(items):
         share = words[k] / sum(words); real = (bounds[k + 1] - bounds[k]) / total
@@ -152,15 +167,27 @@ def do_import(a):
     spath = os.path.join(ROOT, "audio", "scripts", a.chapter + ".json")
     scripts = jload(spath, {})
     os.makedirs(os.path.join(ROOT, "audio", a.chapter), exist_ok=True)
-    trim = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.1,areverse,"
-            "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.25,areverse")
     for k, it in enumerate(items):
         out = os.path.join(ROOT, "audio", a.chapter, it["id"] + ".webm")
-        r = run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{bounds[k]:.3f}", "-to", f"{bounds[k + 1]:.3f}", "-i", a.audio,
-                 "-af", trim, "-ac", "1", "-c:a", "libopus", "-b:a", "20k", "-application", "voip", "-f", "webm", out])
+        tmp = out + ".cut.wav"
+        # step 1: exact cut (start/end AFTER -i; fast seek before -i is wrong on AI Studio WAVs), no filters
+        r = run(["ffmpeg", "-y", "-loglevel", "error", "-i", a.audio, "-ss", f"{starts[k]:.3f}", "-to", f"{ends[k]:.3f}",
+                 "-ac", "1", "-c:a", "pcm_s16le", tmp])
         if r.returncode:
-            raise SystemExit("ffmpeg failed: " + r.stderr[-300:])
+            raise SystemExit("ffmpeg cut failed: " + r.stderr[-300:])
+        # step 2: short fades (timeline starts at 0 here) and encode
+        dur = duration(tmp)
+        r = run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp,
+                 "-af", f"afade=t=in:d=0.03,afade=t=out:st={max(0.0, dur - 0.06):.3f}:d=0.05",
+                 "-c:a", "libopus", "-b:a", "20k", "-application", "voip", "-f", "webm", out])
+        os.remove(tmp)
+        if r.returncode:
+            raise SystemExit("ffmpeg encode failed: " + r.stderr[-300:])
         secs = duration(out)
+        span = ends[k] - starts[k]
+        if secs < 0.85 * span - 2.5:  # the clip must hold nearly all of the audio between its two cuts
+            os.remove(out)
+            raise SystemExit(f"{it['id']}: clip is {secs:.1f}s but its cut span is {span:.1f}s, so the cut failed. Nothing more was saved for this chunk; run it again or tell me.")
         manifest["cards"][it["id"]] = {"hash": "manual", "manual": True, "file": f"audio/{a.chapter}/{it['id']}.webm",
                                        "seconds": round(secs, 1), "bytes": os.path.getsize(out), "words": it["words"],
                                        "voice": "AI Studio (manual)"}

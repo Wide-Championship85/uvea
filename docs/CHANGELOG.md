@@ -247,3 +247,4 @@
 
 ## 2026-12-21 — Voice changed to Sulafat
 - Default voice is now `Sulafat` in `tools/make_audio.py` (the voice is part of each card's audio hash, so cards made earlier with Kore are remade on the next run; cards made by hand via `audio_pack.py` stay). Chunks for AI Studio use `<long pause>` between cards.
+- `tools/audio_pack.py import`: cuts exactly at the edges of the long pauses (with 0.12 s / 0.2 s padding) instead of relying on silence-removal filters; the cut is made after `-i` (fast seek returns wrong audio on AI Studio WAVs) and then encoded with short fades in a second step; the saved clip's real length is checked against its cut span. `bc` chunk 1 (cards `bc0-0` to `bc0-4`) imported in the new voice from a real AI Studio recording.

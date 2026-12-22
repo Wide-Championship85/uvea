@@ -1,226 +1,226 @@
 {
  "bc0-0": {
   "fallback": false,
+  "locked": true,
   "spoken": "Let's look at the role of chemistry. Chemistry is the branch of science that studies the composition, structure, properties and interaction of matter.",
-  "src_hash": "ca16a0b3f44f728701c4",
-  "title": "Chemistry is the branch of science",
-  "locked": true
+  "src_hash": "manual",
+  "title": "Chemistry is the branch of science"
  },
  "bc0-1": {
   "fallback": false,
+  "locked": true,
   "spoken": "It is crucial in medicine, for example cisplatin and taxol in cancer therapy, and A-Z-T for A-I-D-S patients. It also aids agriculture with fertilisers and pesticides, plus energy, materials, and environmental protection.",
-  "src_hash": "50284da1562d9c939cbc",
-  "title": "Crucial in medicine",
-  "locked": true
+  "src_hash": "manual",
+  "title": "Crucial in medicine"
  },
  "bc0-2": {
   "fallback": false,
+  "locked": true,
   "spoken": "So, what exactly is matter? Matter is anything which has mass and occupies space.",
-  "src_hash": "62647c95131d4ae88358",
-  "title": "Matter is anything which has mass and occupies space",
-  "locked": true
+  "src_hash": "manual",
+  "title": "Matter is anything which has mass and occupies space"
  },
  "bc0-3": {
   "fallback": false,
+  "locked": true,
   "spoken": "Careful here. Under physical classification, solids have definite volume and definite shape. Liquids have definite volume but not definite shape, taking the shape of the container. Gases have neither definite volume nor definite shape, completely occupying the container.",
-  "src_hash": "1a028629beb638a8cd1b",
-  "title": "Physical Classification",
-  "locked": true
+  "src_hash": "manual",
+  "title": "Physical Classification"
  },
  "bc0-4": {
-  "title": "Chemical Classification",
-  "src_hash": "manual-claude",
-  "spoken": "Remember this one. Chemical classification starts with mixtures. A mixture contains two or more substances, elements, compounds, or both, in any ratio. If the components mix completely and the composition is uniform throughout, it's a homogeneous mixture. Sugar solution and air are examples. If the composition is not uniform, and sometimes you can see the different components, it's a heterogeneous mixture, like salt and sugar mixed together, or grains and pulses with dirt. Now, pure substances. They have a fixed composition, and you cannot separate their constituents by simple physical methods. Elements consist of only one type of atoms, which may be single atoms or molecules. For example, N-a, C-u, A-g, H-two, O-two and O-three. Compounds form when atoms of different elements combine in a fixed and definite ratio. Water, ammonia and C-H-four are examples. The properties of a compound are different from those of its constituent elements.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Remember this one. Chemical classification starts with mixtures. A mixture contains two or more substances, elements, compounds, or both, in any ratio. If the components mix completely and the composition is uniform throughout, it's a homogeneous mixture. Sugar solution and air are examples. If the composition is not uniform, and sometimes you can see the different components, it's a heterogeneous mixture, like salt and sugar mixed together, or grains and pulses with dirt. Now, pure substances. They have a fixed composition, and you cannot separate their constituents by simple physical methods. Elements consist of only one type of atoms, which may be single atoms or molecules. For example, N-a, C-u, A-g, H-two, O-two and O-three. Compounds form when atoms of different elements combine in a fixed and definite ratio. Water, ammonia and C-H-four are examples. The properties of a compound are different from those of its constituent elements.",
+  "src_hash": "manual",
+  "title": "Chemical Classification"
  },
  "bc1-0": {
-  "title": "Physical properties are those properties",
-  "src_hash": "manual-claude",
-  "spoken": "Now, properties of matter. Remember this one. Physical properties are those properties which can be measured or observed without changing the identity or the composition of the substance. For example, colour, odour, melting point, boiling point and density.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Now, properties of matter. Remember this one. Physical properties are those properties which can be measured or observed without changing the identity or the composition of the substance. For example, colour, odour, melting point, boiling point and density.",
+  "src_hash": "manual-claude",
+  "title": "Physical properties are those properties"
  },
  "bc1-1": {
-  "title": "Chemical properties are characteristic reactions",
-  "src_hash": "manual-claude",
-  "spoken": "Chemical properties are different. Note this. Chemical properties are characteristic reactions that give identity to a substance. For example, acidity or basicity, combustibility, and reactivity with acids and bases.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Chemical properties are different. Note this. Chemical properties are characteristic reactions that give identity to a substance. For example, acidity or basicity, combustibility, and reactivity with acids and bases.",
+  "src_hash": "manual-claude",
+  "title": "Chemical properties are characteristic reactions"
  },
  "bc1-2": {
-  "title": "SI Base Units (Memorise)",
-  "src_hash": "manual-claude",
-  "spoken": "Next, the S-I base units. Memorise these. Length, symbol small l, is measured in metre, small m. Mass, symbol small m, is in kilogram, k-g. Time, t, is in second, small s. Electric current, capital I, is in ampere, capital A. Thermodynamic temperature, capital T, is in kelvin, capital K. Amount of substance, n, is in mole, m-o-l. And luminous intensity, I-v, is in candela, c-d.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Next, the S-I base units. Memorise these. Length, symbol small l, is measured in metre, small m. Mass, symbol small m, is in kilogram, k-g. Time, t, is in second, small s. Electric current, capital I, is in ampere, capital A. Thermodynamic temperature, capital T, is in kelvin, capital K. Amount of substance, n, is in mole, m-o-l. And luminous intensity, I-v, is in candela, c-d.",
+  "src_hash": "manual-claude",
+  "title": "SI Base Units (Memorise)"
  },
  "bc1-3": {
-  "title": "Mass vs weight",
-  "src_hash": "manual-claude",
-  "spoken": "Don't mix up mass and weight. The mass of a substance is constant, and it is the amount of matter present in it. Weight is the force exerted by gravity on an object, so it varies from place to place. Volume has units of length cubed, so in S-I units it is metre cubed. Also, 1 litre equals 1000 millilitres, which equals 1000 centimetre cubed, which equals 1 decimetre cubed.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Don't mix up mass and weight. The mass of a substance is constant, and it is the amount of matter present in it. Weight is the force exerted by gravity on an object, so it varies from place to place. Volume has units of length cubed, so in S-I units it is metre cubed. Also, 1 litre equals 1000 millilitres, which equals 1000 centimetre cubed, which equals 1 decimetre cubed.",
+  "src_hash": "manual-claude",
+  "title": "Mass vs weight"
  },
  "bc1-4": {
-  "title": "Temperature Conversions",
-  "src_hash": "manual-claude",
-  "spoken": "Two temperature conversions. Remember this one. To get kelvin, add 273.15 to the temperature in degrees Celsius. To get Fahrenheit, multiply the Celsius value by nine fifths, and then add 32.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Two temperature conversions. Remember this one. To get kelvin, add 273.15 to the temperature in degrees Celsius. To get Fahrenheit, multiply the Celsius value by nine fifths, and then add 32.",
+  "src_hash": "manual-claude",
+  "title": "Temperature Conversions"
  },
  "bc2-0": {
-  "title": "Precision",
-  "src_hash": "manual-claude",
-  "spoken": "Now, precision and accuracy. Remember this one. Precision refers to the closeness of various measurements for the same quantity.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Now, precision and accuracy. Remember this one. Precision refers to the closeness of various measurements for the same quantity.",
+  "src_hash": "manual-claude",
+  "title": "Precision"
  },
  "bc2-1": {
-  "title": "Accuracy",
-  "src_hash": "manual-claude",
-  "spoken": "And accuracy. Note this. Accuracy is the agreement of a particular value to the true value of the result.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "And accuracy. Note this. Accuracy is the agreement of a particular value to the true value of the result.",
+  "src_hash": "manual-claude",
+  "title": "Accuracy"
  },
  "bc3-0": {
-  "title": "Significant figures are meaningful digits",
-  "src_hash": "manual-claude",
-  "spoken": "Next, significant figures. Remember this one. Significant figures are the meaningful digits which are known with certainty, plus one which is estimated or uncertain.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Next, significant figures. Remember this one. Significant figures are the meaningful digits which are known with certainty, plus one which is estimated or uncertain.",
+  "src_hash": "manual-claude",
+  "title": "Significant figures are meaningful digits"
  },
  "bc3-1": {
-  "title": "Key Rules",
-  "src_hash": "manual-claude",
-  "spoken": "Here are the key rules for counting significant figures. Remember this one. All non-zero digits are significant. For example, 285 cm has 3 significant figures. Careful here. Zeros preceding the first non-zero digit are not significant, because they only show the position of the decimal point. So 0.03 has 1 significant figure, and 0.0052 has 2. Note this. Zeros between two non-zero digits are significant. For example, 2.005 has 4 significant figures. Watch out. Zeros at the end of a number are significant only if they are on the right side of the decimal point. So 0.200 g has 3 significant figures, and so does 200. with the decimal point. But terminal zeros in a number without a decimal point are not significant, unless it is written in scientific notation. So 100 has 1 significant figure, but 1.00 times 10 to the power 2 has 3. Finally, remember this. Exact numbers, like 2 balls or 20 eggs, have an infinite number of significant figures.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Here are the key rules for counting significant figures. Remember this one. All non-zero digits are significant. For example, 285 cm has 3 significant figures. Careful here. Zeros preceding the first non-zero digit are not significant, because they only show the position of the decimal point. So 0.03 has 1 significant figure, and 0.0052 has 2. Note this. Zeros between two non-zero digits are significant. For example, 2.005 has 4 significant figures. Watch out. Zeros at the end of a number are significant only if they are on the right side of the decimal point. So 0.200 g has 3 significant figures, and so does 200. with the decimal point. But terminal zeros in a number without a decimal point are not significant, unless it is written in scientific notation. So 100 has 1 significant figure, but 1.00 times 10 to the power 2 has 3. Finally, remember this. Exact numbers, like 2 balls or 20 eggs, have an infinite number of significant figures.",
+  "src_hash": "manual-claude",
+  "title": "Key Rules"
  },
  "bc3-2": {
-  "title": "Addition / Subtraction Rule",
-  "src_hash": "manual-claude",
-  "spoken": "Now the rule for addition and subtraction. Careful here. The result cannot have more digits to the right of the decimal point than either of the original numbers.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Now the rule for addition and subtraction. Careful here. The result cannot have more digits to the right of the decimal point than either of the original numbers.",
+  "src_hash": "manual-claude",
+  "title": "Addition / Subtraction Rule"
  },
  "bc3-3": {
-  "title": "Multiplication / Division Rule",
-  "src_hash": "manual-claude",
-  "spoken": "And for multiplication and division. Watch out. The final result must be reported with no more significant figures than the number with the fewest significant figures.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "And for multiplication and division. Watch out. The final result must be reported with no more significant figures than the number with the fewest significant figures.",
+  "src_hash": "manual-claude",
+  "title": "Multiplication / Division Rule"
  },
  "bc4-0": {
-  "title": "Dalton’s atomic theory (1808)",
-  "src_hash": "manual-claude",
-  "spoken": "Now, atomic theory. Remember this one. Dalton published A New System of Chemical Philosophy in 1808, proposing four ideas. First, matter consists of indivisible atoms. Second, all atoms of a given element have identical properties, including identical mass, while atoms of different elements differ in mass. Third, compounds are formed when atoms of different elements combine in a fixed ratio. And fourth, chemical reactions involve reorganisation of atoms. Atoms are neither created nor destroyed in a chemical reaction.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Now, atomic theory. Remember this one. Dalton published A New System of Chemical Philosophy in 1808, proposing four ideas. First, matter consists of indivisible atoms. Second, all atoms of a given element have identical properties, including identical mass, while atoms of different elements differ in mass. Third, compounds are formed when atoms of different elements combine in a fixed ratio. And fourth, chemical reactions involve reorganisation of atoms. Atoms are neither created nor destroyed in a chemical reaction.",
+  "src_hash": "manual-claude",
+  "title": "Dalton’s atomic theory (1808)"
  },
  "bc4-1": {
-  "title": "What Dalton’s theory explained and could not",
-  "src_hash": "manual-claude",
-  "spoken": "What did this theory achieve? Dalton's theory explained the laws of chemical combination. But it could not explain the laws of combining volumes of gases, or inter-atomic forces.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "What did this theory achieve? Dalton's theory explained the laws of chemical combination. But it could not explain the laws of combining volumes of gases, or inter-atomic forces.",
+  "src_hash": "manual-claude",
+  "title": "What Dalton’s theory explained and could not"
  },
  "bc5-0": {
-  "title": "One atomic mass unit",
-  "src_hash": "manual-claude",
-  "spoken": "Next, the atomic mass unit. Remember this one. One atomic mass unit, a-m-u, now replaced by unified mass, small u, is defined as a mass exactly equal to one-twelfth, 1 by 12, of the mass of one carbon-12 atom. And 1 u equals 1.66056 times 10 to the power minus 24 grams.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Next, the atomic mass unit. Remember this one. One atomic mass unit, a-m-u, now replaced by unified mass, small u, is defined as a mass exactly equal to one-twelfth, 1 by 12, of the mass of one carbon-12 atom. And 1 u equals 1.66056 times 10 to the power minus 24 grams.",
+  "src_hash": "manual-claude",
+  "title": "One atomic mass unit"
  },
  "bc5-1": {
-  "title": "Carbon-12 as the atomic mass standard",
-  "src_hash": "manual-claude",
-  "spoken": "Today, carbon-12 is the most abundant isotope of carbon, and it has been chosen as the standard. One atom of carbon-12 has a mass of 12 u.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Today, carbon-12 is the most abundant isotope of carbon, and it has been chosen as the standard. One atom of carbon-12 has a mass of 12 u.",
+  "src_hash": "manual-claude",
+  "title": "Carbon-12 as the atomic mass standard"
  },
  "bc5-2": {
-  "title": "Average atomic mass",
-  "src_hash": "manual-claude",
-  "spoken": "Many naturally occurring elements exist as more than one isotope. Remember this one. The average atomic mass of an element is the weighted average of the masses of its isotopes, based on their natural abundances. Average atomic mass equals the sum of fractional abundance times atomic mass for each isotope. If you use percentages, divide by 100.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Many naturally occurring elements exist as more than one isotope. Remember this one. The average atomic mass of an element is the weighted average of the masses of its isotopes, based on their natural abundances. Average atomic mass equals the sum of fractional abundance times atomic mass for each isotope. If you use percentages, divide by 100.",
+  "src_hash": "manual-claude",
+  "title": "Average atomic mass"
  },
  "bc6-0": {
-  "title": "Molecular mass is the sum of atomic masses of the elements present in a molecule",
-  "src_hash": "manual-claude",
-  "spoken": "Now, molecular mass. Remember this one. Molecular mass is the sum of the atomic masses of the elements present in a molecule. You get it by multiplying the atomic mass of each element by the number of its atoms, and adding them together. For example, water is 18.02 u, and C-H-four is 16.04 u.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Now, molecular mass. Remember this one. Molecular mass is the sum of the atomic masses of the elements present in a molecule. You get it by multiplying the atomic mass of each element by the number of its atoms, and adding them together. For example, water is 18.02 u, and C-H-four is 16.04 u.",
+  "src_hash": "manual-claude",
+  "title": "Molecular mass is the sum of atomic masses of the elements present in a molecule"
  },
  "bc6-1": {
-  "title": "Formula mass is used instead of molecular mass for substances that do not exist as discrete molecules as a single entity, such as sodium chloride",
-  "src_hash": "manual-claude",
-  "spoken": "Careful here. Formula mass is used instead of molecular mass for substances that do not exist as discrete molecules as a single entity. Sodium chloride is one, with a 3D solid structure of sodium and chloride ions. Its formula mass is 23.0, plus 35.5, which gives 58.5 u.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Careful here. Formula mass is used instead of molecular mass for substances that do not exist as discrete molecules as a single entity. Sodium chloride is one, with a 3D solid structure of sodium and chloride ions. Its formula mass is 23.0, plus 35.5, which gives 58.5 u.",
+  "src_hash": "manual-claude",
+  "title": "Formula mass is used instead of molecular mass for substances that do not exist as discrete molecules as a single entity, such as sodium chloride"
  },
  "bc7-0": {
-  "title": "One mole is the amount of a substance",
-  "src_hash": "manual-claude",
-  "spoken": "Now, the mole. Remember this one. One mole is the amount of a substance that contains as many particles or entities as there are atoms in exactly 12 g, that is 0.012 kg, of the carbon-12 isotope. Think of the mole as a counting bridge. Mass in grams divided by molar mass gives the amount in moles. Multiply the moles by N-A to get the number of particles.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Now, the mole. Remember this one. One mole is the amount of a substance that contains as many particles or entities as there are atoms in exactly 12 g, that is 0.012 kg, of the carbon-12 isotope. Think of the mole as a counting bridge. Mass in grams divided by molar mass gives the amount in moles. Multiply the moles by N-A to get the number of particles.",
+  "src_hash": "manual-claude",
+  "title": "One mole is the amount of a substance"
  },
  "bc7-1": {
-  "title": "The number of entities in 1 mol is so important",
-  "src_hash": "manual-claude",
-  "spoken": "The number of entities in 1 mole is so important that it has its own name and symbol. Note this. It is known as the Avogadro constant, denoted by N-A. N-A equals 6.0221367 times 10 to the power 23 per mole, commonly 6.022 times 10 to the power 23.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "The number of entities in 1 mole is so important that it has its own name and symbol. Note this. It is known as the Avogadro constant, denoted by N-A. N-A equals 6.0221367 times 10 to the power 23 per mole, commonly 6.022 times 10 to the power 23.",
+  "src_hash": "manual-claude",
+  "title": "The number of entities in 1 mol is so important"
  },
  "bc7-2": {
-  "title": "Molar mass",
-  "src_hash": "manual-claude",
-  "spoken": "Next, molar mass. Remember this one. The mass of one mole of a substance, in grams, is called its molar mass. And the molar mass in grams is numerically equal to the atomic, molecular or formula mass in u.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Next, molar mass. Remember this one. The mass of one mole of a substance, in grams, is called its molar mass. And the molar mass in grams is numerically equal to the atomic, molecular or formula mass in u.",
+  "src_hash": "manual-claude",
+  "title": "Molar mass"
  },
  "bc8-0": {
-  "title": "Formula",
-  "src_hash": "manual-claude",
-  "spoken": "Now, percentage composition. Remember this one. The mass per cent of an element equals the mass of that element in the compound, divided by the molar mass of the compound, multiplied by 100.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Now, percentage composition. Remember this one. The mass per cent of an element equals the mass of that element in the compound, divided by the molar mass of the compound, multiplied by 100.",
+  "src_hash": "manual-claude",
+  "title": "Formula"
  },
  "bc8-1": {
-  "title": "Empirical vs molecular formula",
-  "src_hash": "manual-claude",
-  "spoken": "Next, two kinds of formula. Remember this one. An empirical formula represents the simplest whole number ratio of the various atoms present in a compound. The molecular formula shows the exact number of different types of atoms present in a molecule of a compound. So the empirical formula gives the simplest ratio, and multiplying it by a whole number gives the molecular formula.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Next, two kinds of formula. Remember this one. An empirical formula represents the simplest whole number ratio of the various atoms present in a compound. The molecular formula shows the exact number of different types of atoms present in a molecule of a compound. So the empirical formula gives the simplest ratio, and multiplying it by a whole number gives the molecular formula.",
+  "src_hash": "manual-claude",
+  "title": "Empirical vs molecular formula"
  },
  "bc8-2": {
-  "title": "Formula",
-  "src_hash": "manual-claude",
-  "spoken": "And here's how you connect them. Remember this one. Molecular formula equals n times the empirical formula, where n equals the molar mass divided by the empirical formula mass.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "And here's how you connect them. Remember this one. Molecular formula equals n times the empirical formula, where n equals the molar mass divided by the empirical formula mass.",
+  "src_hash": "manual-claude",
+  "title": "Formula"
  },
  "bc9-0": {
-  "title": "Stoichiometry deals with the calculations of masses",
-  "src_hash": "manual-claude",
-  "spoken": "Now, stoichiometry. Remember this one. Stoichiometry deals with the calculations of masses, sometimes volumes also, of the reactants and the products involved in a chemical reaction.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Now, stoichiometry. Remember this one. Stoichiometry deals with the calculations of masses, sometimes volumes also, of the reactants and the products involved in a chemical reaction.",
+  "src_hash": "manual-claude",
+  "title": "Stoichiometry deals with the calculations of masses"
  },
  "bc9-1": {
-  "title": "Limiting reagent",
-  "src_hash": "manual-claude",
-  "spoken": "Next, the limiting reagent. Remember this one. Careful here. It is the reactant which gets consumed first, and so limits the amount of product formed, when the reactants are not present in the exact stoichiometric amounts required by the balanced chemical equation. The other reactants, present in excess, are called excess reagents.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Next, the limiting reagent. Remember this one. Careful here. It is the reactant which gets consumed first, and so limits the amount of product formed, when the reactants are not present in the exact stoichiometric amounts required by the balanced chemical equation. The other reactants, present in excess, are called excess reagents.",
+  "src_hash": "manual-claude",
+  "title": "Limiting reagent"
  },
  "bc9-2": {
-  "title": "Concentration Terms (Summary)",
-  "src_hash": "manual-claude",
-  "spoken": "Concentration terms, in summary. Remember this one. Mass per cent, w by w, is the mass of solute divided by the mass of solution, times 100. Mole fraction of A is the number of moles of A divided by the total number of moles in the solution. Molarity, M, is the number of moles of solute divided by the volume of solution in litres, in moles per litre, which depends on temperature. Molality, small m, is the number of moles of solute divided by the mass of solvent in kilograms, in moles per kilogram, independent of temperature.",
   "fallback": false,
-  "locked": true
+  "locked": true,
+  "spoken": "Concentration terms, in summary. Remember this one. Mass per cent, w by w, is the mass of solute divided by the mass of solution, times 100. Mole fraction of A is the number of moles of A divided by the total number of moles in the solution. Molarity, M, is the number of moles of solute divided by the volume of solution in litres, in moles per litre, which depends on temperature. Molality, small m, is the number of moles of solute divided by the mass of solvent in kilograms, in moles per kilogram, independent of temperature.",
+  "src_hash": "manual-claude",
+  "title": "Concentration Terms (Summary)"
  }
 }
