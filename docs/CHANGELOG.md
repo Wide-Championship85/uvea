@@ -265,3 +265,6 @@
 
 ## Voice: Isomerism complete (32 cards)
 - Cards iso5-0 to iso10-1 cut from the second half of the same whole-chapter AI Studio recording (pauses there were only 0.4-2 s, so cut by clip length vs word count). `iso` now has audio on all 32 cards (Sulafat, manual). Not yet listened to: boundaries in the second half (iso7-0, iso9-1, iso10-1 are the longest vs their word count).
+
+## Voice: Aromatic Hydrocarbons (`ar`) wording and chunks
+- Hand-written spoken wording for all 32 `ar` cards in `audio/scripts/ar.json` (locked) and AI Studio chunks in `audio/pack/ar/`. Audio still to be recorded (Sulafat) and imported with `tools/audio_pack.py import ar <n> <file>`.

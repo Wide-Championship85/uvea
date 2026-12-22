@@ -1,0 +1,226 @@
+{
+ "ar0-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. A thin film of polyacetylene is used as battery electrodes. It is a good conductor, lighter and cheaper than metals. Cyclic polymerisation: 3 molecules of ethyne, passed through a red-hot iron tube at 873 K, give benzene. It is the best route from aliphatic to aromatic compounds.",
+  "src_hash": "manual-claude",
+  "title": "Polyacetylene &amp; cyclic polymerisation"
+ },
+ "ar0-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. 3 molecules of propyne, C-H-three, C triple bond C-H, through a red-hot iron tube at 873 K, give mesitylene, which is 1,3,5-trimethylbenzene. The conjugated diene, C-H-two double bond C-H, C-H double bond C-H-two, is conjugated, hence more stable.",
+  "src_hash": "manual-claude",
+  "title": "Margin note: Mesitylene"
+ },
+ "ar0-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Benzene can be built from acetic acid. Acetic acid with aqueous N-a-O-H gives sodium acetate. Soda lime and heat give C-H-four. Chlorine in light gives C-H-three-C-l. Sodium in dry ether, the Wurtz reaction, gives C-two-H-six. Chlorine in light gives C-two-H-five-C-l. Alc. K-O-H gives C-H-two double bond C-H-two. Bromine gives C-H-two-B-r, C-H-two-B-r. Alc. K-O-H gives C-H-two double bond C-H-B-r. N-a-N-H-two gives ethyne. Finally, the red-hot iron tube at 873 K gives benzene.",
+  "src_hash": "manual-claude",
+  "title": "Problem 9.14: Ethanoic acid → Benzene"
+ },
+ "ar0-3": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. The name aromatic comes from the Greek word aroma, meaning pleasant smell. The benzene ring is highly unsaturated, yet keeps its unsaturation in most reactions. Benzenoids contain a benzene ring, for example benzene, toluene, naphthalene and biphenyl. Careful here. Non-benzenoids are aromatic but contain another highly unsaturated ring instead.",
+  "src_hash": "manual-claude",
+  "title": "Arenes: benzenoids &amp; non-benzenoids"
+ },
+ "ar1-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Careful here. All 6 hydrogens of benzene are equivalent, so there is only one monosubstituted product. Remember this one. Disubstituted benzene gives three position isomers. Positions 1,2 or 1,6 are ortho. Positions 1,3 or 1,5 are meta. Position 1,4 is para. Examples are toluene, which is methylbenzene, and o-, m- and p-xylene, the dimethylbenzenes.",
+  "src_hash": "manual-claude",
+  "title": "Mono- and disubstituted benzenes"
+ },
+ "ar2-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Benzene was isolated by Michael Faraday in 1825. Its formula, C-six-H-six, shows high unsaturation. It forms a triozonide, which means three double bonds. Careful here. It gives only one monosubstituted derivative, because all 6 carbons and 6 hydrogens are identical.",
+  "src_hash": "manual-claude",
+  "title": "Evidence for structure"
+ },
+ "ar2-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Benzene is a cyclic 6-carbon ring with alternate single and double bonds, one hydrogen on each carbon. Careful here. That structure predicts two 1,2-dibromobenzenes, with bromine on doubly or singly bonded carbons, but only one ortho product exists. Kekulé explained this by oscillating double bonds.",
+  "src_hash": "manual-claude",
+  "title": "Kekulé structure (1865)"
+ },
+ "ar2-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Kekulé proposed carbon chains in 1858 and the ring structure of benzene in 1865, inspired by a dream of a snake seizing its own tail. On his centenary, polybenzenoid compounds were named Kekulenes.",
+  "src_hash": "manual-claude",
+  "title": "Box: Friedrich August Kekulé"
+ },
+ "ar2-3": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Careful here. The Kekulé structure fails to explain the unusual stability of benzene and its preference for substitution over addition. Remember this one. Benzene is a resonance hybrid of Kekulé structures A and B. The circle, C, shows six delocalised pi electrons.",
+  "src_hash": "manual-claude",
+  "title": "Resonance &amp; stability"
+ },
+ "ar2-4": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. All six carbons are s-p-two. There are six C-C sigma bonds in the hexagonal plane, plus six C-H sigma bonds. Each carbon keeps one unhybridised p orbital, perpendicular to the ring. Two equal lateral overlaps are possible: carbons 1 and 2, 3 and 4, 5 and 6, or carbons 2 and 3, 4 and 5, 6 and 1, as in Figure 9.7 a and b.",
+  "src_hash": "manual-claude",
+  "title": "Orbital overlap picture"
+ },
+ "ar2-5": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Two doughnut-shaped pi clouds lie above and below the ring, Figure 9.7 c and d. The delocalised cloud is held more strongly, so benzene is more stable than hypothetical cyclohexatriene. X-ray studies show that benzene is planar, and all six C-C bonds are 139 pm, between the C-C single bond at 154 pm and the C double bond C at 133 pm. That explains its reluctance towards addition.",
+  "src_hash": "manual-claude",
+  "title": "Delocalisation &amp; X-ray data"
+ },
+ "ar3-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. There are three conditions for aromaticity. 1, planarity. 2, complete delocalisation of pi electrons in the ring. 3, 4n plus 2 pi electrons, where n is 0, 1, 2 and so on, giving 2, 6, 10, 14 pi electrons.",
+  "src_hash": "manual-claude",
+  "title": "Conditions for aromaticity"
+ },
+ "ar3-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Benzene, the cyclopentadienyl anion and the cycloheptatrienyl cation have n equal to 1, with 6 pi electrons. Naphthalene has n equal to 2, with 10 pi electrons. Anthracene and phenanthrene have n equal to 3, with 14 pi electrons.",
+  "src_hash": "manual-claude",
+  "title": "Examples"
+ },
+ "ar4-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Benzene is commercially isolated from coal tar. Preparation, 1: cyclic polymerisation of ethyne through a red-hot iron tube at 873 K. 2: decarboxylation, where sodium benzoate, C-six-H-five-C-O-O-N-a, heated with sodium hydroxide and calcium oxide gives benzene plus sodium carbonate. 3: reduction of phenol, where phenol vapour over heated zinc dust gives benzene plus zinc oxide.",
+  "src_hash": "manual-claude",
+  "title": "Laboratory methods"
+ },
+ "ar4-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Careful here. Excess chlorine with anhyd. A-l-C-l-three, in the dark and cold, gives C-six-C-l-six, hexachlorobenzene. This is E-S-R, electrophilic substitution, with no hydrogen left. Remember this one. Excess chlorine in light at 500 K gives benzene hexachloride, B-H-C, also called gammaxane, by addition.",
+  "src_hash": "manual-claude",
+  "title": "Margin note: Cl2 — substitution vs addition"
+ },
+ "ar5-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Aromatic hydrocarbons are non-polar, colourless liquids or solids with a characteristic aroma. Naphthalene balls are a moth repellent. They are immiscible with water, miscible with organic solvents, and burn with a sooty flame.",
+  "src_hash": "manual-claude",
+  "title": "Physical properties"
+ },
+ "ar5-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Nitration: benzene with nitrating mixture, concentrated nitric acid plus concentrated sulphuric acid, at 323 to 333 K gives nitrobenzene plus water.",
+  "src_hash": "manual-claude",
+  "title": "Nitration"
+ },
+ "ar5-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Halogenation: benzene with chlorine and a Lewis acid, anhydrous ferric chloride, F-e-B-r-three or A-l-C-l-three, gives chlorobenzene plus hydrochloric acid.",
+  "src_hash": "manual-claude",
+  "title": "Halogenation"
+ },
+ "ar5-3": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Sulphonation: benzene with fuming sulphuric acid, called oleum, which is sulphuric acid plus S-O-three, on heating gives benzenesulphonic acid plus water.",
+  "src_hash": "manual-claude",
+  "title": "Sulphonation"
+ },
+ "ar5-4": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Friedel-Crafts alkylation: benzene with methyl chloride or ethyl chloride and anhydrous A-l-C-l-three gives toluene or ethylbenzene, plus hydrochloric acid.",
+  "src_hash": "manual-claude",
+  "title": "Friedel–Crafts alkylation"
+ },
+ "ar5-5": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Friedel-Crafts acylation: benzene with acetyl chloride and anhydrous A-l-C-l-three, on heating, gives acetophenone plus hydrochloric acid. With the acetic anhydride route, and anhydrous A-l-C-l-three on heating, benzene gives acetophenone plus acetic acid.",
+  "src_hash": "manual-claude",
+  "title": "Friedel–Crafts acylation"
+ },
+ "ar5-6": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Benzene plus 6 chlorine, in excess, with anhydrous A-l-C-l-three, in the dark and cold, gives C-six-C-l-six plus 6 hydrochloric acid, by successive substitution.",
+  "src_hash": "manual-claude",
+  "title": "Excess reagent: hexachlorobenzene"
+ },
+ "ar6-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Anhydrous A-l-C-l-three, a Lewis acid, generates the chloronium ion, the carbocation R plus, and the acylium ion R-C-O plus, along with A-l-C-l-four minus. For nitration, sulphuric acid, the acid, protonates nitric acid, the base, giving the nitronium ion, N-O-two plus, plus water, plus H-S-O-four minus. It is a simple acid-base equilibrium.",
+  "src_hash": "manual-claude",
+  "title": "Step (a): Generation of electrophile"
+ },
+ "ar6-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. The electrophile E plus attacks the ring and gives the sigma complex, the arenium ion, with one s-p-three carbon, stabilised by 3 resonance structures. The arenium ion loses aromaticity, because delocalisation stops at the s-p-three carbon. Aromaticity is restored after the electrophile substitution.",
+  "src_hash": "manual-claude",
+  "title": "Step (b): Arenium ion (σ-complex)"
+ },
+ "ar6-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. A-l-C-l-four minus, in halogenation, alkylation and acylation, or H-S-O-four minus, in nitration, removes H plus from the s-p-three carbon. This restores aromaticity and regenerates the catalyst.",
+  "src_hash": "manual-claude",
+  "title": "Step (c): Removal of proton"
+ },
+ "ar7-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Addition reactions. Benzene plus 3 hydrogen, with nickel, heat and high temperature and pressure, gives cyclohexane. Benzene plus 3 chlorine, under U-V light at 500 K, gives benzene hexachloride, B-H-C, also called gammaxane, C-six-H-six-C-l-six.",
+  "src_hash": "manual-claude",
+  "title": "Addition (vigorous conditions)"
+ },
+ "ar7-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Combustion: C-six-H-six plus 15 by 2 oxygen gives 6 carbon dioxide plus 3 water, with a sooty flame. In general, C-x-H-y plus x plus y by 4 oxygen gives x carbon dioxide plus y by 2 water.",
+  "src_hash": "manual-claude",
+  "title": "Combustion"
+ },
+ "ar8-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Careful here. Orientation depends on the group already present on the ring, not on the entering group. Either ortho and para products, or meta products, dominate.",
+  "src_hash": "manual-claude",
+  "title": "Basis of directive influence"
+ },
+ "ar8-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. The O-H group has a plus R effect that raises electron density at the ortho and para positions, outweighing its minus I effect. So it activates the ring. Other activators are N-H-two, N-H-R, N-H-C-O-C-H-three, O-C-H-three, C-H-three and C-two-H-five.",
+  "src_hash": "manual-claude",
+  "title": "o/p-directing activating groups (–OH)"
+ },
+ "ar8-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Halogens have a strong minus I effect that lowers overall ring electron density, which gives moderately deactivating. The plus R effect keeps the ortho and para positions richer than meta, which gives o/p-directing.",
+  "src_hash": "manual-claude",
+  "title": "Halogens: deactivating yet o/p-directing"
+ },
+ "ar8-3": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. The meta-directing groups are nitrogen dioxide, C-N, C-H-O, C-O-R, C-O-O-H, C-O-O-R and S-O-three-H. Strong minus I and minus R effects lower the ring density. Ortho and para become poorer than meta, so the electrophile attacks the meta position.",
+  "src_hash": "manual-claude",
+  "title": "Meta-directing deactivating groups"
+ },
+ "ar9-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Benzene and polynuclear aromatic hydrocarbons, P-A-H-s, with more than two fused benzene rings are toxic and carcinogenic. They form by incomplete combustion of tobacco, coal and petroleum, and they damage D-N-A. Examples: 1,2-benzanthracene, 3-methylcholanthrene, 1,2-benzpyrene, 1,2,5,6-dibenzanthracene, and 9,10-dimethyl-1,2-benzanthracene.",
+  "src_hash": "manual-claude",
+  "title": "Carcinogenic polynuclear hydrocarbons"
+ }
+}

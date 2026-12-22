@@ -1,0 +1,17 @@
+Remember this one. Benzene was isolated by Michael Faraday in 1825. Its formula, C-six-H-six, shows high unsaturation. It forms a triozonide, which means three double bonds. Careful here. It gives only one monosubstituted derivative, because all 6 carbons and 6 hydrogens are identical.
+
+<long pause>
+
+Remember this one. Benzene is a cyclic 6-carbon ring with alternate single and double bonds, one hydrogen on each carbon. Careful here. That structure predicts two 1,2-dibromobenzenes, with bromine on doubly or singly bonded carbons, but only one ortho product exists. Kekulé explained this by oscillating double bonds.
+
+<long pause>
+
+Remember this one. Kekulé proposed carbon chains in 1858 and the ring structure of benzene in 1865, inspired by a dream of a snake seizing its own tail. On his centenary, polybenzenoid compounds were named Kekulenes.
+
+<long pause>
+
+Careful here. The Kekulé structure fails to explain the unusual stability of benzene and its preference for substitution over addition. Remember this one. Benzene is a resonance hybrid of Kekulé structures A and B. The circle, C, shows six delocalised pi electrons.
+
+<long pause>
+
+Remember this one. All six carbons are s-p-two. There are six C-C sigma bonds in the hexagonal plane, plus six C-H sigma bonds. Each carbon keeps one unhybridised p orbital, perpendicular to the ring. Two equal lateral overlaps are possible: carbons 1 and 2, 3 and 4, 5 and 6, or carbons 2 and 3, 4 and 5, 6 and 1, as in Figure 9.7 a and b.
