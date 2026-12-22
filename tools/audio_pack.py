@@ -93,29 +93,39 @@ def gaps(path, noise="-38dB", mind=0.30):
 
 
 def choose_cuts(gs, words, total):
-    """Pick len(words)-1 pause midpoints, in order, that best match each card's share of the words (DP)."""
+    """Pick len(words)-1 pause midpoints, in order, so each clip's length fits its word count (DP).
+    Pauses may differ in length (AI Studio often shortens them as a long file goes on), so lengths are
+    measured in "speech time": the time left after the long pauses are removed."""
     n = len(words) - 1
     if n == 0:
         return [], 0.0
     if len(gs) < n:
         return None, None
-    tw = float(sum(words)); cum = 0; exp = []
-    for w in words[:-1]:
-        cum += w; exp.append(total * cum / tw)
-    INF = 1e18
-    m = len(gs)
-    cost = lambda k, j: abs(gs[j][0] - exp[k]) / total * 10 - min(gs[j][1], 1.5)
+    LONG = 0.9
+    tw = float(sum(words))
+    speech_total = total - sum(d for _, d in gs if d >= LONG)
+    pos = [g[0] - sum(d for m_, d in gs if d >= LONG and m_ < g[0]) for g in gs]
+    rate = speech_total / tw
+    m = len(gs); INF = 1e18
+
+    def seg(prev, j, k):  # clip k runs from cut prev (None = start) to cut j (None = end)
+        a = 0.0 if prev is None else pos[prev]
+        e = speech_total if j is None else pos[j]
+        exp = words[k] * rate
+        c = abs((e - a) - exp) / exp
+        return c - (0 if j is None else min(gs[j][1], 1.5) * 0.4)
+
     dp = [[INF] * m for _ in range(n)]; bk = [[-1] * m for _ in range(n)]
     for j in range(m):
-        dp[0][j] = cost(0, j)
+        dp[0][j] = seg(None, j, 0)
     for k in range(1, n):
-        best, bi = INF, -1
         for j in range(m):
-            if j > 0 and dp[k - 1][j - 1] < best:
-                best, bi = dp[k - 1][j - 1], j - 1
-            if bi >= 0:
-                dp[k][j] = best + cost(k, j); bk[k][j] = bi
-    j = min(range(m), key=lambda x: dp[n - 1][x])
+            for i in range(j):
+                if dp[k - 1][i] < INF:
+                    c = dp[k - 1][i] + seg(i, j, k)
+                    if c < dp[k][j]:
+                        dp[k][j] = c; bk[k][j] = i
+    j = min(range(m), key=lambda x: dp[n - 1][x] + seg(x, None, n))
     if dp[n - 1][j] >= INF:
         return None, None
     cuts = [0] * n

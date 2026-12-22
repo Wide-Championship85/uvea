@@ -1,17 +1,21 @@
-First type: chain isomerism. Remember this one. Chain isomers are compounds with the same molecular formula but different carbon skeletons. Example, C-five-H-twelve. Pentane, isopentane, which is 2-methylbutane, and neopentane, which is 2,2-dimethylpropane.
+There are two ways to draw conformations. Way 1, sawhorse projections. Remember this one. The molecule is viewed along the molecular axis. The central C-C bond is drawn as a longer diagonal line, with the lower end as the front carbon and the upper end as the rear carbon. Each carbon has three C-H lines, inclined at 120° to each other.
 
 <long pause>
 
-Next, position isomerism. Remember this one. These are compounds differing in the position of a substituent atom or functional group on the carbon skeleton. Example, C-three-H-eight-O. Propan-1-ol and propan-2-ol.
+Way 2, Newman projections. Remember this one. The molecule is viewed head-on along the C-C bond. The front carbon is a dot with three bonds at 120°, and the rear carbon is a circle with three shorter bonds at 120°.
 
 <long pause>
 
-Then, functional group isomerism. Remember this one. These are compounds with the same molecular formula but different functional groups. Example, C-three-H-six-O. Propanone, a ketone, and propanal, an aldehyde.
+Remember this one. The angle of rotation about the C-C bond is called the dihedral angle, or torsional angle. Bond lengths and bond angles remain unchanged across conformers.
 
 <long pause>
 
-Now, metamerism. Remember this one. It arises due to different alkyl chains on either side of a divalent functional group, such as the ether oxygen or the N-H group. Example, C-four-H-ten-O. Methoxypropane, C-H-three-O-C-three-H-seven, and ethoxyethane, C-two-H-five-O-C-two-H-five.
+Now, which conformation is preferred? Remember this one. In the staggered form of ethane, the C-H electron clouds are farthest apart. That gives minimum repulsion, minimum energy, least torsional strain, and maximum stability. So it is the preferred conformation.
 
 <long pause>
 
-Let's check one more formula. Remember this one. The isomers of C-four-H-eight-O are two aldehydes, butanal and 2-methylpropanal, and one ketone, butan-2-one.
+And the eclipsed form. Remember this one. Here the C-H electron clouds are closest, causing maximum torsional strain and lowest stability.
+
+<long pause>
+
+How big is the difference? Remember this one. The energy difference between staggered and eclipsed ethane is 12.5 kJ per mole. This is easily overcome by thermal or kinetic energy, through intermolecular collisions at ordinary temperatures. So rotation is nearly free, and separate conformers cannot be isolated.

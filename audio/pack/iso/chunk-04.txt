@@ -1,17 +1,17 @@
-There are two ways to draw conformations. Way 1, sawhorse projections. Remember this one. The molecule is viewed along the molecular axis. The central C-C bond is drawn as a longer diagonal line, with the lower end as the front carbon and the upper end as the rear carbon. Each carbon has three C-H lines, inclined at 120° to each other.
+Remember this one. The cis and trans isomers have the same structure but different spatial configuration. That results in different melting points, boiling points, dipole moments, and solubilities.
 
 <long pause>
 
-Way 2, Newman projections. Remember this one. The molecule is viewed head-on along the C-C bond. The front carbon is a dot with three bonds at 120°, and the rear carbon is a circle with three shorter bonds at 120°.
+Take but-2-ene. Remember this one. Cis-but-2-ene has a boiling point of 277 K and a dipole moment of 0.33 D, so it is polar. Trans-but-2-ene boils at 274 K and has a dipole moment of 0 D, so it is non-polar, because the opposite C-C-H-three bond dipoles cancel.
 
 <long pause>
 
-Remember this one. The angle of rotation about the C-C bond is called the dihedral angle, or torsional angle. Bond lengths and bond angles remain unchanged across conformers.
+Remember this one. In solids, the trans isomer generally has a higher melting point than the cis isomer. Geometrical isomerism is also shown by alkenes of the type X-Y-C double bond C-X-Z, and X-Y-C double bond C-Z-W.
 
 <long pause>
 
-Now, which conformation is preferred? Remember this one. In the staggered form of ethane, the C-H electron clouds are farthest apart. That gives minimum repulsion, minimum energy, least torsional strain, and maximum stability. So it is the preferred conformation.
+Some examples of cis-trans pairs. Remember this one. Cis and trans 1,2-dichloroethene, and cis and trans 3,4-dimethylhex-3-ene.
 
 <long pause>
 
-And the eclipsed form. Remember this one. Here the C-H electron clouds are closest, causing maximum torsional strain and lowest stability.
+Now a condition check, Problem 13.11. Remember this one. C-six-H-five-C-H double bond C-H-C-H-three, and C-H-three-C-H double bond C-C-l-C-H-three, show cis-trans isomerism. But C-H-three-C double bond C-H-C-two-H-five, and C-H-two double bond C-B-r-two, do not. Careful here. The reason is that one of the doubly bonded carbons carries two identical groups.

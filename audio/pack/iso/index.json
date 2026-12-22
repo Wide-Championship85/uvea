@@ -31,9 +31,7 @@
     "text": "Section 12.6.1 structural isomerism. Remember this one. These are compounds with the same molecular formula but different structures, that is, different manners in which the atoms are linked.",
     "title": "Structural Isomerism",
     "words": 28
-   }
-  ],
-  [
+   },
    {
     "id": "iso1-2",
     "text": "First type: chain isomerism. Remember this one. Chain isomers are compounds with the same molecular formula but different carbon skeletons. Example, C-five-H-twelve. Pentane, isopentane, which is 2-methylbutane, and neopentane, which is 2,2-dimethylpropane.",
@@ -63,9 +61,7 @@
     "text": "Let's check one more formula. Remember this one. The isomers of C-four-H-eight-O are two aldehydes, butanal and 2-methylpropanal, and one ketone, butan-2-one.",
     "title": "Isomers of C4H8O: two aldehydes",
     "words": 22
-   }
-  ],
-  [
+   },
    {
     "id": "iso3-1",
     "text": "Section 12.6.2 stereoisomerism. Remember this one. These are compounds having the same constitution and sequence of covalent bonds, but differing in the relative positions of their atoms or groups in space. Careful here. The bonds are in the same order; only the arrangement in space differs. They are classified into geometrical and optical isomerism.",
@@ -127,15 +123,15 @@
     "text": "And the eclipsed form. Remember this one. Here the C-H electron clouds are closest, causing maximum torsional strain and lowest stability.",
     "title": "Eclipsed conformation",
     "words": 21
-   }
-  ],
-  [
+   },
    {
     "id": "iso6-2",
     "text": "How big is the difference? Remember this one. The energy difference between staggered and eclipsed ethane is 12.5 kJ per mole. This is easily overcome by thermal or kinetic energy, through intermolecular collisions at ordinary temperatures. So rotation is nearly free, and separate conformers cannot be isolated.",
     "title": "Energy difference: staggered vs eclipsed ethane",
     "words": 47
-   },
+   }
+  ],
+  [
    {
     "id": "iso7-0",
     "text": "Now, alkenes. Careful here. Ethene, C-two-H-four, and propene, C-three-H-six, have only one structure. Remember this one. Higher alkenes show structural and geometrical isomerism.",
@@ -159,9 +155,7 @@
     "text": "Remember this one. Restricted rotation around the C double bond C gives rise to stereoisomers with different spatial geometries. These are called geometrical isomers. For example, alkenes of the type Y-X-C double bond C-X-Y.",
     "title": "Restricted rotation around the C=C double bond gives rise to stereoisomers with different spatial geometries called geometrical isomers",
     "words": 34
-   }
-  ],
-  [
+   },
    {
     "id": "iso8-1",
     "text": "Remember this one. In the cis isomer, two identical atoms or groups lie on the same side of the double bond.",
@@ -173,7 +167,9 @@
     "text": "Remember this one. In the trans isomer, two identical atoms or groups lie on opposite sides of the double bond.",
     "title": "Trans-Isomer",
     "words": 20
-   },
+   }
+  ],
+  [
    {
     "id": "iso9-0",
     "text": "Remember this one. The cis and trans isomers have the same structure but different spatial configuration. That results in different melting points, boiling points, dipole moments, and solubilities.",

@@ -258,3 +258,7 @@
 
 ## Voice: Isomerism (`iso`) wording and chunks
 - Hand-written spoken wording for all 32 `iso` cards in `audio/scripts/iso.json` (locked), 6 AI Studio chunks in `audio/pack/iso/` (last two merged). Audio still to be recorded (Sulafat) and imported with `tools/audio_pack.py import iso <n> <file>`.
+
+## Voice: Isomerism first 15 cards, smarter cutting
+- `audio_pack.py` `choose_cuts` now scores each clip's length against its word count in "speech time" (long pauses removed), because AI Studio shortens `<long pause>` as a long file goes on (about 9 s at the start, under 1 s near the end). A whole-chapter recording could therefore only be cut for its first 15 cards.
+- `iso` cards iso0-0 to iso4-3 imported (Sulafat, manual). Remaining 17 cards are chunks 2-4 in `audio/pack/iso/`.
