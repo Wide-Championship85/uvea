@@ -271,3 +271,6 @@
 
 ## Voice: Aromatic Hydrocarbons complete (32 cards)
 - All 32 `ar` cards cut from one whole-chapter AI Studio recording (Sulafat, manual), matched by clip length vs word count (pauses were 0.6-3 s). Speaking rates 0.39-0.65 s/word; not yet listened to (longest vs word count: ar9-0, ar7-0, ar5-5).
+
+## Voice: Aliphatic Hydrocarbons Part 1 (`hc`, cards hc0-0 to hc10-1) wording and chunks
+- "Part 1" = introduction and alkanes, the first 32 of 63 `hc` cards (sections 0-10, ending at conformations of ethane). Hand-written wording in `audio/scripts/hc.json` (locked) and 6 AI Studio chunks in `audio/pack/hc/`. Part 2 (alkenes and alkynes, 31 cards) still to do. Audio still to be recorded (Sulafat).

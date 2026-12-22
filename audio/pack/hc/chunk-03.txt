@@ -1,0 +1,17 @@
+Remember this one. Alkyl groups, C-n-H-two-n plus 1, are formed by removing one hydrogen from an alkane. C-five-H-11 has 8 isomeric alkyl structures, as in Problem 13.2.
+
+<long pause>
+
+Remember this one. Key I-U-P-A-C rules: lowest locant sum, and alphabetical order. The prefixes sec and tert are ignored in alphabetical ordering, whereas iso and neo are considered part of the fundamental name.
+
+<long pause>
+
+Remember this one. 13.2.2 Preparation, 1: from unsaturated hydrocarbons, by hydrogenation. Alkenes and alkynes plus H-two, over finely divided platinum or palladium at room temperature, or nickel at higher temperature and pressure, give alkanes.
+
+<long pause>
+
+Remember this one. 2: from alkyl halides, by reduction. Alkyl halides, except fluorides, are reduced with zinc and dilute hydrochloric acid to alkanes.
+
+<long pause>
+
+Remember this one. Wurtz reaction: 2 R-X plus 2 sodium, in dry ether, gives R-R plus 2 N-a-X. Careful here. It prepares symmetrical alkanes with an even number of carbons. Methane cannot be prepared, and two different alkyl halides give a mixture of alkanes.

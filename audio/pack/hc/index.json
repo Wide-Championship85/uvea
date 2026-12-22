@@ -1,0 +1,209 @@
+{
+ "chapter": "hc",
+ "chunks": [
+  [
+   {
+    "id": "hc0-0",
+    "title": "Fuels from hydrocarbons",
+    "text": "Remember this one. Fuels: L-P-G, liquefied petroleum gas, gives the least domestic pollution. C-N-G is compressed natural gas, and L-N-G is liquefied natural gas. Petrol, diesel and kerosene are obtained by fractional distillation of petroleum, while coal gas comes from destructive distillation of coal.",
+    "words": 44
+   },
+   {
+    "id": "hc0-1",
+    "title": "Used to manufacture polymers",
+    "text": "Remember this one. Hydrocarbons are used to manufacture polymers such as polythene, polypropene and polystyrene, and also paint solvents, dyes and drugs.",
+    "words": 22
+   },
+   {
+    "id": "hc0-2",
+    "title": "Classification",
+    "text": "Remember this one. 13.1 Classification. First, saturated: alkanes are open-chain, and cycloalkanes are closed-chain, or ring. Second, unsaturated: alkenes with a C double bond C, and alkynes with a C triple bond C. Third, aromatic hydrocarbons.",
+    "words": 36
+   },
+   {
+    "id": "hc1-0",
+    "title": "Alkanes: inertness and methane",
+    "text": "Remember this one. Alkanes, also called paraffins, have the general formula C-n-H-two-n plus 2, and are inert under normal conditions. Methane, C-H-four, is found in coal mines and marshy places.",
+    "words": 30
+   },
+   {
+    "id": "hc1-1",
+    "title": "Methane has a regular tetrahedral structure",
+    "text": "Remember this one. Methane has a regular tetrahedral structure. The H-C-H angle is 109.5°, the C-C bond length is 154 pm, and the C-H bond length is 112 pm.",
+    "words": 29
+   }
+  ],
+  [
+   {
+    "id": "hc1-2",
+    "title": "Methane, ethane, and propane have only one structure",
+    "text": "Careful here. Methane, ethane and propane have only one structure. Remember this one. Butane, C-four-H-ten, has two chain isomers: butane, with boiling point 273 K, and 2-methylpropane, also called isobutane, with boiling point 261 K.",
+    "words": 35
+   },
+   {
+    "id": "hc2-0",
+    "title": "Pentane (C5H12) has three chain isomers",
+    "text": "Remember this one. Pentane, C-five-H-twelve, has three chain isomers: n-pentane, boiling point 309 K; 2-methylbutane, called isopentane, boiling point 301 K; and 2,2-dimethylpropane, called neopentane, boiling point 282.5 K.",
+    "words": 29
+   },
+   {
+    "id": "hc2-1",
+    "title": "Hexane (C6H14) has 5 chain isomers (Problem 13.1)",
+    "text": "Remember this one. Hexane, C-six-H-14, has 5 chain isomers, as in Problem 13.1.",
+    "words": 13
+   },
+   {
+    "id": "hc2-2",
+    "title": "Carbon atoms are classified by attached carbon count as primary",
+    "text": "Remember this one. Carbon atoms are classified by the number of carbons attached: primary, or 1 degree; secondary, or 2 degree; tertiary, or 3 degree; and quaternary, or neo, 4 degree.",
+    "words": 31
+   },
+   {
+    "id": "hc3-0",
+    "title": "Isomer counts — C6H14 (5), C7H16 (9), C10H22 (75).",
+    "text": "Remember this one. Isomer counts: C-six-H-14 has 5, C-seven-H-16 has 9, and C-ten-H-22 has 75.",
+    "words": 15
+   }
+  ],
+  [
+   {
+    "id": "hc3-1",
+    "title": "Alkyl groups and their isomers",
+    "text": "Remember this one. Alkyl groups, C-n-H-two-n plus 1, are formed by removing one hydrogen from an alkane. C-five-H-11 has 8 isomeric alkyl structures, as in Problem 13.2.",
+    "words": 27
+   },
+   {
+    "id": "hc4-0",
+    "title": "Key IUPAC rules",
+    "text": "Remember this one. Key I-U-P-A-C rules: lowest locant sum, and alphabetical order. The prefixes sec and tert are ignored in alphabetical ordering, whereas iso and neo are considered part of the fundamental name.",
+    "words": 33
+   },
+   {
+    "id": "hc5-0",
+    "title": "Preparation — 1. From unsaturated hydrocarbons (Hydrogenation)",
+    "text": "Remember this one. 13.2.2 Preparation, 1: from unsaturated hydrocarbons, by hydrogenation. Alkenes and alkynes plus H-two, over finely divided platinum or palladium at room temperature, or nickel at higher temperature and pressure, give alkanes.",
+    "words": 34
+   },
+   {
+    "id": "hc5-1",
+    "title": "From alkyl halides (Reduction)",
+    "text": "Remember this one. 2: from alkyl halides, by reduction. Alkyl halides, except fluorides, are reduced with zinc and dilute hydrochloric acid to alkanes.",
+    "words": 23
+   },
+   {
+    "id": "hc6-0",
+    "title": "Wurtz reaction",
+    "text": "Remember this one. Wurtz reaction: 2 R-X plus 2 sodium, in dry ether, gives R-R plus 2 N-a-X. Careful here. It prepares symmetrical alkanes with an even number of carbons. Methane cannot be prepared, and two different alkyl halides give a mixture of alkanes.",
+    "words": 44
+   }
+  ],
+  [
+   {
+    "id": "hc6-1",
+    "title": "From carboxylic acids — (i) Soda-lime decarboxylation",
+    "text": "Remember this one. 3: from carboxylic acids. First, soda-lime decarboxylation: R-C-O-O-N-a plus sodium hydroxide, with calcium oxide and heat, gives R-H plus sodium carbonate. The alkane has one carbon less than the acid.",
+    "words": 33
+   },
+   {
+    "id": "hc6-2",
+    "title": "Kolbe's electrolytic method",
+    "text": "Remember this one. Second, Kolbe's electrolytic method. Electrolysis of the aqueous sodium or potassium salt of a carboxylic acid gives a symmetrical alkane with an even carbon count, plus 2 carbon dioxide at the anode, and H-two plus sodium hydroxide at the cathode. The pH increases with time. Methane cannot be prepared.",
+    "words": 52
+   },
+   {
+    "id": "hc7-0",
+    "title": "Physical properties",
+    "text": "Remember this one. Physical properties: alkanes are non-polar, colourless, odourless and hydrophobic, soluble in non-polar solvents. Carbons 1 to 4 are gases, carbons 5 to 17 are liquids, and 18 carbons and above are solids at 298 K.",
+    "words": 38
+   },
+   {
+    "id": "hc7-1",
+    "title": "Boiling point increases with molecular mass",
+    "text": "Remember this one. Boiling point increases with molecular mass, that is, surface area, and decreases with branching, because a compact spherical shape reduces van der Waals contact. n-pentane at 309.1 K is higher than isopentane at 300.9 K, which is higher than neopentane at 282.5 K.",
+    "words": 46
+   },
+   {
+    "id": "hc7-2",
+    "title": "Melting point depends strongly on molecular symmetry",
+    "text": "Remember this one. Melting point depends strongly on molecular symmetry. Neopentane at 256.4 K is higher than n-pentane at 143.3 K, which is higher than isopentane at 113.1 K.",
+    "words": 29
+   }
+  ],
+  [
+   {
+    "id": "hc7-3",
+    "title": "Substitution (Halogenation)",
+    "text": "Remember this one. 1, substitution, or halogenation. It occurs at 573 to 773 K, or in diffused sunlight or U-V light. Methane gives C-H-three-C-l, C-H-two-C-l-two, chloroform and carbon tetrachloride.",
+    "words": 29
+   },
+   {
+    "id": "hc8-0",
+    "title": "Reactivity in halogenation",
+    "text": "Remember this one. Halogen reactivity: F-two is greater than Cl-two, greater than Br-two, greater than I-two. For hydrogen replacement, reactivity is 3 degree, then 2 degree, then 1 degree.",
+    "words": 29
+   },
+   {
+    "id": "hc8-1",
+    "title": "Fluorination is violently fast",
+    "text": "Remember this one. Fluorination is violently fast. Iodination is slow and reversible, requiring oxidising agents such as H-I-O-three or H-N-O-three to destroy H-I.",
+    "words": 23
+   },
+   {
+    "id": "hc8-2",
+    "title": "Free radical chain mechanism",
+    "text": "Remember this one. Free radical chain mechanism. First, initiation, the homolysis of Cl-Cl. Second, propagation: C-H-four plus a chlorine radical gives a methyl radical plus hydrochloric acid, and the methyl radical plus Cl-two gives C-H-three-C-l plus a chlorine radical. Third, termination, the coupling of radicals. Two methyl radicals form trace ethane as a by-product.",
+    "words": 54
+   },
+   {
+    "id": "hc8-3",
+    "title": "Combustion",
+    "text": "Remember this one. 2, combustion. C-n-H-two-n plus 2, plus 3n plus 1 over 2 of O-two, gives n carbon dioxide plus n plus 1 water. It is exothermic, so alkanes are used as fuels. Incomplete combustion yields carbon black, used in printer ink and pigments.",
+    "words": 45
+   }
+  ],
+  [
+   {
+    "id": "hc9-0",
+    "title": "Controlled oxidation",
+    "text": "Remember this one. 3, controlled oxidation. First, 2 C-H-four plus O-two, with copper at 523 K and 100 atm, gives 2 C-H-three-O-H. Second, C-H-four plus O-two, with M-o-two-O-three and heat, gives H-C-H-O plus water. Third, 2 C-H-three-C-H-three plus 3 O-two, with C-H-three-C-O-O-M-n and heat, gives 2 acetic acid plus 2 water. Fourth, alkanes with 3 degree hydrogens oxidise with potassium permanganate to 3 degree alcohols. 2-methylpropane gives 2-methylpropan-2-ol.",
+    "words": 68
+   },
+   {
+    "id": "hc9-1",
+    "title": "Isomerisation",
+    "text": "Remember this one. 4, isomerisation. n-alkanes heated with anhydrous A-l-C-l-three plus hydrochloric acid gas isomerise to branched alkanes.",
+    "words": 18
+   },
+   {
+    "id": "hc9-2",
+    "title": "Aromatisation (Reforming)",
+    "text": "Remember this one. 5, aromatisation, or reforming. n-alkanes with 6 or more carbons, heated at 773 K and 10 to 20 atm over C-r-two-O-three, V-two-O-five or M-o-two-O-three on alumina, dehydrogenate and cyclise to benzene. n-hexane gives benzene, and n-heptane gives toluene.",
+    "words": 41
+   },
+   {
+    "id": "hc9-3",
+    "title": "Reaction with steam",
+    "text": "Remember this one. 6, reaction with steam: C-H-four plus water, with nickel at 1273 K, gives carbon monoxide plus 3 H-two. This is industrial H-two, or syngas, production.",
+    "words": 28
+   },
+   {
+    "id": "hc9-4",
+    "title": "Pyrolysis (Cracking)",
+    "text": "Remember this one. 7, pyrolysis, or cracking. Thermal decomposition of higher alkanes into lower alkanes and alkenes, via free radicals. Dodecane at 973 K over platinum, palladium or nickel gives heptane plus pentene.",
+    "words": 33
+   },
+   {
+    "id": "hc10-0",
+    "title": "Conformers of ethane",
+    "text": "Remember this one. Free rotation about the C-C sigma bond gives infinite conformers, hindered by a torsional strain barrier of 1 to 20 kJ per mole.",
+    "words": 26
+   },
+   {
+    "id": "hc10-1",
+    "title": "Eclipsed and staggered ethane",
+    "text": "Remember this one. Ethane extremes: eclipsed, where hydrogens are closest, and staggered, where hydrogens are farthest apart, with intermediate skew conformations. They are represented by sawhorse and Newman projections, and bond lengths and angles stay constant.",
+    "words": 36
+   }
+  ]
+ ]
+}
