@@ -254,3 +254,4 @@
 - `bc` chunks 6 and 7 merged into one chunk (7 cards) so they can be generated in a single AI Studio run.
 - `bc` chunk 5 (cards `bc5-2` to `bc7-1`) imported from AI Studio (Sulafat).
 - `bc` chunk 6 (merged, cards `bc7-2` to `bc9-2`) imported. Chapter `bc` is complete: all 32 cards have voice (Sulafat, AI Studio, 666 s). Checked in Chromium that the real files play in Interactive mode.
+- Interactive mode opening redone as a 3D book: rises in, light sweep over the gold-embossed cover, cover opens to the endpaper and a ruled page with a ribbon bookmark, two pages flip, then the camera moves into the first notebook page (about 2.3 s, click to skip, off for reduced motion). `interactive.js?v=11`.

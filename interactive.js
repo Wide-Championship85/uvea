@@ -74,13 +74,33 @@
     ".iv-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #d6d3ee;flex:none}",
     ".iv-bar .play{background:#1b1894;color:#fff;border-color:#1b1894;min-width:92px}.iv-bar .play:hover{background:#302da8}",
     ".iv-bar label{display:inline-flex;align-items:center;gap:6px;font:600 12.5px Inter,sans-serif;color:#2c2a6e;cursor:pointer}",
-    ".iv-intro{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:#e9e6f6;perspective:1600px;cursor:pointer;animation:ivfade .5s 2.1s ease forwards}",
-    ".iv-pg0{position:absolute;width:min(420px,80vw);aspect-ratio:3/4;max-height:68vh;border-radius:6px 16px 16px 6px;background:#fffdf4 repeating-linear-gradient(transparent 0 31px,#dbe4f6 31px 32px);box-shadow:0 26px 60px -30px #1b1894aa}",
-    ".iv-cover{position:relative;width:min(420px,80vw);aspect-ratio:3/4;max-height:68vh;border-radius:6px 16px 16px 6px;background:linear-gradient(135deg,#1b1894,#3a37c4);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:26px;transform-origin:left center;backface-visibility:hidden;box-shadow:0 26px 60px -26px #1b1894,inset 10px 0 0 #0003;animation:ivcover 2.3s cubic-bezier(.5,0,.2,1) forwards}",
-    ".iv-cover small{font:700 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#cfd1ff}",
-    ".iv-cover b{font:700 clamp(30px,6vw,46px)/1.05 Caveat,'Segoe Script',cursive}",
-    ".iv-cover i{font:600 13px Inter,sans-serif;font-style:normal;padding:6px 14px;border:1px solid #fff8;border-radius:999px}",
-    "@keyframes ivcover{0%{opacity:0;transform:scale(.9) rotateY(0)}22%{opacity:1;transform:scale(1) rotateY(0)}52%{transform:scale(1) rotateY(0)}100%{transform:scale(1) rotateY(-165deg);opacity:1}}",
+    ".iv-intro{position:absolute;inset:0;z-index:5;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#3b3aa8 0,#1b1894 38%,#0d0c3d 100%);perspective:1900px;cursor:pointer;animation:ivfade .55s 2.45s ease forwards}",
+    ".iv-intro:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#ffffff22 0 2px,transparent 3px) 0 0/90px 90px,radial-gradient(circle at 70% 60%,#ffffff18 0 1.5px,transparent 2.5px) 0 0/130px 130px;opacity:.7}",
+    ".iv-skip{position:absolute;right:16px;bottom:14px;font:600 12px Inter,sans-serif;color:#cfd1ff;opacity:.75}",
+    ".iv-rig{position:relative;transform-style:preserve-3d;animation:ivrig 2.7s cubic-bezier(.45,0,.2,1) forwards}",
+    ".iv-book{position:relative;width:min(400px,72vw);aspect-ratio:3/4;max-height:66vh;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-14deg);animation:ivbook 2.7s cubic-bezier(.45,0,.2,1) forwards}",
+    ".iv-block{position:absolute;inset:0;border-radius:4px 14px 14px 4px;background:#fffdf4;box-shadow:0 40px 70px -30px #000c,0 0 0 1px #0002;transform:translateZ(-2px)}",
+    ".iv-block:before,.iv-block:after{content:'';position:absolute;right:-6px;top:4px;bottom:4px;width:6px;border-radius:0 6px 6px 0;background:repeating-linear-gradient(#f3efdd 0 2px,#d9d3b8 2px 3px)}",
+    ".iv-block:after{right:-3px;top:2px;bottom:2px;filter:brightness(.97)}",
+    ".iv-pg{position:absolute;inset:0;border-radius:4px 14px 14px 4px;background:#fffdf4 repeating-linear-gradient(transparent 0 29px,#dbe4f6 29px 30px);transform-origin:left center;backface-visibility:hidden;box-shadow:inset 18px 0 24px -20px #0004}",
+    ".iv-pg:before{content:'';position:absolute;left:34px;top:0;bottom:0;width:2px;background:#f2a6a6}",
+    ".iv-pg.p1{animation:ivflip .8s 1.55s cubic-bezier(.5,0,.3,1) forwards;z-index:3}",
+    ".iv-pg.p2{animation:ivflip .8s 1.78s cubic-bezier(.5,0,.3,1) forwards;z-index:2}",
+    ".iv-ribbon{position:absolute;left:68%;top:-8px;width:16px;height:54%;background:linear-gradient(90deg,#b3122f,#e0304f);clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);transform:translateZ(3px);z-index:4}",
+    ".iv-cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;z-index:6;animation:ivopen 1.05s .95s cubic-bezier(.55,0,.25,1) forwards}",
+    ".iv-face,.iv-inside{position:absolute;inset:0;border-radius:4px 14px 14px 4px;backface-visibility:hidden;overflow:hidden}",
+    ".iv-face{background:linear-gradient(135deg,#2b28b8 0,#1b1894 55%,#14125f 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:30px;box-shadow:inset 10px 0 0 #0004,inset 0 0 0 7px #ffffff10,inset 0 0 0 8px #ffd98a55}",
+    ".iv-face:after{content:'';position:absolute;top:-30%;bottom:-30%;width:38%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff40,transparent);transform:skewX(-18deg);animation:ivsheen 1.1s .35s ease forwards}",
+    ".iv-face small{font:700 11px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#c9cbff}",
+    ".iv-face b{font:700 clamp(30px,6.4vw,48px)/1.05 Caveat,'Segoe Script',cursive;color:#ffe6a8;text-shadow:0 1px 0 #7a5a10,0 2px 6px #0007}",
+    ".iv-face i{font:600 12.5px Inter,sans-serif;font-style:normal;padding:6px 14px;border:1px solid #ffd98a88;border-radius:999px;color:#ffe6a8;letter-spacing:.04em}",
+    ".iv-face u{display:block;width:62px;height:2px;background:#ffd98a;text-decoration:none;opacity:.8}",
+    ".iv-inside{transform:rotateY(180deg);background:#efeaff repeating-linear-gradient(45deg,#e4ddff 0 6px,#efeaff 6px 12px);box-shadow:inset -14px 0 22px -16px #0005}",
+    "@keyframes ivsheen{to{left:130%}}",
+    "@keyframes ivopen{to{transform:rotateY(-172deg)}}",
+    "@keyframes ivflip{to{transform:rotateY(-168deg)}}",
+    "@keyframes ivbook{0%{opacity:0;transform:translateY(40px) rotateX(24deg) rotateY(-26deg) scale(.86)}22%{opacity:1;transform:translateY(0) rotateX(10deg) rotateY(-14deg) scale(1)}35%{transform:rotateX(10deg) rotateY(-14deg) scale(1)}58%{transform:rotateX(4deg) rotateY(0) scale(1)}100%{transform:rotateX(0) rotateY(0) scale(1)}}",
+    "@keyframes ivrig{0%,55%{opacity:1;transform:translateX(0) scale(1)}78%{opacity:1;transform:translateX(26%) scale(1.04)}100%{opacity:0;transform:translateX(26%) scale(2.6)}}",
     "@keyframes ivfade{to{opacity:0;visibility:hidden}}",
     "@media (max-width:640px){.iv-stage{padding:8px}.iv-page{padding:18px 14px 26px 44px;background-image:repeating-linear-gradient(transparent 0 31px,#dbe4f6 31px 32px)}.iv-page:before{left:32px}.iv-page:after{display:none}.iv-body{line-height:32px;font-size:17px}.ivc-row{grid-template-columns:1fr}.iv-bar button{padding:8px 10px}.iv-bar .opt{width:100%;justify-content:center;display:flex;gap:16px}.iv-top .sw{display:none}}",
     "@media (prefers-reduced-motion:reduce){.iv-in,.iv-out{animation:none}.iv-intro{display:none}.iv-title{animation:none;clip-path:none}.ivc-demo mark{animation:none;background-size:100% 55%}}"
@@ -179,10 +199,10 @@
     var go = function () { loadManifest().then(function () { show(i, true); }); };
     if (RM.matches) { go(); return; }
     var intro = document.createElement("div"); intro.className = "iv-intro"; intro.setAttribute("aria-hidden", "true");
-    intro.innerHTML = '<div class="iv-pg0"></div><div class="iv-cover"><small>' + esc(c.cls + " · " + c.unit) + "</small><b>" + esc(c.name) + "</b><i>Interactive lesson</i></div>";
+    intro.innerHTML = '<div class="iv-rig"><div class="iv-book"><div class="iv-block"></div><div class="iv-pg p2"></div><div class="iv-pg p1"></div><div class="iv-ribbon"></div><div class="iv-cover"><div class="iv-face"><small>' + esc(c.cls + " · " + c.unit) + "</small><u></u><b>" + esc(c.name) + "</b><u></u><i>Interactive lesson</i></div><div class=\"iv-inside\"></div></div></div></div><div class=\"iv-skip\">Tap to skip</div>";
     stage.innerHTML = ""; ov.appendChild(intro);
     var done = false, finish = function () { if (done) return; done = true; intro.remove(); go(); };
-    intro.addEventListener("click", finish); setTimeout(finish, 1500);
+    intro.addEventListener("click", finish); setTimeout(finish, 2300);
   }
   function stopClock() { cancelAnimationFrame(S.raf); audio.pause(); }
   function exit() { S.token++; stopClock(); ov.classList.remove("open"); document.body.style.overflow = ""; refreshPill(); }
