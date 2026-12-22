@@ -89,6 +89,51 @@
    "seconds": 13.7,
    "voice": "AI Studio (manual)",
    "words": 31
+  },
+  "bc2-0": {
+   "bytes": 23286,
+   "file": "audio/bc/bc2-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 8.3,
+   "voice": "AI Studio (manual)",
+   "words": 19
+  },
+  "bc2-1": {
+   "bytes": 21376,
+   "file": "audio/bc/bc2-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 7.6,
+   "voice": "AI Studio (manual)",
+   "words": 19
+  },
+  "bc3-0": {
+   "bytes": 31331,
+   "file": "audio/bc/bc3-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 11.2,
+   "voice": "AI Studio (manual)",
+   "words": 24
+  },
+  "bc3-1": {
+   "bytes": 210636,
+   "file": "audio/bc/bc3-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 77.6,
+   "voice": "AI Studio (manual)",
+   "words": 164
+  },
+  "bc3-2": {
+   "bytes": 25803,
+   "file": "audio/bc/bc3-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 9.2,
+   "voice": "AI Studio (manual)",
+   "words": 28
   }
  },
  "tts_model": "gemini-3.8-flash-tts",
