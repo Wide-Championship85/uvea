@@ -108,35 +108,35 @@
   "fallback": false,
   "locked": true,
   "spoken": "And for multiplication and division. Watch out. The final result must be reported with no more significant figures than the number with the fewest significant figures.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Multiplication / Division Rule"
  },
  "bc4-0": {
   "fallback": false,
   "locked": true,
   "spoken": "Now, atomic theory. Remember this one. Dalton published A New System of Chemical Philosophy in 1808, proposing four ideas. First, matter consists of indivisible atoms. Second, all atoms of a given element have identical properties, including identical mass, while atoms of different elements differ in mass. Third, compounds are formed when atoms of different elements combine in a fixed ratio. And fourth, chemical reactions involve reorganisation of atoms. Atoms are neither created nor destroyed in a chemical reaction.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Dalton’s atomic theory (1808)"
  },
  "bc4-1": {
   "fallback": false,
   "locked": true,
   "spoken": "What did this theory achieve? Dalton's theory explained the laws of chemical combination. But it could not explain the laws of combining volumes of gases, or inter-atomic forces.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "What Dalton’s theory explained and could not"
  },
  "bc5-0": {
   "fallback": false,
   "locked": true,
   "spoken": "Next, the atomic mass unit. Remember this one. One atomic mass unit, a-m-u, now replaced by unified mass, small u, is defined as a mass exactly equal to one-twelfth, 1 by 12, of the mass of one carbon-12 atom. And 1 u equals 1.66056 times 10 to the power minus 24 grams.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "One atomic mass unit"
  },
  "bc5-1": {
   "fallback": false,
   "locked": true,
   "spoken": "Today, carbon-12 is the most abundant isotope of carbon, and it has been chosen as the standard. One atom of carbon-12 has a mass of 12 u.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Carbon-12 as the atomic mass standard"
  },
  "bc5-2": {
