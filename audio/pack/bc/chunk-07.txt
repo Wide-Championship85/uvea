@@ -1,5 +1,0 @@
-Next, the limiting reagent. Remember this one. Careful here. It is the reactant which gets consumed first, and so limits the amount of product formed, when the reactants are not present in the exact stoichiometric amounts required by the balanced chemical equation. The other reactants, present in excess, are called excess reagents.
-
-<long pause>
-
-Concentration terms, in summary. Remember this one. Mass per cent, w by w, is the mass of solute divided by the mass of solution, times 100. Mole fraction of A is the number of moles of A divided by the total number of moles in the solution. Molarity, M, is the number of moles of solute divided by the volume of solution in litres, in moles per litre, which depends on temperature. Molality, small m, is the number of moles of solute divided by the mass of solvent in kilograms, in moles per kilogram, independent of temperature.
