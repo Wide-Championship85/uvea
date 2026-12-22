@@ -262,3 +262,6 @@
 ## Voice: Isomerism first 15 cards, smarter cutting
 - `audio_pack.py` `choose_cuts` now scores each clip's length against its word count in "speech time" (long pauses removed), because AI Studio shortens `<long pause>` as a long file goes on (about 9 s at the start, under 1 s near the end). A whole-chapter recording could therefore only be cut for its first 15 cards.
 - `iso` cards iso0-0 to iso4-3 imported (Sulafat, manual). Remaining 17 cards are chunks 2-4 in `audio/pack/iso/`.
+
+## Voice: Isomerism complete (32 cards)
+- Cards iso5-0 to iso10-1 cut from the second half of the same whole-chapter AI Studio recording (pauses there were only 0.4-2 s, so cut by clip length vs word count). `iso` now has audio on all 32 cards (Sulafat, manual). Not yet listened to: boundaries in the second half (iso7-0, iso9-1, iso10-1 are the longest vs their word count).
