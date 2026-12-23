@@ -274,3 +274,6 @@
 
 ## Voice: Aliphatic Hydrocarbons Part 1 (`hc`, cards hc0-0 to hc10-1) wording and chunks
 - "Part 1" = introduction and alkanes, the first 32 of 63 `hc` cards (sections 0-10, ending at conformations of ethane). Hand-written wording in `audio/scripts/hc.json` (locked) and 6 AI Studio chunks in `audio/pack/hc/`. Part 2 (alkenes and alkynes, 31 cards) still to do. Audio still to be recorded (Sulafat).
+
+## Voice: Aliphatic Hydrocarbons Part 1 complete (32 cards)
+- hc0-0 to hc10-1 cut from one whole-part AI Studio recording (Sulafat, manual), matched by clip length vs word count (shortest pause 0.42 s). Not yet listened to; unusual speaking rates: hc2-0 (slow, 0.7 s/word) and hc10-0 (fast, 0.35 s/word).
