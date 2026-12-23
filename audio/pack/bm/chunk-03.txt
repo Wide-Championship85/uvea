@@ -1,0 +1,17 @@
+Remember this one. A mild oxidising agent, bromine water, converts glucose to gluconic acid. This identifies the carbonyl as an aldehyde group rather than a ketone. Key point: bromine water is mild; it oxidises C-H-O to C-O-O-H.
+
+<long pause>
+
+Remember this one. Acetylation with acetic anhydride forms stable glucose pentaacetate. Five acetylated O-H groups show that glucose has five hydroxyl groups attached to different carbon atoms. Key point: pentaacetate means five O-H groups.
+
+<long pause>
+
+Remember this one. Nitric acid oxidises glucose and gluconic acid to the dicarboxylic acid, saccharic acid. This supports a primary alcohol, C-H-two-O-H, at the other end of the glucose chain. Key point: H-N-O-three evidence identifies the terminal primary alcohol.
+
+<long pause>
+
+Fischer assigned the spatial arrangement of glucose's O-H groups. The N-C-E-R-T drawing labels glucose as one, gluconic acid as two, and saccharic acid as three. Keep the carbon skeleton vertical, and the most oxidised carbon at the top, in the Fischer convention.
+
+<long pause>
+
+Remember this one. D and L compare configuration with glyceraldehyde; they do not indicate dextrorotation or laevorotation. For a monosaccharide, compare the O-H on the lowest asymmetric carbon. The D form has it on the right in the Fischer projection, and the L form has it on the left. Key point: D and L describe configuration, while plus and minus describe measured rotation.

@@ -1,0 +1,588 @@
+{
+ "chapter": "bm",
+ "parts": {
+  "1": [
+   "bm-focus-01",
+   "bm-focus-02",
+   "bm-focus-03",
+   "bm-focus-04",
+   "bm-focus-05",
+   "bm-focus-06",
+   "bm-focus-07",
+   "bm-focus-08",
+   "bm-focus-09",
+   "bm-focus-10",
+   "bm-focus-11",
+   "bm-focus-12",
+   "bm-focus-13",
+   "bm-focus-14",
+   "bm-focus-15",
+   "bm-focus-16",
+   "bm-focus-17"
+  ],
+  "2": [
+   "bm-focus-18",
+   "bm-focus-19",
+   "bm-focus-20",
+   "bm-focus-21",
+   "bm-focus-22",
+   "bm-focus-23",
+   "bm-focus-24",
+   "bm-focus-25",
+   "bm-focus-26",
+   "bm-focus-27",
+   "bm-focus-28",
+   "bm-focus-29",
+   "bm-focus-30",
+   "bm-focus-31",
+   "bm-focus-32"
+  ],
+  "3": [
+   "bm-focus-33",
+   "bm-focus-34",
+   "bm-focus-35",
+   "bm-focus-36",
+   "bm-focus-37",
+   "bm-focus-38",
+   "bm-focus-39",
+   "bm-focus-40",
+   "bm-focus-41",
+   "bm-focus-42",
+   "bm-focus-43",
+   "bm-focus-44",
+   "bm-focus-45",
+   "bm-focus-46",
+   "bm-focus-47",
+   "bm-focus-48",
+   "bm-focus-49",
+   "bm-focus-50",
+   "bm-focus-51",
+   "bm-focus-52",
+   "bm-focus-53",
+   "bm-focus-54",
+   "bm-focus-55",
+   "bm-focus-56",
+   "bm-focus-57",
+   "bm-focus-58",
+   "bm-focus-59"
+  ],
+  "4": [
+   "bm-focus-60",
+   "bm-focus-60a",
+   "bm-focus-61",
+   "bm-focus-62",
+   "bm-focus-63",
+   "bm-focus-64",
+   "bm-focus-65",
+   "bm-focus-66",
+   "bm-focus-67",
+   "bm-focus-68",
+   "bm-focus-68a",
+   "bm-focus-69",
+   "bm-focus-70",
+   "bm-focus-71",
+   "bm-focus-72",
+   "bm-focus-73",
+   "bm-focus-74",
+   "bm-focus-75"
+  ]
+ },
+ "chunks": [
+  [
+   {
+    "id": "bm-focus-01",
+    "title": "What this unit is about",
+    "text": "Remember this one. Biochemistry studies the chemical processes within living systems. Life depends on coordinated chemical reactions. Living systems contain complex biomolecules, which are carbohydrates, proteins, nucleic acids and lipids, as well as small molecules and mineral salts. Key point: N-C-E-R-T's focus is structures, classification, D-N-A and R-N-A, and biological roles.",
+    "words": 51
+   },
+   {
+    "id": "bm-focus-02",
+    "title": "Food, structure & information",
+    "text": "Proteins and carbohydrates are important food constituents, and biomolecules also build structures and carry out life processes. This chapter moves from carbohydrates to proteins, enzymes, vitamins, nucleic acids and hormones. Key point: follow the structure, which gives the properties, which give the biological role of each group.",
+    "words": 47
+   },
+   {
+    "id": "bm-focus-03",
+    "title": "Chemical definition · formula trap",
+    "text": "Remember this one. Carbohydrates are optically active polyhydroxy aldehydes or ketones, or substances that yield these units on hydrolysis. C-x, H-two-O, y is a historical general pattern, not the definition. Acetic acid fits the pattern but is not a carbohydrate. Rhamnose, C-six-H-twelve-O-five, is a carbohydrate but does not fit it. Sweet carbohydrates are called sugars; sucrose is common household sugar, and lactose is milk sugar. Saccharide comes from the Greek sakcharon, meaning sugar. Key point: do not identify carbohydrates only by that general pattern.",
+    "words": 84
+   },
+   {
+    "id": "bm-focus-04",
+    "title": "Hydrolysis groups",
+    "text": "Remember this one. Monosaccharides cannot be hydrolysed into simpler carbohydrate units; about 20 occur naturally, such as glucose, fructose and ribose. Oligosaccharides yield 2 to 10 monosaccharide units, and are named disaccharides, trisaccharides and tetrasaccharides by the number produced. Polysaccharides yield many units and are generally not sweet, so N-C-E-R-T calls them non-sugars: starch, cellulose, glycogen and gums. Key point: sucrose hydrolyses to glucose plus fructose, and maltose to two glucose units.",
+    "words": 72
+   },
+   {
+    "id": "bm-focus-05",
+    "title": "Reducing vs non-reducing sugars",
+    "text": "Remember this one. A reducing carbohydrate reduces Fehling's solution or Tollens' reagent. All monosaccharides are reducing sugars, including both aldoses and ketoses. A disaccharide is non-reducing when both reducing groups are used in the linkage; sucrose is the N-C-E-R-T example. Maltose and lactose retain a free reducing end. Key point: all monosaccharides reduce, but sucrose does not.",
+    "words": 57
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-06",
+    "title": "Monosaccharide names · Table 10.1",
+    "text": "Remember this one. Name the carbonyl type and carbon count together: aldose means aldehyde, and ketose means ketone. 3, 4, 5, 6 and 7 carbons give triose, tetrose, pentose, hexose and heptose. Add aldo or keto in front, for example aldohexose or ketohexose. Key point: learn the carbon-count ladder and the aldose and ketose prefix.",
+    "words": 55
+   },
+   {
+    "id": "bm-focus-07",
+    "title": "Glucose · occurrence & identity",
+    "text": "Remember this one. Glucose, C-six-H-twelve-O-six, is a naturally occurring aldohexose, also called dextrose. It is present in sweet fruits and honey, and in large amounts in ripe grapes. It is a monomer of starch and cellulose, and one of the most abundant organic compounds. Key point: glucose is an aldohexose, also called dextrose.",
+    "words": 53
+   },
+   {
+    "id": "bm-focus-08",
+    "title": "Glucose preparation",
+    "text": "Remember this one. Sucrose hydrolysis with dilute hydrochloric acid or H-two-S-O-four in alcoholic solution produces equal amounts of glucose and fructose. Commercial glucose is made by hydrolysing starch with dilute H-two-S-O-four at 393 K under 2 to 3 atm pressure. Key point: starch hydrolysis uses dilute H-two-S-O-four, 393 K, and 2 to 3 atm.",
+    "words": 54
+   },
+   {
+    "id": "bm-focus-09",
+    "title": "Structure evidence 1–2 · formula & chain",
+    "text": "Remember this one. The molecular formula is C-six-H-twelve-O-six. Prolonged heating with H-I gives n-hexane, so the six carbon atoms form a straight chain. Key point: H-I giving n-hexane is the straight-chain clue.",
+    "words": 32
+   },
+   {
+    "id": "bm-focus-10",
+    "title": "Structure evidence 3 · carbonyl",
+    "text": "Remember this one. Glucose forms an oxime with hydroxylamine, and adds H-C-N to form a cyanohydrin. Both reactions establish a carbonyl group, C double bond O, in the open-chain structure. Key point: oxime plus cyanohydrin means a carbonyl is present.",
+    "words": 40
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-11",
+    "title": "Structure evidence 4 · aldehyde",
+    "text": "Remember this one. A mild oxidising agent, bromine water, converts glucose to gluconic acid. This identifies the carbonyl as an aldehyde group rather than a ketone. Key point: bromine water is mild; it oxidises C-H-O to C-O-O-H.",
+    "words": 37
+   },
+   {
+    "id": "bm-focus-12",
+    "title": "Structure evidence 5 · five hydroxyls",
+    "text": "Remember this one. Acetylation with acetic anhydride forms stable glucose pentaacetate. Five acetylated O-H groups show that glucose has five hydroxyl groups attached to different carbon atoms. Key point: pentaacetate means five O-H groups.",
+    "words": 34
+   },
+   {
+    "id": "bm-focus-13",
+    "title": "Structure evidence 6 · terminal alcohol",
+    "text": "Remember this one. Nitric acid oxidises glucose and gluconic acid to the dicarboxylic acid, saccharic acid. This supports a primary alcohol, C-H-two-O-H, at the other end of the glucose chain. Key point: H-N-O-three evidence identifies the terminal primary alcohol.",
+    "words": 39
+   },
+   {
+    "id": "bm-focus-14",
+    "title": "Fischer projection · oxidation products",
+    "text": "Fischer assigned the spatial arrangement of glucose's O-H groups. The N-C-E-R-T drawing labels glucose as one, gluconic acid as two, and saccharic acid as three. Keep the carbon skeleton vertical, and the most oxidised carbon at the top, in the Fischer convention.",
+    "words": 42
+   },
+   {
+    "id": "bm-focus-15",
+    "title": "D/L configuration is not optical rotation",
+    "text": "Remember this one. D and L compare configuration with glyceraldehyde; they do not indicate dextrorotation or laevorotation. For a monosaccharide, compare the O-H on the lowest asymmetric carbon. The D form has it on the right in the Fischer projection, and the L form has it on the left. Key point: D and L describe configuration, while plus and minus describe measured rotation.",
+    "words": 63
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-16",
+    "title": "Why the open-chain model is incomplete",
+    "text": "Remember this one. Although open-chain glucose has an aldehyde, it does not give Schiff's test or the N-a-H-S-O-three addition product. Glucose pentaacetate does not react with hydroxylamine, indicating no free C-H-O in that form. Glucose crystallises as alpha and beta forms with different melting points, and the open-chain model alone cannot explain the two forms. Key point: use these three N-C-E-R-T observations as the evidence for cyclisation.",
+    "words": 67
+   },
+   {
+    "id": "bm-focus-17",
+    "title": "Cyclic hemiacetal & anomers",
+    "text": "Remember this one. The carbon 5 hydroxyl adds to the carbon 1 aldehyde to make a cyclic hemiacetal, and the cyclic forms remain in equilibrium with the open chain. Carbon 1 becomes the anomeric carbon. Alpha and beta glucose differ only in the configuration of the O-H at carbon 1, and these forms are anomers. The six-membered ring is a pyranose, and Haworth drawings show the alpha and beta forms. Key point: carbon 1 is the anomeric carbon, and alpha and beta differ there only.",
+    "words": 85
+   },
+   {
+    "id": "bm-focus-18",
+    "title": "α- and β-glucose · crystallisation facts",
+    "text": "Remember this one. Alpha-D-glucose has melting point 419 K, and crystallises from concentrated solution at 303 K. Beta-D-glucose has melting point 423 K, and crystallises from hot saturated aqueous solution at 371 K. Key point: alpha is 419 K and 303 K; beta is 423 K and 371 K.",
+    "words": 49
+   },
+   {
+    "id": "bm-focus-19",
+    "title": "Fructose · identity & open chain",
+    "text": "Remember this one. Fructose is a natural ketohexose, C-six-H-twelve-O-six, found in fruits, honey and vegetables; sucrose hydrolysis also produces it. Its ketone is at carbon 2. It belongs to the D-series but rotates light to the left, so it is D, minus, fructose. Key point: D configuration and minus rotation describe different properties.",
+    "words": 53
+   },
+   {
+    "id": "bm-focus-20",
+    "title": "Fructose · furanose anomers",
+    "text": "Remember this one. The carbon 5 hydroxyl adds to the carbon 2 carbonyl to form a five-membered ring called a furanose. Fructose has alpha and beta cyclic forms; the complete Haworth structures are shown in the N-C-E-R-T crop. Key point: glucose has a pyranose ring, and fructose has a furanose ring, in these N-C-E-R-T forms.",
+    "words": 55
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-21",
+    "title": "Glycosidic linkage",
+    "text": "Remember this one. Two monosaccharides can join through an oxygen linkage with loss of one water molecule. The oxygen bridge is called a glycosidic linkage; dilute acid or enzymes can hydrolyse disaccharides back to two monosaccharides. Key point: glycosidic linkage means monosaccharide, oxygen, monosaccharide.",
+    "words": 44
+   },
+   {
+    "id": "bm-focus-22",
+    "title": "Disaccharides · reducing-end test",
+    "text": "Remember this one. If the reducing groups are bonded in the linkage, the disaccharide is non-reducing; sucrose is the example. If a reducing group remains free, it can form an aldehyde or ketone form in solution; maltose and lactose are reducing sugars. Key point: check whether an anomeric, or reducing, carbon remains free.",
+    "words": 53
+   },
+   {
+    "id": "bm-focus-23",
+    "title": "Sucrose · linkage & hydrolysis",
+    "text": "Remember this one. Sucrose hydrolysis gives equimolar D, plus, glucose and D, minus, fructose. Sucrose joins carbon 1 of alpha-D-glucose to carbon 2 of beta-D-fructose; both reducing centres are used, so sucrose is non-reducing. Fructose's laevorotation, minus 92.4°, exceeds glucose's dextrorotation, plus 52.5°. Hydrolysis changes the mixture's sign from plus to minus, producing invert sugar. Key point: sucrose has an alpha 1 to 2 beta linkage, is non-reducing, and its hydrolysis gives invert sugar.",
+    "words": 74
+   },
+   {
+    "id": "bm-focus-24",
+    "title": "Maltose · α(1→4), reducing",
+    "text": "Remember this one. Maltose has two alpha-D-glucose units; carbon 1 of the first glucose links to carbon 4 of the second glucose. The second glucose has a free anomeric carbon 1, so maltose is a reducing sugar. Key point: maltose has two glucose units, an alpha 1 to 4 link, and is reducing.",
+    "words": 53
+   },
+   {
+    "id": "bm-focus-25",
+    "title": "Lactose · β(1→4), reducing",
+    "text": "Remember this one. Lactose, milk sugar, consists of beta-D-galactose and beta-D-glucose. Carbon 1 of galactose links to carbon 4 of glucose, and glucose retains the free reducing end. Key point: lactose is galactose plus glucose, with a beta 1 to 4 link, and is reducing.",
+    "words": 45
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-26",
+    "title": "Polysaccharides · common pattern",
+    "text": "Remember this one. Many monosaccharide units join by glycosidic linkages. Polysaccharides are widespread, and mainly serve as food-storage or structural materials. Key point: storage is starch in plants and glycogen in animals; structure is cellulose in plant walls.",
+    "words": 38
+   },
+   {
+    "id": "bm-focus-27",
+    "title": "Starch · plant storage",
+    "text": "Remember this one. Starch is the main plant-storage polysaccharide and an important human dietary source; cereals, roots, tubers and some vegetables contain much of it. It is a polymer of alpha-glucose, made of amylose and amylopectin. Key point: starch is amylose plus amylopectin.",
+    "words": 43
+   },
+   {
+    "id": "bm-focus-28",
+    "title": "Amylose · unbranched",
+    "text": "Remember this one. Amylose is water-soluble and about 15 to 20 percent of starch. It is an unbranched chain of about 200 to 1000 alpha-D-plus-glucose units, joined by carbon 1 to carbon 4 linkages. Key point: amylose is 15 to 20 percent, soluble, alpha 1 to 4, and unbranched.",
+    "words": 49
+   },
+   {
+    "id": "bm-focus-29",
+    "title": "Amylopectin · branched",
+    "text": "Remember this one. Amylopectin is water-insoluble and about 80 to 85 percent of starch. Its chain uses alpha 1 to 4 links, and branches form through alpha 1 to 6 links. Key point: amylopectin is 80 to 85 percent, insoluble, with an alpha 1 to 4 chain plus alpha 1 to 6 branches.",
+    "words": 53
+   },
+   {
+    "id": "bm-focus-30",
+    "title": "Cellulose · plant structure",
+    "text": "Remember this one. Cellulose occurs in plants and is a major part of plant cell walls. It is a straight-chain polymer made only of beta-D-glucose. Adjacent units join from carbon 1 to carbon 4 through beta linkages. Key point: cellulose is beta 1 to 4, a straight chain, in plant cell walls.",
+    "words": 52
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-31",
+    "title": "Glycogen · animal storage",
+    "text": "Remember this one. Glycogen is animal starch, and is more highly branched than amylopectin. It is stored in the liver, muscles and brain, and enzymes can break it down to glucose. It is also found in yeast and fungi. Key point: glycogen is more highly branched than amylopectin.",
+    "words": 48
+   },
+   {
+    "id": "bm-focus-32",
+    "title": "Carbohydrate roles beyond storage",
+    "text": "Carbohydrates supply energy and provide storage in starch and glycogen; cellulose supplies structural material in plants and bacteria. Wood and cotton fibre are cellulose-based; the chapter also notes textile, paper, lacquer and brewing uses. Remember this one. Ribose and 2-deoxyribose are part of nucleic acids; carbohydrates also occur with proteins and lipids.",
+    "words": 52
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-33",
+    "title": "Protein and amino-acid basics",
+    "text": "Remember this one. Proteins are among the most abundant biomolecules; N-C-E-R-T lists milk, cheese, pulses, peanuts, fish and meat as sources. Proteins are polymers of alpha-amino acids. Protein hydrolysis yields alpha-amino acids; the alpha-amino and carboxyl groups share the same alpha-carbon, with a variable side chain R. Key point: protein hydrolysis gives alpha-amino acids.",
+    "words": 54
+   },
+   {
+    "id": "bm-focus-34",
+    "title": "Natural amino acids · complete Table 10.2",
+    "text": "Remember this one. N-C-E-R-T lists 20 common natural amino acids, with side-chain features, three-letter symbols and one-letter codes. The two focused screenshots cover rows 1 to 4 and 5 to 20, including the essential-amino-acid asterisks and table footnote. Key point: learn the starred essential amino acids and the three-letter and one-letter codes.",
+    "words": 52
+   },
+   {
+    "id": "bm-focus-35",
+    "title": "Essential vs non-essential amino acids",
+    "text": "Remember this one. Essential amino acids cannot be synthesised by the body and must come from the diet; N-C-E-R-T marks them with an asterisk. Non-essential amino acids can be synthesised in the body. N-C-E-R-T's starred set: Val, Leu, Ile, Arg, Lys, Thr, Met, Phe, Trp and His. Key point: there are ten starred essential amino acids in this N-C-E-R-T table.",
+    "words": 60
+   },
+   {
+    "id": "bm-focus-36",
+    "title": "Acidic, basic & neutral amino acids",
+    "text": "Remember this one. Equal numbers of amino and carboxyl groups give neutral behaviour. More amino groups than carboxyl groups gives basic behaviour, and more carboxyl groups gives acidic behaviour.",
+    "words": 29
+   },
+   {
+    "id": "bm-focus-37",
+    "title": "Zwitterion · amphoteric behaviour",
+    "text": "Remember this one. In water, the carboxyl group can lose H-plus, and the amino group can accept H-plus, forming H-three-N-plus, C-H-R, C-O-O-minus. The zwitterion has both charges but is net neutral. It can react with acids and bases, so amino acids are amphoteric. Key point: a zwitterion has both plus and minus charges, with net charge 0.",
+    "words": 57
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-38",
+    "title": "Amino-acid physical properties",
+    "text": "N-C-E-R-T describes amino acids as usually colourless crystalline solids, water-soluble and high-melting; their salt-like behaviour follows from the two ionisable groups.",
+    "words": 21
+   },
+   {
+    "id": "bm-focus-39",
+    "title": "Amino-acid optical activity",
+    "text": "Remember this one. Except glycine, natural alpha-amino acids are optically active because their alpha-carbon is asymmetric. They can have D and L forms, and most naturally occurring amino acids have L configuration. In the Fischer convention, L-amino acids place N-H-two on the left. Key point: glycine is the achiral exception.",
+    "words": 50
+   },
+   {
+    "id": "bm-focus-40",
+    "title": "Peptide bond · condensation",
+    "text": "Remember this one. The peptide linkage is an amide bond, C-O, N-H, formed between one amino acid's C-O-O-H and another's N-H-two, with loss of H-two-O. The N-C-E-R-T example: glycine plus alanine gives glycylalanine, a dipeptide. Key point: a peptide bond is C-O, N-H, and forming it releases water. A peptide bond forms by condensation: amino acid 1 plus amino acid 2, minus H-two-O, gives a peptide.",
+    "words": 66
+   },
+   {
+    "id": "bm-focus-41",
+    "title": "Peptide-chain names & protein size",
+    "text": "Remember this one. 2, 3, 4, 5 and 6 residues give di-, tri-, tetra-, penta- and hexapeptides. More than 10 amino acids is called a polypeptide. N-C-E-R-T's broad protein definition is over 100 amino-acid residues and molecular mass above 10,000 u; the distinction from polypeptide is not sharp. Insulin is the N-C-E-R-T example of a small protein, with 51 amino acids. The chapter summary calls proteins containing only alpha-amino acids simple proteins. Key point: the polypeptide and protein boundary is not absolute.",
+    "words": 82
+   },
+   {
+    "id": "bm-focus-42",
+    "title": "Fibrous proteins",
+    "text": "Remember this one. Parallel polypeptide chains held by hydrogen and disulphide bonds form fibre-like proteins, which are generally water-insoluble. N-C-E-R-T examples: keratin in hair, wool and silk, and myosin in muscles.",
+    "words": 31
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-43",
+    "title": "Globular proteins",
+    "text": "Remember this one. Polypeptide chains coil into a roughly spherical shape; globular proteins are usually water-soluble. N-C-E-R-T examples: insulin and albumins.",
+    "words": 21
+   },
+   {
+    "id": "bm-focus-44",
+    "title": "Primary structure · sequence",
+    "text": "Remember this one. Primary structure is the specific amino-acid sequence in each polypeptide chain. Changing the sequence changes the protein's primary structure.",
+    "words": 22
+   },
+   {
+    "id": "bm-focus-45",
+    "title": "Secondary structure · α-helix · Fig. 10.1",
+    "text": "Remember this one. An alpha-helix is a common secondary structure: the chain twists into a right-handed helix. Backbone hydrogen bonds link the N-H group of each residue to the C double bond O of a nearby turn. Key point: alpha-helix is right-handed, with backbone C-O to H-N hydrogen bonds.",
+    "words": 49
+   },
+   {
+    "id": "bm-focus-46",
+    "title": "Secondary structure · β-sheet · Fig. 10.2",
+    "text": "Remember this one. In a beta-pleated sheet, extended peptide chains lie side by side. Intermolecular hydrogen bonds hold the chains together, and the folds resemble pleats. Key point: beta-sheet means extended chains plus intermolecular hydrogen bonds.",
+    "words": 36
+   },
+   {
+    "id": "bm-focus-47",
+    "title": "Tertiary structure · full-chain folding",
+    "text": "Remember this one. Tertiary structure is the overall folding of the secondary structure; it produces the broad fibrous or globular shape. N-C-E-R-T lists hydrogen bonds, disulphide linkages, van der Waals forces and electrostatic attraction as stabilising forces.",
+    "words": 37
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-48",
+    "title": "Quaternary structure · subunits",
+    "text": "Remember this one. Some proteins contain two or more polypeptide subunits; their spatial arrangement is the quaternary structure.",
+    "words": 18
+   },
+   {
+    "id": "bm-focus-49",
+    "title": "Four protein levels · Fig. 10.3",
+    "text": "The figure compares primary sequence, secondary folding, tertiary folding, and multi-subunit quaternary structure. Each coloured ball represents an amino acid in the diagram.",
+    "words": 23
+   },
+   {
+    "id": "bm-focus-50",
+    "title": "Haemoglobin levels · Fig. 10.4",
+    "text": "Remember this one. N-C-E-R-T maps primary, secondary, tertiary and quaternary organisation onto haemoglobin. The full legend identifies C, H, N, O, R groups, and haem groups.",
+    "words": 26
+   },
+   {
+    "id": "bm-focus-51",
+    "title": "Protein denaturation",
+    "text": "Remember this one. Heat or pH change can disturb a protein's interactions; the chain unfolds or uncoils and loses biological activity. Secondary and tertiary structures are destroyed, while primary structure remains intact. N-C-E-R-T examples: egg white coagulates on boiling, and milk curdles as bacteria form lactic acid. Key point: denaturation changes shape and function, and the primary sequence stays intact.",
+    "words": 60
+   },
+   {
+    "id": "bm-focus-52",
+    "title": "Enzyme characteristics",
+    "text": "Remember this one. Enzymes are biocatalysts that let sequences of reactions occur in the body under mild conditions. Almost all enzymes are globular proteins, and are highly specific to a substrate and reaction. Key point: enzymes are specific biological catalysts.",
+    "words": 40
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-53",
+    "title": "Enzyme names · NCERT examples",
+    "text": "Remember this one. Names often use the substrate plus ase: maltase catalyses maltose hydrolysis to glucose. Some names describe the reaction: oxidoreductases catalyse coupled oxidation and reduction.",
+    "words": 27
+   },
+   {
+    "id": "bm-focus-54",
+    "title": "Enzyme action · activation energy",
+    "text": "Remember this one. Only a small amount of enzyme is needed; like catalysts, enzymes lower activation energy. Sucrose acid hydrolysis needs 6.22 kJ per mole. With sucrase, it needs 2.15 kJ per mole. Key point: sucrase lowers the activation energy from 6.22 to 2.15 kJ per mole.",
+    "words": 47
+   },
+   {
+    "id": "bm-focus-55",
+    "title": "What vitamins do",
+    "text": "Remember this one. Vitamins are organic food factors needed in small amounts for normal growth, health and specific biological functions. Deficiency causes specific diseases. N-C-E-R-T notes most are not synthesised by the body, plants make many, and gut bacteria make some. The term came from vital plus amine; the final e was dropped after finding many lacked amino groups. Excess can also be harmful; the text advises against unsupervised vitamin pills.",
+    "words": 71
+   },
+   {
+    "id": "bm-focus-56",
+    "title": "Fat-soluble vs water-soluble",
+    "text": "Remember this one. Fat-soluble vitamins are A, D, E and K, stored in the liver and adipose tissue. Water-soluble vitamins are the B group and C; they are regularly supplied because they are readily excreted and generally not stored, except B-twelve. Key point: A, D, E and K are fat-soluble; B and C are water-soluble; B-twelve is the storage exception.",
+    "words": 60
+   },
+   {
+    "id": "bm-focus-57",
+    "title": "Vitamin table · A, B₁, B₂, B₆, B₁₂, C, D",
+    "text": "Remember this one. Vitamin A, from fish-liver oil, carrots, butter and milk, deficiency gives xerophthalmia, or night blindness. B-one, from yeast, milk, green vegetables and cereals, gives beri beri. B-two, from milk, egg white, liver and kidney, gives cheilosis and related symptoms. B-six, from yeast, milk, egg yolk, cereals and grams, gives convulsions. B-twelve, from meat, fish, egg and curd, gives pernicious anaemia. C, from citrus, amla and leafy greens, gives scurvy. D, from sunlight, fish and egg yolk, gives rickets in children and osteomalacia in adults. Key point: pair each vitamin with both a source and its deficiency disease.",
+    "words": 100
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-58",
+    "title": "Vitamin table · E and K",
+    "text": "Remember this one. Vitamin E, from vegetable oils including wheat-germ and sunflower oils, deficiency gives increased R-B-C fragility and muscular weakness. Vitamin K, from green leafy vegetables, deficiency gives increased blood-clotting time.",
+    "words": 32
+   },
+   {
+    "id": "bm-focus-59",
+    "title": "Vitamin memory anchors",
+    "text": "C deficiency gives scurvy, with bleeding gums. D deficiency gives rickets or osteomalacia. K deficiency gives longer clotting time. B-one gives beri beri, and B-twelve gives pernicious anaemia. The full N-C-E-R-T table remains open above for precise symptoms and sources. Key point: B-one, B-twelve, C, D and K are common recall checks.",
+    "words": 52
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-60",
+    "title": "Heredity & nucleic-acid polymers",
+    "text": "Remember this one. Chromosomes contain proteins and nucleic acids; the nucleic acids D-N-A and R-N-A are central to heredity. They are long chains of nucleotide units, so they are polynucleotides.",
+    "words": 30
+   },
+   {
+    "id": "bm-focus-60a",
+    "title": "NCERT scientist note · Watson & Crick",
+    "text": "The N-C-E-R-T sidebar credits James Watson, Francis Crick and Maurice Wilkins with the 1962 Nobel Prize for work on D-N-A structure. Their double-helix model is pictured as a twisted ladder: sugar-phosphate rails, and paired bases as rungs.",
+    "words": 37
+   },
+   {
+    "id": "bm-focus-61",
+    "title": "Chemical composition · sugar difference",
+    "text": "Remember this one. Complete hydrolysis yields a pentose sugar, phosphoric acid, and nitrogen-containing bases. D-N-A contains beta-D-2-deoxyribose, and R-N-A contains beta-D-ribose. Key point: D-N-A has deoxyribose; R-N-A has ribose.",
+    "words": 29
+   },
+   {
+    "id": "bm-focus-62",
+    "title": "DNA and RNA bases",
+    "text": "Remember this one. D-N-A bases are adenine A, guanine G, cytosine C and thymine T. R-N-A shares A, G and C, but uses uracil U in place of thymine. Key point: D-N-A has T; R-N-A has U.",
+    "words": 37
+   },
+   {
+    "id": "bm-focus-63",
+    "title": "Nucleoside vs nucleotide · Fig. 10.5",
+    "text": "Remember this one. A base attached to sugar carbon 1 prime is a nucleoside; sugar carbons use prime labels to distinguish them from atoms in the base. Adding phosphate at sugar carbon 5 prime gives a nucleotide. Key point: nucleoside is base plus sugar; nucleotide is base plus sugar plus phosphate.",
+    "words": 51
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-64",
+    "title": "Phosphodiester linkage · Fig. 10.6",
+    "text": "Remember this one. Nucleotides join through a phosphodiester linkage between the 5 prime and 3 prime sugar carbons. The N-C-E-R-T figure traces formation of a dinucleotide, and labels the 5 prime and 3 prime chain ends. Key point: nucleotide chains use 3 prime to 5 prime phosphodiester links.",
+    "words": 48
+   },
+   {
+    "id": "bm-focus-65",
+    "title": "Primary structure · base sequence",
+    "text": "Remember this one. The nucleotide sequence along a nucleic-acid chain is its primary structure. N-C-E-R-T shows a simplified sugar-phosphate backbone with bases attached to the sugars.",
+    "words": 26
+   },
+   {
+    "id": "bm-focus-66",
+    "title": "DNA double helix · Fig. 10.7",
+    "text": "Remember this one. D-N-A has two chains wound around each other; specific base pairs and hydrogen bonds make the strands complementary. A pairs with T, and C pairs with G. The complete double-strand helix appears in Figure 10.7. Key point: A-T and C-G are the complementary base pairs.",
+    "words": 48
+   },
+   {
+    "id": "bm-focus-67",
+    "title": "RNA structure & types",
+    "text": "Remember this one. N-C-E-R-T describes R-N-A as single-stranded; it can fold back on itself. The three types are m-R-N-A, r-R-N-A and t-R-N-A, which perform different functions in protein synthesis. Key point: m-R-N-A, r-R-N-A, t-R-N-A.",
+    "words": 34
+   },
+   {
+    "id": "bm-focus-68",
+    "title": "DNA fingerprinting · stated uses",
+    "text": "A person's D-N-A base sequence can be used for identification; N-C-E-R-T lists forensic identification, paternity, and identifying accident victims through family comparisons. N-C-E-R-T's fourth listed application uses dated wording about racial groups and biological evolution; read this as a historical textbook reference to population comparisons, not a biological race test. Key point: D-N-A fingerprinting is used for identification and family relationship questions.",
+    "words": 62
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-68a",
+    "title": "NCERT scientist note · Har Gobind Khorana",
+    "text": "The N-C-E-R-T sidebar notes Khorana shared the 1968 Nobel Prize with Marshall Nirenberg and Robert Holley for cracking the genetic code.",
+    "words": 21
+   },
+   {
+    "id": "bm-focus-69",
+    "title": "Biological functions of nucleic acids",
+    "text": "Remember this one. D-N-A stores genetic information, preserves species identity, and duplicates during cell division, so daughter cells receive copies. D-N-A carries the message for making a protein; R-N-A molecules carry out protein synthesis. Key point: D-N-A stores the message; R-N-A performs the protein-synthesis work.",
+    "words": 45
+   },
+   {
+    "id": "bm-focus-70",
+    "title": "Hormone definition & chemical classes",
+    "text": "Remember this one. Hormones are intercellular messengers made by endocrine glands and released directly into the blood for transport to target sites. N-C-E-R-T classes: steroids, such as estrogens and androgens; polypeptides, such as insulin and endorphins; and amino-acid derivatives, such as epinephrine and norepinephrine. Key point: endocrine gland, then bloodstream, then target site.",
+    "words": 53
+   },
+   {
+    "id": "bm-focus-71",
+    "title": "Insulin and glucagon · blood glucose",
+    "text": "Remember this one. Insulin is released after a rapid rise in blood glucose, and helps keep the level within a narrow range. Glucagon tends to raise blood glucose; together these hormones regulate the level. Key point: insulin lowers, and glucagon raises, blood glucose.",
+    "words": 43
+   },
+   {
+    "id": "bm-focus-72",
+    "title": "Other signalling roles",
+    "text": "Epinephrine and norepinephrine mediate responses to external stimuli. Growth hormones and sex hormones play roles in growth and development.",
+    "words": 19
+   }
+  ],
+  [
+   {
+    "id": "bm-focus-73",
+    "title": "Thyroxine · iodine connection",
+    "text": "Remember this one. Thyroxine is an iodinated derivative of tyrosine, produced by the thyroid gland. The chapter describes low thyroxine as hypothyroidism, and high thyroxine as hyperthyroidism; low dietary iodine can cause hypothyroidism and thyroid enlargement. N-C-E-R-T notes iodised salt as a public-health measure for iodine intake. Key point: thyroxine is an iodinated tyrosine derivative.",
+    "words": 55
+   },
+   {
+    "id": "bm-focus-74",
+    "title": "Adrenal cortex hormones",
+    "text": "Remember this one. Glucocorticoids regulate carbohydrate metabolism, modulate inflammation, and participate in stress responses. Mineralocorticoids regulate water and salt excretion by the kidney. N-C-E-R-T associates adrenal-cortex dysfunction with Addison's disease, and describes treatment with these hormone classes.",
+    "words": 37
+   },
+   {
+    "id": "bm-focus-75",
+    "title": "Gonadal hormones",
+    "text": "Remember this one. N-C-E-R-T names testosterone as the major male sex hormone, and estradiol as the main female sex hormone. The chapter links these hormones with secondary sex characteristics; it also notes estradiol's role in the menstrual cycle, and progesterone's role in preparing the uterus for implantation.",
+    "words": 47
+   }
+  ]
+ ]
+}

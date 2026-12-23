@@ -1,0 +1,17 @@
+Remember this one. Two monosaccharides can join through an oxygen linkage with loss of one water molecule. The oxygen bridge is called a glycosidic linkage; dilute acid or enzymes can hydrolyse disaccharides back to two monosaccharides. Key point: glycosidic linkage means monosaccharide, oxygen, monosaccharide.
+
+<long pause>
+
+Remember this one. If the reducing groups are bonded in the linkage, the disaccharide is non-reducing; sucrose is the example. If a reducing group remains free, it can form an aldehyde or ketone form in solution; maltose and lactose are reducing sugars. Key point: check whether an anomeric, or reducing, carbon remains free.
+
+<long pause>
+
+Remember this one. Sucrose hydrolysis gives equimolar D, plus, glucose and D, minus, fructose. Sucrose joins carbon 1 of alpha-D-glucose to carbon 2 of beta-D-fructose; both reducing centres are used, so sucrose is non-reducing. Fructose's laevorotation, minus 92.4°, exceeds glucose's dextrorotation, plus 52.5°. Hydrolysis changes the mixture's sign from plus to minus, producing invert sugar. Key point: sucrose has an alpha 1 to 2 beta linkage, is non-reducing, and its hydrolysis gives invert sugar.
+
+<long pause>
+
+Remember this one. Maltose has two alpha-D-glucose units; carbon 1 of the first glucose links to carbon 4 of the second glucose. The second glucose has a free anomeric carbon 1, so maltose is a reducing sugar. Key point: maltose has two glucose units, an alpha 1 to 4 link, and is reducing.
+
+<long pause>
+
+Remember this one. Lactose, milk sugar, consists of beta-D-galactose and beta-D-glucose. Carbon 1 of galactose links to carbon 4 of glucose, and glucose retains the free reducing end. Key point: lactose is galactose plus glucose, with a beta 1 to 4 link, and is reducing.
