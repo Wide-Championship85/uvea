@@ -1,0 +1,17 @@
+Remember this one. Restricted rotation around the C double bond C gives geometrical isomers. In cis, identical groups are on the same side. In trans, identical groups are on opposite sides.
+
+<long pause>
+
+Remember this one. cis-But-2-ene, boiling point 277 K and dipole moment 0.33 D, is more polar than trans-but-2-ene, boiling point 274 K and dipole moment 0 D. Trans solids have higher melting points due to better packing.
+
+<long pause>
+
+Remember this one. 13.3.4 Preparation, 1: from alkynes. Partial hydrogenation with Lindlar's catalyst, which is palladium on carbon deactivated with sulphur compounds or quinoline, gives cis-alkenes. Sodium in liquid ammonia gives trans-alkenes.
+
+<long pause>
+
+Remember this one. 2: from alkyl halides, by dehydrohalogenation. Heating R-X with alcoholic K-O-H eliminates H-X, which is beta-elimination. Rate order: R-I is greater than R-Br, greater than R-Cl; and 3 degree is greater than 2 degree, greater than 1 degree.
+
+<long pause>
+
+Remember this one. 3: from vicinal dihalides. Heating vic-dihalides with zinc metal removes Z-n-X-two to form alkenes. This is dehalogenation.

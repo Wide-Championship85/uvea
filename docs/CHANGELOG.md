@@ -277,3 +277,6 @@
 
 ## Voice: Aliphatic Hydrocarbons Part 1 complete (32 cards)
 - hc0-0 to hc10-1 cut from one whole-part AI Studio recording (Sulafat, manual), matched by clip length vs word count (shortest pause 0.42 s). Not yet listened to; unusual speaking rates: hc2-0 (slow, 0.7 s/word) and hc10-0 (fast, 0.35 s/word).
+
+## Voice: Aliphatic Hydrocarbons Part 2 (`hc`, hc11-0 to hc23-0) wording and chunks
+- Hand-written wording for the last 31 `hc` cards (alkenes and alkynes) added to `audio/scripts/hc.json` (locked); chunks 7-12 added in `audio/pack/hc/`. Audio still to be recorded (Sulafat).

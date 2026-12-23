@@ -55,6 +55,167 @@
   "src_hash": "manual",
   "title": "Eclipsed and staggered ethane"
  },
+ "hc11-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Staggered ethane has the least torsional strain and maximum stability. It is 12.5 kJ per mole lower in energy than eclipsed ethane. Thermal energy at room temperature easily overcomes this barrier, preventing isolation of separate conformers.",
+  "src_hash": "manual-claude",
+  "title": "Staggered ethane has least torsional strain and maximum stability"
+ },
+ "hc11-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. 13.3 Alkenes, also called olefins, have the general formula C-n-H-two-n. The C double bond C is 134 pm long, with an enthalpy of 681 kJ per mole. It has one strong s-p-two to s-p-two sigma bond, 397 kJ per mole, and one weaker lateral p to p pi bond, 284 kJ per mole. This makes alkenes electron-rich targets for electrophilic reagents.",
+  "src_hash": "manual-claude",
+  "title": "Alkenes (Olefins, general formula CnH2n)"
+ },
+ "hc12-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Methene, C-H-two, is unstable. Ethene, C-two-H-four, is the first stable alkene.",
+  "src_hash": "manual-claude",
+  "title": "Methene (CH2) is unstable"
+ },
+ "hc12-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. C-four-H-eight structural isomers: but-1-ene and but-2-ene, which are position isomers, and 2-methylprop-1-ene, a chain isomer with the other two.",
+  "src_hash": "manual-claude",
+  "title": "C4H8 structural isomers"
+ },
+ "hc13-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. C-five-H-ten has 5 structural isomers, as in Problem 13.9.",
+  "src_hash": "manual-claude",
+  "title": "C5H10 has 5 structural isomers (Problem 13.9)"
+ },
+ "hc13-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Restricted rotation around the C double bond C gives geometrical isomers. In cis, identical groups are on the same side. In trans, identical groups are on opposite sides.",
+  "src_hash": "manual-claude",
+  "title": "Restricted rotation around C=C gives geometrical isomers"
+ },
+ "hc14-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. cis-But-2-ene, boiling point 277 K and dipole moment 0.33 D, is more polar than trans-but-2-ene, boiling point 274 K and dipole moment 0 D. Trans solids have higher melting points due to better packing.",
+  "src_hash": "manual-claude",
+  "title": "cis- vs trans-but-2-ene properties"
+ },
+ "hc14-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. 13.3.4 Preparation, 1: from alkynes. Partial hydrogenation with Lindlar's catalyst, which is palladium on carbon deactivated with sulphur compounds or quinoline, gives cis-alkenes. Sodium in liquid ammonia gives trans-alkenes.",
+  "src_hash": "manual-claude",
+  "title": "Preparation — 1. From alkynes"
+ },
+ "hc14-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. 2: from alkyl halides, by dehydrohalogenation. Heating R-X with alcoholic K-O-H eliminates H-X, which is beta-elimination. Rate order: R-I is greater than R-Br, greater than R-Cl; and 3 degree is greater than 2 degree, greater than 1 degree.",
+  "src_hash": "manual-claude",
+  "title": "From alkyl halides (Dehydrohalogenation)"
+ },
+ "hc15-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. 3: from vicinal dihalides. Heating vic-dihalides with zinc metal removes Z-n-X-two to form alkenes. This is dehalogenation.",
+  "src_hash": "manual-claude",
+  "title": "From vicinal dihalides"
+ },
+ "hc15-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. 4: from alcohols, by acidic dehydration. Heating alcohols with concentrated sulphuric acid eliminates water, which is beta-elimination via a carbocation intermediate.",
+  "src_hash": "manual-claude",
+  "title": "From alcohols (Acidic dehydration)"
+ },
+ "hc15-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Physical properties: carbons 2 to 4 are gases, carbons 5 to 18 are liquids, and higher ones are solids. Alkenes are insoluble in water and soluble in non-polar solvents. Boiling point rises 20 to 30 K per C-H-two unit and drops with branching.",
+  "src_hash": "manual-claude",
+  "title": "Physical properties"
+ },
+ "hc15-3": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Chemical reactions. 1, addition of H-two, with platinum, palladium or nickel, gives alkanes. Careful here. 2, addition of Br-two or Cl-two is electrophilic anti-addition via a cyclic halonium ion. Decolourisation of reddish-orange Br-two in carbon tetrachloride tests for unsaturation. Iodine does not add normally.",
+  "src_hash": "manual-claude",
+  "title": "Chemical reactions"
+ },
+ "hc16-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. 3, addition of hydrogen halides, H-X. Reactivity: H-I is greater than H-B-r, greater than hydrochloric acid. It is electrophilic addition via a carbocation intermediate.",
+  "src_hash": "manual-claude",
+  "title": "Addition of hydrogen halides (HX)"
+ },
+ "hc16-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Markovnikov's rule: in unsymmetrical alkenes, the negative part of the addendum attaches to the doubly bonded carbon with fewer hydrogen atoms, because the reaction proceeds through the more stable carbocation. For example, propene plus H-B-r gives 2-bromopropane as the major product, via a 2 degree carbocation. In short, for H-X addition, the hydrogen goes to the carbon already bearing more hydrogens.",
+  "src_hash": "manual-claude",
+  "title": "Markovnikov's rule"
+ },
+ "hc17-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Anti-Markovnikov addition, the peroxide or Kharasch effect. Only H-B-r, not hydrochloric acid or H-I, adds to unsymmetrical alkenes in the presence of organic peroxides, for example benzoyl peroxide, via a free radical chain mechanism. This gives the anti-Markovnikov product. Propene plus H-B-r with peroxide gives 1-bromopropane as the major product, via the more stable 2 degree radical.",
+  "src_hash": "manual-claude",
+  "title": "Anti-Markovnikov addition (Peroxide / Kharasch effect)"
+ },
+ "hc17-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. 4, addition of cold concentrated sulphuric acid. It follows Markovnikov's rule to form alkyl hydrogen sulphates.",
+  "src_hash": "manual-claude",
+  "title": "Addition of cold conc. H2SO4"
+ },
+ "hc18-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. 5, addition of water. Acid-catalysed hydration with dilute H-two-S-O-four follows Markovnikov's rule to give alcohols.",
+  "src_hash": "manual-claude",
+  "title": "Addition of water"
+ },
+ "hc18-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. 6, oxidation. First, cold dilute alkaline potassium permanganate, Baeyer's reagent, at 273 K, gives vicinal glycols and decolourises potassium permanganate, which is a test for unsaturation. Second, acidic potassium permanganate or potassium dichromate cleaves the C double bond C to ketones, or carboxylic acids, or both.",
+  "src_hash": "manual-claude",
+  "title": "Oxidation"
+ },
+ "hc18-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. 7, ozonolysis. Addition of O-three, followed by reductive cleavage with zinc and water, gives carbonyl compounds, aldehydes or ketones, and locates the position of the double bond.",
+  "src_hash": "manual-claude",
+  "title": "Ozonolysis"
+ },
+ "hc18-3": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. 8, polymerisation. Ethene gives polythene, and propene gives polypropene, at high temperature and pressure with a catalyst.",
+  "src_hash": "manual-claude",
+  "title": "Polymerisation"
+ },
+ "hc19-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Alkynes, with general formula C-n-H-two-n minus 2, have at least one C triple bond C. Ethyne, or acetylene, is used in oxyacetylene welding.",
+  "src_hash": "manual-claude",
+  "title": "Alkynes: general formula and ethyne"
+ },
+ "hc19-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Careful here. Butyne has two position isomers, but-1-yne and but-2-yne. Remember this one. Pentyne, C-five-H-eight, has 3 isomers: pent-1-yne, pent-2-yne and 3-methylbut-1-yne.",
+  "src_hash": "manual-claude",
+  "title": "Butyne has two position isomers (but-1-yne and but-2-yne)"
+ },
  "hc2-0": {
   "fallback": false,
   "locked": true,
@@ -75,6 +236,62 @@
   "spoken": "Remember this one. Carbon atoms are classified by the number of carbons attached: primary, or 1 degree; secondary, or 2 degree; tertiary, or 3 degree; and quaternary, or neo, 4 degree.",
   "src_hash": "manual",
   "title": "Carbon atoms are classified by attached carbon count as primary"
+ },
+ "hc20-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Hexyne, C-six-H-ten, the fifth member, has 7 structural isomers, as in Problem 13.13.",
+  "src_hash": "manual-claude",
+  "title": "Isomers of hexyne"
+ },
+ "hc20-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. 13.4.2 Structure of ethyne. It is a linear molecule with s-p hybridised carbons. The H-C-C angle is 180°, the C triple bond C length is 120 pm, and the bond enthalpy is 823 kJ per mole. It consists of one s-p to s-p sigma bond, two s-p to 1s C-H sigma bonds, and two perpendicular p to p pi bonds.",
+  "src_hash": "manual-claude",
+  "title": "Structure of ethyne"
+ },
+ "hc20-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. 13.4.3 Preparation, 1: from calcium carbide. Calcium carbonate gives C-a-O plus carbon dioxide. C-a-O plus 3 C gives C-a-C-two plus carbon monoxide. C-a-C-two plus 2 water gives calcium hydroxide plus C-two-H-two.",
+  "src_hash": "manual-claude",
+  "title": "Preparation — 1. From calcium carbide"
+ },
+ "hc21-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. 2: from vicinal dihalides. Treatment with alcoholic K-O-H gives an alkenyl halide, which with sodamide, N-a-N-H-two, yields the alkyne.",
+  "src_hash": "manual-claude",
+  "title": "From vicinal dihalides"
+ },
+ "hc21-1": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Physical properties: carbons 2 to 4 are gases, carbons 5 to 12 are liquids, and higher ones are solids. Alkynes are weakly polar, lighter than water, immiscible in water, and soluble in organic solvents.",
+  "src_hash": "manual-claude",
+  "title": "Physical properties"
+ },
+ "hc21-2": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. A, acidic character of terminal alkynes. Hydrogens attached to s-p hybridised triply bonded carbons, with 50 percent s-character and high electronegativity, are acidic. They react with sodium metal or N-a-N-H-two to form acetylides, with H-two evolution in ammonia. This is used to distinguish terminal alkynes from internal alkynes, alkenes and alkanes. Acidity order: H-C triple bond C-H is greater than H-two-C double bond C-H-two, greater than C-H-three-C-H-three. And H-C triple bond C-H is greater than C-H-three-C triple bond C-H, much greater than C-H-three-C triple bond C-C-H-three.",
+  "src_hash": "manual-claude",
+  "title": "A. Acidic character of terminal alkynes"
+ },
+ "hc22-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. B, addition reactions: electrophilic addition via a vinylic cation, following Markovnikov's rule. First, H-two with platinum, palladium or nickel gives the alkene, then the alkane. Second, Br-two in carbon tetrachloride gives the dibromoalkene, then the tetrabromoalkane. It decolourises reddish-orange Br-two, a test for unsaturation. Third, 2 molecules of H-X give a gem-dihalide. For example, propyne plus 2 H-B-r gives 2,2-dibromopropane. Fourth, addition of water, the Kucherov reaction, with H-g-S-O-four and dilute sulphuric acid at 333 K. Ethyne gives ethanal, via unstable enol tautomerism, while all other alkynes give ketones. For example, propyne gives propanone. Fifth, polymerisation. Linear polymerisation of ethyne gives conducting polyacetylene.",
+  "src_hash": "manual-claude",
+  "title": "B. Addition reactions (Electrophilic addition via vinylic cation, Markovnikov's rule)"
+ },
+ "hc23-0": {
+  "fallback": false,
+  "locked": true,
+  "spoken": "Remember this one. Cyclic polymerisation: passing ethyne through a red-hot iron tube at 873 K trimerises it into benzene. This is the key route from aliphatic to aromatic compounds.",
+  "src_hash": "manual-claude",
+  "title": "Cyclic polymerisation"
  },
  "hc3-0": {
   "fallback": false,

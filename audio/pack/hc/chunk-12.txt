@@ -1,0 +1,21 @@
+Remember this one. 13.4.3 Preparation, 1: from calcium carbide. Calcium carbonate gives C-a-O plus carbon dioxide. C-a-O plus 3 C gives C-a-C-two plus carbon monoxide. C-a-C-two plus 2 water gives calcium hydroxide plus C-two-H-two.
+
+<long pause>
+
+Remember this one. 2: from vicinal dihalides. Treatment with alcoholic K-O-H gives an alkenyl halide, which with sodamide, N-a-N-H-two, yields the alkyne.
+
+<long pause>
+
+Remember this one. Physical properties: carbons 2 to 4 are gases, carbons 5 to 12 are liquids, and higher ones are solids. Alkynes are weakly polar, lighter than water, immiscible in water, and soluble in organic solvents.
+
+<long pause>
+
+Remember this one. A, acidic character of terminal alkynes. Hydrogens attached to s-p hybridised triply bonded carbons, with 50 percent s-character and high electronegativity, are acidic. They react with sodium metal or N-a-N-H-two to form acetylides, with H-two evolution in ammonia. This is used to distinguish terminal alkynes from internal alkynes, alkenes and alkanes. Acidity order: H-C triple bond C-H is greater than H-two-C double bond C-H-two, greater than C-H-three-C-H-three. And H-C triple bond C-H is greater than C-H-three-C triple bond C-H, much greater than C-H-three-C triple bond C-C-H-three.
+
+<long pause>
+
+Remember this one. B, addition reactions: electrophilic addition via a vinylic cation, following Markovnikov's rule. First, H-two with platinum, palladium or nickel gives the alkene, then the alkane. Second, Br-two in carbon tetrachloride gives the dibromoalkene, then the tetrabromoalkane. It decolourises reddish-orange Br-two, a test for unsaturation. Third, 2 molecules of H-X give a gem-dihalide. For example, propyne plus 2 H-B-r gives 2,2-dibromopropane. Fourth, addition of water, the Kucherov reaction, with H-g-S-O-four and dilute sulphuric acid at 333 K. Ethyne gives ethanal, via unstable enol tautomerism, while all other alkynes give ketones. For example, propyne gives propanone. Fifth, polymerisation. Linear polymerisation of ethyne gives conducting polyacetylene.
+
+<long pause>
+
+Remember this one. Cyclic polymerisation: passing ethyne through a red-hot iron tube at 873 K trimerises it into benzene. This is the key route from aliphatic to aromatic compounds.
