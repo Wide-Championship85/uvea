@@ -3,119 +3,119 @@
   "fallback": false,
   "locked": true,
   "spoken": "Hello, and welcome to Biomolecules! I'm so glad you're here. Let's begin with a simple question: what is life, chemically? Biochemistry studies the chemical processes within living systems, because life depends on coordinated chemical reactions. Inside every living thing you'll find complex biomolecules, which are carbohydrates, proteins, nucleic acids and lipids, along with small molecules and mineral salts. Key point: N-C-E-R-T's focus is structures, classification, D-N-A and R-N-A, and biological roles.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "What this unit is about"
  },
  "bm-focus-02": {
   "fallback": false,
   "locked": true,
   "spoken": "Now, why do these molecules matter? Proteins and carbohydrates are important food constituents, and biomolecules also build structures and carry out life processes. Here's our journey: we go from carbohydrates to proteins, enzymes, vitamins, nucleic acids, and hormones. And here's the trick to the whole chapter. Key point: follow the structure, which gives the properties, which give the biological role of each group.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Food, structure & information"
  },
  "bm-focus-03": {
   "fallback": false,
   "locked": true,
   "spoken": "Let's start with carbohydrates. Pay attention here! Carbohydrates are optically active polyhydroxy aldehydes or ketones, or substances that yield these units on hydrolysis. You may have seen the pattern C-x, H-two-O, y. That is only a historical pattern, not the definition! Acetic acid fits the pattern but is not a carbohydrate, while rhamnose, C-six-H-twelve-O-five, is a carbohydrate that doesn't fit it. Sweet carbohydrates are called sugars: sucrose is household sugar, and lactose is milk sugar. The word saccharide comes from the Greek sakcharon, meaning sugar. Key point: never identify carbohydrates by that formula pattern alone.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Chemical definition · formula trap"
  },
  "bm-focus-04": {
   "fallback": false,
   "locked": true,
   "spoken": "So how do we classify them? Think of it by size. Monosaccharides are the smallest; they cannot be hydrolysed into simpler carbohydrate units, and about 20 occur naturally, like glucose, fructose and ribose. Oligosaccharides yield 2 to 10 monosaccharide units, so we name them disaccharides, trisaccharides, tetrasaccharides by the number produced. And polysaccharides yield many units; they're generally not sweet, so N-C-E-R-T calls them non-sugars. Think starch, cellulose, glycogen and gums. Key point: sucrose hydrolyses to glucose plus fructose, and maltose to two glucose units.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Hydrolysis groups"
  },
  "bm-focus-05": {
   "fallback": false,
   "locked": true,
   "spoken": "Here's a favourite exam question: which sugars are reducing? A reducing carbohydrate reduces Fehling's solution or Tollens' reagent. And here's the good news: all monosaccharides are reducing sugars, both aldoses and ketoses! For disaccharides it depends. When both reducing groups are used in the linkage, the sugar is non-reducing, and sucrose is the N-C-E-R-T example. Maltose and lactose keep a free reducing end. Key point: all monosaccharides reduce, but sucrose does not.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Reducing vs non-reducing sugars"
  },
  "bm-focus-06": {
   "fallback": false,
   "locked": true,
   "spoken": "Time for a little naming game! Name the carbonyl type and the carbon count together. Aldose means aldehyde, and ketose means ketone. Then count carbons: 3, 4, 5, 6 and 7 give triose, tetrose, pentose, hexose and heptose. Put aldo or keto in front, and you get words like aldohexose or ketohexose. Key point: learn the carbon-count ladder and the aldose and ketose prefix.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Monosaccharide names · Table 10.1"
  },
  "bm-focus-07": {
   "fallback": false,
   "locked": true,
   "spoken": "Meet the star of the chapter: glucose! Its formula is C-six-H-twelve-O-six, and it is a naturally occurring aldohexose, also called dextrose. You'll find it in sweet fruits and honey, and in large amounts in ripe grapes. It's the monomer of starch and cellulose, and one of the most abundant organic compounds on Earth. Key point: glucose is an aldohexose, also called dextrose.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Glucose · occurrence & identity"
  },
  "bm-focus-08": {
   "fallback": false,
   "locked": true,
   "spoken": "How do we get glucose? Two routes. First, sucrose hydrolysis with dilute hydrochloric acid, or H-two-S-O-four in alcoholic solution, produces equal amounts of glucose and fructose. Second, commercially, glucose is made by hydrolysing starch with dilute H-two-S-O-four at 393 K under 2 to 3 atm pressure. Key point: starch hydrolysis means dilute H-two-S-O-four, 393 K, and 2 to 3 atm.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Glucose preparation"
  },
  "bm-focus-09": {
   "fallback": false,
   "locked": true,
   "spoken": "Now let's play detective and work out glucose's structure, one clue at a time. Clue number one: the molecular formula is C-six-H-twelve-O-six. And prolonged heating with H-I gives n-hexane. That tells us the six carbon atoms sit in a straight chain! Key point: H-I giving n-hexane is the straight-chain clue.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Structure evidence 1–2 · formula & chain"
  },
  "bm-focus-10": {
   "fallback": false,
   "locked": true,
   "spoken": "Clue two! Glucose forms an oxime with hydroxylamine, and it adds H-C-N to form a cyanohydrin. Both reactions prove there is a carbonyl group, C double bond O, in the open-chain structure. Key point: oxime plus cyanohydrin means a carbonyl is present.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Structure evidence 3 · carbonyl"
  },
  "bm-focus-11": {
   "fallback": false,
   "locked": true,
   "spoken": "Clue three, and it's a clever one. A mild oxidising agent, bromine water, converts glucose to gluconic acid. A mild reagent only touches aldehydes, so the carbonyl must be an aldehyde group rather than a ketone! Key point: bromine water is mild; it oxidises C-H-O to C-O-O-H.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Structure evidence 4 · aldehyde"
  },
  "bm-focus-12": {
   "fallback": false,
   "locked": true,
   "spoken": "Clue four: how many O-H groups? Acetylation with acetic anhydride forms a stable glucose pentaacetate. Five acetylated O-H groups means glucose has five hydroxyl groups, each on a different carbon atom. Key point: pentaacetate means five O-H groups.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Structure evidence 5 · five hydroxyls"
  },
  "bm-focus-13": {
   "fallback": false,
   "locked": true,
   "spoken": "Clue five, the last piece of the chain puzzle. Nitric acid oxidises glucose and gluconic acid to a dicarboxylic acid, saccharic acid. That supports a primary alcohol, C-H-two-O-H, at the other end of the glucose chain. Key point: H-N-O-three evidence identifies the terminal primary alcohol.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Structure evidence 6 · terminal alcohol"
  },
  "bm-focus-14": {
   "fallback": false,
   "locked": true,
   "spoken": "Now let's draw it properly. Fischer worked out the spatial arrangement of glucose's O-H groups. In the N-C-E-R-T drawing, glucose is labelled one, gluconic acid is two, and saccharic acid is three. In the Fischer convention, keep the carbon skeleton vertical, with the most oxidised carbon at the top.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Fischer projection · oxidation products"
  },
  "bm-focus-15": {
   "fallback": false,
   "locked": true,
   "spoken": "Careful, this one trips up so many students! D and L compare configuration with glyceraldehyde. They do not indicate dextrorotation or laevorotation! For a monosaccharide, look at the O-H on the lowest asymmetric carbon. If it's on the right in the Fischer projection, it's the D form. If it's on the left, it's L. Key point: D and L describe configuration, while plus and minus describe measured rotation.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "D/L configuration is not optical rotation"
  },
  "bm-focus-16": {
   "fallback": false,
   "locked": true,
   "spoken": "But wait. There's a puzzle! Open-chain glucose has an aldehyde, yet it does not give Schiff's test, or the N-a-H-S-O-three addition product. Glucose pentaacetate doesn't react with hydroxylamine either, so there's no free C-H-O in that form. On top of that, glucose crystallises as alpha and beta forms with different melting points, which the open-chain model can't explain. Key point: these three N-C-E-R-T observations are the evidence for cyclisation.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Why the open-chain model is incomplete"
  },
  "bm-focus-17": {
   "fallback": false,
   "locked": true,
   "spoken": "So what's the answer? A ring! The carbon 5 hydroxyl adds to the carbon 1 aldehyde, making a cyclic hemiacetal, and the ring stays in equilibrium with the open chain. Carbon 1 becomes the anomeric carbon. Alpha and beta glucose differ only in the O-H at carbon 1, and we call them anomers. The six-membered ring is a pyranose, and Haworth drawings show the alpha and beta forms. Key point: carbon 1 is the anomeric carbon, and alpha and beta differ there only.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Cyclic hemiacetal & anomers"
  },
  "bm-focus-18": {

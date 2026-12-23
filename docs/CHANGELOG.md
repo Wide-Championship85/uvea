@@ -294,3 +294,6 @@
 
 ## Docs: voice SOP
 - Added `docs/VOICE_SOP.md`: the standard procedure for building any chapter's voice (wording rules and expressive style, validator and its known harmless messages, parts of at most about 1,200 words, AI Studio recording rules, cutting and quality check, commit/push and definition of done, pitfalls, chapter log). Linked from `CLAUDE.md` and `docs/VOICE.md`.
+
+## Voice: Biomolecules part 1 (bm-focus-01 to 17)
+- 17 cards cut from the owner's part 1 recording (Sulafat, manual, expressive wording, welcome greeting on bm-focus-01); shortest pause 0.76 s. Parts 2 to 4 still to be recorded.

@@ -576,6 +576,159 @@
    "voice": "AI Studio (manual)",
    "words": 97
   },
+  "bm-focus-01": {
+   "bytes": 97113,
+   "file": "audio/bm/bm-focus-01.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 35.2,
+   "voice": "AI Studio (manual)",
+   "words": 71
+  },
+  "bm-focus-02": {
+   "bytes": 75302,
+   "file": "audio/bm/bm-focus-02.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 27.4,
+   "voice": "AI Studio (manual)",
+   "words": 63
+  },
+  "bm-focus-03": {
+   "bytes": 120394,
+   "file": "audio/bm/bm-focus-03.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 43.6,
+   "voice": "AI Studio (manual)",
+   "words": 95
+  },
+  "bm-focus-04": {
+   "bytes": 111065,
+   "file": "audio/bm/bm-focus-04.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 39.9,
+   "voice": "AI Studio (manual)",
+   "words": 85
+  },
+  "bm-focus-05": {
+   "bytes": 92307,
+   "file": "audio/bm/bm-focus-05.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 33.3,
+   "voice": "AI Studio (manual)",
+   "words": 72
+  },
+  "bm-focus-06": {
+   "bytes": 80223,
+   "file": "audio/bm/bm-focus-06.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 29.2,
+   "voice": "AI Studio (manual)",
+   "words": 64
+  },
+  "bm-focus-07": {
+   "bytes": 67866,
+   "file": "audio/bm/bm-focus-07.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 24.5,
+   "voice": "AI Studio (manual)",
+   "words": 62
+  },
+  "bm-focus-08": {
+   "bytes": 78364,
+   "file": "audio/bm/bm-focus-08.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 28.0,
+   "voice": "AI Studio (manual)",
+   "words": 60
+  },
+  "bm-focus-09": {
+   "bytes": 55547,
+   "file": "audio/bm/bm-focus-09.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.0,
+   "voice": "AI Studio (manual)",
+   "words": 50
+  },
+  "bm-focus-10": {
+   "bytes": 47483,
+   "file": "audio/bm/bm-focus-10.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 16.8,
+   "voice": "AI Studio (manual)",
+   "words": 42
+  },
+  "bm-focus-11": {
+   "bytes": 52680,
+   "file": "audio/bm/bm-focus-11.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.8,
+   "voice": "AI Studio (manual)",
+   "words": 47
+  },
+  "bm-focus-12": {
+   "bytes": 44963,
+   "file": "audio/bm/bm-focus-12.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 16.1,
+   "voice": "AI Studio (manual)",
+   "words": 38
+  },
+  "bm-focus-13": {
+   "bytes": 53073,
+   "file": "audio/bm/bm-focus-13.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.0,
+   "voice": "AI Studio (manual)",
+   "words": 45
+  },
+  "bm-focus-14": {
+   "bytes": 50691,
+   "file": "audio/bm/bm-focus-14.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.8,
+   "voice": "AI Studio (manual)",
+   "words": 49
+  },
+  "bm-focus-15": {
+   "bytes": 71584,
+   "file": "audio/bm/bm-focus-15.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 25.5,
+   "voice": "AI Studio (manual)",
+   "words": 68
+  },
+  "bm-focus-16": {
+   "bytes": 78784,
+   "file": "audio/bm/bm-focus-16.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 27.9,
+   "voice": "AI Studio (manual)",
+   "words": 69
+  },
+  "bm-focus-17": {
+   "bytes": 81295,
+   "file": "audio/bm/bm-focus-17.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 28.9,
+   "voice": "AI Studio (manual)",
+   "words": 83
+  },
   "hc0-0": {
    "bytes": 62523,
    "file": "audio/hc/hc0-0.webm",
