@@ -297,3 +297,6 @@
 
 ## Voice: Biomolecules part 1 (bm-focus-01 to 17)
 - 17 cards cut from the owner's part 1 recording (Sulafat, manual, expressive wording, welcome greeting on bm-focus-01); shortest pause 0.76 s. Parts 2 to 4 still to be recorded.
+
+## Voice: Biomolecules part 2 (bm-focus-18 to 32)
+- 15 cards cut from the owner's part 2 recording (file was unlabelled; assigned to part 2 from its upload time right after part 1 and its length, 347 s for 804 words = 0.43 s/word, same pace as part 1). Shortest pause 0.55 s. Parts 3 and 4 still to be recorded.

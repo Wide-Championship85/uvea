@@ -122,105 +122,105 @@
   "fallback": false,
   "locked": true,
   "spoken": "Let's put numbers on the two forms. Alpha-D-glucose melts at 419 K, and crystallises from concentrated solution at 303 K. Beta-D-glucose melts at 423 K, and crystallises from hot saturated aqueous solution at 371 K. Key point: alpha is 419 K and 303 K; beta is 423 K and 371 K.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "α- and β-glucose · crystallisation facts"
  },
  "bm-focus-19": {
   "fallback": false,
   "locked": true,
   "spoken": "Next up, fructose, glucose's sweet cousin! It's a natural ketohexose, C-six-H-twelve-O-six, found in fruits, honey and vegetables, and sucrose hydrolysis gives it too. Its ketone sits at carbon 2. Here's a twist: it belongs to the D-series, yet rotates light to the left, so it's D, minus, fructose. Key point: D configuration and minus rotation describe different properties.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Fructose · identity & open chain"
  },
  "bm-focus-20": {
   "fallback": false,
   "locked": true,
   "spoken": "And fructose makes a ring as well, but a smaller one. The carbon 5 hydroxyl adds to the carbon 2 carbonyl, forming a five-membered ring called a furanose. Fructose has alpha and beta cyclic forms, and the complete Haworth structures are in the N-C-E-R-T crop. Key point: glucose has a pyranose ring, and fructose has a furanose ring.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Fructose · furanose anomers"
  },
  "bm-focus-21": {
   "fallback": false,
   "locked": true,
   "spoken": "Now, how do sugars link up? Two monosaccharides can join through an oxygen linkage, losing one water molecule. That oxygen bridge is called a glycosidic linkage. Dilute acid or enzymes can break disaccharides back into two monosaccharides. Key point: glycosidic linkage means monosaccharide, oxygen, monosaccharide.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Glycosidic linkage"
  },
  "bm-focus-22": {
   "fallback": false,
   "locked": true,
   "spoken": "Here's how to tell if a disaccharide is reducing. If the reducing groups are tied up in the linkage, it's non-reducing, like sucrose. If a reducing group stays free, it can open into an aldehyde or ketone form in solution, so maltose and lactose are reducing sugars. Key point: always check whether an anomeric, or reducing, carbon is still free.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Disaccharides · reducing-end test"
  },
  "bm-focus-23": {
   "fallback": false,
   "locked": true,
   "spoken": "Let's look at sucrose closely. Hydrolysis gives equimolar D, plus, glucose and D, minus, fructose. Sucrose links carbon 1 of alpha-D-glucose to carbon 2 of beta-D-fructose. Both reducing centres are used up, so sucrose is non-reducing. Now here's the beautiful part! Fructose rotates strongly left, minus 92.4°, which beats glucose's plus 52.5°. So after hydrolysis the mixture's sign flips from plus to minus, and we get invert sugar. Key point: sucrose is an alpha 1 to 2 beta link, non-reducing, and hydrolysis gives invert sugar.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Sucrose · linkage & hydrolysis"
  },
  "bm-focus-24": {
   "fallback": false,
   "locked": true,
   "spoken": "Maltose now. It has two alpha-D-glucose units, with carbon 1 of the first glucose linked to carbon 4 of the second. The second glucose keeps a free anomeric carbon 1, so maltose is a reducing sugar. Key point: two glucose units, an alpha 1 to 4 link, and reducing.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Maltose · α(1→4), reducing"
  },
  "bm-focus-25": {
   "fallback": false,
   "locked": true,
   "spoken": "And lactose, the sugar in milk! It's made of beta-D-galactose and beta-D-glucose. Carbon 1 of galactose links to carbon 4 of glucose, and glucose keeps the free reducing end. Key point: lactose is galactose plus glucose, a beta 1 to 4 link, and reducing.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Lactose · β(1→4), reducing"
  },
  "bm-focus-26": {
   "fallback": false,
   "locked": true,
   "spoken": "Now let's go big: polysaccharides! Many monosaccharide units join by glycosidic linkages. They're widespread in nature, and mainly serve as food-storage or structural materials. Key point: storage is starch in plants and glycogen in animals, while structure is cellulose in plant walls.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Polysaccharides · common pattern"
  },
  "bm-focus-27": {
   "fallback": false,
   "locked": true,
   "spoken": "Starch is the main plant-storage polysaccharide, and an important part of our diet. Cereals, roots, tubers and some vegetables are full of it. It's a polymer of alpha-glucose, built from two parts: amylose and amylopectin. Key point: starch is amylose plus amylopectin.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Starch · plant storage"
  },
  "bm-focus-28": {
   "fallback": false,
   "locked": true,
   "spoken": "First part, amylose. It's water-soluble, and makes up about 15 to 20 percent of starch. Picture a long, unbranched chain of about 200 to 1000 alpha-D-plus-glucose units, joined by carbon 1 to carbon 4 linkages. Key point: amylose is 15 to 20 percent, soluble, alpha 1 to 4, and unbranched.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Amylose · unbranched"
  },
  "bm-focus-29": {
   "fallback": false,
   "locked": true,
   "spoken": "Second part, amylopectin. It's water-insoluble, and the bigger share, about 80 to 85 percent of starch. The main chain uses alpha 1 to 4 links, and the branches form through alpha 1 to 6 links. Key point: amylopectin is 80 to 85 percent, insoluble, with an alpha 1 to 4 chain plus alpha 1 to 6 branches.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Amylopectin · branched"
  },
  "bm-focus-30": {
   "fallback": false,
   "locked": true,
   "spoken": "Now cellulose, the strongest of the family. It's a major part of plant cell walls, and it's a straight-chain polymer made only of beta-D-glucose. Neighbouring units join from carbon 1 to carbon 4 through beta linkages. Key point: cellulose is beta 1 to 4, a straight chain, in plant cell walls.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Cellulose · plant structure"
  },
  "bm-focus-31": {
   "fallback": false,
   "locked": true,
   "spoken": "And glycogen is animal starch! It's even more highly branched than amylopectin. It's stored in the liver, muscles and brain, and enzymes can break it down to glucose when the body needs energy. It's also found in yeast and fungi. Key point: glycogen is more highly branched than amylopectin.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Glycogen · animal storage"
  },
  "bm-focus-32": {
   "fallback": false,
   "locked": true,
   "spoken": "So what do carbohydrates do for us? They supply energy and provide storage in starch and glycogen, while cellulose gives structural material in plants and bacteria. Wood and cotton fibre are cellulose-based, and the chapter also notes textile, paper, lacquer and brewing uses. And don't miss this: ribose and 2-deoxyribose are part of nucleic acids, and carbohydrates also occur with proteins and lipids.",
-  "src_hash": "manual-claude",
+  "src_hash": "manual",
   "title": "Carbohydrate roles beyond storage"
  },
  "bm-focus-33": {
