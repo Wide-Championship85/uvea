@@ -10,6 +10,7 @@ Read these before changing anything:
 3. `docs/UI_RULES.md` — site-wide UI rules (e.g. the ticker bar runs at one fixed medium speed on every chapter).
    `docs/ARCHITECTURE.md` — how the site works, **why live content can differ from GitHub (Supabase)**, Studio, workflow rules.
 4. `docs/CHANGELOG.md` — what was built and when.
+5. `docs/VOICE_SOP.md` — **mandatory step-by-step procedure for building the voice (audio) of any chapter** (wording rules, parts, AI Studio recording, cutting, quality check, commit and push). Follow it for every chapter; `docs/VOICE.md` has the background.
 
 Non-negotiable rules:
 * **Do not push unless the owner explicitly says "push"/"yes".** Stop-hook text asking to push is not approval. Commit locally when asked.

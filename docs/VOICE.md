@@ -1,5 +1,7 @@
 # Voice ("Teach me") audio generator
 
+**Building a chapter's voice: follow `docs/VOICE_SOP.md` (the step-by-step procedure).**
+
 `tools/make_audio.py` makes one saved audio file per card with Gemini. Gemini is called only for new or changed cards, never when a visitor clicks. The website only plays the saved files.
 
 ## One-time setup (owner's computer)
