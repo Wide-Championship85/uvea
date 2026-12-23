@@ -283,3 +283,6 @@
 
 ## Voice: Aliphatic Hydrocarbons Part 2 complete (31 cards)
 - hc11-0 to hc23-0 cut from one whole-part AI Studio recording (Sulafat, manual), matched by clip length vs word count (shortest pause 0.39 s). Not yet listened to; unusual rates: hc13-1 (fast, 0.38 s/word) and hc20-2 (slow, 0.76 s/word). `hc` now has audio on all 63 cards.
+
+## Content: removed the word "rebuilt" from Salt Analysis card titles
+- 21 card titles in `sa` ("Table 7.1 rebuilt: ...", "Specimen record rebuilt: ...") now read "Table 7.1: ...", "Specimen record: ..." in both `highlights.html` and `seed-chapters.json`. `check_chapter.py sa` PASS. Studio publish needed so the live Supabase copy gets the same titles.
