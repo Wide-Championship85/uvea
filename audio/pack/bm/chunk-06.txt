@@ -1,17 +1,17 @@
-Remember this one. Many monosaccharide units join by glycosidic linkages. Polysaccharides are widespread, and mainly serve as food-storage or structural materials. Key point: storage is starch in plants and glycogen in animals; structure is cellulose in plant walls.
+Let's look at sucrose closely. Hydrolysis gives equimolar D, plus, glucose and D, minus, fructose. Sucrose links carbon 1 of alpha-D-glucose to carbon 2 of beta-D-fructose. Both reducing centres are used up, so sucrose is non-reducing. Now here's the beautiful part! Fructose rotates strongly left, minus 92.4°, which beats glucose's plus 52.5°. So after hydrolysis the mixture's sign flips from plus to minus, and we get invert sugar. Key point: sucrose is an alpha 1 to 2 beta link, non-reducing, and hydrolysis gives invert sugar.
 
 <long pause>
 
-Remember this one. Starch is the main plant-storage polysaccharide and an important human dietary source; cereals, roots, tubers and some vegetables contain much of it. It is a polymer of alpha-glucose, made of amylose and amylopectin. Key point: starch is amylose plus amylopectin.
+Maltose now. It has two alpha-D-glucose units, with carbon 1 of the first glucose linked to carbon 4 of the second. The second glucose keeps a free anomeric carbon 1, so maltose is a reducing sugar. Key point: two glucose units, an alpha 1 to 4 link, and reducing.
 
 <long pause>
 
-Remember this one. Amylose is water-soluble and about 15 to 20 percent of starch. It is an unbranched chain of about 200 to 1000 alpha-D-plus-glucose units, joined by carbon 1 to carbon 4 linkages. Key point: amylose is 15 to 20 percent, soluble, alpha 1 to 4, and unbranched.
+And lactose, the sugar in milk! It's made of beta-D-galactose and beta-D-glucose. Carbon 1 of galactose links to carbon 4 of glucose, and glucose keeps the free reducing end. Key point: lactose is galactose plus glucose, a beta 1 to 4 link, and reducing.
 
 <long pause>
 
-Remember this one. Amylopectin is water-insoluble and about 80 to 85 percent of starch. Its chain uses alpha 1 to 4 links, and branches form through alpha 1 to 6 links. Key point: amylopectin is 80 to 85 percent, insoluble, with an alpha 1 to 4 chain plus alpha 1 to 6 branches.
+Now let's go big: polysaccharides! Many monosaccharide units join by glycosidic linkages. They're widespread in nature, and mainly serve as food-storage or structural materials. Key point: storage is starch in plants and glycogen in animals, while structure is cellulose in plant walls.
 
 <long pause>
 
-Remember this one. Cellulose occurs in plants and is a major part of plant cell walls. It is a straight-chain polymer made only of beta-D-glucose. Adjacent units join from carbon 1 to carbon 4 through beta linkages. Key point: cellulose is beta 1 to 4, a straight chain, in plant cell walls.
+Starch is the main plant-storage polysaccharide, and an important part of our diet. Cereals, roots, tubers and some vegetables are full of it. It's a polymer of alpha-glucose, built from two parts: amylose and amylopectin. Key point: starch is amylose plus amylopectin.

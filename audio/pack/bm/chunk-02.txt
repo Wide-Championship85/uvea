@@ -1,17 +1,17 @@
-Remember this one. Name the carbonyl type and carbon count together: aldose means aldehyde, and ketose means ketone. 3, 4, 5, 6 and 7 carbons give triose, tetrose, pentose, hexose and heptose. Add aldo or keto in front, for example aldohexose or ketohexose. Key point: learn the carbon-count ladder and the aldose and ketose prefix.
+Time for a little naming game! Name the carbonyl type and the carbon count together. Aldose means aldehyde, and ketose means ketone. Then count carbons: 3, 4, 5, 6 and 7 give triose, tetrose, pentose, hexose and heptose. Put aldo or keto in front, and you get words like aldohexose or ketohexose. Key point: learn the carbon-count ladder and the aldose and ketose prefix.
 
 <long pause>
 
-Remember this one. Glucose, C-six-H-twelve-O-six, is a naturally occurring aldohexose, also called dextrose. It is present in sweet fruits and honey, and in large amounts in ripe grapes. It is a monomer of starch and cellulose, and one of the most abundant organic compounds. Key point: glucose is an aldohexose, also called dextrose.
+Meet the star of the chapter: glucose! Its formula is C-six-H-twelve-O-six, and it is a naturally occurring aldohexose, also called dextrose. You'll find it in sweet fruits and honey, and in large amounts in ripe grapes. It's the monomer of starch and cellulose, and one of the most abundant organic compounds on Earth. Key point: glucose is an aldohexose, also called dextrose.
 
 <long pause>
 
-Remember this one. Sucrose hydrolysis with dilute hydrochloric acid or H-two-S-O-four in alcoholic solution produces equal amounts of glucose and fructose. Commercial glucose is made by hydrolysing starch with dilute H-two-S-O-four at 393 K under 2 to 3 atm pressure. Key point: starch hydrolysis uses dilute H-two-S-O-four, 393 K, and 2 to 3 atm.
+How do we get glucose? Two routes. First, sucrose hydrolysis with dilute hydrochloric acid, or H-two-S-O-four in alcoholic solution, produces equal amounts of glucose and fructose. Second, commercially, glucose is made by hydrolysing starch with dilute H-two-S-O-four at 393 K under 2 to 3 atm pressure. Key point: starch hydrolysis means dilute H-two-S-O-four, 393 K, and 2 to 3 atm.
 
 <long pause>
 
-Remember this one. The molecular formula is C-six-H-twelve-O-six. Prolonged heating with H-I gives n-hexane, so the six carbon atoms form a straight chain. Key point: H-I giving n-hexane is the straight-chain clue.
+Now let's play detective and work out glucose's structure, one clue at a time. Clue number one: the molecular formula is C-six-H-twelve-O-six. And prolonged heating with H-I gives n-hexane. That tells us the six carbon atoms sit in a straight chain! Key point: H-I giving n-hexane is the straight-chain clue.
 
 <long pause>
 
-Remember this one. Glucose forms an oxime with hydroxylamine, and adds H-C-N to form a cyanohydrin. Both reactions establish a carbonyl group, C double bond O, in the open-chain structure. Key point: oxime plus cyanohydrin means a carbonyl is present.
+Clue two! Glucose forms an oxime with hydroxylamine, and it adds H-C-N to form a cyanohydrin. Both reactions prove there is a carbonyl group, C double bond O, in the open-chain structure. Key point: oxime plus cyanohydrin means a carbonyl is present.

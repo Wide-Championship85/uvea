@@ -1,17 +1,17 @@
-Remember this one. Two monosaccharides can join through an oxygen linkage with loss of one water molecule. The oxygen bridge is called a glycosidic linkage; dilute acid or enzymes can hydrolyse disaccharides back to two monosaccharides. Key point: glycosidic linkage means monosaccharide, oxygen, monosaccharide.
+Let's put numbers on the two forms. Alpha-D-glucose melts at 419 K, and crystallises from concentrated solution at 303 K. Beta-D-glucose melts at 423 K, and crystallises from hot saturated aqueous solution at 371 K. Key point: alpha is 419 K and 303 K; beta is 423 K and 371 K.
 
 <long pause>
 
-Remember this one. If the reducing groups are bonded in the linkage, the disaccharide is non-reducing; sucrose is the example. If a reducing group remains free, it can form an aldehyde or ketone form in solution; maltose and lactose are reducing sugars. Key point: check whether an anomeric, or reducing, carbon remains free.
+Next up, fructose, glucose's sweet cousin! It's a natural ketohexose, C-six-H-twelve-O-six, found in fruits, honey and vegetables, and sucrose hydrolysis gives it too. Its ketone sits at carbon 2. Here's a twist: it belongs to the D-series, yet rotates light to the left, so it's D, minus, fructose. Key point: D configuration and minus rotation describe different properties.
 
 <long pause>
 
-Remember this one. Sucrose hydrolysis gives equimolar D, plus, glucose and D, minus, fructose. Sucrose joins carbon 1 of alpha-D-glucose to carbon 2 of beta-D-fructose; both reducing centres are used, so sucrose is non-reducing. Fructose's laevorotation, minus 92.4°, exceeds glucose's dextrorotation, plus 52.5°. Hydrolysis changes the mixture's sign from plus to minus, producing invert sugar. Key point: sucrose has an alpha 1 to 2 beta linkage, is non-reducing, and its hydrolysis gives invert sugar.
+And fructose makes a ring as well, but a smaller one. The carbon 5 hydroxyl adds to the carbon 2 carbonyl, forming a five-membered ring called a furanose. Fructose has alpha and beta cyclic forms, and the complete Haworth structures are in the N-C-E-R-T crop. Key point: glucose has a pyranose ring, and fructose has a furanose ring.
 
 <long pause>
 
-Remember this one. Maltose has two alpha-D-glucose units; carbon 1 of the first glucose links to carbon 4 of the second glucose. The second glucose has a free anomeric carbon 1, so maltose is a reducing sugar. Key point: maltose has two glucose units, an alpha 1 to 4 link, and is reducing.
+Now, how do sugars link up? Two monosaccharides can join through an oxygen linkage, losing one water molecule. That oxygen bridge is called a glycosidic linkage. Dilute acid or enzymes can break disaccharides back into two monosaccharides. Key point: glycosidic linkage means monosaccharide, oxygen, monosaccharide.
 
 <long pause>
 
-Remember this one. Lactose, milk sugar, consists of beta-D-galactose and beta-D-glucose. Carbon 1 of galactose links to carbon 4 of glucose, and glucose retains the free reducing end. Key point: lactose is galactose plus glucose, with a beta 1 to 4 link, and is reducing.
+Here's how to tell if a disaccharide is reducing. If the reducing groups are tied up in the linkage, it's non-reducing, like sucrose. If a reducing group stays free, it can open into an aldehyde or ketone form in solution, so maltose and lactose are reducing sugars. Key point: always check whether an anomeric, or reducing, carbon is still free.

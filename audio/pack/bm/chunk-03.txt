@@ -1,17 +1,17 @@
-Remember this one. A mild oxidising agent, bromine water, converts glucose to gluconic acid. This identifies the carbonyl as an aldehyde group rather than a ketone. Key point: bromine water is mild; it oxidises C-H-O to C-O-O-H.
+Clue three, and it's a clever one. A mild oxidising agent, bromine water, converts glucose to gluconic acid. A mild reagent only touches aldehydes, so the carbonyl must be an aldehyde group rather than a ketone! Key point: bromine water is mild; it oxidises C-H-O to C-O-O-H.
 
 <long pause>
 
-Remember this one. Acetylation with acetic anhydride forms stable glucose pentaacetate. Five acetylated O-H groups show that glucose has five hydroxyl groups attached to different carbon atoms. Key point: pentaacetate means five O-H groups.
+Clue four: how many O-H groups? Acetylation with acetic anhydride forms a stable glucose pentaacetate. Five acetylated O-H groups means glucose has five hydroxyl groups, each on a different carbon atom. Key point: pentaacetate means five O-H groups.
 
 <long pause>
 
-Remember this one. Nitric acid oxidises glucose and gluconic acid to the dicarboxylic acid, saccharic acid. This supports a primary alcohol, C-H-two-O-H, at the other end of the glucose chain. Key point: H-N-O-three evidence identifies the terminal primary alcohol.
+Clue five, the last piece of the chain puzzle. Nitric acid oxidises glucose and gluconic acid to a dicarboxylic acid, saccharic acid. That supports a primary alcohol, C-H-two-O-H, at the other end of the glucose chain. Key point: H-N-O-three evidence identifies the terminal primary alcohol.
 
 <long pause>
 
-Fischer assigned the spatial arrangement of glucose's O-H groups. The N-C-E-R-T drawing labels glucose as one, gluconic acid as two, and saccharic acid as three. Keep the carbon skeleton vertical, and the most oxidised carbon at the top, in the Fischer convention.
+Now let's draw it properly. Fischer worked out the spatial arrangement of glucose's O-H groups. In the N-C-E-R-T drawing, glucose is labelled one, gluconic acid is two, and saccharic acid is three. In the Fischer convention, keep the carbon skeleton vertical, with the most oxidised carbon at the top.
 
 <long pause>
 
-Remember this one. D and L compare configuration with glyceraldehyde; they do not indicate dextrorotation or laevorotation. For a monosaccharide, compare the O-H on the lowest asymmetric carbon. The D form has it on the right in the Fischer projection, and the L form has it on the left. Key point: D and L describe configuration, while plus and minus describe measured rotation.
+Careful, this one trips up so many students! D and L compare configuration with glyceraldehyde. They do not indicate dextrorotation or laevorotation! For a monosaccharide, look at the O-H on the lowest asymmetric carbon. If it's on the right in the Fischer projection, it's the D form. If it's on the left, it's L. Key point: D and L describe configuration, while plus and minus describe measured rotation.

@@ -1,17 +1,17 @@
-N-C-E-R-T describes amino acids as usually colourless crystalline solids, water-soluble and high-melting; their salt-like behaviour follows from the two ionisable groups.
+In terms of physical properties, N-C-E-R-T describes amino acids as usually colourless crystalline solids, water-soluble and high-melting. That salt-like behaviour comes from their two ionisable groups.
 
 <long pause>
 
-Remember this one. Except glycine, natural alpha-amino acids are optically active because their alpha-carbon is asymmetric. They can have D and L forms, and most naturally occurring amino acids have L configuration. In the Fischer convention, L-amino acids place N-H-two on the left. Key point: glycine is the achiral exception.
+Here's a neat exception to remember! Except glycine, natural alpha-amino acids are optically active, because their alpha-carbon is asymmetric. They can have D and L forms, and most naturally occurring amino acids are L. In the Fischer convention, L-amino acids put N-H-two on the left. Key point: glycine is the achiral exception.
 
 <long pause>
 
-Remember this one. The peptide linkage is an amide bond, C-O, N-H, formed between one amino acid's C-O-O-H and another's N-H-two, with loss of H-two-O. The N-C-E-R-T example: glycine plus alanine gives glycylalanine, a dipeptide. Key point: a peptide bond is C-O, N-H, and forming it releases water. A peptide bond forms by condensation: amino acid 1 plus amino acid 2, minus H-two-O, gives a peptide.
+How do amino acids join up? Through the peptide linkage, an amide bond, C-O, N-H. It forms between one amino acid's C-O-O-H and another's N-H-two, with loss of H-two-O. For example, glycine plus alanine gives glycylalanine, a dipeptide. In short, a peptide bond forms by condensation: amino acid 1 plus amino acid 2, minus H-two-O, gives a peptide. Key point: forming a peptide bond releases water.
 
 <long pause>
 
-Remember this one. 2, 3, 4, 5 and 6 residues give di-, tri-, tetra-, penta- and hexapeptides. More than 10 amino acids is called a polypeptide. N-C-E-R-T's broad protein definition is over 100 amino-acid residues and molecular mass above 10,000 u; the distinction from polypeptide is not sharp. Insulin is the N-C-E-R-T example of a small protein, with 51 amino acids. The chapter summary calls proteins containing only alpha-amino acids simple proteins. Key point: the polypeptide and protein boundary is not absolute.
+So when is a peptide a protein? It's all about the count! 2, 3, 4, 5 and 6 residues give di-, tri-, tetra-, penta- and hexapeptides. More than 10 amino acids is a polypeptide. N-C-E-R-T's broad definition of a protein is over 100 residues and molecular mass above 10,000 u, but the line isn't sharp. Insulin, with 51 amino acids, is the example of a small protein. And the chapter summary calls proteins containing only alpha-amino acids simple proteins. Key point: the polypeptide and protein boundary is not absolute.
 
 <long pause>
 
-Remember this one. Parallel polypeptide chains held by hydrogen and disulphide bonds form fibre-like proteins, which are generally water-insoluble. N-C-E-R-T examples: keratin in hair, wool and silk, and myosin in muscles.
+Proteins come in two big shapes. First, fibrous. Parallel polypeptide chains held by hydrogen and disulphide bonds form fibre-like proteins, which are generally water-insoluble. Examples are keratin, in hair, wool and silk, and myosin, in muscles.

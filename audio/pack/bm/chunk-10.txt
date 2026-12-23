@@ -1,17 +1,17 @@
-Remember this one. Polypeptide chains coil into a roughly spherical shape; globular proteins are usually water-soluble. N-C-E-R-T examples: insulin and albumins.
+Second, globular. Here the polypeptide chains coil into a roughly spherical shape, and globular proteins are usually water-soluble. Think insulin and albumins.
 
 <long pause>
 
-Remember this one. Primary structure is the specific amino-acid sequence in each polypeptide chain. Changing the sequence changes the protein's primary structure.
+Now let's climb the levels of protein structure, starting at the bottom. Primary structure is simply the specific amino-acid sequence in each polypeptide chain. Change the sequence, and you change the primary structure!
 
 <long pause>
 
-Remember this one. An alpha-helix is a common secondary structure: the chain twists into a right-handed helix. Backbone hydrogen bonds link the N-H group of each residue to the C double bond O of a nearby turn. Key point: alpha-helix is right-handed, with backbone C-O to H-N hydrogen bonds.
+Level two, secondary structure, and the alpha-helix is the famous example. The chain twists into a right-handed helix, held by backbone hydrogen bonds from the N-H of each residue to the C double bond O of a nearby turn. Key point: alpha-helix is right-handed, with backbone C-O to H-N hydrogen bonds.
 
 <long pause>
 
-Remember this one. In a beta-pleated sheet, extended peptide chains lie side by side. Intermolecular hydrogen bonds hold the chains together, and the folds resemble pleats. Key point: beta-sheet means extended chains plus intermolecular hydrogen bonds.
+The other secondary structure is the beta-pleated sheet. Here extended peptide chains lie side by side, held together by intermolecular hydrogen bonds, and the folds look like pleats. Key point: beta-sheet means extended chains plus intermolecular hydrogen bonds.
 
 <long pause>
 
-Remember this one. Tertiary structure is the overall folding of the secondary structure; it produces the broad fibrous or globular shape. N-C-E-R-T lists hydrogen bonds, disulphide linkages, van der Waals forces and electrostatic attraction as stabilising forces.
+Level three, tertiary structure. It's the overall folding of the secondary structure, which gives the broad fibrous or globular shape. N-C-E-R-T lists the forces that hold it: hydrogen bonds, disulphide linkages, van der Waals forces and electrostatic attraction.

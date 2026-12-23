@@ -289,3 +289,5 @@
 
 ## Voice: Biomolecules (`bm`) wording and chunks
 - Hand-written spoken wording for all 77 `bm` cards in `audio/scripts/bm.json` (locked). Cards have "Key point" lines spoken as in the source. Recording is split in four parts (1: bm-focus-01 to 17 carbohydrate basics and glucose structure, 2: 18 to 32 fructose, disaccharides, polysaccharides, 3: 33 to 59 proteins, enzymes and vitamins, 4: 60 to 75 nucleic acids and hormones); `audio/pack/bm/index.json` lists the parts and 5-card fallback chunks. Audio still to be recorded (Sulafat).
+
+- Biomolecules wording rewritten in a livelier, more interactive teacher voice at the owner's request: varied openers and cues instead of the repeated "Remember this one", questions and exclamations, a welcome greeting on the first card (bm-focus-01) and a short sign-off on the last (bm-focus-75). Facts and numbers unchanged.

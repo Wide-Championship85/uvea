@@ -1,17 +1,17 @@
-Remember this one. Proteins are among the most abundant biomolecules; N-C-E-R-T lists milk, cheese, pulses, peanuts, fish and meat as sources. Proteins are polymers of alpha-amino acids. Protein hydrolysis yields alpha-amino acids; the alpha-amino and carboxyl groups share the same alpha-carbon, with a variable side chain R. Key point: protein hydrolysis gives alpha-amino acids.
+Let's move on to proteins! They're among the most abundant biomolecules, and N-C-E-R-T lists milk, cheese, pulses, peanuts, fish and meat as sources. Here's the big idea: proteins are polymers of alpha-amino acids. Hydrolyse a protein and you get alpha-amino acids, where the alpha-amino and carboxyl groups share the same alpha-carbon, with a variable side chain R. Key point: protein hydrolysis gives alpha-amino acids.
 
 <long pause>
 
-Remember this one. N-C-E-R-T lists 20 common natural amino acids, with side-chain features, three-letter symbols and one-letter codes. The two focused screenshots cover rows 1 to 4 and 5 to 20, including the essential-amino-acid asterisks and table footnote. Key point: learn the starred essential amino acids and the three-letter and one-letter codes.
+How many amino acids should you know? N-C-E-R-T lists 20 common natural amino acids, with side-chain features, three-letter symbols and one-letter codes. The two focused screenshots cover rows 1 to 4 and 5 to 20, including the essential-amino-acid asterisks and the table footnote. Key point: learn the starred essential amino acids, and the three-letter and one-letter codes.
 
 <long pause>
 
-Remember this one. Essential amino acids cannot be synthesised by the body and must come from the diet; N-C-E-R-T marks them with an asterisk. Non-essential amino acids can be synthesised in the body. N-C-E-R-T's starred set: Val, Leu, Ile, Arg, Lys, Thr, Met, Phe, Trp and His. Key point: there are ten starred essential amino acids in this N-C-E-R-T table.
+Now, which ones are essential? Essential amino acids cannot be made by the body, so they must come from your diet, and N-C-E-R-T marks them with an asterisk. Non-essential ones, your body can make. The starred set is: Val, Leu, Ile, Arg, Lys, Thr, Met, Phe, Trp and His. Key point: there are ten starred essential amino acids in this N-C-E-R-T table.
 
 <long pause>
 
-Remember this one. Equal numbers of amino and carboxyl groups give neutral behaviour. More amino groups than carboxyl groups gives basic behaviour, and more carboxyl groups gives acidic behaviour.
+Is an amino acid acidic, basic or neutral? Simple rule! Equal numbers of amino and carboxyl groups give neutral behaviour. More amino groups than carboxyl groups gives basic behaviour. And more carboxyl groups gives acidic behaviour.
 
 <long pause>
 
-Remember this one. In water, the carboxyl group can lose H-plus, and the amino group can accept H-plus, forming H-three-N-plus, C-H-R, C-O-O-minus. The zwitterion has both charges but is net neutral. It can react with acids and bases, so amino acids are amphoteric. Key point: a zwitterion has both plus and minus charges, with net charge 0.
+Here's something really interesting. In water, the carboxyl group can lose H-plus, and the amino group can accept H-plus, giving H-three-N-plus, C-H-R, C-O-O-minus. That's a zwitterion: it carries both charges, but is net neutral! It reacts with both acids and bases, so amino acids are amphoteric. Key point: a zwitterion has both plus and minus charges, with net charge 0.

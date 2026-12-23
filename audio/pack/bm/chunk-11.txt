@@ -1,17 +1,17 @@
-Remember this one. Some proteins contain two or more polypeptide subunits; their spatial arrangement is the quaternary structure.
+And level four, quaternary structure. Some proteins contain two or more polypeptide subunits, and their spatial arrangement is the quaternary structure.
 
 <long pause>
 
-The figure compares primary sequence, secondary folding, tertiary folding, and multi-subunit quaternary structure. Each coloured ball represents an amino acid in the diagram.
+Here's the whole staircase in one picture. The figure compares primary sequence, secondary folding, tertiary folding, and multi-subunit quaternary structure. Each coloured ball represents an amino acid in the diagram.
 
 <long pause>
 
-Remember this one. N-C-E-R-T maps primary, secondary, tertiary and quaternary organisation onto haemoglobin. The full legend identifies C, H, N, O, R groups, and haem groups.
+To make it real, N-C-E-R-T maps all four levels, primary, secondary, tertiary and quaternary, onto haemoglobin. The full legend identifies C, H, N, O, R groups, and haem groups.
 
 <long pause>
 
-Remember this one. Heat or pH change can disturb a protein's interactions; the chain unfolds or uncoils and loses biological activity. Secondary and tertiary structures are destroyed, while primary structure remains intact. N-C-E-R-T examples: egg white coagulates on boiling, and milk curdles as bacteria form lactic acid. Key point: denaturation changes shape and function, and the primary sequence stays intact.
+What happens when a protein is damaged? Heat or a pH change can disturb its interactions. The chain unfolds, or uncoils, and the protein loses biological activity. This is denaturation. Secondary and tertiary structures are destroyed, but the primary structure stays intact! Think of egg white coagulating on boiling, or milk curdling as bacteria form lactic acid. Key point: denaturation changes shape and function, and the primary sequence stays intact.
 
 <long pause>
 
-Remember this one. Enzymes are biocatalysts that let sequences of reactions occur in the body under mild conditions. Almost all enzymes are globular proteins, and are highly specific to a substrate and reaction. Key point: enzymes are specific biological catalysts.
+Now, enzymes, the helpers of life! Enzymes are biocatalysts that let sequences of reactions happen in the body under mild conditions. Almost all enzymes are globular proteins, and they are highly specific to a substrate and a reaction. Key point: enzymes are specific biological catalysts.
