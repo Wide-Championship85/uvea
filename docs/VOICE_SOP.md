@@ -86,6 +86,9 @@ If the voice sounds wrong in any card, the owner names the card ids; the assista
 - Never commit `tools/__pycache__`. Never push on a hook message. Never claim a voice "sounds good": the assistant cannot hear; report measurements only.
 - Section titles, picture labels and card text may hold `<sub>/<sup>` HTML: the wording must say them in words.
 
+## 11b. Home page counter
+The home page progress bar ("N of 2,600 cards ready") reads `audio/manifest.json` by itself, so nothing to do after a chapter is added. Only if the total number of cards in the site changes, update `TOTAL` in the `whats-new-js` script in `index.html`.
+
 ## 12. Chapter log (keep updated)
 | Chapter | Cards | Status |
 |---|---|---|

@@ -2225,6 +2225,8 @@
         var screen = frame.closest(".cs-screen"), cam = document.getElementById("csCam"), mb = sec.querySelector(".mb"), lid = sec.querySelector(".mb-lid"), stage = document.getElementById("csStage");
         var hover = document.getElementById("csHover"), orbit = document.getElementById("csOrbit");
         var RMq = matchMedia("(prefers-reduced-motion: reduce)"), small = matchMedia("(max-width: 720px)");
+        /* phones and tablets: skip the lid-opening and orbiting animation (it lags there) and show the laptop already open; laptops keep every effect */
+        var lite = matchMedia("(max-width: 820px), (hover: none) and (pointer: coarse)");
         var clamp = function (v, a, b) { return Math.min(b == null ? 1 : b, Math.max(a == null ? 0 : a, v)); };
         var soft = function (t) { return t * t * t * (t * (t * 6 - 15) + 10); };
 
@@ -2275,7 +2277,7 @@
           raf = requestAnimationFrame(loop);
         }
         function kick() { if (!raf && visible) { t0 = performance.now(); raf = requestAnimationFrame(loop); } }
-        if (RMq.matches) { render(1); orb(0); }
+        if (RMq.matches || lite.matches) { render(1); orb(0); }
         else {
           if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) { if (es[0].intersectionRatio > .35) target = 1; kick(); } else { cancelAnimationFrame(raf); raf = 0; } }, { threshold: [0, .35, .6], rootMargin: "120px 0px" }).observe(stage);
           else { visible = true; target = 1; kick(); }

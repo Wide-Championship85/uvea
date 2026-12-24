@@ -304,3 +304,7 @@
 ## Interactive mode: phone fixes (`interactive.js?v=12`)
 - Replaced the text arrows and symbols in the buttons and the "Interactive" pill with inline SVG icons, so phones no longer show coloured emoji.
 - Voice now starts by itself on phones: the tap that opens Interactive unlocks the shared audio element (silent clip) before the book animation, and a "Tap anywhere to start the voice" fallback covers a phone that still refuses. Tested in Chromium with an iPhone-style rule (sound only allowed inside a tap): the old script was blocked and stayed paused, the new one plays from the first card; the fallback starts the sound on one tap. Real iPhone Safari was not available in the sandbox, so it has not been tested there.
+
+## Home page showcase + lighter Concept Search laptop on phones
+- `index.html`: new section `#whats-new` ("Two new ways to revise") with a sliding two-slide carousel (Concept Search, Interactive view), feature lists, buttons, and a real "voice is loading" progress bar fed from `audio/manifest.json`. Checked at laptop and phone widths with Playwright (auto-slide, arrows, dots, progress count 191 of 2,600, no page errors).
+- `concept-search.html`: the Overview laptop no longer plays the lid-opening and orbiting animation on phones and tablets (lagging); it shows the open laptop still. Laptops keep the full effect. Checked: phone lid is at its open angle immediately, laptop lid animates from closed.
