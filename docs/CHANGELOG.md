@@ -320,3 +320,7 @@
 ## Overview slider: smoother, lids animate, no reduce-motion cut-off
 - Every laptop opens its lid on arrival (same spring as the first one, GPU transforms only) and closes after sliding away; the Highlighted NCERT demo restarts from the top when you slide back to it.
 - Removed the "prefers-reduced-motion" shortcuts from the Overview (slide transition and lid), so devices with reduce-motion on still see the animation.
+
+## Concept Search overview laptop: fast lid on every device
+- `concept-search.html`: lid opening sped up from 1.8 s to 0.65 s; phones/tablets now open the lid too (only the orbiting chips stay still); reduce-motion no longer skips it.
+- Fixed the lid opening before the laptop was on screen (the observer's 120 px margin counted as "visible"); it now opens when more than 35% is really in view. Measured in Chromium: about 0.4 to 0.6 s from first movement to open, on 1366 px and 390 px.

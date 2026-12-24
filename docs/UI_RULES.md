@@ -43,7 +43,7 @@
 - **Voice must start by itself.** Phones only allow sound that starts inside a tap, and the book animation delays the first card, so `start()` calls `unlockAudio()` inside the tap (plays a silent clip on the shared `audio` element). If the phone still blocks sound, the page shows "Tap anywhere to start the voice" and the next tap starts it. Do not create a new `Audio()` per card.
 
 ## Concept Search overview laptop (`concept-search.html`)
-- On laptops the lid opens on its timeline and the chips orbit. On phones and tablets (`max-width:820px` or touch-only) the laptop is shown **already open and still** (same code path as reduced motion), because the animation lagged there.
+- The lid opens fast (0.65 s, about half a second on screen) on every device, and only once the laptop is really on screen (measured against the true viewport, not the observer's extra margin). Chips orbit on laptops; on phones and tablets (`max-width:820px` or touch-only) the chips stay still because the orbit lagged there. Reduce-motion is ignored here too.
 
 ## Home page Overview slider (`index.html`, `#overview`)
 - The Overview shows live laptops in a slider: Highlighted NCERT (original lid-opening laptop), Concept Search, Interactive view. Moving between them: touch swipe, horizontal trackpad swipe, frosted round arrow buttons, the feature list rows and the "Next feature" button (wraps).
