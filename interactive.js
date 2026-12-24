@@ -59,6 +59,7 @@
     ".iv-body mark{color:inherit;border-radius:3px;padding:0 .08em;background:linear-gradient(var(--mk,#ffe680),var(--mk,#ffe680)) no-repeat 0 88%/0% 55%;transition:background-size .7s ease}",
     ".iv-body mark.on{background-size:100% 55%}",
     ".iv-body mark.m1{font-weight:700;background-position:0 70%;background-size:0% 80%}.iv-body mark.m1.on{background-size:100% 80%}",
+    ".iv svg.ic,.iv-pill svg.ic{width:1em;height:1em;vertical-align:-.14em;flex:none}",
     ".iv-body mark.m1:before{content:'★';font-size:.72em;margin-right:.25em;color:#d0183c}",
     ".iv-body mark.ex{--mk:#fecaca}",
     ".iv-body b.nm{color:#1b1894}.iv-body .hi{color:#166534;font-weight:700;background:#dcfce7;border-radius:3px;padding:0 3px}.iv-body .hl-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px;font:600 13px/26px Inter,sans-serif}.iv-body .hl-leg mark{background-size:100% 80%!important}",
@@ -152,9 +153,18 @@
     openChooser(+cv.dataset.ch);
   }, true);
 
+  /* ---------- icons (drawn as SVG so phones never swap them for colour emoji) ---------- */
+  function svg(p, stroke) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (stroke ? '<path d="' + p + '" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' : '<path d="' + p + '" fill="currentColor"/>') + '</svg>'; }
+  var IC = {
+    play: svg("M7 4.5v15l12-7.5z"), pause: svg("M6 4.5h4v15H6zM14 4.5h4v15h-4z"),
+    prev: svg("M15 5l-7 7 7 7", 1), next: svg("M9 5l7 7-7 7", 1), exit: svg("M6 6l12 12M18 6L6 18", 1),
+    secprev: svg("M6 4.5h2.5v15H6zM20 4.5v15L9.5 12z"), secnext: svg("M15.5 4.5H18v15h-2.5zM4 4.5v15L14.5 12z")
+  };
+  var SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=";
+
   /* ---------- floating pill in Read mode ---------- */
   var pill = document.createElement("button");
-  pill.className = "iv-pill"; pill.type = "button"; pill.innerHTML = "▶ Interactive"; pill.title = "Listen to this chapter, starting from the card on screen";
+  pill.className = "iv-pill"; pill.type = "button"; pill.innerHTML = IC.play + " Interactive"; pill.title = "Listen to this chapter, starting from the card on screen";
   document.body.appendChild(pill);
   function currentChapter() { var h = location.hash.slice(1); return chapterById(h) || null; }
   function refreshPill() { var c = currentChapter(); pill.classList.toggle("show", !!c && supported(c.id) && !ov.classList.contains("open")); }
@@ -168,9 +178,9 @@
   /* ---------- the notebook ---------- */
   var ov = document.createElement("div");
   ov.className = "iv"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Interactive lesson");
-  ov.innerHTML = '<div class="iv-top"><span class="grow" id="ivWhere"></span><button class="sw" data-a="read" title="Go to the same card in the Read page">Switch to Read</button><button data-a="exit" aria-label="Exit Interactive">✕ Exit</button></div>' +
+  ov.innerHTML = '<div class="iv-top"><span class="grow" id="ivWhere"></span><button class="sw" data-a="read" title="Go to the same card in the Read page">Switch to Read</button><button data-a="exit" aria-label="Exit Interactive">' + IC.exit + ' Exit</button></div>' +
     '<div class="iv-prog"><i id="ivProg"></i></div><div class="iv-stage" id="ivStage"></div>' +
-    '<div class="iv-bar"><button data-a="secprev" title="Previous section">⏮ Section</button><button data-a="prev">◀ Back</button><button class="play" data-a="play" id="ivPlay">⏸ Pause</button><button data-a="next">Next ▶</button><button data-a="secnext" title="Skip to next section">Section ⏭</button>' +
+    '<div class="iv-bar"><button data-a="secprev" title="Previous section">' + IC.secprev + ' Section</button><button data-a="prev">' + IC.prev + ' Back</button><button class="play" data-a="play" id="ivPlay">' + IC.pause + ' Pause</button><button data-a="next">Next ' + IC.next + '</button><button data-a="secnext" title="Skip to next section">Section ' + IC.secnext + '</button>' +
     '<span class="opt"><label><input type="checkbox" id="ivAuto" checked> Auto-advance</label> <label><input type="checkbox" id="ivTapOpt"> Tap to continue</label> <button data-a="speed" id="ivSpeed" title="Voice speed">1×</button></span></div>';
   document.body.appendChild(ov);
   var stage = $("#ivStage", ov), audio = new Audio(); audio.preload = "auto";
@@ -190,8 +200,24 @@
     while (w.nextNode()) { if (el.contains(w.currentNode)) break; if (el.compareDocumentPosition(w.currentNode) & Node.DOCUMENT_POSITION_PRECEDING) n += w.currentNode.nodeValue.length; }
     return n;
   }
+  /* Phones only allow sound that starts inside a tap. The book animation runs first, so we "spend" the tap now on a
+     silent clip; the same audio element then keeps its permission for every card after it. */
+  function unlockAudio() { try { audio.src = SILENT; var p = audio.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  /* If the phone still refuses, one tap anywhere starts the voice. */
+  function armTapStart() {
+    var n = $("#ivNote", stage); if (n) n.textContent = "Tap anywhere to start the voice";
+    function h(e) {
+      ov.removeEventListener("pointerdown", h, true);
+      var m = $("#ivNote", stage); if (m && m.textContent.indexOf("Tap anywhere") === 0) m.textContent = "";
+      if (e.target.closest && e.target.closest("#ivPlay")) return;
+      if (!S.hasAudio) return;
+      S.playing = true; syncPlay(); audio.play().catch(function () {});
+    }
+    ov.addEventListener("pointerdown", h, true);
+  }
   function start(idOrIndex) {
     var c = currentChapter(); if (!c) return;
+    unlockAudio();
     S.ch = c; S.cards = flatten(c);
     var i = typeof idOrIndex === "number" ? idOrIndex : Math.max(0, S.cards.findIndex(function (x) { return x.p.id === idOrIndex; }));
     ov.classList.add("open"); document.body.style.overflow = "hidden"; pill.classList.remove("show");
@@ -217,7 +243,7 @@
     }
     return '<div class="iv-kick">' + item.sec + '</div><h2 class="iv-title">' + p.t + '</h2><div class="iv-body" id="ivBody">' + body + "</div>" + figs +
       (p.x ? '<div class="iv-extra"><b>Beyond NCERT:</b> ' + p.x + "</div>" : "") +
-      '<button class="iv-tap" id="ivTap">Tap to continue ▶</button><div class="iv-note" id="ivNote"></div>';
+      '<button class="iv-tap" id="ivTap">Tap to continue ' + IC.next + '</button><div class="iv-note" id="ivNote"></div>';
   }
   function preload(i) {
     for (var k = i; k < Math.min(S.cards.length, i + 3); k++) {
@@ -242,7 +268,7 @@
       var rec = audioFor(S.ch.id, item.p.id);
       var words = (body.textContent || "").trim().split(/\s+/).length;
       S.hasAudio = !!rec;
-      if (rec) { audio.src = rec.file; audio.playbackRate = S.rate; S.dur = rec.seconds || 0; $("#ivNote", stage).textContent = ""; audio.onloadedmetadata = function () { if (audio.duration) S.dur = audio.duration; }; audio.onerror = function () { S.hasAudio = false; S.dur = Math.max(6, words / 2.4); $("#ivNote", stage).textContent = "Voice file could not be loaded, so this card is timed."; }; audio.onended = function () { if (tok === S.token) S.ended = true; }; if (S.playing) audio.play().catch(function () { S.playing = false; syncPlay(); }); }
+      if (rec) { audio.src = rec.file; audio.playbackRate = S.rate; S.dur = rec.seconds || 0; $("#ivNote", stage).textContent = ""; audio.onloadedmetadata = function () { if (audio.duration) S.dur = audio.duration; }; audio.onerror = function () { S.hasAudio = false; S.dur = Math.max(6, words / 2.4); $("#ivNote", stage).textContent = "Voice file could not be loaded, so this card is timed."; }; audio.onended = function () { if (tok === S.token) S.ended = true; }; if (S.playing) audio.play().catch(function () { S.playing = false; syncPlay(); armTapStart(); }); }
       else { S.dur = Math.max(6, words / 2.4); $("#ivNote", stage).textContent = "No voice for this card yet. It is timed instead."; }
       S.t0 = performance.now(); syncPlay(); loop(tok);
     };
@@ -277,7 +303,7 @@
     stage.innerHTML = '<div class="iv-page iv-in"><div class="iv-kick">' + esc(S.ch.name) + '</div><h2 class="iv-title">That is the whole chapter</h2><div class="iv-body"><p>Well done. You can go back through any card, or switch to Read to revise with the full page.</p></div><button class="iv-tap show" id="ivDone">Back to the notes</button></div>';
     $("#ivDone").onclick = function () { exit(); };
   }
-  function syncPlay() { $("#ivPlay", ov).textContent = S.playing ? "⏸ Pause" : "▶ Play"; }
+  function syncPlay() { $("#ivPlay", ov).innerHTML = S.playing ? IC.pause + " Pause" : IC.play + " Play"; }
   function secBounds(dir) {
     var cur = S.cards[S.i].sec, j = S.i;
     if (dir > 0) { while (j < S.cards.length && S.cards[j].sec === cur) j++; return j; }

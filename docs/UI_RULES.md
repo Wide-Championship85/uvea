@@ -37,3 +37,7 @@
 - In Read mode a floating "Interactive" pill starts the lesson from the card on screen. In Interactive, "Switch to Read" returns to the same card.
 - Always available: Back, Next, previous/next section, Pause, speed, Exit, Esc, arrow keys. Auto-advance is on by default; "Tap to continue" is optional. Both settings are remembered per browser.
 - Voice files come from `audio/manifest.json`. A card without a file is shown as a silent timed page. Highlights are revealed by position in the text as the audio plays (phrase level, no word timing).
+
+## Interactive mode on phones (rules)
+- **No emoji-capable characters in Interactive mode's buttons** (▶ ◀ ⏭ ⏮ ⏸ ✕ turn into coloured emoji on phones). All icons are inline SVG (`IC` in `interactive.js`, `currentColor`), so they match the site on every device.
+- **Voice must start by itself.** Phones only allow sound that starts inside a tap, and the book animation delays the first card, so `start()` calls `unlockAudio()` inside the tap (plays a silent clip on the shared `audio` element). If the phone still blocks sound, the page shows "Tap anywhere to start the voice" and the next tap starts it. Do not create a new `Audio()` per card.

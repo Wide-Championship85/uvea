@@ -300,3 +300,7 @@
 
 ## Voice: Biomolecules part 2 (bm-focus-18 to 32)
 - 15 cards cut from the owner's part 2 recording (file was unlabelled; assigned to part 2 from its upload time right after part 1 and its length, 347 s for 804 words = 0.43 s/word, same pace as part 1). Shortest pause 0.55 s. Parts 3 and 4 still to be recorded.
+
+## Interactive mode: phone fixes (`interactive.js?v=12`)
+- Replaced the text arrows and symbols in the buttons and the "Interactive" pill with inline SVG icons, so phones no longer show coloured emoji.
+- Voice now starts by itself on phones: the tap that opens Interactive unlocks the shared audio element (silent clip) before the book animation, and a "Tap anywhere to start the voice" fallback covers a phone that still refuses. Tested in Chromium with an iPhone-style rule (sound only allowed inside a tap): the old script was blocked and stayed paused, the new one plays from the first card; the fallback starts the sound on one tap. Real iPhone Safari was not available in the sandbox, so it has not been tested there.
