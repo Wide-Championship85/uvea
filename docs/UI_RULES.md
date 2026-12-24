@@ -52,3 +52,4 @@
 - Demos are silent (`?uvea-demo=1`; Interactive adds `&iv=1`). Do not describe these features as "new" on the site.
 - The stage must not be focusable (`tabindex`), because every focusable element plays the front-page click sound.
 
+- Phone fit rule: an open laptop must never be wider than the screen. The Overview push-in zoom is capped (`push()`: at most `.96 * screen width / laptop width`), mobile laptop width is `90vw`, and the Concept Search page clips the orbiting chips (`.cs-orbit{overflow:hidden}`) so the page is never wider than the phone. Check at 360, 390, 412 and 768 px.

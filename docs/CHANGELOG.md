@@ -324,3 +324,7 @@
 ## Concept Search overview laptop: fast lid on every device
 - `concept-search.html`: lid opening sped up from 1.8 s to 0.65 s; phones/tablets now open the lid too (only the orbiting chips stay still); reduce-motion no longer skips it.
 - Fixed the lid opening before the laptop was on screen (the observer's 120 px margin counted as "visible"); it now opens when more than 35% is really in view. Measured in Chromium: about 0.4 to 0.6 s from first movement to open, on 1366 px and 390 px.
+
+## Laptops fit phone screens
+- `index.html` Overview: the open laptop was wider than the phone (about 372 px on a 360 px screen, edges cut off) because of the push-in zoom; the zoom is now capped to the screen width, mobile `--w` is 90vw. Measured at 360/390/412/768 px: laptop edges 6 px inside the screen, no horizontal scroll, on all three slides.
+- `concept-search.html`: orbiting chips no longer make the page wider than the phone (the page was 409 px wide on a 360 px phone and looked zoomed out); header logo and link shrink a little on narrow phones.

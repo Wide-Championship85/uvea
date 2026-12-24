@@ -1014,7 +1014,8 @@
       @keyframes lt{0%,12%{stroke-dashoffset:95}48%,100%{stroke-dashoffset:0}}@keyframes ls{0%,42%,100%{opacity:0}52%{opacity:.9}62%{opacity:0}}
       .uvea-word{font:800 38px/1 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.04em;color:var(--ink);animation:uin 1s cubic-bezier(.2,.8,.2,1) both .2s}
       @keyframes uin{from{opacity:0;transform:translateX(-12px)}}
-      @media(max-width:520px){.topbar{height:72px}.brand .logo-mark{width:72px;height:54px}.uvea-word{font-size:28px}}
+      @media(max-width:520px){.topbar{height:72px;gap:8px}.brand .logo-mark{width:60px;height:45px}.uvea-word{font-size:24px}.brand{gap:6px}}
+      @media(max-width:400px){.brand .logo-mark{width:52px;height:39px}.uvea-word{font-size:21px}.top-link{padding:7px 9px}}
       @media(prefers-reduced-motion:reduce){.logo-clip,.logo-shine,.uvea-word{animation:none}.logo-clip{stroke-dashoffset:0}}
     </style>
   </head>
@@ -1987,7 +1988,7 @@
       @keyframes csHalo{50%{opacity:.6;transform:translate(-50%,-50%) scale(1.07)}}
       .cs-glow{position:absolute;left:50%;bottom:-3%;width:96%;height:11%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,#9b92ffaa,transparent);filter:blur(12px);animation:csGl 7s ease-in-out infinite;pointer-events:none}
       @keyframes csGl{50%{transform:translateX(-50%) scale(.82);opacity:.55}}
-      .cs-orbit{position:absolute;inset:0;pointer-events:none}
+      .cs-orbit{position:absolute;inset:0;pointer-events:none;overflow:hidden}
       .cs-orb{position:absolute;left:0;top:0;padding:8px 15px;border:1px solid #ffffff40;border-radius:999px;background:linear-gradient(135deg,#ffffff2e,#ffffff0d);backdrop-filter:blur(8px);color:#fff;font:600 13px Inter,sans-serif;white-space:nowrap;box-shadow:0 10px 30px -10px #0008,inset 0 1px 0 #ffffff44;will-change:transform}
       .cs-orb b{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
       .cs-cam{--on:1}
