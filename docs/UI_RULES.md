@@ -42,10 +42,12 @@
 - **No emoji-capable characters in Interactive mode's buttons** (▶ ◀ ⏭ ⏮ ⏸ ✕ turn into coloured emoji on phones). All icons are inline SVG (`IC` in `interactive.js`, `currentColor`), so they match the site on every device.
 - **Voice must start by itself.** Phones only allow sound that starts inside a tap, and the book animation delays the first card, so `start()` calls `unlockAudio()` inside the tap (plays a silent clip on the shared `audio` element). If the phone still blocks sound, the page shows "Tap anywhere to start the voice" and the next tap starts it. Do not create a new `Audio()` per card.
 
-## Home page: "Two new ways to revise" showcase (`index.html`, `#whats-new`)
-- Sits right under the Concept Search banner. A sliding carousel (native scroll-snap, swipe or arrows or dots) with two slides: Concept Search and Interactive view, each with its feature list and a button. It slides by itself every 7 s (timer shown inside the active dot); it pauses on hover, focus, touch (resumes 4.5 s after), when off screen and when the tab is hidden; no auto-sliding with reduced motion.
-- "Voice is loading, chapter by chapter" bar: real progress, read from `audio/manifest.json` (cards with voice / `TOTAL`, 2,600 cards in the 26 chapters) the first time the section is on screen. If the card total in `seed-chapters.json` changes, update `TOTAL` in the `whats-new-js` script.
-- Looping effects (typing text, highlight sweep, sound bars) only run while the section is on screen, and **not on phones/tablets** (they show a still version); everything stays visible without them.
-
 ## Concept Search overview laptop (`concept-search.html`)
 - On laptops the lid opens on its timeline and the chips orbit. On phones and tablets (`max-width:820px` or touch-only) the laptop is shown **already open and still** (same code path as reduced motion), because the animation lagged there.
+
+## Home page Overview slider (`index.html`, `#overview`)
+- The Overview shows live laptops in a slider: Highlighted NCERT (original lid-opening laptop), Concept Search, Interactive view. Moving between them: touch swipe, horizontal trackpad swipe, frosted round arrow buttons, the feature list rows and the "Next feature" button (wraps).
+- The whole laptop slides; new laptops arrive already open (no lid animation, so the page stays light). Only the laptop on screen runs its demo; the others are unloaded.
+- Demos are silent (`?uvea-demo=1`; Interactive adds `&iv=1`). Do not describe these features as "new" on the site.
+- The stage must not be focusable (`tabindex`), because every focusable element plays the front-page click sound.
+

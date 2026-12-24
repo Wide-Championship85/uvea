@@ -4,8 +4,10 @@
    as a silent timed page, so the mode works before any audio exists. */
 (function () {
   "use strict";
-  if (new URLSearchParams(location.search).get("uvea-demo") === "1") return;
+  if (new URLSearchParams(location.search).get("uvea-demo") === "1" && !/[?&]iv=1/.test(location.search)) return; // the Read-mode home-page laptop never loads Interactive; the iv=1 laptop does
   var SUPPORTED = null; // null = every chapter offers the Read / Interactive choice; or list ids, e.g. ["sa"]
+  /* Silent self-playing preview used inside the home page laptop (highlights.html?uvea-demo=1&iv=1): no sound, no saved settings, short timed pages. */
+  var DEMO = /[?&]uvea-demo=1/.test(location.search) && /[?&]iv=1/.test(location.search);
   function supported(id) { return !SUPPORTED || SUPPORTED.indexOf(id) >= 0; }
   var RM = matchMedia("(prefers-reduced-motion: reduce)");
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -215,9 +217,9 @@
     }
     ov.addEventListener("pointerdown", h, true);
   }
-  function start(idOrIndex) {
-    var c = currentChapter(); if (!c) return;
-    unlockAudio();
+  function start(idOrIndex, chapter) {
+    var c = chapter || currentChapter(); if (!c) return;
+    if (!DEMO) unlockAudio();
     S.ch = c; S.cards = flatten(c);
     var i = typeof idOrIndex === "number" ? idOrIndex : Math.max(0, S.cards.findIndex(function (x) { return x.p.id === idOrIndex; }));
     ov.classList.add("open"); document.body.style.overflow = "hidden"; pill.classList.remove("show");
@@ -252,6 +254,7 @@
     }
   }
   function show(i, first) {
+    if (DEMO && i >= 7) i = 0;
     if (i < 0 || i >= S.cards.length) { if (i >= S.cards.length) finish(); return; }
     var tok = ++S.token; stopClock();
     var item = S.cards[i]; S.i = i; S.ended = false; S.elapsed = 0; preload(i);
@@ -264,12 +267,12 @@
       S.figs = $("#ivFigs", stage);
       $("#ivWhere", ov).innerHTML = esc(S.ch.name) + " · " + item.sec + " · card " + (i + 1) + " of " + S.cards.length;
       $("#ivProg").style.width = ((i + 1) / S.cards.length * 100) + "%";
-      try { store("iv-pos-" + S.ch.id, item.p.id); } catch (e) {}
-      var rec = audioFor(S.ch.id, item.p.id);
+      if (!DEMO) { try { store("iv-pos-" + S.ch.id, item.p.id); } catch (e) {} }
+      var rec = DEMO ? null : audioFor(S.ch.id, item.p.id);
       var words = (body.textContent || "").trim().split(/\s+/).length;
       S.hasAudio = !!rec;
       if (rec) { audio.src = rec.file; audio.playbackRate = S.rate; S.dur = rec.seconds || 0; $("#ivNote", stage).textContent = ""; audio.onloadedmetadata = function () { if (audio.duration) S.dur = audio.duration; }; audio.onerror = function () { S.hasAudio = false; S.dur = Math.max(6, words / 2.4); $("#ivNote", stage).textContent = "Voice file could not be loaded, so this card is timed."; }; audio.onended = function () { if (tok === S.token) S.ended = true; }; if (S.playing) audio.play().catch(function () { S.playing = false; syncPlay(); armTapStart(); }); }
-      else { S.dur = Math.max(6, words / 2.4); $("#ivNote", stage).textContent = "No voice for this card yet. It is timed instead."; }
+      else { S.dur = DEMO ? Math.min(8, Math.max(5, words / 3.2)) : Math.max(6, words / 2.4); $("#ivNote", stage).textContent = DEMO ? "" : "No voice for this card yet. It is timed instead."; }
       S.t0 = performance.now(); syncPlay(); loop(tok);
     };
     if (old && !first && !RM.matches) { old.classList.remove("iv-in"); old.classList.add("iv-out"); setTimeout(build, 300); } else build();
@@ -294,7 +297,7 @@
   var advancing = false;
   function advance(tok) {
     if (advancing) return; advancing = true;
-    var tapOn = $("#ivTapOpt", ov).checked, auto = $("#ivAuto", ov).checked;
+    var tapOn = !DEMO && $("#ivTapOpt", ov).checked, auto = DEMO || $("#ivAuto", ov).checked;
     if (!auto || tapOn) { var t = $("#ivTap", stage); if (t) { t.classList.add("show"); t.onclick = function () { advancing = false; show(S.i + 1); }; t.focus({ preventScroll: true }); } advancing = false; return; }
     setTimeout(function () { advancing = false; if (tok === S.token && S.playing) show(S.i + 1); }, 900);
   }
@@ -337,4 +340,5 @@
   window.addEventListener("hashchange", refreshPill);
   setInterval(refreshPill, 1500);
   window.UVEAInteractive = { start: start, exit: exit };
+  window.UVEAInteractiveDemo = function () { if (!DEMO) return; var c = chapterById("bc") || chapters()[0]; if (c) start(0, c); };
 })();

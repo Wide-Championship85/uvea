@@ -308,3 +308,11 @@
 ## Home page showcase + lighter Concept Search laptop on phones
 - `index.html`: new section `#whats-new` ("Two new ways to revise") with a sliding two-slide carousel (Concept Search, Interactive view), feature lists, buttons, and a real "voice is loading" progress bar fed from `audio/manifest.json`. Checked at laptop and phone widths with Playwright (auto-slide, arrows, dots, progress count 191 of 2,600, no page errors).
 - `concept-search.html`: the Overview laptop no longer plays the lid-opening and orbiting animation on phones and tablets (lagging); it shows the open laptop still. Laptops keep the full effect. Checked: phone lid is at its open angle immediately, laptop lid animates from closed.
+
+## Home page Overview: slider of live laptops (replaces the "What's new" showcase)
+- Correction: the `#whats-new` showcase added in the previous entry was not what the owner asked for and is removed (`index.html` restored to the state before it). Its entry above is history only.
+- `index.html` `#overview`: the existing live laptop is now slide 1 of a slider. Slide 2 is a laptop showing a live Concept Search demo (`concept-search.html?uvea-demo=1`), slide 3 a laptop showing the Interactive notebook (`highlights.html?uvea-demo=1&iv=1`). Swipe on phones, two-finger horizontal swipe on a trackpad, or the frosted round arrow buttons; the whole laptop slides out and the next one slides in already open. The heading changes per slide.
+- Below the laptop: a vertical feature list (Highlighted NCERT, Concept Search, Interactive view) with the active row open, dots, and a "Next feature" button that slides on to the next laptop (wraps to the first).
+- Only the laptop on screen runs its live demo: the iframes of slides 2 and 3 load when reached and unload after sliding away. Slide 1 keeps the original lid-opening animation.
+- `interactive.js?v=14` (+ `highlights.html`): silent demo mode (`?uvea-demo=1&iv=1`): no sound, no saved settings, short timed pages; the early "demo = return" exit no longer applies to `iv=1`.
+- Tested in Chromium at 1366 px and 390 px (arrow, drag/swipe, wheel, list, "Next feature"; no page errors, no horizontal overflow). Not tested on a real phone.
