@@ -316,3 +316,7 @@
 - Only the laptop on screen runs its live demo: the iframes of slides 2 and 3 load when reached and unload after sliding away. Slide 1 keeps the original lid-opening animation.
 - `interactive.js?v=14` (+ `highlights.html`): silent demo mode (`?uvea-demo=1&iv=1`): no sound, no saved settings, short timed pages; the early "demo = return" exit no longer applies to `iv=1`.
 - Tested in Chromium at 1366 px and 390 px (arrow, drag/swipe, wheel, list, "Next feature"; no page errors, no horizontal overflow). Not tested on a real phone.
+
+## Overview slider: smoother, lids animate, no reduce-motion cut-off
+- Every laptop opens its lid on arrival (same spring as the first one, GPU transforms only) and closes after sliding away; the Highlighted NCERT demo restarts from the top when you slide back to it.
+- Removed the "prefers-reduced-motion" shortcuts from the Overview (slide transition and lid), so devices with reduce-motion on still see the animation.

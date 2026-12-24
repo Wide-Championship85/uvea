@@ -1165,7 +1165,6 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
 .walk-down svg{width:16px;height:16px;transition:transform .3s}
 .walk-down:hover svg{transform:translateY(3px)}
 @media(max-width:720px){.walk-arrow{width:40px;height:40px;margin-top:-20px}.walk-arrow svg{width:19px;height:19px}.walk-feats{margin-top:16px}}
-@media(prefers-reduced-motion:reduce){.walk-track,.walk-slide{transition:none}}
 </style><style>.site-footer{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1100px;margin:0 auto;padding:20px 24px 32px;border-top:1px solid var(--ln);color:var(--mut);font:500 12px Inter,sans-serif}.site-footer nav{display:flex;gap:8px}.site-footer a{display:inline-block;border:1px solid var(--ln);border-radius:999px;background:#fff;color:var(--ink);padding:7px 12px;text-decoration:none;font:600 12px Inter,sans-serif;transition:transform .2s,border-color .2s}.site-footer a:hover{transform:translateY(-2px);border-color:#c5ccef}@media(max-width:600px){.site-footer{align-items:flex-start;flex-direction:column;padding-inline:16px}.site-footer nav{flex-wrap:wrap}}</style><style id="touch-animation-performance">
 @media (hover:none) and (pointer:coarse){
  .blob{animation:none!important;filter:none!important;opacity:.14}
@@ -1368,7 +1367,6 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
   if(Math.abs(on-lastOn)>.002||on===0||on===1){lastOn=on;const o=on.toFixed(3);for(let i=0;i<glows.length;i++)glows[i].style.opacity=o;frame.style.visibility=on<.01?'hidden':'';frame.style.display=on<.01?'none':''}   /* while the lid moves the live page is not laid out or painted at all, so it cannot steal frames from the animation */
  }
  render(0);
- if(matchMedia('(prefers-reduced-motion:reduce)').matches){render(1);cam.style.scale='1';return}
 
  /* critically damped spring toward the target: starts and stops softly, and reversing mid-way keeps its momentum */
  let p=0,v=0,target=0,raf=0,t0=0;
@@ -1383,11 +1381,13 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
   if(to===target)return;target=to;
   if(!raf){t0=performance.now();cam.classList.add('moving');document.documentElement.classList.add('lid-moving');raf=requestAnimationFrame(frameStep)}
  }
+ sec.__lid={go:go,reset:()=>{go(0)}};
  let lastY=scrollY,dir=1;
  let tick=0;
  function check(){
   const r=stage.getBoundingClientRect(),vh=innerHeight;
   const ratio=(Math.min(r.bottom,vh)-Math.max(r.top,0))/Math.min(r.height,vh);
+  if(sec.__hold)return;
   if(ratio>=.5)go(1);
   else if(dir<0&&r.top>0&&ratio<.5)go(0);
  }
@@ -1414,18 +1414,36 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
  for(let k=1;k<3;k++){
   const sl=first.cloneNode(true);sl.classList.remove('on');
   const f=sl.querySelector('iframe');f.removeAttribute('id');f.removeAttribute('src');f.setAttribute('loading','eager');f.title=labels[k];f.style.display='';f.style.visibility='';f.style.opacity='1';
-  sl.querySelector('.mb-lid').style.transform='rotateX(4deg) translateZ(-2px)';
-  sl.querySelector('.mb').style.transform='translateY(calc(var(--w)*-.07)) scale(1.01) rotateX(-3deg)';
-  sl.querySelector('.walk-camera').style.scale=wide?'1.26':'1.09';
-  [].forEach.call(sl.querySelectorAll('.mb-sheen,.mb-lglow,.mb-dglow'),e=>e.style.opacity='1');
+  sl.__rig=rig(sl);
   sl.setAttribute('aria-hidden','true');
   track.appendChild(sl);slides.push(sl);
+ }
+ function rig(sl){
+  const cam=sl.querySelector('.walk-camera'),mb=sl.querySelector('.mb'),lid=sl.querySelector('.mb-lid'),fr=sl.querySelector('iframe');
+  const gl=[fr].concat([].slice.call(sl.querySelectorAll('.mb-sheen,.mb-lglow,.mb-dglow')));
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),soft=t=>t*t*t*(t*(t*6-15)+10);
+  let p=0,v=0,target=0,raf=0,t0=0,lastOn=-1;
+  function render(q){
+   const e=soft(clamp(q/.72)),z=soft(clamp(q/.7)),on=soft(clamp((q-.72)/.28));
+   lid.style.transform='rotateX('+(-90+e*104-z*10).toFixed(2)+'deg) translateZ(-2px)';
+   mb.style.transform='translateY(calc(var(--w)*'+(-.2+e*.14-z*.01).toFixed(4)+')) scale('+(.92+e*.06+z*.03).toFixed(4)+') rotateX('+(-17+e*3+z*11).toFixed(2)+'deg)';
+   cam.style.scale=(1+z*(innerWidth>720?.26:.09)).toFixed(4);
+   if(Math.abs(on-lastOn)>.002||on===0||on===1){lastOn=on;const o=on.toFixed(3);gl.forEach(g=>g.style.opacity=o);fr.style.visibility=on<.01?'hidden':'';fr.style.display=on<.01?'none':''}
+  }
+  function step(now){
+   let dt=Math.min(.05,(now-t0)/1000);t0=now;const w=target>p?6.4:8.2,h=1/240;
+   while(dt>0){const d=Math.min(h,dt);dt-=d;v+=(-w*w*(p-target)-2*w*v)*d;p+=v*d}
+   if(Math.abs(p-target)<4e-4&&Math.abs(v)<4e-3){p=target;v=0;render(p);raf=0;return}
+   render(clamp(p,-.02,1.02));raf=requestAnimationFrame(step);
+  }
+  render(0);
+  return{go(to){if(to===target&&raf)return;target=to;if(!raf){t0=performance.now();raf=requestAnimationFrame(step)}},snap(to){target=p=to;v=0;if(raf){cancelAnimationFrame(raf);raf=0}render(to)}};
  }
  slides.forEach(fit);addEventListener('resize',()=>slides.forEach(fit),{passive:true});
  if('ResizeObserver' in window)slides.forEach(sl=>{const sc=sl.querySelector('.walk-screen');if(sc)new ResizeObserver(()=>fit(sl)).observe(sc)});
  for(let k=0;k<3;k++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show '+labels[k]);b.addEventListener('click',()=>go(k));dots.appendChild(b)}
  const dotBtns=[].slice.call(dots.children);
- let cur=0,drag=null,dx=0;
+ let cur=0,drag=null,dx=0,started=false;
  const N=3;
  function load(k){const f=slides[k].querySelector('iframe');if(f&&srcs[k]&&!f.getAttribute('src'))f.setAttribute('src',srcs[k])}
  function paint(){
@@ -1439,7 +1457,15 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
   dotBtns.forEach((d,i)=>d.classList.toggle('on',i===k));
   prev.hidden=k===0;next.hidden=k===N-1;
   title.textContent=titles[k];
-  load(k);
+  /* each laptop opens its lid when it arrives and closes after it slides away; the chapter demo restarts from the top */
+  slides.forEach((sl,i)=>{
+   if(i===k)return;
+   if(i===0){sec.__hold=true;setTimeout(()=>{if(cur!==0&&sec.__lid)sec.__lid.reset()},700)}
+   else if(sl.__rig)setTimeout(()=>{if(cur!==i)sl.__rig.snap(0)},900);
+  });
+  if(k===0){sec.__hold=false;const f0=document.getElementById('chapterWalkthrough');if(f0&&started&&f0.src){f0.src=f0.src}setTimeout(()=>{if(cur===0&&sec.__lid)sec.__lid.go(1)},300)}
+  else{load(k);setTimeout(()=>{if(cur===k&&slides[k].__rig)slides[k].__rig.go(1)},300)}
+  started=true;
   /* the live demo behind a laptop that slid away is paused by unloading it, so only one preview runs at a time */
   for(let i=1;i<N;i++){if(i!==k){const f=slides[i].querySelector('iframe');if(f&&f.getAttribute('src'))setTimeout(()=>{if(cur!==i){f.removeAttribute('src')}},900)}}
   paint();

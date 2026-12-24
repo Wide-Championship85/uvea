@@ -47,7 +47,8 @@
 
 ## Home page Overview slider (`index.html`, `#overview`)
 - The Overview shows live laptops in a slider: Highlighted NCERT (original lid-opening laptop), Concept Search, Interactive view. Moving between them: touch swipe, horizontal trackpad swipe, frosted round arrow buttons, the feature list rows and the "Next feature" button (wraps).
-- The whole laptop slides; new laptops arrive already open (no lid animation, so the page stays light). Only the laptop on screen runs its demo; the others are unloaded.
+- The whole laptop slides; each laptop opens its lid when it arrives and closes after it slides away. Only the laptop on screen runs its demo: the chapter demo restarts from the top each time it comes back, the other two are unloaded.
+- The Overview ignores the system "reduce motion" setting (owner's decision): the slide, the lid and the demos always animate.
 - Demos are silent (`?uvea-demo=1`; Interactive adds `&iv=1`). Do not describe these features as "new" on the site.
 - The stage must not be focusable (`tabindex`), because every focusable element plays the front-page click sound.
 
