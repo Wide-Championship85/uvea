@@ -335,3 +335,6 @@
 
 ## Voice: Biomolecules part 3 (cards 33 to 59)
 - Part 3 of 4 (bm-focus-33 to bm-focus-59, 27 cards, 1,351 words) cut from one AI Studio recording (Sulafat, 666 s). Shortest pause used 0.73 s. Median 0.456 s per word (chapter median 0.44). Flagged slightly slow: bm-focus-38 (0.58) and bm-focus-53 (0.55). Cuts cannot be heard from here; listen to those two first. bm now has audio for cards 1 to 59; part 4 (60 to 75) is still to record.
+
+## Voice: Biomolecules part 4 (cards 60 to 75) — chapter complete
+- Part 4 of 4 (bm-focus-60 to 75, 18 cards incl. 60a and 68a, 793 words) cut from one AI Studio recording (Sulafat, 375 s). Shortest pause 0.57 s, median 0.431 s per word. Flagged: bm-focus-61 slightly slow (0.57), bm-focus-63 fast (0.35). All 77 Biomolecules cards now have audio (`audio/bm/`, `manual: true`). Cuts cannot be heard from here; listen first to bm-focus-18, 38, 53, 61 and 63.
