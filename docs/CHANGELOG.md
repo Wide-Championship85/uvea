@@ -332,3 +332,6 @@
 ## SOPs for every kind of job (`docs/sop/`)
 - Added `docs/sop/README.md` (index) and SOPs 00 working rules, 01 chapter build, 02 images, 03 interactive mode, 04 UI changes, 05 testing, 06 release (commit/push/Studio publish), 07 new subject (physics, maths, biology), 08 bugs and feedback. The voice SOP stays at `docs/VOICE_SOP.md` and is linked from the index.
 - `CLAUDE.md` now points to the index. Rules of record are unchanged (`docs/STRICT_RULES.md` still wins for chapter content).
+
+## Voice: Biomolecules part 3 (cards 33 to 59)
+- Part 3 of 4 (bm-focus-33 to bm-focus-59, 27 cards, 1,351 words) cut from one AI Studio recording (Sulafat, 666 s). Shortest pause used 0.73 s. Median 0.456 s per word (chapter median 0.44). Flagged slightly slow: bm-focus-38 (0.58) and bm-focus-53 (0.55). Cuts cannot be heard from here; listen to those two first. bm now has audio for cards 1 to 59; part 4 (60 to 75) is still to record.
