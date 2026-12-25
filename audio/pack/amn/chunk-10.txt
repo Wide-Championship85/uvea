@@ -1,0 +1,9 @@
+Here are the boiling points, in kelvin. Number 1, n-butylamine, molar mass 73, boils at 350.8. Number 2, diethylamine, 73, boils at 329.3. Number 3, a tertiary amine, 73, boils at 310.5. Number 4, the alkane, 72, boils at 300.8. Number 5, n-butyl alcohol, 74, boils at 390.3.
+
+Look at the pattern. For almost the same molar mass: the alcohol at 390.3 K is greater than the 1 degree amine at 350.8 K, then the 2 degree amine at 329.3 K, then the 3 degree amine at 310.5 K, and the alkane at 300.8 K is the lowest. The reason: the alkane has no hydrogen bonding, and amines have weaker hydrogen bonds than alcohols because nitrogen is less electronegative than oxygen.
+
+Now, chemical reactions. Two things make amines reactive: the electronegativity difference between nitrogen and hydrogen, and the unshared pair on nitrogen. The number of hydrogens on nitrogen decides the course of the reaction, so 1 degree N-H-two, 2 degree N-H and 3 degree amines differ in many reactions. Because of the unshared pair, amines behave as nucleophiles.
+
+Now, basicity. Amines are basic and react with acids to form salts: R-N-H-two plus H-X is in equilibrium with R-N-H-three-plus X-minus. For example, aniline plus hydrochloric acid gives anilinium chloride. The unshared pair on nitrogen accepts the proton, so amines are Lewis bases.
+
+And you can reverse it! Amine salts treated with a base such as sodium hydroxide regenerate the parent amine: R-N-H-three-plus X-minus, plus hydroxide ion, gives R-N-H-two, plus water, plus X-minus.

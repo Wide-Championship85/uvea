@@ -1,0 +1,9 @@
+The main problem in electrophilic substitution of aromatic amines is their very high reactivity, with ortho and para substitution and poly-substitution. To prepare a monosubstituted aniline derivative, protect N-H-two by acetylation with acetic anhydride, carry out the substitution, then hydrolyse the amide back to the amine.
+
+Why does acetylation tame the ring? The lone pair on nitrogen of acetanilide interacts with the carbonyl oxygen by resonance. So the lone pair is less available to the benzene ring, and the activating effect of N-H-C-O-C-H-three is less than that of N-H-two.
+
+Nitration! Direct nitration gives tarry oxidation products in addition to nitro derivatives. In the strongly acidic medium, aniline is protonated to the anilinium ion, which is meta-directing, so a significant meta product forms. With nitric acid and sulphuric acid at 288 K, the products are p-nitroaniline, 51 percent, m-nitroaniline, 47 percent, and o-nitroaniline, 2 percent.
+
+To fix this, protect first. Acetylate with acetic anhydride in pyridine to give acetanilide, nitrate with nitric acid and sulphuric acid at 288 K to give p-nitroacetanilide as the major product, then hydrolyse with hydroxide or acid to give p-nitroaniline. This controls nitration and makes the para derivative the major product.
+
+Sulphonation: aniline with concentrated sulphuric acid gives anilinium hydrogensulphate, and heating with sulphuric acid at 453 to 473 K gives p-aminobenzenesulphonic acid, also called sulphanilic acid, as the major product. Sulphanilic acid exists as a zwitter ion.

@@ -1,0 +1,9 @@
+The stability of the arenediazonium ion is explained on the basis of resonance: the positive charge is delocalised over the ring and the N-triple-bond-N group.
+
+How is benzenediazonium chloride prepared? Treat aniline with nitrous acid at 273 to 278 K, with the nitrous acid produced in the mixture from sodium nitrite and hydrochloric acid. This conversion of primary aromatic amines into diazonium salts is called diazotisation. And note: the salt is not generally stored, because of its instability, so it is used immediately after preparation.
+
+Its physical properties: benzenediazonium chloride is a colourless crystalline solid, readily soluble in water, stable in the cold, but it reacts with water when warmed. Careful: it decomposes easily in the dry state.
+
+And benzenediazonium fluoroborate? It is water insoluble and stable at room temperature, which is useful for the Balz-Schiemann type fluorination.
+
+The reactions of diazonium salts fall into two types. Type A: reactions involving displacement of nitrogen. Type B: reactions involving retention of the diazo group, which is coupling. The diazonium group is a very good leaving group. It is substituted by chloride ion, bromide ion, iodide ion, cyanide ion, hydroxide ion and so on, and the nitrogen escapes as a gas.

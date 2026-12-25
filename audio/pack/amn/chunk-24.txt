@@ -1,0 +1,9 @@
+Mild reducing agents, hypophosphorous acid, H-three-P-O-two, or ethanol, reduce diazonium salts to arenes. The reagents are oxidised to phosphorous acid, H-three-P-O-three, and ethanal, C-H-three-C-H-O, respectively.
+
+If the temperature of the diazonium salt solution rises to 283 K, the salt is hydrolysed to phenol. A-r-N-two-plus chloride ion, plus water, gives A-r-O-H, plus nitrogen gas, plus hydrochloric acid.
+
+And one more: diazonium fluoroborate heated with aqueous sodium nitrite in the presence of copper gives nitrobenzene, because the diazonium group is replaced by the nitro group, N-O-two.
+
+Here is a quick summary of the displacement reactions. C-u-two-C-l-two with hydrochloric acid gives A-r-C-l: Sandmeyer. C-u-two-B-r-two with H-B-r gives A-r-B-r: Sandmeyer. C-u-C-N with K-C-N gives A-r-C-N: Sandmeyer. Copper with hydrochloric acid or H-B-r gives A-r-C-l or A-r-B-r: Gattermann. Potassium iodide gives A-r-I. H-B-F-four, then heat, gives A-r-F. Hypophosphorous acid with water, or ethanol, gives A-r-H, by reductive removal. Water at 283 K gives A-r-O-H, by hydrolysis. And H-B-F-four, then sodium nitrite with copper and heat, gives the nitro compound.
+
+Now coupling. In coupling, the diazonium group is retained: the products have an extended conjugate system, with two aromatic rings joined through the N-double-bond-N, or azo, bond. These compounds are often coloured, and are used as dyes.

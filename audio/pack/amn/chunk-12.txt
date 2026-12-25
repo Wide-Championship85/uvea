@@ -1,0 +1,9 @@
+Why do amines differ in basic strength? Basic character depends on the ease of formation of the cation by accepting a proton. The more stable the cation relative to the amine, the stronger the base. We compare ammonia and alkanamines through their reaction with H-plus.
+
+The alkyl group releases electrons, the plus I effect, pushing electron density towards nitrogen, so the lone pair is more available for the proton. It also disperses the positive charge of the substituted ammonium ion and stabilises it. Hence alkylamines are stronger bases than ammonia.
+
+On the inductive effect alone, basicity should increase with the number of alkyl groups. And this is followed in the gaseous phase: tertiary is greater than secondary, then primary, then ammonia.
+
+But in water, something else joins in. Substituted ammonium cations are stabilised by the plus I effect and by solvation, that is, hydrogen bonding with water. The greater the size of the ion, the lesser the solvation, and the less stabilised the ion. So the order of stability by solvation is: 1 degree ion, then 2 degree ion, then 3 degree ion, because the extent of hydrogen bonding in water decreases in the same order.
+
+If only solvation mattered, the basicity order would be primary, then secondary, then tertiary, which is opposite to the inductive-effect order! Add steric hindrance: for small groups like methyl there is no hindrance to hydrogen bonding, but for bigger groups, like ethyl, there is, so the order changes. Key point: a subtle interplay of inductive effect, solvation and steric hindrance decides the basic strength of alkylamines in water.

@@ -94,4 +94,5 @@ If the voice sounds wrong in any card, the owner names the card ids; the assista
 | ar | 32 | done (plain style) |
 | hc | 63 | done in two parts (plain style) |
 | bm | 77 | **done**: 4 recordings (parts of 17, 15, 27 and 18 cards), expressive style; listen first to bm-focus-18, 38, 53, 61, 63 |
+| amn | 141 | wording ready (expressive style), 6 parts of 13 to 29 cards (about 1,000 to 1,150 words each), waiting for the owner's recordings |
 | pur, gb, p11, th, others | see `seed-chapters.json` | not started |

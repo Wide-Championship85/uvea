@@ -1,0 +1,9 @@
+The reaction is carried out in the presence of a base stronger than the amine, like pyridine, which removes the hydrochloric acid formed and shifts the equilibrium to the right.
+
+Example: ethylamine plus acetyl chloride, in the presence of a base, gives N-ethylethanamide, plus hydrochloric acid.
+
+And with a secondary amine: diethylamine plus acetyl chloride, in the presence of a base, gives N,N-diethylethanamide, plus hydrochloric acid.
+
+Aniline plus acetic anhydride gives C-six-H-five-N-H-C-O-C-H-three, plus acetic acid. The product is N-phenylethanamide, also called acetanilide.
+
+Benzoylation: amines react with benzoyl chloride, C-six-H-five-C-O-C-l, and this reaction is called benzoylation. Methylamine plus benzoyl chloride gives N-methylbenzamide, plus hydrochloric acid.

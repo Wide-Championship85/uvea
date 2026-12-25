@@ -1,0 +1,9 @@
+Aniline plus benzoyl chloride gives C-six-H-five-N-H-C-O-C-six-H-five, plus hydrochloric acid. The product is N-phenylbenzamide, also called benzanilide.
+
+Which isomers give nitrogen gas with nitrous acid? Propan-1-amine, primary: yes. Propan-2-amine, primary: yes. N-methylethanamine, secondary: no. And N,N-dimethylmethanamine, tertiary, 3 degree: no. So only the primary amines give nitrogen gas.
+
+Now diazonium salts, which open up a whole world of aromatic chemistry! Diazonium salts have the general formula R-N-two-plus X-minus, where R is an aryl group, and X-minus may be chloride ion, bromide ion, hydrogensulphate ion, fluoroborate ion and so on. The N-two-plus group is called the diazonium group.
+
+Naming is simple: the parent hydrocarbon, plus the word diazonium, plus the name of the anion. C-six-H-five-N-two-plus chloride ion is benzenediazonium chloride, and C-six-H-five-N-two-plus hydrogensulphate is benzenediazonium hydrogensulphate.
+
+How stable are they? Primary aliphatic amines form highly unstable alkyldiazonium salts. Primary aromatic amines form arenediazonium salts that are stable for a short time in solution at 273 to 278 K.

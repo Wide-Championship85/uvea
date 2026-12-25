@@ -1,0 +1,9 @@
+Here is a small difference. Carboxylic acids react with amines at room temperature to form salts, not amides.
+
+Careful! Tertiary amines do not undergo acylation, because they have no N-H hydrogen to be replaced.
+
+Carbylamine reaction! Aliphatic and aromatic primary amines, on heating with chloroform and ethanolic K-O-H, form isocyanides, also called carbylamines, which are foul smelling substances. R-N-H-two, plus chloroform, plus 3 K-O-H, gives, on heating, R-N-C, plus 3 K-C-l, plus 3 water. Careful: secondary and tertiary amines do not show this reaction, so it is a test for primary amines.
+
+Reaction with nitrous acid. Nitrous acid is prepared in situ, from a mineral acid and sodium nitrite: sodium nitrite plus hydrochloric acid. The three classes of amines react differently with it.
+
+Primary aliphatic amines form aliphatic diazonium salts, which are unstable and liberate nitrogen gas quantitatively to give alcohols. R-N-H-two, plus nitrous acid, made from sodium nitrite and hydrochloric acid, gives R-N-two-plus chloride ion, and with water this gives R-O-H, plus nitrogen gas, plus hydrochloric acid. Quantitative evolution of nitrogen gas is used in the estimation of amino acids and proteins.

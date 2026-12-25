@@ -1,0 +1,9 @@
+To get the free amine back from its ammonium salt, treat it with a strong base. R-N-H-three-plus X-minus, plus sodium hydroxide, gives R-N-H-two, plus water, plus sodium X.
+
+Here is the disadvantage: ammonolysis gives a mixture of 1, 2 and 3 degree amines plus a quaternary ammonium salt. A large excess of ammonia makes the primary amine the major product. And for the reactivity of halides, remember: R-I is greater than R-B-r, which is greater than R-C-l.
+
+Two examples. One: chloroethane with ammonia gives ethanamine, then N-ethylethanamine, then N,N-diethylethanamine, and finally the quaternary ammonium salt with a chloride ion. Two: benzyl chloride with ammonia gives benzylamine, and with 2 more molecules of methyl chloride it gives N,N-dimethylphenylmethanamine.
+
+Method three: reduction of nitriles. Nitriles on reduction with L-i-A-l-H-four, or by catalytic hydrogenation with H-two over nickel, or sodium amalgam in ethanol, give primary amines. R-C-N gives R-C-H-two-N-H-two.
+
+This reaction is used for the ascent of the amine series. The amine formed contains one carbon atom more than the starting amine, because the nitrile carbon is added. R-X gives R-C-N, which gives R-C-H-two-N-H-two.

@@ -1,0 +1,9 @@
+Friedel-Crafts? Careful: aniline does not undergo Friedel-Crafts reaction, neither alkylation nor acetylation. The basic N-H-two forms a salt with the Lewis acid catalyst, A-l-C-l-three. Nitrogen then acquires a positive charge, and acts as a strong deactivating group for further reaction.
+
+Here is the summary of aniline's reactions. Bromination with bromine water at room temperature gives 2,4,6-tribromoaniline, a white precipitate. Mono-bromination, in 3 steps: step 1, acetylate with acetic anhydride and pyridine; step 2, brominate with bromine in acetic acid; step 3, hydrolyse, to get 4-bromoaniline. Direct nitration, with nitric acid and sulphuric acid at 288 K, gives p 51 percent, m 47 percent and o 2 percent, plus tar. Nitration via acetanilide gives p-nitroaniline. Sulphonation, with concentrated sulphuric acid and then 453 to 473 K, gives sulphanilic acid. And Friedel-Crafts with R-C-l or an acid chloride and A-l-C-l-three gives no reaction, because a salt forms.
+
+Let's arrange amines in increasing basic strength. Part i: aniline is less than ammonia, which is less than benzylamine, then ethylamine, then diethylamine. Part ii: aniline, then ethylamine, then triethylamine, then diethylamine. Part iii: aniline, then benzylamine, then trimethylamine, then methylamine, then dimethylamine.
+
+Now complete the reactions. One: propylamine plus hydrochloric acid gives propylammonium chloride. Two: triethylamine plus hydrochloric acid gives triethylammonium chloride.
+
+Aniline with excess methyl iodide and sodium carbonate gives the quaternary salt N,N,N-trimethylanilinium iodide. The sodium carbonate neutralises the H-I formed.

@@ -1,0 +1,9 @@
+Time for examples. One: chloroethane with ethanolic sodium cyanide gives propanenitrile, and on reduction it gives propan-1-amine. Two: benzyl chloride with ethanolic sodium cyanide gives phenylethanenitrile, and with H-two over nickel it gives 2-phenylethanamine.
+
+Which amide gives which amine? One: propanamine has 3 carbons, so by Hoffmann degradation the amide must have 4 carbons: butanamide, C-H-three-C-H-two-C-H-two-C-O-N-H-two. Two: benzamide, with 7 carbons, gives an aromatic primary amine of 6 carbons: aniline, or benzenamine.
+
+Three conversions. One, benzene to aniline: benzene gives nitrobenzene with concentrated nitric acid and concentrated sulphuric acid at 330 K, and then aniline with tin and hydrochloric acid, or H-two over palladium. Two, benzene to N,N-dimethylaniline: make aniline as before, then alkylate it with excess methyl iodide or methyl chloride. Three, 1,4-dichlorobutane with excess sodium cyanide gives the dinitrile, and reduction with H-two over nickel or L-i-A-l-H-four gives hexane-1,6-diamine.
+
+Time for physical properties! Lower aliphatic amines are gases with a fishy odour. Primary amines with three or more carbons are liquids, and still higher ones are solids.
+
+What about aniline and the other arylamines? They are usually colourless, but become coloured on storage because of atmospheric oxidation.

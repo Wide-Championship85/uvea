@@ -1,0 +1,9 @@
+Two classic couplings. Benzenediazonium chloride plus phenol, in alkaline medium, couples at the para position of phenol to give p-hydroxyazobenzene, an orange dye. Benzenediazonium chloride plus aniline, in acidic medium, gives p-aminoazobenzene, a yellow dye. Coupling is an example of electrophilic substitution.
+
+Why are diazonium salts so valuable? They are very good intermediates for introducing fluorine, chlorine, bromine, iodine, the cyano group, the hydroxyl group and the nitrogen dioxide group into the aromatic ring. Aryl fluorides and iodides cannot be prepared by direct halogenation. The cyano group cannot be introduced by nucleophilic substitution of chlorine in chlorobenzene, but cyanobenzene is easily obtained from the diazonium salt. Thus replacement of the diazo group is helpful in preparing substituted aromatic compounds that cannot be made by direct substitution in benzene or substituted benzene.
+
+Example: 4-nitrotoluene to 2-bromobenzoic acid. Bromine gives 2-bromo-4-nitrotoluene. Tin and hydrochloric acid give 3-bromo-4-methylaniline. Sodium nitrite and hydrochloric acid at 273 to 278 K give the diazonium chloride. Water and hypophosphorous acid give 2-bromotoluene, and potassium permanganate in alkali gives 2-bromobenzoic acid.
+
+Two more conversions. One: 3-methylaniline to 3-nitrotoluene. Diazotise with sodium nitrite and hydrochloric acid at 273 to 278 K, then use H-B-F-four, then sodium nitrite with copper and heat. Two: aniline to 1,3,5-tribromobenzene. Brominate with bromine water to get 2,4,6-tribromoaniline, diazotise, then remove the diazo group with hypophosphorous acid and water.
+
+Time for the summary! Amines are derivatives of ammonia: replacing one, two or three hydrogens gives primary, secondary and tertiary amines, simple if the groups are the same and mixed if different. All three types have one unshared electron pair on nitrogen, so they behave as Lewis bases.

@@ -1,0 +1,9 @@
+Here are the orders in water. In the ethyl series: diethylamine is greater than triethylamine, then ethylamine, then ammonia. In the methyl series: dimethylamine is greater than methylamine, then trimethylamine, then ammonia. And in the gas phase, for any alkyl group: 3 degree is greater than 2 degree, then 1 degree, then ammonia.
+
+Notice this: in water the secondary amine is the strongest base in both series, and ammonia is the weakest of the group. The tertiary amine is second in the ethyl series, but third in the methyl series!
+
+Now the arylamines. In aniline the N-H-two is attached directly to the benzene ring, and the unshared pair on nitrogen is in conjugation with the ring, so it is less available for protonation. Aniline is a resonance hybrid of five structures, numbered I to V.
+
+The anilinium ion, obtained on accepting a proton, has only two Kekule resonating structures. More resonating structures mean greater stability, and aniline, with 5, is more stable than the anilinium ion, with 2. So protonation is unfavourable, and aniline is less basic than ammonia.
+
+How do substituents change the basic strength of aromatic amines? Electron-releasing groups, like methoxy and methyl, increase it. Electron-withdrawing groups, like nitro, sulphonic acid, carboxyl and the halogens, decrease it.

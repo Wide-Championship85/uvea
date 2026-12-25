@@ -1,0 +1,9 @@
+So p-toluidine is greater than aniline, which is greater than p-nitroaniline in basic strength. The methyl group donates electrons into the ring and increases electron density on nitrogen, while the nitro group withdraws it.
+
+Test yourself! The decreasing basic strength is: diethylamine, then ethylamine, then ammonia, then aniline.
+
+So remember the big order: alkylamines are greater than ammonia, which is greater than arylamines. The aryl group lowers basicity, by its minus I and resonance effect, and the alkyl group raises it, by its plus I effect.
+
+Now alkylation. Amines undergo alkylation on reaction with alkyl halides, by nucleophilic substitution, as you saw in Unit 6. Repeated alkylation takes a primary amine through 2 degree and 3 degree amines to the quaternary ammonium salt.
+
+Acylation next. Aliphatic and aromatic primary and secondary amines react with acid chlorides, anhydrides and esters by nucleophilic substitution. It replaces the hydrogen of N-H-two or of the N-H group by an acyl group, and the products are amides.

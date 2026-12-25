@@ -1,0 +1,9 @@
+Hello, and welcome to Amines! Amines are an important class of organic compounds, derived by replacing one or more hydrogen atoms of ammonia with alkyl or aryl groups. In nature they occur in proteins, vitamins, alkaloids and hormones, and synthetic examples include polymers, dye stuffs and drugs. Key point: the chief commercial use of amines is as intermediates in the synthesis of medicines and fibres.
+
+Let's see where amines matter in medicine. Adrenaline and ephedrine both contain a secondary amino group, and they are used to increase blood pressure. Novocain, a synthetic amino compound, is used as an anaesthetic in dentistry. And Benadryl, a well-known antihistaminic drug, contains a tertiary amino group.
+
+More uses! Quaternary ammonium salts are used as surfactants. Diazonium salts are intermediates in the preparation of a variety of aromatic compounds, including dyes. And trimethylamine, a tertiary amine, is used as an insect attractant.
+
+Now the structure. Like ammonia, the nitrogen atom of amines is trivalent and carries an unshared pair of electrons. Nitrogen is s-p-three hybridised, so the geometry of amines is pyramidal. Three s-p-three orbitals overlap with orbitals of hydrogen or carbon, depending on the amine, and the fourth orbital holds the unshared pair.
+
+Why is the angle a little squeezed? Because of the unshared pair, the C-N-E angle, where E is carbon or hydrogen, is less than 109.5 degrees. In trimethylamine the C-N-C angle is 108 degrees. The lone pair repels the bonded pairs more strongly than they repel each other, so the angle shrinks slightly below the tetrahedral value.

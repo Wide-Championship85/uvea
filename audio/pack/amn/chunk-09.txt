@@ -1,0 +1,9 @@
+Solubility next. Lower aliphatic amines are soluble in water because they form hydrogen bonds with water. But solubility decreases with increasing molar mass, as the hydrophobic alkyl part gets larger, and higher amines are essentially insoluble.
+
+Why is butan-1-ol more soluble in water than butan-1-amine? Electronegativity: nitrogen is 3.0 and oxygen is 3.5. So alcohols are more polar than amines and form stronger intermolecular hydrogen bonds. Amines also dissolve in organic solvents such as alcohol, ether and benzene.
+
+Now, hydrogen bonding in amines. Primary and secondary amines associate through N-H to N hydrogen bonds, where the nitrogen of one molecule bonds with the hydrogen of another. Association is greater in primary than in secondary amines, as primary amines have two N-H bonds. Careful: tertiary amines have no N-H, so there is no intermolecular association.
+
+So the boiling point order of isomeric amines is: primary is greater than secondary, which is greater than tertiary.
+
+Why? Each primary amine molecule can form hydrogen bonds through both of its N-H hydrogens, giving an extended network, shown by the dotted lines in Figure 9.2.

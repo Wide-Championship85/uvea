@@ -1,0 +1,9 @@
+What about groups on the nitrogen itself? The locant capital N is used to designate a substituent attached to the nitrogen atom. For example, C-H-three-N-H-C-H-two-C-H-three is N-methylethanamine. And triethylamine, with two ethyl groups on nitrogen besides the main chain, is N,N-diethylethanamine.
+
+Arylamines next. In arylamines the N-H-two group is directly attached to the benzene ring, and C-six-H-five-N-H-two is the simplest arylamine. The I-U-P-A-C rule: the suffix e of arene is replaced by amine, so C-six-H-five-N-H-two is benzenamine, or aniline.
+
+Table 9.1 puts common and I-U-P-A-C names side by side. Ethylamine is ethanamine. n-Propylamine is propan-1-amine. Isopropylamine is propan-2-amine. Ethylmethylamine is N-methylethanamine. Trimethylamine is N,N-dimethylmethanamine. N,N-Diethylbutylamine is N,N-diethylbutan-1-amine. Allylamine is prop-2-en-1-amine. Hexamethylenediamine is hexane-1,6-diamine. Aniline is aniline or benzenamine. o-Toluidine is 2-methylaniline. p-Bromoaniline is 4-bromobenzenamine or 4-bromoaniline. And N,N-dimethylaniline is N,N-dimethylbenzenamine.
+
+That is Table 9.1, shown here with the structural formulae exactly as printed in N-C-E-R-T. Keep your book open beside it while you practise the names.
+
+Here is the naming recipe. Locate the longest chain bearing the N-H-two group, number from the end nearer to the amino group, and put the amine locant just before the word amine, as in propan-2-amine. Substituents on nitrogen get N locants, and they are listed alphabetically before the parent name.

@@ -1,0 +1,9 @@
+Method four: reduction of amides. Amides on reduction with L-i-A-l-H-four, followed by water, yield primary amines: R-C-O-N-H-two gives R-C-H-two-N-H-two. The amine has the same number of carbon atoms as the amide, unlike the Hoffmann degradation, where one carbon is lost.
+
+Method five: Gabriel synthesis. It prepares primary amines, aliphatic only. Phthalimide with ethanolic K-O-H gives the potassium salt of phthalimide. Heating this with an alkyl halide, R-X, gives N-alkylphthalimide. Alkaline hydrolysis with aqueous sodium hydroxide of N-alkylphthalimide gives the primary amine, R-N-H-two, and disodium phthalate.
+
+Careful! Aromatic primary amines cannot be prepared by this method, because aryl halides do not undergo nucleophilic substitution with the anion formed from phthalimide. The advantage: only 1 degree amines are formed, with no 2 degree or 3 degree contamination. This is the point asked in Exercise 9.3, part 7.
+
+Method six: Hoffmann's bromamide degradation. Treat an amide with bromine in aqueous or ethanolic sodium hydroxide to get a primary amine. An alkyl or aryl group migrates from the carbonyl carbon to the nitrogen atom, so the amine contains one carbon less than the amide. R-C-O-N-H-two, plus bromine, plus 4 sodium hydroxide, gives R-N-H-two, plus sodium carbonate, plus 2 sodium bromide, plus 2 water.
+
+Let's compare the carbon counts. Nitrile reduction: R-C-N gives R-C-H-two-N-H-two, plus 1 carbon compared with R-X, used for the ascent of the amine series. Amide reduction with L-i-A-l-H-four keeps the same carbon number, so there is no change. Hoffmann bromamide degradation: R-C-O-N-H-two gives R-N-H-two, minus 1 carbon, used for the descent of the amine series.

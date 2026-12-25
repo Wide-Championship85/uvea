@@ -338,3 +338,7 @@
 
 ## Voice: Biomolecules part 4 (cards 60 to 75) — chapter complete
 - Part 4 of 4 (bm-focus-60 to 75, 18 cards incl. 60a and 68a, 793 words) cut from one AI Studio recording (Sulafat, 375 s). Shortest pause 0.57 s, median 0.431 s per word. Flagged: bm-focus-61 slightly slow (0.57), bm-focus-63 fast (0.35). All 77 Biomolecules cards now have audio (`audio/bm/`, `manual: true`). Cuts cannot be heard from here; listen first to bm-focus-18, 38, 53, 61 and 63.
+
+## Voice: Amines spoken wording and AI Studio parts
+- `audio/scripts/amn.json`: hand-written expressive wording for all 141 Amines cards (6,397 spoken words, locked). Validator: only the known greeting message on the first card. Reading choices where the card text has extraction glitches: simple-amine example spoken as diethylamine; 1,4-dichlorobutane named in the hexane-1,6-diamine conversion; copper(I) ion spoken as "C-u-I ion, that is, copper-one ion".
+- `audio/pack/amn/`: 29 fallback chunks and `index.json` with 6 parts (22, 26, 29, 25, 26 and 13 cards; 1,034 / 1,120 / 1,096 / 1,043 / 1,126 / 978 words), cut at topic boundaries. Part files sent to the owner; recordings awaited.

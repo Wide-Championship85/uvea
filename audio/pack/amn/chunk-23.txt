@@ -1,0 +1,9 @@
+The Sandmeyer reaction: chloride ion, bromide ion and cyanide ion are introduced into the ring in the presence of C-u-I ion, that is, copper-one ion. With C-u-two-C-l-two and hydrochloric acid you get A-r-C-l. With C-u-two-B-r-two and H-B-r you get A-r-B-r. With C-u-C-N and K-C-N you get A-r-C-N. Each one releases nitrogen gas.
+
+The Gattermann reaction: chlorine or bromine can also be introduced by treating the diazonium salt with the corresponding halogen acid in the presence of copper powder. A-r-N-two-plus X-minus, with copper and H-C-l, gives A-r-C-l, plus nitrogen gas, plus C-u-X. With copper and H-B-r it gives A-r-B-r, plus nitrogen gas, plus C-u-X.
+
+Which gives the better yield? The yield in the Sandmeyer reaction is better than in the Gattermann reaction.
+
+Iodine is not easily introduced into the ring directly. But treating the diazonium salt with potassium iodide gives iodobenzene! A-r-N-two-plus chloride ion, plus potassium iodide, gives A-r-I, plus K-C-l, plus nitrogen gas.
+
+And for fluorine: arenediazonium chloride plus fluoroboric acid, H-B-F-four, gives a precipitate of arenediazonium fluoroborate, which on heating decomposes to aryl fluoride. A-r-N-two-plus B-F-four-minus, on heating, gives A-r-F, plus B-F-three, plus nitrogen gas.

@@ -1,0 +1,9 @@
+How do we classify amines? By the number of hydrogen atoms of ammonia replaced by alkyl or aryl groups. Primary, or 1 degree: one hydrogen replaced, R-N-H-two or Ar-N-H-two. Secondary, or 2 degree: two hydrogens replaced, R-N-H-R-prime. Tertiary, or 3 degree: all three hydrogens replaced, R-three-N, for example R-N-R-prime-R-double-prime.
+
+Picture it as a ladder. Ammonia gives R-N-H-two, a primary amine. That gives R-N-H-R-prime, a secondary amine, which gives R-N-R-prime-R-double-prime, a tertiary amine. Each step replaces one more hydrogen on nitrogen, and the second or third alkyl or aryl group may be the same or different.
+
+Simple or mixed? In simple amines, all the alkyl or aryl groups are the same, for example diethylamine. In mixed amines the groups are different, for example ethylmethylamine, C-two-H-five-N-H-C-H-three.
+
+Now, naming. Aliphatic amines are named by prefixing the alkyl group to the word amine, written as one word: alkylamine, for example methylamine. In secondary and tertiary amines with two or more identical groups, the prefix di- or tri- is placed before the alkyl name, for example dimethylamine and triethylamine. And aniline? It is the common name of C-six-H-five-N-H-two, and it is also an accepted I-U-P-A-C name.
+
+Now the I-U-P-A-C way. Primary amines are named as alkanamines: the final e of the alkane is replaced by the word amine. So C-H-three-N-H-two is methanamine. For more than one N-H-two group, the positions are given by numbering the carbons that carry them, with a prefix di, tri and so on. Careful here: the letter e of the hydrocarbon part is retained. So H-two-N-C-H-two-C-H-two-N-H-two is ethane-1,2-diamine.

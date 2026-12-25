@@ -1,0 +1,1064 @@
+{
+ "chapter": "amn",
+ "chunks": [
+  [
+   {
+    "id": "amn0-0",
+    "text": "Hello, and welcome to Amines! Amines are an important class of organic compounds, derived by replacing one or more hydrogen atoms of ammonia with alkyl or aryl groups. In nature they occur in proteins, vitamins, alkaloids and hormones, and synthetic examples include polymers, dye stuffs and drugs. Key point: the chief commercial use of amines is as intermediates in the synthesis of medicines and fibres.",
+    "title": "What are amines?",
+    "words": 65
+   },
+   {
+    "id": "amn0-1",
+    "text": "Let's see where amines matter in medicine. Adrenaline and ephedrine both contain a secondary amino group, and they are used to increase blood pressure. Novocain, a synthetic amino compound, is used as an anaesthetic in dentistry. And Benadryl, a well-known antihistaminic drug, contains a tertiary amino group.",
+    "title": "Biologically active amines",
+    "words": 47
+   },
+   {
+    "id": "amn0-2",
+    "text": "More uses! Quaternary ammonium salts are used as surfactants. Diazonium salts are intermediates in the preparation of a variety of aromatic compounds, including dyes. And trimethylamine, a tertiary amine, is used as an insect attractant.",
+    "title": "Quaternary ammonium &amp; diazonium salts",
+    "words": 35
+   },
+   {
+    "id": "amn1-0",
+    "text": "Now the structure. Like ammonia, the nitrogen atom of amines is trivalent and carries an unshared pair of electrons. Nitrogen is s-p-three hybridised, so the geometry of amines is pyramidal. Three s-p-three orbitals overlap with orbitals of hydrogen or carbon, depending on the amine, and the fourth orbital holds the unshared pair.",
+    "title": "Hybridisation &amp; shape",
+    "words": 52
+   },
+   {
+    "id": "amn1-1",
+    "text": "Why is the angle a little squeezed? Because of the unshared pair, the C-N-E angle, where E is carbon or hydrogen, is less than 109.5 degrees. In trimethylamine the C-N-C angle is 108 degrees. The lone pair repels the bonded pairs more strongly than they repel each other, so the angle shrinks slightly below the tetrahedral value.",
+    "title": "Bond angle (Fig. 9.1)",
+    "words": 57
+   }
+  ],
+  [
+   {
+    "id": "amn2-0",
+    "text": "How do we classify amines? By the number of hydrogen atoms of ammonia replaced by alkyl or aryl groups. Primary, or 1 degree: one hydrogen replaced, R-N-H-two or Ar-N-H-two. Secondary, or 2 degree: two hydrogens replaced, R-N-H-R-prime. Tertiary, or 3 degree: all three hydrogens replaced, R-three-N, for example R-N-R-prime-R-double-prime.",
+    "title": "Primary, secondary, tertiary",
+    "words": 49
+   },
+   {
+    "id": "amn2-1",
+    "text": "Picture it as a ladder. Ammonia gives R-N-H-two, a primary amine. That gives R-N-H-R-prime, a secondary amine, which gives R-N-R-prime-R-double-prime, a tertiary amine. Each step replaces one more hydrogen on nitrogen, and the second or third alkyl or aryl group may be the same or different.",
+    "title": "Classification scheme",
+    "words": 46
+   },
+   {
+    "id": "amn2-2",
+    "text": "Simple or mixed? In simple amines, all the alkyl or aryl groups are the same, for example diethylamine. In mixed amines the groups are different, for example ethylmethylamine, C-two-H-five-N-H-C-H-three.",
+    "title": "Simple vs mixed amines",
+    "words": 29
+   },
+   {
+    "id": "amn3-0",
+    "text": "Now, naming. Aliphatic amines are named by prefixing the alkyl group to the word amine, written as one word: alkylamine, for example methylamine. In secondary and tertiary amines with two or more identical groups, the prefix di- or tri- is placed before the alkyl name, for example dimethylamine and triethylamine. And aniline? It is the common name of C-six-H-five-N-H-two, and it is also an accepted I-U-P-A-C name.",
+    "title": "Common names of amines",
+    "words": 67
+   },
+   {
+    "id": "amn4-0",
+    "text": "Now the I-U-P-A-C way. Primary amines are named as alkanamines: the final e of the alkane is replaced by the word amine. So C-H-three-N-H-two is methanamine. For more than one N-H-two group, the positions are given by numbering the carbons that carry them, with a prefix di, tri and so on. Careful here: the letter e of the hydrocarbon part is retained. So H-two-N-C-H-two-C-H-two-N-H-two is ethane-1,2-diamine.",
+    "title": "Primary amines – alkanamines",
+    "words": 66
+   }
+  ],
+  [
+   {
+    "id": "amn4-1",
+    "text": "What about groups on the nitrogen itself? The locant capital N is used to designate a substituent attached to the nitrogen atom. For example, C-H-three-N-H-C-H-two-C-H-three is N-methylethanamine. And triethylamine, with two ethyl groups on nitrogen besides the main chain, is N,N-diethylethanamine.",
+    "title": "Secondary and tertiary amines – locant N",
+    "words": 41
+   },
+   {
+    "id": "amn4-2",
+    "text": "Arylamines next. In arylamines the N-H-two group is directly attached to the benzene ring, and C-six-H-five-N-H-two is the simplest arylamine. The I-U-P-A-C rule: the suffix e of arene is replaced by amine, so C-six-H-five-N-H-two is benzenamine, or aniline.",
+    "title": "Arylamines",
+    "words": 38
+   },
+   {
+    "id": "amn5-0",
+    "text": "Table 9.1 puts common and I-U-P-A-C names side by side. Ethylamine is ethanamine. n-Propylamine is propan-1-amine. Isopropylamine is propan-2-amine. Ethylmethylamine is N-methylethanamine. Trimethylamine is N,N-dimethylmethanamine. N,N-Diethylbutylamine is N,N-diethylbutan-1-amine. Allylamine is prop-2-en-1-amine. Hexamethylenediamine is hexane-1,6-diamine. Aniline is aniline or benzenamine. o-Toluidine is 2-methylaniline. p-Bromoaniline is 4-bromobenzenamine or 4-bromoaniline. And N,N-dimethylaniline is N,N-dimethylbenzenamine.",
+    "title": "Common vs IUPAC names (text version)",
+    "words": 51
+   },
+   {
+    "id": "amn5-1",
+    "text": "That is Table 9.1, shown here with the structural formulae exactly as printed in N-C-E-R-T. Keep your book open beside it while you practise the names.",
+    "title": "Table 9.1 (with structures)",
+    "words": 26
+   },
+   {
+    "id": "amn5-2",
+    "text": "Here is the naming recipe. Locate the longest chain bearing the N-H-two group, number from the end nearer to the amino group, and put the amine locant just before the word amine, as in propan-2-amine. Substituents on nitrogen get N locants, and they are listed alphabetically before the parent name.",
+    "title": "Naming tip",
+    "words": 50
+   }
+  ],
+  [
+   {
+    "id": "amn6-0",
+    "text": "Let's classify four examples. One: 1-naphthylamine, with N-H-two on the naphthalene ring, is primary. Two: N,N-dimethyl-1-naphthylamine is tertiary. Three: C-two-H-five-C-H-N-H-two is primary, because the nitrogen carries only one carbon group. Four: C-two-H-five-N-H, that is diethylamine, is secondary.",
+    "title": "Q 9.1 – Classify the amines",
+    "words": 37
+   },
+   {
+    "id": "amn6-1",
+    "text": "Here are eight amines, classified and named. Butan-1-amine, butan-2-amine, 2-methylpropan-1-amine and 2-methylpropan-2-amine are all primary, 1 degree. N-methylpropan-1-amine, N-methylpropan-2-amine and N-ethylethanamine are secondary, 2 degree. And N,N-dimethylethanamine is tertiary, 3 degree.",
+    "title": "Q 9.2 – Isomers of C4H11N",
+    "words": 31
+   },
+   {
+    "id": "amn6-2",
+    "text": "And these eight are isomers! Chain isomerism: butan-1-amine and 2-methylpropan-1-amine. Position isomerism: butan-1-amine and butan-2-amine. Metamerism: N-methylpropan-1-amine and N-ethylethanamine, which have different alkyl groups on nitrogen. Functional isomerism: between primary, secondary and tertiary amines of the same formula.",
+    "title": "Q 9.2(iii) – Types of isomerism",
+    "words": 38
+   },
+   {
+    "id": "amn7-0",
+    "text": "Here is your roadmap of six methods to prepare amines. Number 1, reduction of nitro compounds: R-nitro or Ar-nitro gives R-N-H-two or Ar-N-H-two. Number 2, ammonolysis of alkyl halides: R-X with ammonia gives a mixture of 1, 2 and 3 degree amines, plus a quaternary salt. Number 3, reduction of nitriles: R-C-N gives R-C-H-two-N-H-two, with one carbon more. Number 4, reduction of amides: R-C-O-N-H-two gives R-C-H-two-N-H-two, with the same number of carbons. Number 5, Gabriel phthalimide synthesis: phthalimide plus R-X gives a pure 1 degree aliphatic amine. Number 6, Hoffmann bromamide degradation: R-C-O-N-H-two gives R-N-H-two, with one carbon less.",
+    "title": "Six methods at a glance",
+    "words": 99
+   },
+   {
+    "id": "amn8-0",
+    "text": "Method one: reduction of nitro compounds. Nitro compounds are reduced to amines by passing H-two gas over finely divided nickel, palladium or platinum, or by reduction with metals in acidic medium. Nitroalkanes can be reduced in the same way to the corresponding alkanamines.",
+    "title": "Reagents and scope",
+    "words": 43
+   }
+  ],
+  [
+   {
+    "id": "amn8-1",
+    "text": "Two examples. First, nitrobenzene, C-six-H-five-N-O-two, gives aniline with H-two over palladium in ethanol. Second, the same conversion works with tin and hydrochloric acid, or with iron and hydrochloric acid.",
+    "title": "Reaction scheme",
+    "words": 29
+   },
+   {
+    "id": "amn8-2",
+    "text": "Why is iron scrap with hydrochloric acid preferred? Because the F-e-C-l-two formed gets hydrolysed to release hydrochloric acid during the reaction. So only a small amount of hydrochloric acid is needed to initiate the reaction. Smart, isn't it?",
+    "title": "Why Fe + HCl is preferred",
+    "words": 38
+   },
+   {
+    "id": "amn9-0",
+    "text": "Method two: ammonolysis of alkyl halides. The C-X bond of alkyl or benzyl halides is easily cleaved by a nucleophile, so the halide reacts with ethanolic ammonia by nucleophilic substitution, and the halogen is replaced by an amino group, N-H-two. This cleavage of the C-X bond by ammonia is called ammonolysis, and it is carried out in a sealed tube at 373 K.",
+    "title": "Meaning of ammonolysis",
+    "words": 63
+   },
+   {
+    "id": "amn9-1",
+    "text": "In the first step, ammonia acts as the nucleophile and attacks the carbon of R-X, giving the substituted ammonium salt, R-N-H-three-plus X-minus.",
+    "title": "Mechanism step",
+    "words": 22
+   },
+   {
+    "id": "amn10-0",
+    "text": "But the reaction doesn't stop there! The primary amine formed is itself a nucleophile, so it reacts further with R-X to give secondary, then tertiary amines, and finally the quaternary ammonium salt. The sequence is R-N-H-two, the 1 degree, then R-two-N-H, the 2 degree, then R-three-N, the 3 degree, and finally R-four-N-plus X-minus.",
+    "title": "Successive alkylation",
+    "words": 53
+   }
+  ],
+  [
+   {
+    "id": "amn10-1",
+    "text": "To get the free amine back from its ammonium salt, treat it with a strong base. R-N-H-three-plus X-minus, plus sodium hydroxide, gives R-N-H-two, plus water, plus sodium X.",
+    "title": "Liberating the free amine",
+    "words": 28
+   },
+   {
+    "id": "amn10-2",
+    "text": "Here is the disadvantage: ammonolysis gives a mixture of 1, 2 and 3 degree amines plus a quaternary ammonium salt. A large excess of ammonia makes the primary amine the major product. And for the reactivity of halides, remember: R-I is greater than R-B-r, which is greater than R-C-l.",
+    "title": "Disadvantage &amp; reactivity order",
+    "words": 49
+   },
+   {
+    "id": "amn11-0",
+    "text": "Two examples. One: chloroethane with ammonia gives ethanamine, then N-ethylethanamine, then N,N-diethylethanamine, and finally the quaternary ammonium salt with a chloride ion. Two: benzyl chloride with ammonia gives benzylamine, and with 2 more molecules of methyl chloride it gives N,N-dimethylphenylmethanamine.",
+    "title": "Solution (i) and (ii)",
+    "words": 40
+   },
+   {
+    "id": "amn12-0",
+    "text": "Method three: reduction of nitriles. Nitriles on reduction with L-i-A-l-H-four, or by catalytic hydrogenation with H-two over nickel, or sodium amalgam in ethanol, give primary amines. R-C-N gives R-C-H-two-N-H-two.",
+    "title": "Reaction and reagents",
+    "words": 29
+   },
+   {
+    "id": "amn12-1",
+    "text": "This reaction is used for the ascent of the amine series. The amine formed contains one carbon atom more than the starting amine, because the nitrile carbon is added. R-X gives R-C-N, which gives R-C-H-two-N-H-two.",
+    "title": "Ascent of amine series",
+    "words": 35
+   }
+  ],
+  [
+   {
+    "id": "amn13-0",
+    "text": "Method four: reduction of amides. Amides on reduction with L-i-A-l-H-four, followed by water, yield primary amines: R-C-O-N-H-two gives R-C-H-two-N-H-two. The amine has the same number of carbon atoms as the amide, unlike the Hoffmann degradation, where one carbon is lost.",
+    "title": "Reaction",
+    "words": 40
+   },
+   {
+    "id": "amn14-0",
+    "text": "Method five: Gabriel synthesis. It prepares primary amines, aliphatic only. Phthalimide with ethanolic K-O-H gives the potassium salt of phthalimide. Heating this with an alkyl halide, R-X, gives N-alkylphthalimide. Alkaline hydrolysis with aqueous sodium hydroxide of N-alkylphthalimide gives the primary amine, R-N-H-two, and disodium phthalate.",
+    "title": "Principle",
+    "words": 45
+   },
+   {
+    "id": "amn14-1",
+    "text": "Careful! Aromatic primary amines cannot be prepared by this method, because aryl halides do not undergo nucleophilic substitution with the anion formed from phthalimide. The advantage: only 1 degree amines are formed, with no 2 degree or 3 degree contamination. This is the point asked in Exercise 9.3, part 7.",
+    "title": "Limitation",
+    "words": 50
+   },
+   {
+    "id": "amn15-0",
+    "text": "Method six: Hoffmann's bromamide degradation. Treat an amide with bromine in aqueous or ethanolic sodium hydroxide to get a primary amine. An alkyl or aryl group migrates from the carbonyl carbon to the nitrogen atom, so the amine contains one carbon less than the amide. R-C-O-N-H-two, plus bromine, plus 4 sodium hydroxide, gives R-N-H-two, plus sodium carbonate, plus 2 sodium bromide, plus 2 water.",
+    "title": "Reaction",
+    "words": 64
+   },
+   {
+    "id": "amn15-1",
+    "text": "Let's compare the carbon counts. Nitrile reduction: R-C-N gives R-C-H-two-N-H-two, plus 1 carbon compared with R-X, used for the ascent of the amine series. Amide reduction with L-i-A-l-H-four keeps the same carbon number, so there is no change. Hoffmann bromamide degradation: R-C-O-N-H-two gives R-N-H-two, minus 1 carbon, used for the descent of the amine series.",
+    "title": "Ascent vs descent",
+    "words": 55
+   }
+  ],
+  [
+   {
+    "id": "amn16-0",
+    "text": "Time for examples. One: chloroethane with ethanolic sodium cyanide gives propanenitrile, and on reduction it gives propan-1-amine. Two: benzyl chloride with ethanolic sodium cyanide gives phenylethanenitrile, and with H-two over nickel it gives 2-phenylethanamine.",
+    "title": "Example 9.2 – Conversions",
+    "words": 34
+   },
+   {
+    "id": "amn16-1",
+    "text": "Which amide gives which amine? One: propanamine has 3 carbons, so by Hoffmann degradation the amide must have 4 carbons: butanamide, C-H-three-C-H-two-C-H-two-C-O-N-H-two. Two: benzamide, with 7 carbons, gives an aromatic primary amine of 6 carbons: aniline, or benzenamine.",
+    "title": "Example 9.3 – Hoffmann degradation",
+    "words": 38
+   },
+   {
+    "id": "amn16-2",
+    "text": "Three conversions. One, benzene to aniline: benzene gives nitrobenzene with concentrated nitric acid and concentrated sulphuric acid at 330 K, and then aniline with tin and hydrochloric acid, or H-two over palladium. Two, benzene to N,N-dimethylaniline: make aniline as before, then alkylate it with excess methyl iodide or methyl chloride. Three, 1,4-dichlorobutane with excess sodium cyanide gives the dinitrile, and reduction with H-two over nickel or L-i-A-l-H-four gives hexane-1,6-diamine.",
+    "title": "Intext Question 9.3 – Answers",
+    "words": 69
+   },
+   {
+    "id": "amn17-0",
+    "text": "Time for physical properties! Lower aliphatic amines are gases with a fishy odour. Primary amines with three or more carbons are liquids, and still higher ones are solids.",
+    "title": "Physical state",
+    "words": 28
+   },
+   {
+    "id": "amn17-1",
+    "text": "What about aniline and the other arylamines? They are usually colourless, but become coloured on storage because of atmospheric oxidation.",
+    "title": "Arylamines",
+    "words": 20
+   }
+  ],
+  [
+   {
+    "id": "amn18-0",
+    "text": "Solubility next. Lower aliphatic amines are soluble in water because they form hydrogen bonds with water. But solubility decreases with increasing molar mass, as the hydrophobic alkyl part gets larger, and higher amines are essentially insoluble.",
+    "title": "Solubility in water",
+    "words": 36
+   },
+   {
+    "id": "amn18-1",
+    "text": "Why is butan-1-ol more soluble in water than butan-1-amine? Electronegativity: nitrogen is 3.0 and oxygen is 3.5. So alcohols are more polar than amines and form stronger intermolecular hydrogen bonds. Amines also dissolve in organic solvents such as alcohol, ether and benzene.",
+    "title": "Amines vs alcohols",
+    "words": 42
+   },
+   {
+    "id": "amn19-0",
+    "text": "Now, hydrogen bonding in amines. Primary and secondary amines associate through N-H to N hydrogen bonds, where the nitrogen of one molecule bonds with the hydrogen of another. Association is greater in primary than in secondary amines, as primary amines have two N-H bonds. Careful: tertiary amines have no N-H, so there is no intermolecular association.",
+    "title": "Association in amines",
+    "words": 56
+   },
+   {
+    "id": "amn19-1",
+    "text": "So the boiling point order of isomeric amines is: primary is greater than secondary, which is greater than tertiary.",
+    "title": "Order for isomeric amines",
+    "words": 19
+   },
+   {
+    "id": "amn19-2",
+    "text": "Why? Each primary amine molecule can form hydrogen bonds through both of its N-H hydrogens, giving an extended network, shown by the dotted lines in Figure 9.2.",
+    "title": "Fig. 9.2 takeaway",
+    "words": 27
+   }
+  ],
+  [
+   {
+    "id": "amn20-0",
+    "text": "Here are the boiling points, in kelvin. Number 1, n-butylamine, molar mass 73, boils at 350.8. Number 2, diethylamine, 73, boils at 329.3. Number 3, a tertiary amine, 73, boils at 310.5. Number 4, the alkane, 72, boils at 300.8. Number 5, n-butyl alcohol, 74, boils at 390.3.",
+    "title": "Data (text version)",
+    "words": 48
+   },
+   {
+    "id": "amn20-1",
+    "text": "Look at the pattern. For almost the same molar mass: the alcohol at 390.3 K is greater than the 1 degree amine at 350.8 K, then the 2 degree amine at 329.3 K, then the 3 degree amine at 310.5 K, and the alkane at 300.8 K is the lowest. The reason: the alkane has no hydrogen bonding, and amines have weaker hydrogen bonds than alcohols because nitrogen is less electronegative than oxygen.",
+    "title": "Table 9.2 takeaway",
+    "words": 73
+   },
+   {
+    "id": "amn21-0",
+    "text": "Now, chemical reactions. Two things make amines reactive: the electronegativity difference between nitrogen and hydrogen, and the unshared pair on nitrogen. The number of hydrogens on nitrogen decides the course of the reaction, so 1 degree N-H-two, 2 degree N-H and 3 degree amines differ in many reactions. Because of the unshared pair, amines behave as nucleophiles.",
+    "title": "Basis of reactivity",
+    "words": 57
+   },
+   {
+    "id": "amn22-0",
+    "text": "Now, basicity. Amines are basic and react with acids to form salts: R-N-H-two plus H-X is in equilibrium with R-N-H-three-plus X-minus. For example, aniline plus hydrochloric acid gives anilinium chloride. The unshared pair on nitrogen accepts the proton, so amines are Lewis bases.",
+    "title": "Reaction with acids",
+    "words": 43
+   },
+   {
+    "id": "amn23-0",
+    "text": "And you can reverse it! Amine salts treated with a base such as sodium hydroxide regenerate the parent amine: R-N-H-three-plus X-minus, plus hydroxide ion, gives R-N-H-two, plus water, plus X-minus.",
+    "title": "Amine salts + base",
+    "words": 30
+   }
+  ],
+  [
+   {
+    "id": "amn23-1",
+    "text": "Key point: amine salts are soluble in water but insoluble in organic solvents like ether. This is the basis for separating amines from non-basic organic compounds that are insoluble in water.",
+    "title": "Use in separation",
+    "words": 31
+   },
+   {
+    "id": "amn24-0",
+    "text": "How do we measure base strength? R-N-H-two plus water is in equilibrium with R-N-H-three-plus plus hydroxide ion. The equilibrium constant K is the concentration of R-N-H-three-plus times hydroxide, divided by the concentrations of R-N-H-two and water. Since water is in large excess, K times the water concentration equals K-b, which is R-N-H-three-plus times hydroxide, divided by R-N-H-two. And p-K-b is minus log K-b.",
+    "title": "Equilibrium expressions",
+    "words": 63
+   },
+   {
+    "id": "amn24-1",
+    "text": "Larger K-b, or smaller p-K-b, means a stronger base. The p-K-b of ammonia is 4.75. Aliphatic amines, with the plus I effect and high electron density on nitrogen, are stronger bases than ammonia, and their p-K-b lies between 3 and 4.22. Aromatic amines are weaker bases than ammonia, because of the electron-withdrawing nature of the aryl group.",
+    "title": "Interpretation",
+    "words": 57
+   },
+   {
+    "id": "amn25-0",
+    "text": "Here are the p-K-b values. Methanamine 3.38. N-methylmethanamine 3.27. N,N-dimethylmethanamine 4.22. Ethanamine 3.29. N-ethylethanamine 3.00. N,N-diethylethanamine 3.25. Benzenamine 9.38. Phenylmethanamine 4.70. N-methylaniline 9.30. And N,N-dimethylaniline 8.92.",
+    "title": "Data (text version)",
+    "words": 26
+   },
+   {
+    "id": "amn25-1",
+    "text": "What does the table tell us? The strongest base is N-ethylethanamine, with p-K-b 3.00, and the weakest is benzenamine, with 9.38. Within the methyl series the order is not regular: the tertiary amine, 4.22, is a weaker base than the primary, 3.38, and the secondary, 3.27. And phenylmethanamine, 4.70, is a far stronger base than aniline, because its N-H-two is on a C-H-two and its lone pair is not conjugated with the ring.",
+    "title": "Table 9.3 takeaways",
+    "words": 73
+   }
+  ],
+  [
+   {
+    "id": "amn26-0",
+    "text": "Why do amines differ in basic strength? Basic character depends on the ease of formation of the cation by accepting a proton. The more stable the cation relative to the amine, the stronger the base. We compare ammonia and alkanamines through their reaction with H-plus.",
+    "title": "Principle",
+    "words": 45
+   },
+   {
+    "id": "amn26-1",
+    "text": "The alkyl group releases electrons, the plus I effect, pushing electron density towards nitrogen, so the lone pair is more available for the proton. It also disperses the positive charge of the substituted ammonium ion and stabilises it. Hence alkylamines are stronger bases than ammonia.",
+    "title": "Inductive effect",
+    "words": 45
+   },
+   {
+    "id": "amn26-2",
+    "text": "On the inductive effect alone, basicity should increase with the number of alkyl groups. And this is followed in the gaseous phase: tertiary is greater than secondary, then primary, then ammonia.",
+    "title": "Gas phase",
+    "words": 31
+   },
+   {
+    "id": "amn27-0",
+    "text": "But in water, something else joins in. Substituted ammonium cations are stabilised by the plus I effect and by solvation, that is, hydrogen bonding with water. The greater the size of the ion, the lesser the solvation, and the less stabilised the ion. So the order of stability by solvation is: 1 degree ion, then 2 degree ion, then 3 degree ion, because the extent of hydrogen bonding in water decreases in the same order.",
+    "title": "Solvation of ammonium ions",
+    "words": 75
+   },
+   {
+    "id": "amn27-1",
+    "text": "If only solvation mattered, the basicity order would be primary, then secondary, then tertiary, which is opposite to the inductive-effect order! Add steric hindrance: for small groups like methyl there is no hindrance to hydrogen bonding, but for bigger groups, like ethyl, there is, so the order changes. Key point: a subtle interplay of inductive effect, solvation and steric hindrance decides the basic strength of alkylamines in water.",
+    "title": "Solvation vs inductive order",
+    "words": 68
+   }
+  ],
+  [
+   {
+    "id": "amn28-0",
+    "text": "Here are the orders in water. In the ethyl series: diethylamine is greater than triethylamine, then ethylamine, then ammonia. In the methyl series: dimethylamine is greater than methylamine, then trimethylamine, then ammonia. And in the gas phase, for any alkyl group: 3 degree is greater than 2 degree, then 1 degree, then ammonia.",
+    "title": "Methyl and ethyl series",
+    "words": 53
+   },
+   {
+    "id": "amn28-1",
+    "text": "Notice this: in water the secondary amine is the strongest base in both series, and ammonia is the weakest of the group. The tertiary amine is second in the ethyl series, but third in the methyl series!",
+    "title": "Pattern to remember",
+    "words": 37
+   },
+   {
+    "id": "amn29-0",
+    "text": "Now the arylamines. In aniline the N-H-two is attached directly to the benzene ring, and the unshared pair on nitrogen is in conjugation with the ring, so it is less available for protonation. Aniline is a resonance hybrid of five structures, numbered I to V.",
+    "title": "Why pKb of aniline is high",
+    "words": 45
+   },
+   {
+    "id": "amn29-1",
+    "text": "The anilinium ion, obtained on accepting a proton, has only two Kekule resonating structures. More resonating structures mean greater stability, and aniline, with 5, is more stable than the anilinium ion, with 2. So protonation is unfavourable, and aniline is less basic than ammonia.",
+    "title": "Anilinium ion",
+    "words": 44
+   },
+   {
+    "id": "amn30-0",
+    "text": "How do substituents change the basic strength of aromatic amines? Electron-releasing groups, like methoxy and methyl, increase it. Electron-withdrawing groups, like nitro, sulphonic acid, carboxyl and the halogens, decrease it.",
+    "title": "EDG vs EWG",
+    "words": 30
+   }
+  ],
+  [
+   {
+    "id": "amn30-1",
+    "text": "So p-toluidine is greater than aniline, which is greater than p-nitroaniline in basic strength. The methyl group donates electrons into the ring and increases electron density on nitrogen, while the nitro group withdraws it.",
+    "title": "Application",
+    "words": 34
+   },
+   {
+    "id": "amn31-0",
+    "text": "Test yourself! The decreasing basic strength is: diethylamine, then ethylamine, then ammonia, then aniline.",
+    "title": "Example 9.4",
+    "words": 14
+   },
+   {
+    "id": "amn31-1",
+    "text": "So remember the big order: alkylamines are greater than ammonia, which is greater than arylamines. The aryl group lowers basicity, by its minus I and resonance effect, and the alkyl group raises it, by its plus I effect.",
+    "title": "Quick summary",
+    "words": 38
+   },
+   {
+    "id": "amn32-0",
+    "text": "Now alkylation. Amines undergo alkylation on reaction with alkyl halides, by nucleophilic substitution, as you saw in Unit 6. Repeated alkylation takes a primary amine through 2 degree and 3 degree amines to the quaternary ammonium salt.",
+    "title": "Reaction with alkyl halides",
+    "words": 37
+   },
+   {
+    "id": "amn33-0",
+    "text": "Acylation next. Aliphatic and aromatic primary and secondary amines react with acid chlorides, anhydrides and esters by nucleophilic substitution. It replaces the hydrogen of N-H-two or of the N-H group by an acyl group, and the products are amides.",
+    "title": "What is acylation?",
+    "words": 39
+   }
+  ],
+  [
+   {
+    "id": "amn33-1",
+    "text": "The reaction is carried out in the presence of a base stronger than the amine, like pyridine, which removes the hydrochloric acid formed and shifts the equilibrium to the right.",
+    "title": "Role of the base",
+    "words": 30
+   },
+   {
+    "id": "amn33-2",
+    "text": "Example: ethylamine plus acetyl chloride, in the presence of a base, gives N-ethylethanamide, plus hydrochloric acid.",
+    "title": "Ethanamine + ethanoyl chloride",
+    "words": 16
+   },
+   {
+    "id": "amn33-3",
+    "text": "And with a secondary amine: diethylamine plus acetyl chloride, in the presence of a base, gives N,N-diethylethanamide, plus hydrochloric acid.",
+    "title": "N-Ethylethanamine (2°) + ethanoyl chloride",
+    "words": 20
+   },
+   {
+    "id": "amn33-4",
+    "text": "Aniline plus acetic anhydride gives C-six-H-five-N-H-C-O-C-H-three, plus acetic acid. The product is N-phenylethanamide, also called acetanilide.",
+    "title": "Benzenamine + ethanoic anhydride",
+    "words": 16
+   },
+   {
+    "id": "amn34-0",
+    "text": "Benzoylation: amines react with benzoyl chloride, C-six-H-five-C-O-C-l, and this reaction is called benzoylation. Methylamine plus benzoyl chloride gives N-methylbenzamide, plus hydrochloric acid.",
+    "title": "Benzoylation",
+    "words": 22
+   }
+  ],
+  [
+   {
+    "id": "amn34-1",
+    "text": "Here is a small difference. Carboxylic acids react with amines at room temperature to form salts, not amides.",
+    "title": "Amines + carboxylic acids",
+    "words": 18
+   },
+   {
+    "id": "amn34-2",
+    "text": "Careful! Tertiary amines do not undergo acylation, because they have no N-H hydrogen to be replaced.",
+    "title": "Tertiary amines",
+    "words": 16
+   },
+   {
+    "id": "amn35-0",
+    "text": "Carbylamine reaction! Aliphatic and aromatic primary amines, on heating with chloroform and ethanolic K-O-H, form isocyanides, also called carbylamines, which are foul smelling substances. R-N-H-two, plus chloroform, plus 3 K-O-H, gives, on heating, R-N-C, plus 3 K-C-l, plus 3 water. Careful: secondary and tertiary amines do not show this reaction, so it is a test for primary amines.",
+    "title": "Reaction and use",
+    "words": 58
+   },
+   {
+    "id": "amn36-0",
+    "text": "Reaction with nitrous acid. Nitrous acid is prepared in situ, from a mineral acid and sodium nitrite: sodium nitrite plus hydrochloric acid. The three classes of amines react differently with it.",
+    "title": "Three classes react differently",
+    "words": 31
+   },
+   {
+    "id": "amn36-1",
+    "text": "Primary aliphatic amines form aliphatic diazonium salts, which are unstable and liberate nitrogen gas quantitatively to give alcohols. R-N-H-two, plus nitrous acid, made from sodium nitrite and hydrochloric acid, gives R-N-two-plus chloride ion, and with water this gives R-O-H, plus nitrogen gas, plus hydrochloric acid. Quantitative evolution of nitrogen gas is used in the estimation of amino acids and proteins.",
+    "title": "Primary aliphatic amines",
+    "words": 60
+   }
+  ],
+  [
+   {
+    "id": "amn37-0",
+    "text": "Aromatic primary amines are different. At 273 to 278 K they form diazonium salts, a very important class of compounds for synthesising aromatic compounds, as in Section 9.7. C-six-H-five-N-H-two, plus sodium nitrite, plus 2 hydrochloric acid, at 273 to 278 K, gives C-six-H-five-N-two-plus chloride ion, plus sodium chloride, plus 2 water.",
+    "title": "Aromatic primary amines",
+    "words": 51
+   },
+   {
+    "id": "amn37-1",
+    "text": "N-C-E-R-T states that secondary and tertiary amines react with nitrous acid in a different manner. Added: secondary amines, aliphatic or aromatic, give N-nitrosoamines, which are yellow oily liquids. Tertiary aliphatic amines form nitrite salts. And tertiary aromatic amines undergo ring nitrosation, giving the p-nitroso compound.",
+    "title": "Secondary and tertiary amines",
+    "words": 45
+   },
+   {
+    "id": "amn38-0",
+    "text": "Hinsberg's test! Benzenesulphonyl chloride, C-six-H-five-S-O-two-C-l, is Hinsberg's reagent. It reacts with primary and secondary amines to form sulphonamides.",
+    "title": "Reagent",
+    "words": 18
+   },
+   {
+    "id": "amn38-1",
+    "text": "With a primary amine, ethylamine, it gives N-ethylbenzenesulphonamide, which is soluble in alkali.",
+    "title": "Primary amine product",
+    "words": 13
+   },
+   {
+    "id": "amn38-2",
+    "text": "Why is it soluble? The hydrogen attached to nitrogen in the sulphonamide is strongly acidic, due to the strong electron-withdrawing sulphonyl group, so the product dissolves in sodium hydroxide or K-O-H.",
+    "title": "Why it is soluble in alkali",
+    "words": 31
+   }
+  ],
+  [
+   {
+    "id": "amn39-0",
+    "text": "With a secondary amine, diethylamine, you get N,N-diethylbenzenesulphonamide. It has no hydrogen on nitrogen, so it is not acidic and is insoluble in alkali.",
+    "title": "Secondary amine",
+    "words": 24
+   },
+   {
+    "id": "amn39-1",
+    "text": "And tertiary amines do not react with benzenesulphonyl chloride at all. This difference is used to distinguish 1, 2 and 3 degree amines, and to separate a mixture of them. These days, benzenesulphonyl chloride is replaced by p-toluenesulphonyl chloride.",
+    "title": "Tertiary amine",
+    "words": 39
+   },
+   {
+    "id": "amn40-0",
+    "text": "Compare the tests. Hinsberg's reagent, then sodium hydroxide: primary, 1 degree, gives a sulphonamide soluble in alkali, secondary, 2 degree, gives a sulphonamide insoluble in alkali, and tertiary, 3 degree, gives no reaction. Carbylamine test, with chloroform and alcoholic K-O-H: primary gives a foul-smelling isocyanide, while secondary and tertiary are negative. Nitrous acid, aliphatic: primary gives an alcohol plus nitrogen gas, secondary gives an N-nitrosoamine, a yellow oil, and tertiary gives a nitrite salt. Acylation: primary and secondary form an amide, and tertiary shows no reaction.",
+    "title": "Test summary",
+    "words": 86
+   },
+   {
+    "id": "amn41-0",
+    "text": "Now, electrophilic substitution of aniline. Aniline is a resonance hybrid of five structures, and the ortho and para positions to N-H-two carry the maximum electron density. Hence N-H-two is ortho- and para-directing, and a powerful activating group.",
+    "title": "Why ortho/para",
+    "words": 37
+   },
+   {
+    "id": "amn42-0",
+    "text": "Bromination: aniline reacts with bromine water at room temperature to give a white precipitate of 2,4,6-tribromoaniline. C-six-H-five-N-H-two, plus 3 bromine, gives 2,4,6-tribromoaniline, plus 3 H-B-r. Substitution cannot be stopped at the mono stage, because the reactivity of aromatic amines is very high.",
+    "title": "Reaction",
+    "words": 42
+   }
+  ],
+  [
+   {
+    "id": "amn43-0",
+    "text": "The main problem in electrophilic substitution of aromatic amines is their very high reactivity, with ortho and para substitution and poly-substitution. To prepare a monosubstituted aniline derivative, protect N-H-two by acetylation with acetic anhydride, carry out the substitution, then hydrolyse the amide back to the amine.",
+    "title": "Problem and solution",
+    "words": 46
+   },
+   {
+    "id": "amn43-1",
+    "text": "Why does acetylation tame the ring? The lone pair on nitrogen of acetanilide interacts with the carbonyl oxygen by resonance. So the lone pair is less available to the benzene ring, and the activating effect of N-H-C-O-C-H-three is less than that of N-H-two.",
+    "title": "Why acetanilide is less activating",
+    "words": 43
+   },
+   {
+    "id": "amn44-0",
+    "text": "Nitration! Direct nitration gives tarry oxidation products in addition to nitro derivatives. In the strongly acidic medium, aniline is protonated to the anilinium ion, which is meta-directing, so a significant meta product forms. With nitric acid and sulphuric acid at 288 K, the products are p-nitroaniline, 51 percent, m-nitroaniline, 47 percent, and o-nitroaniline, 2 percent.",
+    "title": "Direct nitration",
+    "words": 55
+   },
+   {
+    "id": "amn44-1",
+    "text": "To fix this, protect first. Acetylate with acetic anhydride in pyridine to give acetanilide, nitrate with nitric acid and sulphuric acid at 288 K to give p-nitroacetanilide as the major product, then hydrolyse with hydroxide or acid to give p-nitroaniline. This controls nitration and makes the para derivative the major product.",
+    "title": "Nitration after protection",
+    "words": 51
+   },
+   {
+    "id": "amn45-0",
+    "text": "Sulphonation: aniline with concentrated sulphuric acid gives anilinium hydrogensulphate, and heating with sulphuric acid at 453 to 473 K gives p-aminobenzenesulphonic acid, also called sulphanilic acid, as the major product. Sulphanilic acid exists as a zwitter ion.",
+    "title": "Reaction and product",
+    "words": 37
+   }
+  ],
+  [
+   {
+    "id": "amn46-0",
+    "text": "Friedel-Crafts? Careful: aniline does not undergo Friedel-Crafts reaction, neither alkylation nor acetylation. The basic N-H-two forms a salt with the Lewis acid catalyst, A-l-C-l-three. Nitrogen then acquires a positive charge, and acts as a strong deactivating group for further reaction.",
+    "title": "Why it fails",
+    "words": 40
+   },
+   {
+    "id": "amn47-0",
+    "text": "Here is the summary of aniline's reactions. Bromination with bromine water at room temperature gives 2,4,6-tribromoaniline, a white precipitate. Mono-bromination, in 3 steps: step 1, acetylate with acetic anhydride and pyridine; step 2, brominate with bromine in acetic acid; step 3, hydrolyse, to get 4-bromoaniline. Direct nitration, with nitric acid and sulphuric acid at 288 K, gives p 51 percent, m 47 percent and o 2 percent, plus tar. Nitration via acetanilide gives p-nitroaniline. Sulphonation, with concentrated sulphuric acid and then 453 to 473 K, gives sulphanilic acid. And Friedel-Crafts with R-C-l or an acid chloride and A-l-C-l-three gives no reaction, because a salt forms.",
+    "title": "Reaction vs conditions vs product",
+    "words": 105
+   },
+   {
+    "id": "amn48-0",
+    "text": "Let's arrange amines in increasing basic strength. Part i: aniline is less than ammonia, which is less than benzylamine, then ethylamine, then diethylamine. Part ii: aniline, then ethylamine, then triethylamine, then diethylamine. Part iii: aniline, then benzylamine, then trimethylamine, then methylamine, then dimethylamine.",
+    "title": "Q 9.4 – Increasing basic strength",
+    "words": 43
+   },
+   {
+    "id": "amn48-1",
+    "text": "Now complete the reactions. One: propylamine plus hydrochloric acid gives propylammonium chloride. Two: triethylamine plus hydrochloric acid gives triethylammonium chloride.",
+    "title": "Q 9.5 – Acid–base reactions",
+    "words": 20
+   },
+   {
+    "id": "amn48-2",
+    "text": "Aniline with excess methyl iodide and sodium carbonate gives the quaternary salt N,N,N-trimethylanilinium iodide. The sodium carbonate neutralises the H-I formed.",
+    "title": "Q 9.6 – Exhaustive methylation of aniline",
+    "words": 21
+   }
+  ],
+  [
+   {
+    "id": "amn48-3",
+    "text": "Aniline plus benzoyl chloride gives C-six-H-five-N-H-C-O-C-six-H-five, plus hydrochloric acid. The product is N-phenylbenzamide, also called benzanilide.",
+    "title": "Q 9.7 – Benzoylation of aniline",
+    "words": 16
+   },
+   {
+    "id": "amn48-4",
+    "text": "Which isomers give nitrogen gas with nitrous acid? Propan-1-amine, primary: yes. Propan-2-amine, primary: yes. N-methylethanamine, secondary: no. And N,N-dimethylmethanamine, tertiary, 3 degree: no. So only the primary amines give nitrogen gas.",
+    "title": "Q 9.8 – Isomers of C3H9N",
+    "words": 31
+   },
+   {
+    "id": "amn49-0",
+    "text": "Now diazonium salts, which open up a whole world of aromatic chemistry! Diazonium salts have the general formula R-N-two-plus X-minus, where R is an aryl group, and X-minus may be chloride ion, bromide ion, hydrogensulphate ion, fluoroborate ion and so on. The N-two-plus group is called the diazonium group.",
+    "title": "General formula",
+    "words": 49
+   },
+   {
+    "id": "amn49-1",
+    "text": "Naming is simple: the parent hydrocarbon, plus the word diazonium, plus the name of the anion. C-six-H-five-N-two-plus chloride ion is benzenediazonium chloride, and C-six-H-five-N-two-plus hydrogensulphate is benzenediazonium hydrogensulphate.",
+    "title": "Naming rule",
+    "words": 28
+   },
+   {
+    "id": "amn50-0",
+    "text": "How stable are they? Primary aliphatic amines form highly unstable alkyldiazonium salts. Primary aromatic amines form arenediazonium salts that are stable for a short time in solution at 273 to 278 K.",
+    "title": "Aliphatic vs aromatic",
+    "words": 32
+   }
+  ],
+  [
+   {
+    "id": "amn50-1",
+    "text": "The stability of the arenediazonium ion is explained on the basis of resonance: the positive charge is delocalised over the ring and the N-triple-bond-N group.",
+    "title": "Resonance structures",
+    "words": 25
+   },
+   {
+    "id": "amn51-0",
+    "text": "How is benzenediazonium chloride prepared? Treat aniline with nitrous acid at 273 to 278 K, with the nitrous acid produced in the mixture from sodium nitrite and hydrochloric acid. This conversion of primary aromatic amines into diazonium salts is called diazotisation. And note: the salt is not generally stored, because of its instability, so it is used immediately after preparation.",
+    "title": "Method",
+    "words": 60
+   },
+   {
+    "id": "amn52-0",
+    "text": "Its physical properties: benzenediazonium chloride is a colourless crystalline solid, readily soluble in water, stable in the cold, but it reacts with water when warmed. Careful: it decomposes easily in the dry state.",
+    "title": "Benzenediazonium chloride",
+    "words": 33
+   },
+   {
+    "id": "amn52-1",
+    "text": "And benzenediazonium fluoroborate? It is water insoluble and stable at room temperature, which is useful for the Balz-Schiemann type fluorination.",
+    "title": "Benzenediazonium fluoroborate",
+    "words": 20
+   },
+   {
+    "id": "amn53-0",
+    "text": "The reactions of diazonium salts fall into two types. Type A: reactions involving displacement of nitrogen. Type B: reactions involving retention of the diazo group, which is coupling. The diazonium group is a very good leaving group. It is substituted by chloride ion, bromide ion, iodide ion, cyanide ion, hydroxide ion and so on, and the nitrogen escapes as a gas.",
+    "title": "Two categories",
+    "words": 61
+   }
+  ],
+  [
+   {
+    "id": "amn54-0",
+    "text": "The Sandmeyer reaction: chloride ion, bromide ion and cyanide ion are introduced into the ring in the presence of C-u-I ion, that is, copper-one ion. With C-u-two-C-l-two and hydrochloric acid you get A-r-C-l. With C-u-two-B-r-two and H-B-r you get A-r-B-r. With C-u-C-N and K-C-N you get A-r-C-N. Each one releases nitrogen gas.",
+    "title": "Replacement by halide or cyanide",
+    "words": 52
+   },
+   {
+    "id": "amn55-0",
+    "text": "The Gattermann reaction: chlorine or bromine can also be introduced by treating the diazonium salt with the corresponding halogen acid in the presence of copper powder. A-r-N-two-plus X-minus, with copper and H-C-l, gives A-r-C-l, plus nitrogen gas, plus C-u-X. With copper and H-B-r it gives A-r-B-r, plus nitrogen gas, plus C-u-X.",
+    "title": "Using copper powder",
+    "words": 51
+   },
+   {
+    "id": "amn55-1",
+    "text": "Which gives the better yield? The yield in the Sandmeyer reaction is better than in the Gattermann reaction.",
+    "title": "Sandmeyer vs Gattermann",
+    "words": 18
+   },
+   {
+    "id": "amn56-0",
+    "text": "Iodine is not easily introduced into the ring directly. But treating the diazonium salt with potassium iodide gives iodobenzene! A-r-N-two-plus chloride ion, plus potassium iodide, gives A-r-I, plus K-C-l, plus nitrogen gas.",
+    "title": "Iodide (KI)",
+    "words": 32
+   },
+   {
+    "id": "amn56-1",
+    "text": "And for fluorine: arenediazonium chloride plus fluoroboric acid, H-B-F-four, gives a precipitate of arenediazonium fluoroborate, which on heating decomposes to aryl fluoride. A-r-N-two-plus B-F-four-minus, on heating, gives A-r-F, plus B-F-three, plus nitrogen gas.",
+    "title": "Fluoride (HBF4)",
+    "words": 33
+   }
+  ],
+  [
+   {
+    "id": "amn57-0",
+    "text": "Mild reducing agents, hypophosphorous acid, H-three-P-O-two, or ethanol, reduce diazonium salts to arenes. The reagents are oxidised to phosphorous acid, H-three-P-O-three, and ethanal, C-H-three-C-H-O, respectively.",
+    "title": "Replacement by H (reduction)",
+    "words": 25
+   },
+   {
+    "id": "amn57-1",
+    "text": "If the temperature of the diazonium salt solution rises to 283 K, the salt is hydrolysed to phenol. A-r-N-two-plus chloride ion, plus water, gives A-r-O-H, plus nitrogen gas, plus hydrochloric acid.",
+    "title": "Replacement by hydroxyl",
+    "words": 31
+   },
+   {
+    "id": "amn57-2",
+    "text": "And one more: diazonium fluoroborate heated with aqueous sodium nitrite in the presence of copper gives nitrobenzene, because the diazonium group is replaced by the nitro group, N-O-two.",
+    "title": "Replacement by –NO2",
+    "words": 28
+   },
+   {
+    "id": "amn58-0",
+    "text": "Here is a quick summary of the displacement reactions. C-u-two-C-l-two with hydrochloric acid gives A-r-C-l: Sandmeyer. C-u-two-B-r-two with H-B-r gives A-r-B-r: Sandmeyer. C-u-C-N with K-C-N gives A-r-C-N: Sandmeyer. Copper with hydrochloric acid or H-B-r gives A-r-C-l or A-r-B-r: Gattermann. Potassium iodide gives A-r-I. H-B-F-four, then heat, gives A-r-F. Hypophosphorous acid with water, or ethanol, gives A-r-H, by reductive removal. Water at 283 K gives A-r-O-H, by hydrolysis. And H-B-F-four, then sodium nitrite with copper and heat, gives the nitro compound.",
+    "title": "Reagent → product",
+    "words": 80
+   },
+   {
+    "id": "amn59-0",
+    "text": "Now coupling. In coupling, the diazonium group is retained: the products have an extended conjugate system, with two aromatic rings joined through the N-double-bond-N, or azo, bond. These compounds are often coloured, and are used as dyes.",
+    "title": "Azo dyes",
+    "words": 37
+   }
+  ],
+  [
+   {
+    "id": "amn59-1",
+    "text": "Two classic couplings. Benzenediazonium chloride plus phenol, in alkaline medium, couples at the para position of phenol to give p-hydroxyazobenzene, an orange dye. Benzenediazonium chloride plus aniline, in acidic medium, gives p-aminoazobenzene, a yellow dye. Coupling is an example of electrophilic substitution.",
+    "title": "Coupling with phenol and aniline",
+    "words": 42
+   },
+   {
+    "id": "amn60-0",
+    "text": "Why are diazonium salts so valuable? They are very good intermediates for introducing fluorine, chlorine, bromine, iodine, the cyano group, the hydroxyl group and the nitrogen dioxide group into the aromatic ring. Aryl fluorides and iodides cannot be prepared by direct halogenation. The cyano group cannot be introduced by nucleophilic substitution of chlorine in chlorobenzene, but cyanobenzene is easily obtained from the diazonium salt. Thus replacement of the diazo group is helpful in preparing substituted aromatic compounds that cannot be made by direct substitution in benzene or substituted benzene.",
+    "title": "Why they matter",
+    "words": 89
+   },
+   {
+    "id": "amn61-0",
+    "text": "Example: 4-nitrotoluene to 2-bromobenzoic acid. Bromine gives 2-bromo-4-nitrotoluene. Tin and hydrochloric acid give 3-bromo-4-methylaniline. Sodium nitrite and hydrochloric acid at 273 to 278 K give the diazonium chloride. Water and hypophosphorous acid give 2-bromotoluene, and potassium permanganate in alkali gives 2-bromobenzoic acid.",
+    "title": "Example 9.5 – 4-Nitrotoluene to 2-bromobenzoic acid",
+    "words": 42
+   },
+   {
+    "id": "amn61-1",
+    "text": "Two more conversions. One: 3-methylaniline to 3-nitrotoluene. Diazotise with sodium nitrite and hydrochloric acid at 273 to 278 K, then use H-B-F-four, then sodium nitrite with copper and heat. Two: aniline to 1,3,5-tribromobenzene. Brominate with bromine water to get 2,4,6-tribromoaniline, diazotise, then remove the diazo group with hypophosphorous acid and water.",
+    "title": "Q 9.9 – Answers",
+    "words": 51
+   },
+   {
+    "id": "amn62-0",
+    "text": "Time for the summary! Amines are derivatives of ammonia: replacing one, two or three hydrogens gives primary, secondary and tertiary amines, simple if the groups are the same and mixed if different. All three types have one unshared electron pair on nitrogen, so they behave as Lewis bases.",
+    "title": "Summary: Structure and classification",
+    "words": 48
+   }
+  ],
+  [
+   {
+    "id": "amn62-1",
+    "text": "Amines are formed from nitro compounds, halides, amides, imides and so on, and hydrogen bonding influences their physical properties. In alkylamines, electron-releasing, steric and hydrogen-bonding factors control the stability of the ammonium cations in protic solvents, and thus basicity, and alkylamines are stronger bases than ammonia. In aromatic amines, electron-releasing groups increase, and electron-withdrawing groups decrease, basic character, and aniline is a weaker base than ammonia.",
+    "title": "Summary: Preparation and properties",
+    "words": 66
+   },
+   {
+    "id": "amn62-2",
+    "text": "Reactions are governed by the availability of the unshared pair on nitrogen, and the number of N-H hydrogens decides the identification and distinction of 1, 2 and 3 degree amines. P-Toluenesulphonyl chloride is used to identify them. The N-H-two group enhances ring reactivity, and this can be controlled by acylation, with acetyl chloride or acetic anhydride.",
+    "title": "Summary: Reactions and tests",
+    "words": 56
+   },
+   {
+    "id": "amn62-3",
+    "text": "Finally, aryldiazonium salts, from arylamines, undergo replacement of the diazonium group by nucleophiles to give aryl halides, cyanides, phenols and arenes, by reductive removal of the diazo group. And coupling with phenols or arylamines gives azo dyes.",
+    "title": "Summary: Diazonium salts",
+    "words": 37
+   },
+   {
+    "id": "amn63-0",
+    "text": "Exercise time! Write the I-U-P-A-C names and classify. Propan-2-amine: primary. Propan-1-amine: primary. N-methylpropan-2-amine: secondary. 2-methylpropan-2-amine: primary. N-methylaniline, also called N-methylbenzenamine: secondary. N-ethyl-N-methylethanamine: tertiary. And 3-bromoaniline, also called 3-bromobenzenamine: primary.",
+    "title": "Ex 9.1 – IUPAC names and classes",
+    "words": 29
+   },
+   {
+    "id": "amn63-1",
+    "text": "How do you distinguish these pairs? Methylamine and dimethylamine: the carbylamine test. Methylamine, 1 degree, gives foul-smelling methyl isocyanide, and dimethylamine does not. Secondary and tertiary amines: Hinsberg's test. The 2 degree amine gives a sulphonamide insoluble in alkali, and the 3 degree amine does not react. Ethylamine and aniline: the azo-dye test. Aniline with sodium nitrite and hydrochloric acid at 273 to 278 K, then alkaline beta-naphthol, gives an orange dye, while ethylamine gives only nitrogen gas and an alcohol with nitrous acid. Aniline and benzylamine: with nitrous acid, benzylamine, the aliphatic type, gives nitrogen bubbles and benzyl alcohol, while aniline gives a stable diazonium salt that couples with beta-naphthol to give a dye. Aniline and N-methylaniline: the carbylamine test, where only aniline, 1 degree, gives the isocyanide smell.",
+    "title": "Ex 9.2 – One test for each pair",
+    "words": 130
+   }
+  ],
+  [
+   {
+    "id": "amn64-0",
+    "text": "Now, give the reasons. The p-K-b of aniline is greater than that of methylamine, because aniline's nitrogen lone pair is delocalised into the ring by resonance, so it is less available, while the methyl group has a plus I effect and increases electron density on nitrogen. Ethylamine is soluble in water, but aniline is not, because ethylamine forms hydrogen bonds with water, while aniline has a large hydrophobic phenyl group and weaker hydrogen bonding. Methylamine with ferric chloride gives a precipitate: methylamine plus water gives C-H-three-N-H-three-plus and hydroxide ion, and the hydroxide with iron three-plus gives a hydrated ferric oxide precipitate. And aniline gives substantial m-nitroaniline on nitration, because in the strongly acidic medium aniline is protonated to the meta-directing anilinium ion.",
+    "title": "Reasoning table (i)–(iv)",
+    "words": 122
+   },
+   {
+    "id": "amn64-1",
+    "text": "More reasons. Aniline does not undergo Friedel-Crafts, because N-H-two forms a salt with A-l-C-l-three, so nitrogen becomes positively charged and strongly deactivates the ring. Aromatic diazonium salts are more stable than aliphatic ones, because the arenediazonium ion is stabilised by resonance, with the charge delocalised over the ring. And Gabriel synthesis is preferred for 1 degree amines because it gives only pure primary amines; 2 degree and 3 degree amines and quaternary salts are not formed.",
+    "title": "Reasoning table (v)–(vii)",
+    "words": 76
+   },
+   {
+    "id": "amn65-0",
+    "text": "Now arrange them. Part i, decreasing p-K-b of ethylamine, N-methylaniline, diethylamine and aniline. Answer: aniline is greater than N-methylaniline, then ethylamine, then diethylamine. Part ii, increasing basic strength of aniline, N,N-dimethylaniline, diethylamine and methylamine. Answer: aniline is less than N,N-dimethylaniline, which is less than methylamine, which is less than diethylamine. Part iii a, aniline, p-nitroaniline and p-toluidine: p-nitroaniline is less than aniline, which is less than p-toluidine. Part iii b, aniline, N-methylaniline and benzylamine: aniline is less than N-methylaniline, which is less than benzylamine.",
+    "title": "Answers (i)–(iii)",
+    "words": 84
+   },
+   {
+    "id": "amn65-1",
+    "text": "More arrangements. Part iv, decreasing basic strength in the gas phase: triethylamine is greater than diethylamine, which is greater than ethylamine, which is greater than ammonia. Part v, increasing boiling point of dimethylamine, ethylamine and ethanol: dimethylamine is less than ethylamine, which is less than ethanol. Part vi, increasing solubility in water of aniline, diethylamine and ethylamine: aniline is less than diethylamine, which is less than ethylamine.",
+    "title": "Answers (iv)–(vi)",
+    "words": 67
+   },
+   {
+    "id": "amn66-0",
+    "text": "How do you tell primary, secondary and tertiary amines apart using Hinsberg's reagent? Treat with benzenesulphonyl chloride, and then aqueous K-O-H or sodium hydroxide. Primary: C-six-H-five-S-O-two-N-H-R forms a clear solution in alkali, because of the acidic N-H. Secondary: C-six-H-five-S-O-two-N-R-two is insoluble in alkali, because it has no N-H. Tertiary: no reaction.",
+    "title": "Ex 9.6 – Identifying 1°, 2°, 3° amines",
+    "words": 51
+   }
+  ],
+  [
+   {
+    "id": "amn66-1",
+    "text": "Here is your revision table of reactions. Carbylamine reaction: a 1 degree amine, plus chloroform, plus 3 alcoholic K-O-H, gives R-N-C with a foul smell. Diazotisation: A-r-N-H-two, plus sodium nitrite, plus 2 hydrochloric acid, at 273 to 278 K, gives the diazonium chloride. Hofmann bromamide: the amide with bromine and 4 sodium hydroxide gives the amine, with 1 carbon less. Coupling: the diazonium salt plus phenol or aniline, at the para position, gives an azo dye. Ammonolysis: R-X plus ammonia gives R-N-H-two, plus 2 degree, 3 degree and quaternary salts. Acetylation: N-H-two gives N-H-C-O-C-H-three, using acetyl chloride or acetic anhydride, plus pyridine. And Gabriel phthalimide: potassium phthalimide, plus R-X, then sodium hydroxide, gives a pure 1 degree aliphatic amine.",
+    "title": "Ex 9.7 – Key short-note points",
+    "words": 119
+   },
+   {
+    "id": "amn67-0",
+    "text": "A multi-step puzzle! A is benzoic acid, which with ammonia on heating gives B, benzamide. And benzamide with bromine and K-O-H gives C, aniline, C-six-H-seven-N.",
+    "title": "Ex 9.10 – Identify A, B, C",
+    "words": 25
+   },
+   {
+    "id": "amn67-1",
+    "text": "Complete the reactions of aniline and its diazonium salt. Aniline with chloroform and alcoholic K-O-H gives phenyl isocyanide. The diazonium chloride with hypophosphorous acid and water gives benzene, nitrogen gas, phosphorous acid and hydrochloric acid. Aniline with concentrated sulphuric acid, then heat, gives sulphanilic acid. The diazonium chloride with ethanol gives benzene, nitrogen gas, ethanal and hydrochloric acid. Aniline with bromine water gives 2,4,6-tribromoaniline. Aniline with acetic anhydride gives acetanilide plus acetic acid. And the diazonium chloride with H-B-F-four, then sodium nitrite with copper and heat, gives nitrobenzene.",
+    "title": "Ex 9.11 – Products",
+    "words": 88
+   },
+   {
+    "id": "amn67-2",
+    "text": "Why can't aromatic primary amines be prepared by Gabriel synthesis? Careful: aryl halides do not undergo nucleophilic substitution with the phthalimide anion, because the C-X bond has partial double-bond character, and the carbon is s-p-two hybridised.",
+    "title": "Ex 9.12 – Gabriel and aromatic amines",
+    "words": 36
+   },
+   {
+    "id": "amn67-3",
+    "text": "Write the diazotisation equations. Aromatic: A-r-N-H-two, plus sodium nitrite, plus 2 hydrochloric acid, at 273 to 278 K, gives A-r-N-two-plus chloride ion, plus sodium chloride, plus 2 water. Aliphatic: R-N-H-two plus nitrous acid gives R-O-H, plus nitrogen gas, plus water, through the unstable R-N-two-plus.",
+    "title": "Ex 9.13 – Nitrous acid",
+    "words": 44
+   }
+  ],
+  [
+   {
+    "id": "amn67-4",
+    "text": "Last three reasons. One: amines are less acidic than alcohols, because oxygen is more electronegative than nitrogen, so the O-H bond is more polar and the alkoxide ion is more stable than the amide ion. Two: primary amines have two N-H bonds and form intermolecular hydrogen bonds, which is association, while tertiary amines have none, so primary amines boil higher. Three: in aryl amines the lone pair on nitrogen is delocalised into the ring, so they are weaker bases than aliphatic amines, whose plus I effect raises the electron density on nitrogen. And that's Amines! Keep practising the tests and the name reactions. Thank you for listening!",
+    "title": "Ex 9.14 – Plausible explanations",
+    "words": 107
+   }
+  ]
+ ],
+ "parts": {
+  "1": [
+   "amn0-0",
+   "amn0-1",
+   "amn0-2",
+   "amn1-0",
+   "amn1-1",
+   "amn2-0",
+   "amn2-1",
+   "amn2-2",
+   "amn3-0",
+   "amn4-0",
+   "amn4-1",
+   "amn4-2",
+   "amn5-0",
+   "amn5-1",
+   "amn5-2",
+   "amn6-0",
+   "amn6-1",
+   "amn6-2",
+   "amn7-0",
+   "amn8-0",
+   "amn8-1",
+   "amn8-2"
+  ],
+  "2": [
+   "amn9-0",
+   "amn9-1",
+   "amn10-0",
+   "amn10-1",
+   "amn10-2",
+   "amn11-0",
+   "amn12-0",
+   "amn12-1",
+   "amn13-0",
+   "amn14-0",
+   "amn14-1",
+   "amn15-0",
+   "amn15-1",
+   "amn16-0",
+   "amn16-1",
+   "amn16-2",
+   "amn17-0",
+   "amn17-1",
+   "amn18-0",
+   "amn18-1",
+   "amn19-0",
+   "amn19-1",
+   "amn19-2",
+   "amn20-0",
+   "amn20-1",
+   "amn21-0"
+  ],
+  "3": [
+   "amn22-0",
+   "amn23-0",
+   "amn23-1",
+   "amn24-0",
+   "amn24-1",
+   "amn25-0",
+   "amn25-1",
+   "amn26-0",
+   "amn26-1",
+   "amn26-2",
+   "amn27-0",
+   "amn27-1",
+   "amn28-0",
+   "amn28-1",
+   "amn29-0",
+   "amn29-1",
+   "amn30-0",
+   "amn30-1",
+   "amn31-0",
+   "amn31-1",
+   "amn32-0",
+   "amn33-0",
+   "amn33-1",
+   "amn33-2",
+   "amn33-3",
+   "amn33-4",
+   "amn34-0",
+   "amn34-1",
+   "amn34-2"
+  ],
+  "4": [
+   "amn35-0",
+   "amn36-0",
+   "amn36-1",
+   "amn37-0",
+   "amn37-1",
+   "amn38-0",
+   "amn38-1",
+   "amn38-2",
+   "amn39-0",
+   "amn39-1",
+   "amn40-0",
+   "amn41-0",
+   "amn42-0",
+   "amn43-0",
+   "amn43-1",
+   "amn44-0",
+   "amn44-1",
+   "amn45-0",
+   "amn46-0",
+   "amn47-0",
+   "amn48-0",
+   "amn48-1",
+   "amn48-2",
+   "amn48-3",
+   "amn48-4"
+  ],
+  "5": [
+   "amn49-0",
+   "amn49-1",
+   "amn50-0",
+   "amn50-1",
+   "amn51-0",
+   "amn52-0",
+   "amn52-1",
+   "amn53-0",
+   "amn54-0",
+   "amn55-0",
+   "amn55-1",
+   "amn56-0",
+   "amn56-1",
+   "amn57-0",
+   "amn57-1",
+   "amn57-2",
+   "amn58-0",
+   "amn59-0",
+   "amn59-1",
+   "amn60-0",
+   "amn61-0",
+   "amn61-1",
+   "amn62-0",
+   "amn62-1",
+   "amn62-2",
+   "amn62-3"
+  ],
+  "6": [
+   "amn63-0",
+   "amn63-1",
+   "amn64-0",
+   "amn64-1",
+   "amn65-0",
+   "amn65-1",
+   "amn66-0",
+   "amn66-1",
+   "amn67-0",
+   "amn67-1",
+   "amn67-2",
+   "amn67-3",
+   "amn67-4"
+  ]
+ }
+}

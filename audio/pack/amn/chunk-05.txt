@@ -1,0 +1,9 @@
+Two examples. First, nitrobenzene, C-six-H-five-N-O-two, gives aniline with H-two over palladium in ethanol. Second, the same conversion works with tin and hydrochloric acid, or with iron and hydrochloric acid.
+
+Why is iron scrap with hydrochloric acid preferred? Because the F-e-C-l-two formed gets hydrolysed to release hydrochloric acid during the reaction. So only a small amount of hydrochloric acid is needed to initiate the reaction. Smart, isn't it?
+
+Method two: ammonolysis of alkyl halides. The C-X bond of alkyl or benzyl halides is easily cleaved by a nucleophile, so the halide reacts with ethanolic ammonia by nucleophilic substitution, and the halogen is replaced by an amino group, N-H-two. This cleavage of the C-X bond by ammonia is called ammonolysis, and it is carried out in a sealed tube at 373 K.
+
+In the first step, ammonia acts as the nucleophile and attacks the carbon of R-X, giving the substituted ammonium salt, R-N-H-three-plus X-minus.
+
+But the reaction doesn't stop there! The primary amine formed is itself a nucleophile, so it reacts further with R-X to give secondary, then tertiary amines, and finally the quaternary ammonium salt. The sequence is R-N-H-two, the 1 degree, then R-two-N-H, the 2 degree, then R-three-N, the 3 degree, and finally R-four-N-plus X-minus.

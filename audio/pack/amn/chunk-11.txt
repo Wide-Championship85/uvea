@@ -1,0 +1,9 @@
+Key point: amine salts are soluble in water but insoluble in organic solvents like ether. This is the basis for separating amines from non-basic organic compounds that are insoluble in water.
+
+How do we measure base strength? R-N-H-two plus water is in equilibrium with R-N-H-three-plus plus hydroxide ion. The equilibrium constant K is the concentration of R-N-H-three-plus times hydroxide, divided by the concentrations of R-N-H-two and water. Since water is in large excess, K times the water concentration equals K-b, which is R-N-H-three-plus times hydroxide, divided by R-N-H-two. And p-K-b is minus log K-b.
+
+Larger K-b, or smaller p-K-b, means a stronger base. The p-K-b of ammonia is 4.75. Aliphatic amines, with the plus I effect and high electron density on nitrogen, are stronger bases than ammonia, and their p-K-b lies between 3 and 4.22. Aromatic amines are weaker bases than ammonia, because of the electron-withdrawing nature of the aryl group.
+
+Here are the p-K-b values. Methanamine 3.38. N-methylmethanamine 3.27. N,N-dimethylmethanamine 4.22. Ethanamine 3.29. N-ethylethanamine 3.00. N,N-diethylethanamine 3.25. Benzenamine 9.38. Phenylmethanamine 4.70. N-methylaniline 9.30. And N,N-dimethylaniline 8.92.
+
+What does the table tell us? The strongest base is N-ethylethanamine, with p-K-b 3.00, and the weakest is benzenamine, with 9.38. Within the methyl series the order is not regular: the tertiary amine, 4.22, is a weaker base than the primary, 3.38, and the secondary, 3.27. And phenylmethanamine, 4.70, is a far stronger base than aniline, because its N-H-two is on a C-H-two and its lone pair is not conjugated with the ring.

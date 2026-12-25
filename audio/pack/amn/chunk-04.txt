@@ -1,0 +1,9 @@
+Let's classify four examples. One: 1-naphthylamine, with N-H-two on the naphthalene ring, is primary. Two: N,N-dimethyl-1-naphthylamine is tertiary. Three: C-two-H-five-C-H-N-H-two is primary, because the nitrogen carries only one carbon group. Four: C-two-H-five-N-H, that is diethylamine, is secondary.
+
+Here are eight amines, classified and named. Butan-1-amine, butan-2-amine, 2-methylpropan-1-amine and 2-methylpropan-2-amine are all primary, 1 degree. N-methylpropan-1-amine, N-methylpropan-2-amine and N-ethylethanamine are secondary, 2 degree. And N,N-dimethylethanamine is tertiary, 3 degree.
+
+And these eight are isomers! Chain isomerism: butan-1-amine and 2-methylpropan-1-amine. Position isomerism: butan-1-amine and butan-2-amine. Metamerism: N-methylpropan-1-amine and N-ethylethanamine, which have different alkyl groups on nitrogen. Functional isomerism: between primary, secondary and tertiary amines of the same formula.
+
+Here is your roadmap of six methods to prepare amines. Number 1, reduction of nitro compounds: R-nitro or Ar-nitro gives R-N-H-two or Ar-N-H-two. Number 2, ammonolysis of alkyl halides: R-X with ammonia gives a mixture of 1, 2 and 3 degree amines, plus a quaternary salt. Number 3, reduction of nitriles: R-C-N gives R-C-H-two-N-H-two, with one carbon more. Number 4, reduction of amides: R-C-O-N-H-two gives R-C-H-two-N-H-two, with the same number of carbons. Number 5, Gabriel phthalimide synthesis: phthalimide plus R-X gives a pure 1 degree aliphatic amine. Number 6, Hoffmann bromamide degradation: R-C-O-N-H-two gives R-N-H-two, with one carbon less.
+
+Method one: reduction of nitro compounds. Nitro compounds are reduced to amines by passing H-two gas over finely divided nickel, palladium or platinum, or by reduction with metals in acidic medium. Nitroalkanes can be reduced in the same way to the corresponding alkanamines.

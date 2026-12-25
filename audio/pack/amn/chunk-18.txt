@@ -1,0 +1,9 @@
+With a secondary amine, diethylamine, you get N,N-diethylbenzenesulphonamide. It has no hydrogen on nitrogen, so it is not acidic and is insoluble in alkali.
+
+And tertiary amines do not react with benzenesulphonyl chloride at all. This difference is used to distinguish 1, 2 and 3 degree amines, and to separate a mixture of them. These days, benzenesulphonyl chloride is replaced by p-toluenesulphonyl chloride.
+
+Compare the tests. Hinsberg's reagent, then sodium hydroxide: primary, 1 degree, gives a sulphonamide soluble in alkali, secondary, 2 degree, gives a sulphonamide insoluble in alkali, and tertiary, 3 degree, gives no reaction. Carbylamine test, with chloroform and alcoholic K-O-H: primary gives a foul-smelling isocyanide, while secondary and tertiary are negative. Nitrous acid, aliphatic: primary gives an alcohol plus nitrogen gas, secondary gives an N-nitrosoamine, a yellow oil, and tertiary gives a nitrite salt. Acylation: primary and secondary form an amide, and tertiary shows no reaction.
+
+Now, electrophilic substitution of aniline. Aniline is a resonance hybrid of five structures, and the ortho and para positions to N-H-two carry the maximum electron density. Hence N-H-two is ortho- and para-directing, and a powerful activating group.
+
+Bromination: aniline reacts with bromine water at room temperature to give a white precipitate of 2,4,6-tribromoaniline. C-six-H-five-N-H-two, plus 3 bromine, gives 2,4,6-tribromoaniline, plus 3 H-B-r. Substitution cannot be stopped at the mono stage, because the reactivity of aromatic amines is very high.

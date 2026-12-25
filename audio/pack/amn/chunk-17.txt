@@ -1,0 +1,9 @@
+Aromatic primary amines are different. At 273 to 278 K they form diazonium salts, a very important class of compounds for synthesising aromatic compounds, as in Section 9.7. C-six-H-five-N-H-two, plus sodium nitrite, plus 2 hydrochloric acid, at 273 to 278 K, gives C-six-H-five-N-two-plus chloride ion, plus sodium chloride, plus 2 water.
+
+N-C-E-R-T states that secondary and tertiary amines react with nitrous acid in a different manner. Added: secondary amines, aliphatic or aromatic, give N-nitrosoamines, which are yellow oily liquids. Tertiary aliphatic amines form nitrite salts. And tertiary aromatic amines undergo ring nitrosation, giving the p-nitroso compound.
+
+Hinsberg's test! Benzenesulphonyl chloride, C-six-H-five-S-O-two-C-l, is Hinsberg's reagent. It reacts with primary and secondary amines to form sulphonamides.
+
+With a primary amine, ethylamine, it gives N-ethylbenzenesulphonamide, which is soluble in alkali.
+
+Why is it soluble? The hydrogen attached to nitrogen in the sulphonamide is strongly acidic, due to the strong electron-withdrawing sulphonyl group, so the product dissolves in sodium hydroxide or K-O-H.
