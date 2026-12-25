@@ -1290,6 +1290,9 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
 <section class="uvbook-feature" id="memory-book" aria-labelledby="uvbookTitle">
 <style>
 .uvbook-feature{position:relative;z-index:1;isolation:isolate;max-width:1180px;margin:8px auto 60px;padding:clamp(24px,5vw,54px);display:flex;flex-wrap:wrap;gap:36px;align-items:center;justify-content:space-between;border-radius:28px;background:#fff;color:#16144a;border:1px solid #e3e6f3;border-left:5px solid #d0183c;box-shadow:0 14px 34px #1b189414;overflow:hidden}
+@media (hover:hover) and (pointer:fine){.uvbook-feature{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .3s}
+.uvbook-feature:hover{transform:translateY(-8px);box-shadow:0 30px 60px -28px rgba(22,20,74,.55);border-color:var(--navy);border-left-color:#d0183c}}
+@media (prefers-reduced-motion:reduce){.uvbook-feature,.uvbook-feature:hover{transition:none;transform:none}}
 .uvbook-copy{flex:1 1 320px}.uvbook-copy h2{margin:0 0 12px;color:var(--ink);font:800 clamp(30px,4.4vw,48px)/1.08 'Bricolage Grotesque',sans-serif;letter-spacing:-.035em}.uvbook-copy p{margin:0 0 8px;color:var(--mut);font:400 17px/1.65 'Source Serif 4',serif}@media(max-width:700px){.uvbook-copy h2{font-size:30px}.uvbook-copy p{font-size:15px}}.uvbook-copy .concept-feature-cta{margin-top:14px;white-space:nowrap}
 .uvbook-art{position:relative;width:300px;height:260px;margin:0 auto}
 .uvbook-halo{position:absolute;inset:0 20px;border-radius:50%;background:radial-gradient(#ffe14d88,transparent 68%);animation:uvbookGlow 3s ease-in-out infinite alternate}
