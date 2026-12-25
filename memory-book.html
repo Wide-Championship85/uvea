@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UVEA Memory Book</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Inter:wght@400;600&family=Bricolage+Grotesque:wght@700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1b1894;--ink:#16144a;--red:#d0183c;--teal:#0b6a84}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.7 'Source Serif 4',serif;overflow-x:hidden;background:radial-gradient(#1b189418 1px,transparent 1px) 0 0/22px 22px,linear-gradient(#f7f8fd,#e9ecf6)}
+.hero{text-align:center;padding:26px 14px 6px}.hero a{font:600 14px Inter,sans-serif;color:var(--navy)}
+h1{font:800 clamp(34px,6vw,58px)/1.05 'Bricolage Grotesque',sans-serif;margin:10px 0;color:var(--navy);animation:rise .7s both}
+.hero p{font:700 23px Caveat,cursive;color:var(--teal);margin:0;animation:rise .7s .2s both}
+header,footer{max-width:1040px;margin:auto;padding:14px 12px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;font:14px Inter,sans-serif}
+button,select{font:600 14px Inter,sans-serif;padding:9px 16px;border:1px solid #c9cfea;border-radius:99px;background:#fff;color:var(--navy);max-width:100%;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+button:hover,select:hover{transform:translateY(-2px);box-shadow:0 8px 18px #1b189426}
+button[aria-pressed=true]{background:var(--navy);color:#fff}
+.stage{max-width:1040px;margin:0 auto;position:relative;perspective:2200px;padding:0 8px}
+#book{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(135deg,#2a27b0,#16144a);padding:12px;border-radius:18px;box-shadow:0 30px 60px #16144a45}
+article{background:linear-gradient(90deg,#eef0f8,#fff 7%);height:66vh;overflow:auto;padding:26px 30px;border-radius:4px 12px 12px 4px}
+article:first-child:not(:only-child){background:linear-gradient(270deg,#eef0f8,#fff 7%);border-radius:12px 4px 4px 12px}
+article>*{animation:ink .5s .25s both}article:only-child{grid-column:1/-1}
+article small{font:600 12px Inter,sans-serif;color:var(--teal);display:block}
+h2{font:700 22px/1.3 'Bricolage Grotesque',sans-serif;color:var(--navy)}
+img,table{max-width:100%}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #dfe4f1;padding:4px 8px}
+mark{background:linear-gradient(#fff0a8,#fff0a8) no-repeat;background-size:100% 100%;color:inherit;animation:sweep .8s .5s both}
+mark.ex{background-image:linear-gradient(#ffdbe3,#ffdbe3);color:#a80f31}u{text-decoration:2px wavy underline var(--red);text-underline-offset:4px}
+.recall mark.ex:not(.show){background:var(--navy);color:transparent;border-radius:4px;cursor:pointer}.recall mark.ex:not(.show) *{visibility:hidden}
+.marks{margin-top:20px}.marks [aria-pressed=true]{background:var(--teal);animation:stamp .45s both}
+.leaf,.cover{position:absolute;top:12px;bottom:12px;left:50%;width:calc(50% - 20px);transform-origin:left;pointer-events:none;border-radius:4px 12px 12px 4px}
+.leaf{background:linear-gradient(90deg,#dfe3f2,#fff 30%);box-shadow:0 0 30px #16144a33;animation:flip .7s ease-in-out forwards}
+.leaf.back{left:auto;right:50%;transform-origin:right;animation-name:flipback;transform:scaleX(1)}
+.cover{top:0;bottom:0;width:calc(50% - 8px);background:linear-gradient(135deg,#2a27b0,#16144a);color:#fff;display:grid;place-content:center;text-align:center;font:800 34px 'Bricolage Grotesque',sans-serif;z-index:2;animation:open 1.5s .6s cubic-bezier(.6,0,.2,1) forwards}
+#bar{height:6px;width:220px;background:#d5d9ee;border-radius:9px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .6s}
+.spark{position:fixed;color:#8a86e8;pointer-events:none;animation:float 6s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}@keyframes ink{from{opacity:0;filter:blur(3px)}}
+@keyframes sweep{from{background-size:0 100%}}@keyframes stamp{from{transform:scale(1.5) rotate(-8deg)}}
+@keyframes flip{to{transform:rotateY(-180deg);opacity:0}}@keyframes flipback{to{transform:rotateY(180deg);opacity:0}}
+@keyframes open{to{transform:rotateY(-165deg);opacity:0;visibility:hidden}}
+@keyframes float{50%{transform:translateY(-18px) rotate(40deg);opacity:.35}}
+@media(max-width:760px){#book{grid-template-columns:1fr}.leaf,.leaf.back,.cover{left:12px;right:auto;width:calc(100% - 32px);transform-origin:left}article{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cover,.leaf,.spark{display:none}}
+</style><style>body{margin:0;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;font:17px/1.7 'Source Serif 4',Georgia,serif;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--paper) 96%,transparent);border-bottom:1px solid var(--ln)}.hbar{max-width:1280px;margin:0 auto;padding:6px 24px;display:flex;align-items:center}.logo{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}.logo-mark{width:92px;height:69px;overflow:visible;transition:transform .25s}.logo-sheet{filter:drop-shadow(0 2px 2px rgba(22,20,74,.14))}.logo-clip{stroke-dasharray:95;animation:lt 5.2s ease-in-out infinite}h1{font:800 clamp(36px,6vw,76px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.045em;margin:16px 0 16px}.hbar > .abtn { margin-left:0; }</style><style>
+body{font-family:'Source Serif 4',serif;background:linear-gradient(#1b18940d 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,#1b18940d 1px,transparent 1px) 0 0/30px 30px,#fcfcff}
+.top{position:sticky;top:0;z-index:5;background:#fffffff0;border-bottom:1px solid #e3e6f3;padding:8px 20px;display:flex;justify-content:space-between;align-items:center;font:600 14px Inter,sans-serif}
+.top .logo{display:flex;align-items:center;gap:6px;font:800 24px Inter,sans-serif;color:var(--ink);text-decoration:none}.logo-mark{width:52px;height:39px}.top>a:last-child{color:var(--navy)}
+h1,h2,.cat b{font-family:Inter,sans-serif}h1{color:var(--ink);letter-spacing:-.03em;font-size:clamp(30px,5vw,48px)}
+h1 span{background:linear-gradient(#ffe14d,#ffe14d) no-repeat 0 85%/100% 72%;padding:0 .15em;animation:hl 1s .5s both}
+.hero p{font:400 16px 'Source Serif 4',serif;color:#565a7c}
+.scene{width:min(330px,85%);margin:14px auto 0;display:block;overflow:visible}
+.ln{stroke:#b9bedb;stroke-width:4;stroke-linecap:round}
+.hi{fill:#ffe14d;transform-box:fill-box;transform-origin:left;animation:swipe 5s infinite}.pen{animation:write 5s ease-in-out infinite}
+.ring{fill:none;stroke:#d0183c;stroke-width:3;stroke-dasharray:200;animation:ring 5s infinite}
+.note{animation:float 4s ease-in-out infinite;font:700 18px Caveat,cursive}
+.cats{max-width:1040px;margin:18px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;padding:0 10px}
+.cat{--c:#d0183c;border-radius:12px;border:1px solid #e3e6f3;border-left:4px solid var(--c);text-align:left;padding:14px;color:var(--ink);animation:rise .6s both}
+.cat svg{width:100%;height:74px;fill:none;stroke:var(--c);stroke-width:3;stroke-linecap:round}
+.cat b{display:inline-block;font-size:16px;background:color-mix(in srgb,var(--c) 14%,white);padding:0 5px}.cat small{display:block;color:#565a7c}
+.cat.on{box-shadow:0 0 0 2px var(--c),0 14px 26px #1b189422}
+.spin{transform-origin:50% 50%;transform-box:fill-box;animation:spin 6s linear infinite}.bar{transform-origin:bottom;transform-box:fill-box;animation:grow 2s ease-in-out infinite alternate}.draw{stroke-dasharray:90;animation:ring 4s infinite}.beat{transform-origin:center;transform-box:fill-box;animation:beat 1.6s ease-in-out infinite}
+#kind{display:none}
+#book{background:#fff;border:2px solid var(--navy);box-shadow:8px 10px 0 #1b18941f;gap:0;padding:8px}
+article,article:first-child:not(:only-child),article:only-child{background:repeating-linear-gradient(transparent 0 29px,#1b189410 29px 30px) local,#fff;border-radius:6px}
+article:first-child:not(:only-child){border-right:2px dashed #c9cfea}
+.cover{background:linear-gradient(145deg,#322fc4,#16144a 75%);box-shadow:inset 0 0 0 3px #ffe14d88;backface-visibility:hidden;-webkit-backface-visibility:hidden}.spark{color:#e8b800}
+@keyframes hl{from{background-size:0 72%}}@keyframes swipe{0%{transform:scaleX(0)}35%,90%{transform:scaleX(1)}100%{opacity:0}}
+@keyframes write{0%{transform:translate(0,0)}35%{transform:translate(105px,0)}60%,100%{transform:translate(150px,45px)}}
+@keyframes ring{0%,35%{stroke-dashoffset:200}65%,100%{stroke-dashoffset:0}}@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes grow{from{transform:scaleY(.35)}}@keyframes beat{50%{transform:scale(1.18)}}
+</style><style>
+.top>a.hbtn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border:1px solid #dfe3f2;border-radius:10px;padding:9px 16px;font:600 14px Inter,sans-serif;text-decoration:none;position:relative;overflow:hidden;box-shadow:0 4px 12px #16144a14;transition:transform .25s,background .25s,color .25s}
+.hbtn svg{animation:hbob 3s ease-in-out infinite}
+.hbtn::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,#ffe14d99,transparent);transform:skewX(-18deg);animation:hsh 5s ease-in-out infinite}
+.top>a.hbtn:hover{transform:translateY(-2px);background:var(--navy);color:#fff;border-color:var(--navy)}
+@keyframes hbob{50%{transform:translateY(-2px)}}@keyframes hsh{0%,60%{left:-70%}85%,100%{left:130%}}
+</style></head><body><div id="intro" aria-hidden="true"><div class="ib"><div class="ip">Ready to<br><mark>remember?</mark></div><i class="il" style="--d:1.70s"></i><i class="il" style="--d:1.86s"></i><i class="il" style="--d:2.02s"></i><i class="il" style="--d:2.18s"></i><i class="il" style="--d:2.34s"></i><i class="il" style="--d:2.50s"></i><div class="ic"><div class="if">⚛<b>Memory<br>Book</b><small>UVEA</small></div><div class="iv"></div></div><em style="--x:-290px;--y:-160px">N &gt; O</em><em style="--x:280px;--y:-140px">Cu⁺</em><em style="--x:-300px;--y:90px">SN2</em><em style="--x:290px;--y:110px">exception!</em><em style="--x:-40px;--y:-240px">Be &gt; B</em><em style="--x:60px;--y:230px">why?</em></div><span>Tap to skip</span></div>
+<style>
+#intro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:radial-gradient(#fff8cf,#eef0fb 60%);animation:iout .7s 3.9s forwards}
+#intro>span{position:absolute;bottom:24px;font:600 13px Inter,sans-serif;color:#565a7c}
+.ib{position:relative;left:min(60px,8vw);width:min(240px,46vw);height:min(320px,62vw);perspective:1200px;animation:iin .8s cubic-bezier(.2,1.4,.4,1) both,izoom .8s 3.5s ease-in forwards}
+.ip,.il,.ic{position:absolute;inset:0;border-radius:6px 18px 18px 6px;transform-origin:left}
+.ip{display:grid;place-content:center;text-align:center;background:#fff;border:3px solid var(--navy);box-shadow:0 30px 60px #16144a55;font:700 clamp(22px,7vw,36px)/1.4 Caveat,cursive}
+.il{background:repeating-linear-gradient(#fff 0 22px,#d9ddf0 22px 24px);border:1px solid #c9cfea;z-index:1;opacity:0;animation:ileaf .7s var(--d) ease-in-out forwards}
+.ic{z-index:2;transform-style:preserve-3d;animation:iopen 1s .9s cubic-bezier(.6,0,.3,1) forwards}
+.if,.iv{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.if{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#322fc4,#16144a 75%);box-shadow:inset 0 0 0 3px #ffe14d99;color:#ffe14d;font-size:56px;line-height:1.1}
+.if b{color:#fff;text-align:center;font:700 40px/1 Caveat,cursive}.if small{font:700 12px Inter,sans-serif;letter-spacing:4px;margin-top:14px}
+.iv{transform:rotateY(180deg);background:#e9ecf8;border-radius:18px 6px 6px 18px}
+.ib em{position:absolute;left:25%;top:42%;z-index:3;padding:4px 12px;border-radius:9px;background:#ffe14d;border:2px solid var(--navy);font:700 22px Caveat,cursive;white-space:nowrap;opacity:0;animation:iburst 1.6s 2s ease-out forwards}
+@keyframes iin{from{opacity:0;transform:translateY(120px) rotate(-14deg) scale(.6)}}
+@keyframes iopen{to{transform:rotateY(-160deg)}}
+@keyframes ileaf{0%{opacity:1}100%{opacity:1;transform:rotateY(-156deg)}}
+@keyframes iburst{15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x)*min(1px,.14vw)/1px),var(--y)) rotate(8deg)}}
+@keyframes izoom{to{transform:scale(3.2);opacity:0}}@keyframes iout{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+<script>document.getElementById('intro').onclick=e=>e.currentTarget.remove();setTimeout(()=>document.getElementById('intro')?.remove(),4700)</script>
+
+<nav class="top"><a class="logo" href="index.html" id="logo" aria-label="Uvea home">
+<svg class="logo-mark" viewBox="0 0 64 48" aria-hidden="true"><path d="M5 6 24 39q4 8 8 0L49 6" fill="none" stroke="#16144a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g class="logo-sheet"><path d="M32 10 55 4 44 42q-2 4-7 4H30" fill="#fff" stroke="#16144a" stroke-width="3.5" stroke-linejoin="round"/><path d="m39 17 12-3M37 23l12-3M35 29l12-3" stroke="#16144a" stroke-width="1.8" stroke-linecap="round"/><path d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#ffe14d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-clip" d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#d0183c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-shine" d="m52 8 2-3" stroke="#ffe14d" stroke-width="2" stroke-linecap="round"/></g></svg><span class="uvea-word">Uvea</span>
+</a><a class="hbtn" href="index.html"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>UVEA</a></nav><div class="hero"><h1>Every exception, <span>remembered.</span></h1><p>Pick a shelf, flip through it and tick off what you know.</p><svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><path d="M20 25Q90 8 160 28Q230 8 300 25V150Q230 135 160 155Q90 135 20 150Z" fill="#fff" stroke="#1b1894" stroke-width="4"/><path d="M160 28V155" stroke="#1b1894" stroke-width="2"/>
+<rect class="hi" x="40" y="55" width="100" height="13"/><path class="ln" d="M42 45H138M42 62H136M42 80H125M42 98H138M42 116H110M180 45H275M180 116H260"/>
+<text x="198" y="87" font="700" font-size="20" fill="#16144a">N &gt; O</text><ellipse class="ring" cx="222" cy="80" rx="42" ry="19"/>
+<g class="pen"><path d="M38 61l8-16 30-38 12 9-32 38z" fill="#1b1894"/><path d="M38 61l8-16 10 8z" fill="#ffe14d"/></g>
+<g class="note"><rect x="264" y="100" width="62" height="42" rx="3" fill="#ffe14d"/><text x="274" y="127">why?</text></g></svg></div>
+<div class="cats" id="cats"></div>
+<span class="spark" style="left:7%;top:18%">✦</span><span class="spark" style="right:9%;top:12%;animation-delay:2s">✦</span><span class="spark" style="right:4%;top:70%;animation-delay:4s">✦</span>
+<header>
+<select id="kind" aria-label="Kind of memory point"></select>
+<select id="ch" aria-label="Chapter"></select>
+<button id="left" aria-pressed="false">Only not yet learnt</button>
+<button id="recall" aria-pressed="false">Recall mode</button></header>
+<div class="stage"><main id="book"></main></div>
+<footer><button id="prev">Previous page</button><span id="count" aria-live="polite"></span><span id="bar"><i></i></span><button id="next">Next page</button></footer>
+<script src="supabase-config.js"></script>
+<script src="published-loader.js"></script>
+<script>
+const $=id=>document.getElementById(id), wide=matchMedia('(min-width:761px)');
+const KINDS={
+ex:['Exceptions',/except|anomal|unlike|contrary|in contrast|whereas|but not|does not|do not|cannot|however|abnormal|unusual|irregular/i],
+order:['Orders and trends',/[<>≫≪]|\border\b|increases?\b|decreases?\b|highest|lowest|maximum|minimum|strongest|weakest|\bmost\b|\bleast\b/i],
+name:['Definitions, names, laws and tests',/called|known as|defined|\blaw\b|\brule\b|reagent|\btest\b|catalyst|named/i],
+num:['Numbers, formulas and tables',/<table|=|\d\s?(K\b|kJ|pm\b|V\b|°C|%|mol\b)/i],
+rest:['All other notes']};
+const kindsOf=h=>{h=h.replace(/<p class="hl-leg">.*?<\/p>/g,'');
+  const text=h.replace(/<(?!table)[^>]*>/g,' ').replaceAll('&lt;','‹').replaceAll('&gt;','›').replace(/‹/g,'≪').replace(/›/g,'≫');
+  const k=Object.keys(KINDS).filter(k=>KINDS[k][1]?.test(text));
+  if(/class=["'](?:[^"']* )?ex[ "']/.test(h)&&!k.includes('ex'))k.push('ex');
+  return k.length?k:['rest']};
+function underline(){
+  const re=KINDS[$('kind').value][1];if(!re)return;
+  const g=new RegExp(re.source,'gi');
+  for(const a of $('book').querySelectorAll('article')){
+    const w=document.createTreeWalker(a,4),nodes=[];
+    while(w.nextNode())if(!w.currentNode.parentElement.closest('small,h2,button,mark.ex'))nodes.push(w.currentNode);
+    for(const t of nodes){
+      const hits=[...t.data.matchAll(g)];
+      for(const m of hits.reverse()){const x=t.splitText(m.index);x.splitText(m[0].length);const u=document.createElement('u');x.replaceWith(u);u.append(x)}
+    }
+  }
+}
+let all=[],list=[],at=0,done={};
+try{done=JSON.parse(localStorage.getItem('uvea-exceptions'))||{}}catch(e){}
+function filter(){
+  at=0;
+  list=all.filter(e=>e.k.includes($('kind').value)&&(!$('ch').value||e.c.id===$('ch').value)&&($('left').ariaPressed!=='true'||!done[e.p.id]));
+  draw();
+}
+function draw(){
+  const n=wide.matches?2:1;
+  at=Math.max(0,Math.min(at,list.length-1));at-=at%n;
+  $('book').innerHTML=list.slice(at,at+n).map(({c,s,p})=>`<article>
+    <small>${c.cls}, ${c.name}<br>${s.t}</small><h2>${p.t}</h2>${p.h}
+    <div class="marks"><button data-id="${p.id}" aria-pressed="${!!done[p.id]}">${done[p.id]?'Learnt':'Mark as learnt'}</button></div>
+  </article>`).join('')||'<article>Nothing left here. Turn off “Only not yet learnt” to read it all again.</article>';
+  document.querySelectorAll('.hl-leg').forEach(x=>x.remove());
+  underline();
+  const learnt=all.filter(e=>done[e.p.id]).length;
+  $('count').textContent=`${list.length?at+1:0} of ${list.length} · ${learnt}/${all.length} learnt`;
+  $('bar').firstChild.style.width=(all.length?100*learnt/all.length:0)+'%';
+}
+function turn(d){
+  const n=wide.matches?2:1,to=at+d*n;if(to<0||to>=list.length)return;
+  at=to;draw();
+  const l=document.createElement('div');l.className='leaf'+(d<0?' back':'');
+  document.querySelector('.stage').append(l);setTimeout(()=>l.remove(),750);
+}
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
+onkeydown=e=>{if(e.target.tagName!=='SELECT'){if(e.key==='ArrowLeft')turn(-1);if(e.key==='ArrowRight')turn(1)}};
+wide.onchange=draw;$('ch').onchange=$('kind').onchange=filter;
+for(const id of ['left','recall'])$(id).onclick=()=>{
+  const b=$(id);b.ariaPressed=b.ariaPressed!=='true';
+  if(id==='left')filter();else $('book').classList.toggle('recall');
+};
+$('book').onclick=e=>{
+  e.target.closest('mark.ex')?.classList.add('show');
+  const id=e.target.dataset.id;if(!id)return;
+  done[id]=!done[id];
+  try{localStorage.setItem('uvea-exceptions',JSON.stringify(done))}catch(x){}
+  if($('left').ariaPressed==='true'){const keep=at;filter();at=keep;}
+  draw();
+};
+(async()=>{
+  try{
+    const data=window.__PUB?.chapters||await fetch('seed-chapters.json').then(r=>{if(!r.ok)throw 0;return r.json()})
+      .catch(()=>fetch('https://raw.githubusercontent.com/Wide-Championship85/uvea/main/seed-chapters.json').then(r=>r.json()));
+    for(const c of data)for(const s of c.secs)for(const p of s.p)
+      all.push({c,s,p,k:kindsOf(p.h)});
+    for(const [k,v] of Object.entries(KINDS))$('kind').add(new Option(`${v[0]} (${all.filter(e=>e.k.includes(k)).length})`,k));
+    $('ch').add(new Option('All chapters',''));
+    for(const c of new Set(all.map(e=>e.c)))$('ch').add(new Option(c.name,c.id));
+    const ART={ex:['#d0183c','<path class="beat" d="M100 10L135 65H65ZM100 30V47M100 56v1"/>'],
+      order:['#0b6a84',[50,75,100,125].map((x,i)=>`<path class="bar" style="animation-delay:${i*.2}s" d="M${x+12} 68V${50-i*13}"/>`).join('')],
+      name:['#b45a1f','<path class="draw" d="M55 18H145M55 37H130M55 56H140"/>'],
+      num:['#2f6db0','<g class="spin"><ellipse cx="100" cy="37" rx="48" ry="16"/><ellipse cx="100" cy="37" rx="16" ry="34"/></g><circle class="beat" cx="100" cy="37" r="6"/>'],
+      rest:['#1b1894','<path class="draw" d="M100 20Q75 8 55 18V60Q75 50 100 62Q125 50 145 60V18Q125 8 100 20V62"/>']};
+    for(const [k,[col,art]] of Object.entries(ART)){
+      const b=document.createElement('button');b.className='cat';b.style.setProperty('--c',col);
+      b.innerHTML=`<svg viewBox="0 0 200 74" aria-hidden="true">${art}</svg><b>${KINDS[k][0]}</b><small>${all.filter(e=>e.k.includes(k)).length} notes</small>`;
+      b.onclick=()=>{$('kind').value=k;filter();for(const x of $('cats').children)x.classList.toggle('on',x===b);$('book').scrollIntoView({behavior:'smooth',block:'center'})};
+      $('cats').append(b);
+    }
+    $('cats').firstChild.classList.add('on');
+    filter();
+  }catch(e){$('book').innerHTML='<article>The notes did not load. Check your internet connection, then refresh.</article>'}
+})();
+</script></body></html>
