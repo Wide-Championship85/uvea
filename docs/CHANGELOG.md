@@ -328,3 +328,7 @@
 ## Laptops fit phone screens
 - `index.html` Overview: the open laptop was wider than the phone (about 372 px on a 360 px screen, edges cut off) because of the push-in zoom; the zoom is now capped to the screen width, mobile `--w` is 90vw. Measured at 360/390/412/768 px: laptop edges 6 px inside the screen, no horizontal scroll, on all three slides.
 - `concept-search.html`: orbiting chips no longer make the page wider than the phone (the page was 409 px wide on a 360 px phone and looked zoomed out); header logo and link shrink a little on narrow phones.
+
+## SOPs for every kind of job (`docs/sop/`)
+- Added `docs/sop/README.md` (index) and SOPs 00 working rules, 01 chapter build, 02 images, 03 interactive mode, 04 UI changes, 05 testing, 06 release (commit/push/Studio publish), 07 new subject (physics, maths, biology), 08 bugs and feedback. The voice SOP stays at `docs/VOICE_SOP.md` and is linked from the index.
+- `CLAUDE.md` now points to the index. Rules of record are unchanged (`docs/STRICT_RULES.md` still wins for chapter content).
