@@ -1,6 +1,6 @@
 // Hand-written one-day-before-exam pointers, keyed by note id. null = not worth a card.
 window.UVEA_TIPS={
-"cp4-0":"He: $1s^{2}$, yet sits in p-block (full shell, noble). H: one s-electron, fits group 1 OR behaves like group 17.",
+"cp4-0":"He: $1s^{2}$, but placed in the p-block (full shell, noble gas). H: one s-electron, so placed in group 1. It can also behave like group 17.",
 "cp4-1":"s-block: reactivity and metallic nature rise down the group; compounds ionic, except Li and Be.",
 "cp4-3":"d-block: $(n-1)d^{1-10}ns^{0-2}$. Odd one: Pd = $4d^{10}5s^{0}$.",
 "cp4-6":"Liquid metal: Hg. Low-melting metals: Ga, Cs. High-melting non-metals: B, C.",

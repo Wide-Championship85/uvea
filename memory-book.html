@@ -115,6 +115,7 @@ h1 span{background:none;animation:none}
 .card small:before{color:var(--navy)}
 .imp{color:#c0102f;font-weight:700}
 .pts .katex{font-size:1.02em}
+.pts li{margin:0 0 7px;line-height:1.6}
 </style></head><body><div id="intro" aria-hidden="true"><div class="ib"><div class="ip">Ready to<br><mark>remember?</mark></div><i class="il" style="--d:1.70s"></i><i class="il" style="--d:1.86s"></i><i class="il" style="--d:2.02s"></i><i class="il" style="--d:2.18s"></i><i class="il" style="--d:2.34s"></i><i class="il" style="--d:2.50s"></i><div class="ic"><div class="if">⚛<b>Memory<br>Book</b><small>UVEA</small></div><div class="iv"></div></div><em style="--x:-290px;--y:-160px">N &gt; O</em><em style="--x:280px;--y:-140px">Cu⁺</em><em style="--x:-300px;--y:90px">SN2</em><em style="--x:290px;--y:110px">exception!</em><em style="--x:-40px;--y:-240px">Be &gt; B</em><em style="--x:60px;--y:230px">why?</em></div><span>Tap to skip</span></div>
 <style>
 #intro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:radial-gradient(#fff8cf,#eef0fb 60%);animation:iout .7s 3.9s forwards}
@@ -191,6 +192,20 @@ function parse(c,s,p){
   else if(TIPS[p.id]&&!hits.ex)hits.ex=units.slice(0,1);
   return {c,s,p,hits,full:d.innerHTML};
 }
+// One idea per line, with a short "Label:" in bold.
+const BREAK=/(?<=[.;])(?<!&lt;|&gt;|&amp;|e\.g\.|i\.e\.|dil\.|conc\.|viz\.|vs\.|Dr\.|Fig\.|Ex\.|approx\.)\s+(?=[A-Z$\[(–])/;
+function tidy(ul){
+  for(const li of [...ul.children]){
+    if(li.querySelector('table'))continue;
+    const parts=li.innerHTML.split(BREAK).filter(x=>x.trim());
+    li.replaceWith(...parts.map(h=>{const n=document.createElement('li');n.innerHTML=h.trim().replace(/;$/,'');return n}));
+  }
+  for(const li of ul.children){
+    let box=li;while(box.firstElementChild&&box.firstChild===box.firstElementChild&&box.firstElementChild.matches('span'))box=box.firstElementChild;
+    const t=box.firstChild,m=t&&t.nodeType===3&&t.textContent.match(/^([^:.]{1,28}):\s+/);
+    if(m&&(m[1].split('$').length%2)){const b=document.createElement('b');b.textContent=m[1]+':';t.textContent=' '+t.textContent.slice(m[0].length);box.prepend(b)}
+  }
+}
 function card(e,i){
   const el=document.createElement('section');el.className='card '+kind;
   el.innerHTML=`${kind==='ex'||kind==='order'?'<span class="plus">+4</span>':''}<h2><span class="cno">${i+1}</span></h2><small></small><ul class="pts"></ul><div class="foot2"><button class="got"></button></div><details class="note"><summary>read it here</summary></details>`;
@@ -215,6 +230,7 @@ function card(e,i){
   b.onclick=()=>{done[e.p.id]=!done[e.p.id];lab();try{localStorage.setItem('uvea-exceptions',JSON.stringify(done))}catch(x){}if($('left').ariaPressed==='true'){const k=at;filter();at=k;draw()}};
   el.querySelector('ul').onclick=()=>el.classList.add('show');
   el.querySelector('details.note').ontoggle=ev=>{if(ev.target.open&&!ev.target.querySelector('div')){const f=document.createElement('div');f.innerHTML=e.full;ev.target.append(f)}};
+  tidy(ul);
   if(window.renderMathInElement)for(const x of [el.querySelector('h2'),...(kind==='ex'&&tip?[ul]:[])])renderMathInElement(x,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false});
   const shown=ul.textContent.trim(),note=el.querySelector('details.note');
   if(!(kind==='ex'&&tip)&&!e.p.img&&words(shown)<20&&words(plain(e.full))>words(shown)+8)note.open=true;
