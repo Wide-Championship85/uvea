@@ -1,0 +1,2329 @@
+{
+ "cards": {
+  "amn0-0": {
+   "bytes": 77750,
+   "file": "audio/amn/amn0-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 28.0,
+   "voice": "AI Studio (manual)",
+   "words": 65
+  },
+  "amn0-1": {
+   "bytes": 52860,
+   "file": "audio/amn/amn0-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.9,
+   "voice": "AI Studio (manual)",
+   "words": 47
+  },
+  "amn0-2": {
+   "bytes": 43116,
+   "file": "audio/amn/amn0-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 15.5,
+   "voice": "AI Studio (manual)",
+   "words": 35
+  },
+  "amn1-0": {
+   "bytes": 55342,
+   "file": "audio/amn/amn1-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.7,
+   "voice": "AI Studio (manual)",
+   "words": 52
+  },
+  "amn1-1": {
+   "bytes": 61866,
+   "file": "audio/amn/amn1-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 22.1,
+   "voice": "AI Studio (manual)",
+   "words": 57
+  },
+  "amn2-0": {
+   "bytes": 86161,
+   "file": "audio/amn/amn2-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 31.4,
+   "voice": "AI Studio (manual)",
+   "words": 49
+  },
+  "amn2-1": {
+   "bytes": 63594,
+   "file": "audio/amn/amn2-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 22.9,
+   "voice": "AI Studio (manual)",
+   "words": 46
+  },
+  "amn2-2": {
+   "bytes": 44661,
+   "file": "audio/amn/amn2-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 15.9,
+   "voice": "AI Studio (manual)",
+   "words": 29
+  },
+  "amn3-0": {
+   "bytes": 84464,
+   "file": "audio/amn/amn3-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 30.1,
+   "voice": "AI Studio (manual)",
+   "words": 67
+  },
+  "amn4-0": {
+   "bytes": 87077,
+   "file": "audio/amn/amn4-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 31.0,
+   "voice": "AI Studio (manual)",
+   "words": 66
+  },
+  "amn4-1": {
+   "bytes": 62191,
+   "file": "audio/amn/amn4-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 22.1,
+   "voice": "AI Studio (manual)",
+   "words": 41
+  },
+  "amn4-2": {
+   "bytes": 54674,
+   "file": "audio/amn/amn4-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.4,
+   "voice": "AI Studio (manual)",
+   "words": 38
+  },
+  "amn5-0": {
+   "bytes": 125168,
+   "file": "audio/amn/amn5-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 45.1,
+   "voice": "AI Studio (manual)",
+   "words": 51
+  },
+  "amn5-1": {
+   "bytes": 26064,
+   "file": "audio/amn/amn5-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 9.2,
+   "voice": "AI Studio (manual)",
+   "words": 26
+  },
+  "amn5-2": {
+   "bytes": 49553,
+   "file": "audio/amn/amn5-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.6,
+   "voice": "AI Studio (manual)",
+   "words": 50
+  },
+  "amn6-0": {
+   "bytes": 64829,
+   "file": "audio/amn/amn6-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 23.5,
+   "voice": "AI Studio (manual)",
+   "words": 37
+  },
+  "amn6-1": {
+   "bytes": 70545,
+   "file": "audio/amn/amn6-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 25.5,
+   "voice": "AI Studio (manual)",
+   "words": 31
+  },
+  "amn6-2": {
+   "bytes": 74603,
+   "file": "audio/amn/amn6-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 27.1,
+   "voice": "AI Studio (manual)",
+   "words": 38
+  },
+  "amn7-0": {
+   "bytes": 155319,
+   "file": "audio/amn/amn7-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 57.3,
+   "voice": "AI Studio (manual)",
+   "words": 99
+  },
+  "amn8-0": {
+   "bytes": 49576,
+   "file": "audio/amn/amn8-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.8,
+   "voice": "AI Studio (manual)",
+   "words": 43
+  },
+  "amn8-1": {
+   "bytes": 42529,
+   "file": "audio/amn/amn8-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 15.2,
+   "voice": "AI Studio (manual)",
+   "words": 29
+  },
+  "amn8-2": {
+   "bytes": 44573,
+   "file": "audio/amn/amn8-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 15.8,
+   "voice": "AI Studio (manual)",
+   "words": 38
+  },
+  "ar0-0": {
+   "bytes": 55545,
+   "file": "audio/ar/ar0-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.0,
+   "voice": "AI Studio (manual)",
+   "words": 50
+  },
+  "ar0-1": {
+   "bytes": 61328,
+   "file": "audio/ar/ar0-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 22.2,
+   "voice": "AI Studio (manual)",
+   "words": 41
+  },
+  "ar0-2": {
+   "bytes": 106805,
+   "file": "audio/ar/ar0-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 38.9,
+   "voice": "AI Studio (manual)",
+   "words": 74
+  },
+  "ar0-3": {
+   "bytes": 65178,
+   "file": "audio/ar/ar0-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 23.5,
+   "voice": "AI Studio (manual)",
+   "words": 52
+  },
+  "ar1-0": {
+   "bytes": 78943,
+   "file": "audio/ar/ar1-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 28.8,
+   "voice": "AI Studio (manual)",
+   "words": 54
+  },
+  "ar2-0": {
+   "bytes": 54251,
+   "file": "audio/ar/ar2-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.5,
+   "voice": "AI Studio (manual)",
+   "words": 43
+  },
+  "ar2-1": {
+   "bytes": 60124,
+   "file": "audio/ar/ar2-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 21.7,
+   "voice": "AI Studio (manual)",
+   "words": 48
+  },
+  "ar2-2": {
+   "bytes": 40675,
+   "file": "audio/ar/ar2-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 14.5,
+   "voice": "AI Studio (manual)",
+   "words": 36
+  },
+  "ar2-3": {
+   "bytes": 48169,
+   "file": "audio/ar/ar2-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.4,
+   "voice": "AI Studio (manual)",
+   "words": 42
+  },
+  "ar2-4": {
+   "bytes": 72678,
+   "file": "audio/ar/ar2-4.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 26.2,
+   "voice": "AI Studio (manual)",
+   "words": 68
+  },
+  "ar2-5": {
+   "bytes": 78970,
+   "file": "audio/ar/ar2-5.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 28.3,
+   "voice": "AI Studio (manual)",
+   "words": 71
+  },
+  "ar3-0": {
+   "bytes": 57614,
+   "file": "audio/ar/ar3-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 21.2,
+   "voice": "AI Studio (manual)",
+   "words": 42
+  },
+  "ar3-1": {
+   "bytes": 56060,
+   "file": "audio/ar/ar3-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.3,
+   "voice": "AI Studio (manual)",
+   "words": 42
+  },
+  "ar4-0": {
+   "bytes": 85405,
+   "file": "audio/ar/ar4-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 31.1,
+   "voice": "AI Studio (manual)",
+   "words": 58
+  },
+  "ar4-1": {
+   "bytes": 64137,
+   "file": "audio/ar/ar4-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 23.3,
+   "voice": "AI Studio (manual)",
+   "words": 43
+  },
+  "ar5-0": {
+   "bytes": 49667,
+   "file": "audio/ar/ar5-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.0,
+   "voice": "AI Studio (manual)",
+   "words": 36
+  },
+  "ar5-1": {
+   "bytes": 33965,
+   "file": "audio/ar/ar5-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.1,
+   "voice": "AI Studio (manual)",
+   "words": 24
+  },
+  "ar5-2": {
+   "bytes": 30984,
+   "file": "audio/ar/ar5-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 11.1,
+   "voice": "AI Studio (manual)",
+   "words": 22
+  },
+  "ar5-3": {
+   "bytes": 34243,
+   "file": "audio/ar/ar5-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.3,
+   "voice": "AI Studio (manual)",
+   "words": 24
+  },
+  "ar5-4": {
+   "bytes": 34292,
+   "file": "audio/ar/ar5-4.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.1,
+   "voice": "AI Studio (manual)",
+   "words": 22
+  },
+  "ar5-5": {
+   "bytes": 58673,
+   "file": "audio/ar/ar5-5.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 21.2,
+   "voice": "AI Studio (manual)",
+   "words": 35
+  },
+  "ar5-6": {
+   "bytes": 36277,
+   "file": "audio/ar/ar5-6.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.9,
+   "voice": "AI Studio (manual)",
+   "words": 26
+  },
+  "ar6-0": {
+   "bytes": 75562,
+   "file": "audio/ar/ar6-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 27.2,
+   "voice": "AI Studio (manual)",
+   "words": 54
+  },
+  "ar6-1": {
+   "bytes": 64553,
+   "file": "audio/ar/ar6-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 23.1,
+   "voice": "AI Studio (manual)",
+   "words": 46
+  },
+  "ar6-2": {
+   "bytes": 41051,
+   "file": "audio/ar/ar6-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 14.6,
+   "voice": "AI Studio (manual)",
+   "words": 29
+  },
+  "ar7-0": {
+   "bytes": 60857,
+   "file": "audio/ar/ar7-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 22.1,
+   "voice": "AI Studio (manual)",
+   "words": 37
+  },
+  "ar7-1": {
+   "bytes": 51691,
+   "file": "audio/ar/ar7-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.7,
+   "voice": "AI Studio (manual)",
+   "words": 40
+  },
+  "ar8-0": {
+   "bytes": 30928,
+   "file": "audio/ar/ar8-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 11.2,
+   "voice": "AI Studio (manual)",
+   "words": 26
+  },
+  "ar8-1": {
+   "bytes": 51529,
+   "file": "audio/ar/ar8-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.6,
+   "voice": "AI Studio (manual)",
+   "words": 41
+  },
+  "ar8-2": {
+   "bytes": 42001,
+   "file": "audio/ar/ar8-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 15.0,
+   "voice": "AI Studio (manual)",
+   "words": 36
+  },
+  "ar8-3": {
+   "bytes": 54882,
+   "file": "audio/ar/ar8-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.9,
+   "voice": "AI Studio (manual)",
+   "words": 41
+  },
+  "ar9-0": {
+   "bytes": 74073,
+   "file": "audio/ar/ar9-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 26.7,
+   "voice": "AI Studio (manual)",
+   "words": 41
+  },
+  "bc0-0": {
+   "bytes": 31243,
+   "file": "audio/bc/bc0-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 11.2,
+   "voice": "AI Studio (manual)",
+   "words": 23
+  },
+  "bc0-1": {
+   "bytes": 46847,
+   "file": "audio/bc/bc0-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 16.8,
+   "voice": "AI Studio (manual)",
+   "words": 32
+  },
+  "bc0-2": {
+   "bytes": 21506,
+   "file": "audio/bc/bc0-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 7.8,
+   "voice": "AI Studio (manual)",
+   "words": 14
+  },
+  "bc0-3": {
+   "bytes": 50214,
+   "file": "audio/bc/bc0-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.9,
+   "voice": "AI Studio (manual)",
+   "words": 38
+  },
+  "bc0-4": {
+   "bytes": 181363,
+   "file": "audio/bc/bc0-4.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 65.6,
+   "voice": "AI Studio (manual)",
+   "words": 148
+  },
+  "bc1-0": {
+   "bytes": 46607,
+   "file": "audio/bc/bc1-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 16.6,
+   "voice": "AI Studio (manual)",
+   "words": 38
+  },
+  "bc1-1": {
+   "bytes": 41446,
+   "file": "audio/bc/bc1-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 14.9,
+   "voice": "AI Studio (manual)",
+   "words": 29
+  },
+  "bc1-2": {
+   "bytes": 95290,
+   "file": "audio/bc/bc1-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 35.6,
+   "voice": "AI Studio (manual)",
+   "words": 66
+  },
+  "bc1-3": {
+   "bytes": 72481,
+   "file": "audio/bc/bc1-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 26.2,
+   "voice": "AI Studio (manual)",
+   "words": 70
+  },
+  "bc1-4": {
+   "bytes": 38646,
+   "file": "audio/bc/bc1-4.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 13.7,
+   "voice": "AI Studio (manual)",
+   "words": 31
+  },
+  "bc2-0": {
+   "bytes": 23286,
+   "file": "audio/bc/bc2-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 8.3,
+   "voice": "AI Studio (manual)",
+   "words": 19
+  },
+  "bc2-1": {
+   "bytes": 21376,
+   "file": "audio/bc/bc2-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 7.6,
+   "voice": "AI Studio (manual)",
+   "words": 19
+  },
+  "bc3-0": {
+   "bytes": 31331,
+   "file": "audio/bc/bc3-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 11.2,
+   "voice": "AI Studio (manual)",
+   "words": 24
+  },
+  "bc3-1": {
+   "bytes": 210636,
+   "file": "audio/bc/bc3-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 77.6,
+   "voice": "AI Studio (manual)",
+   "words": 164
+  },
+  "bc3-2": {
+   "bytes": 25803,
+   "file": "audio/bc/bc3-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 9.2,
+   "voice": "AI Studio (manual)",
+   "words": 28
+  },
+  "bc3-3": {
+   "bytes": 30206,
+   "file": "audio/bc/bc3-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 10.6,
+   "voice": "AI Studio (manual)",
+   "words": 26
+  },
+  "bc4-0": {
+   "bytes": 99827,
+   "file": "audio/bc/bc4-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 36.0,
+   "voice": "AI Studio (manual)",
+   "words": 78
+  },
+  "bc4-1": {
+   "bytes": 29621,
+   "file": "audio/bc/bc4-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 10.6,
+   "voice": "AI Studio (manual)",
+   "words": 28
+  },
+  "bc5-0": {
+   "bytes": 64290,
+   "file": "audio/bc/bc5-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 23.2,
+   "voice": "AI Studio (manual)",
+   "words": 52
+  },
+  "bc5-1": {
+   "bytes": 25791,
+   "file": "audio/bc/bc5-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 9.1,
+   "voice": "AI Studio (manual)",
+   "words": 27
+  },
+  "bc5-2": {
+   "bytes": 65092,
+   "file": "audio/bc/bc5-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 23.2,
+   "voice": "AI Studio (manual)",
+   "words": 57
+  },
+  "bc6-0": {
+   "bytes": 59798,
+   "file": "audio/bc/bc6-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 21.2,
+   "voice": "AI Studio (manual)",
+   "words": 54
+  },
+  "bc6-1": {
+   "bytes": 57787,
+   "file": "audio/bc/bc6-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.4,
+   "voice": "AI Studio (manual)",
+   "words": 48
+  },
+  "bc7-0": {
+   "bytes": 71135,
+   "file": "audio/bc/bc7-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 25.4,
+   "voice": "AI Studio (manual)",
+   "words": 68
+  },
+  "bc7-1": {
+   "bytes": 57315,
+   "file": "audio/bc/bc7-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.2,
+   "voice": "AI Studio (manual)",
+   "words": 49
+  },
+  "bc7-2": {
+   "bytes": 39935,
+   "file": "audio/bc/bc7-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 14.1,
+   "voice": "AI Studio (manual)",
+   "words": 39
+  },
+  "bc8-0": {
+   "bytes": 32219,
+   "file": "audio/bc/bc8-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 11.3,
+   "voice": "AI Studio (manual)",
+   "words": 33
+  },
+  "bc8-1": {
+   "bytes": 65850,
+   "file": "audio/bc/bc8-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 23.3,
+   "voice": "AI Studio (manual)",
+   "words": 63
+  },
+  "bc8-2": {
+   "bytes": 31126,
+   "file": "audio/bc/bc8-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 11.0,
+   "voice": "AI Studio (manual)",
+   "words": 29
+  },
+  "bc9-0": {
+   "bytes": 31083,
+   "file": "audio/bc/bc9-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 10.9,
+   "voice": "AI Studio (manual)",
+   "words": 26
+  },
+  "bc9-1": {
+   "bytes": 55654,
+   "file": "audio/bc/bc9-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.9,
+   "voice": "AI Studio (manual)",
+   "words": 52
+  },
+  "bc9-2": {
+   "bytes": 99382,
+   "file": "audio/bc/bc9-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 35.6,
+   "voice": "AI Studio (manual)",
+   "words": 97
+  },
+  "bm-focus-01": {
+   "bytes": 97113,
+   "file": "audio/bm/bm-focus-01.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 35.2,
+   "voice": "AI Studio (manual)",
+   "words": 71
+  },
+  "bm-focus-02": {
+   "bytes": 75302,
+   "file": "audio/bm/bm-focus-02.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 27.4,
+   "voice": "AI Studio (manual)",
+   "words": 63
+  },
+  "bm-focus-03": {
+   "bytes": 120394,
+   "file": "audio/bm/bm-focus-03.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 43.6,
+   "voice": "AI Studio (manual)",
+   "words": 95
+  },
+  "bm-focus-04": {
+   "bytes": 111065,
+   "file": "audio/bm/bm-focus-04.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 39.9,
+   "voice": "AI Studio (manual)",
+   "words": 85
+  },
+  "bm-focus-05": {
+   "bytes": 92307,
+   "file": "audio/bm/bm-focus-05.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 33.3,
+   "voice": "AI Studio (manual)",
+   "words": 72
+  },
+  "bm-focus-06": {
+   "bytes": 80223,
+   "file": "audio/bm/bm-focus-06.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 29.2,
+   "voice": "AI Studio (manual)",
+   "words": 64
+  },
+  "bm-focus-07": {
+   "bytes": 67866,
+   "file": "audio/bm/bm-focus-07.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 24.5,
+   "voice": "AI Studio (manual)",
+   "words": 62
+  },
+  "bm-focus-08": {
+   "bytes": 78364,
+   "file": "audio/bm/bm-focus-08.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 28.0,
+   "voice": "AI Studio (manual)",
+   "words": 60
+  },
+  "bm-focus-09": {
+   "bytes": 55547,
+   "file": "audio/bm/bm-focus-09.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.0,
+   "voice": "AI Studio (manual)",
+   "words": 50
+  },
+  "bm-focus-10": {
+   "bytes": 47483,
+   "file": "audio/bm/bm-focus-10.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 16.8,
+   "voice": "AI Studio (manual)",
+   "words": 42
+  },
+  "bm-focus-11": {
+   "bytes": 52680,
+   "file": "audio/bm/bm-focus-11.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.8,
+   "voice": "AI Studio (manual)",
+   "words": 47
+  },
+  "bm-focus-12": {
+   "bytes": 44963,
+   "file": "audio/bm/bm-focus-12.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 16.1,
+   "voice": "AI Studio (manual)",
+   "words": 38
+  },
+  "bm-focus-13": {
+   "bytes": 53073,
+   "file": "audio/bm/bm-focus-13.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.0,
+   "voice": "AI Studio (manual)",
+   "words": 45
+  },
+  "bm-focus-14": {
+   "bytes": 50691,
+   "file": "audio/bm/bm-focus-14.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.8,
+   "voice": "AI Studio (manual)",
+   "words": 49
+  },
+  "bm-focus-15": {
+   "bytes": 71584,
+   "file": "audio/bm/bm-focus-15.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 25.5,
+   "voice": "AI Studio (manual)",
+   "words": 68
+  },
+  "bm-focus-16": {
+   "bytes": 78784,
+   "file": "audio/bm/bm-focus-16.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 27.9,
+   "voice": "AI Studio (manual)",
+   "words": 69
+  },
+  "bm-focus-17": {
+   "bytes": 81295,
+   "file": "audio/bm/bm-focus-17.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 28.9,
+   "voice": "AI Studio (manual)",
+   "words": 83
+  },
+  "bm-focus-18": {
+   "bytes": 76554,
+   "file": "audio/bm/bm-focus-18.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 27.2,
+   "voice": "AI Studio (manual)",
+   "words": 51
+  },
+  "bm-focus-19": {
+   "bytes": 73109,
+   "file": "audio/bm/bm-focus-19.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 26.2,
+   "voice": "AI Studio (manual)",
+   "words": 58
+  },
+  "bm-focus-20": {
+   "bytes": 57214,
+   "file": "audio/bm/bm-focus-20.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.3,
+   "voice": "AI Studio (manual)",
+   "words": 58
+  },
+  "bm-focus-21": {
+   "bytes": 54910,
+   "file": "audio/bm/bm-focus-21.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.6,
+   "voice": "AI Studio (manual)",
+   "words": 45
+  },
+  "bm-focus-22": {
+   "bytes": 57752,
+   "file": "audio/bm/bm-focus-22.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.4,
+   "voice": "AI Studio (manual)",
+   "words": 60
+  },
+  "bm-focus-23": {
+   "bytes": 114129,
+   "file": "audio/bm/bm-focus-23.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 40.8,
+   "voice": "AI Studio (manual)",
+   "words": 85
+  },
+  "bm-focus-24": {
+   "bytes": 51991,
+   "file": "audio/bm/bm-focus-24.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.6,
+   "voice": "AI Studio (manual)",
+   "words": 49
+  },
+  "bm-focus-25": {
+   "bytes": 48637,
+   "file": "audio/bm/bm-focus-25.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.5,
+   "voice": "AI Studio (manual)",
+   "words": 44
+  },
+  "bm-focus-26": {
+   "bytes": 54299,
+   "file": "audio/bm/bm-focus-26.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.5,
+   "voice": "AI Studio (manual)",
+   "words": 42
+  },
+  "bm-focus-27": {
+   "bytes": 49002,
+   "file": "audio/bm/bm-focus-27.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.8,
+   "voice": "AI Studio (manual)",
+   "words": 42
+  },
+  "bm-focus-28": {
+   "bytes": 60921,
+   "file": "audio/bm/bm-focus-28.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 22.1,
+   "voice": "AI Studio (manual)",
+   "words": 50
+  },
+  "bm-focus-29": {
+   "bytes": 70742,
+   "file": "audio/bm/bm-focus-29.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 25.5,
+   "voice": "AI Studio (manual)",
+   "words": 57
+  },
+  "bm-focus-30": {
+   "bytes": 57404,
+   "file": "audio/bm/bm-focus-30.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.5,
+   "voice": "AI Studio (manual)",
+   "words": 51
+  },
+  "bm-focus-31": {
+   "bytes": 50517,
+   "file": "audio/bm/bm-focus-31.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.1,
+   "voice": "AI Studio (manual)",
+   "words": 49
+  },
+  "bm-focus-32": {
+   "bytes": 74766,
+   "file": "audio/bm/bm-focus-32.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 26.6,
+   "voice": "AI Studio (manual)",
+   "words": 63
+  },
+  "bm-focus-33": {
+   "bytes": 84630,
+   "file": "audio/bm/bm-focus-33.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 30.9,
+   "voice": "AI Studio (manual)",
+   "words": 64
+  },
+  "bm-focus-34": {
+   "bytes": 70286,
+   "file": "audio/bm/bm-focus-34.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 25.5,
+   "voice": "AI Studio (manual)",
+   "words": 57
+  },
+  "bm-focus-35": {
+   "bytes": 72472,
+   "file": "audio/bm/bm-focus-35.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 27.2,
+   "voice": "AI Studio (manual)",
+   "words": 62
+  },
+  "bm-focus-36": {
+   "bytes": 41148,
+   "file": "audio/bm/bm-focus-36.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 14.8,
+   "voice": "AI Studio (manual)",
+   "words": 36
+  },
+  "bm-focus-37": {
+   "bytes": 76105,
+   "file": "audio/bm/bm-focus-37.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 28.0,
+   "voice": "AI Studio (manual)",
+   "words": 60
+  },
+  "bm-focus-38": {
+   "bytes": 41690,
+   "file": "audio/bm/bm-focus-38.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 15.0,
+   "voice": "AI Studio (manual)",
+   "words": 26
+  },
+  "bm-focus-39": {
+   "bytes": 68086,
+   "file": "audio/bm/bm-focus-39.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 24.9,
+   "voice": "AI Studio (manual)",
+   "words": 52
+  },
+  "bm-focus-40": {
+   "bytes": 97061,
+   "file": "audio/bm/bm-focus-40.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 36.1,
+   "voice": "AI Studio (manual)",
+   "words": 66
+  },
+  "bm-focus-41": {
+   "bytes": 115031,
+   "file": "audio/bm/bm-focus-41.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 42.3,
+   "voice": "AI Studio (manual)",
+   "words": 89
+  },
+  "bm-focus-42": {
+   "bytes": 52390,
+   "file": "audio/bm/bm-focus-42.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.2,
+   "voice": "AI Studio (manual)",
+   "words": 36
+  },
+  "bm-focus-43": {
+   "bytes": 33330,
+   "file": "audio/bm/bm-focus-43.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.1,
+   "voice": "AI Studio (manual)",
+   "words": 22
+  },
+  "bm-focus-44": {
+   "bytes": 36424,
+   "file": "audio/bm/bm-focus-44.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.8,
+   "voice": "AI Studio (manual)",
+   "words": 33
+  },
+  "bm-focus-45": {
+   "bytes": 60343,
+   "file": "audio/bm/bm-focus-45.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 21.6,
+   "voice": "AI Studio (manual)",
+   "words": 51
+  },
+  "bm-focus-46": {
+   "bytes": 47734,
+   "file": "audio/bm/bm-focus-46.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.1,
+   "voice": "AI Studio (manual)",
+   "words": 38
+  },
+  "bm-focus-47": {
+   "bytes": 47890,
+   "file": "audio/bm/bm-focus-47.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.1,
+   "voice": "AI Studio (manual)",
+   "words": 38
+  },
+  "bm-focus-48": {
+   "bytes": 25165,
+   "file": "audio/bm/bm-focus-48.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 8.8,
+   "voice": "AI Studio (manual)",
+   "words": 21
+  },
+  "bm-focus-49": {
+   "bytes": 36677,
+   "file": "audio/bm/bm-focus-49.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.9,
+   "voice": "AI Studio (manual)",
+   "words": 30
+  },
+  "bm-focus-50": {
+   "bytes": 38420,
+   "file": "audio/bm/bm-focus-50.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 13.8,
+   "voice": "AI Studio (manual)",
+   "words": 29
+  },
+  "bm-focus-51": {
+   "bytes": 89685,
+   "file": "audio/bm/bm-focus-51.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 32.6,
+   "voice": "AI Studio (manual)",
+   "words": 70
+  },
+  "bm-focus-52": {
+   "bytes": 56758,
+   "file": "audio/bm/bm-focus-52.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.5,
+   "voice": "AI Studio (manual)",
+   "words": 45
+  },
+  "bm-focus-53": {
+   "bytes": 46272,
+   "file": "audio/bm/bm-focus-53.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 16.6,
+   "voice": "AI Studio (manual)",
+   "words": 30
+  },
+  "bm-focus-54": {
+   "bytes": 69436,
+   "file": "audio/bm/bm-focus-54.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 25.1,
+   "voice": "AI Studio (manual)",
+   "words": 54
+  },
+  "bm-focus-55": {
+   "bytes": 87447,
+   "file": "audio/bm/bm-focus-55.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 31.5,
+   "voice": "AI Studio (manual)",
+   "words": 81
+  },
+  "bm-focus-56": {
+   "bytes": 72487,
+   "file": "audio/bm/bm-focus-56.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 26.4,
+   "voice": "AI Studio (manual)",
+   "words": 69
+  },
+  "bm-focus-57": {
+   "bytes": 129837,
+   "file": "audio/bm/bm-focus-57.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 48.1,
+   "voice": "AI Studio (manual)",
+   "words": 102
+  },
+  "bm-focus-58": {
+   "bytes": 41251,
+   "file": "audio/bm/bm-focus-58.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 14.8,
+   "voice": "AI Studio (manual)",
+   "words": 35
+  },
+  "bm-focus-59": {
+   "bytes": 66551,
+   "file": "audio/bm/bm-focus-59.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 24.2,
+   "voice": "AI Studio (manual)",
+   "words": 55
+  },
+  "bm-focus-60": {
+   "bytes": 40498,
+   "file": "audio/bm/bm-focus-60.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 14.3,
+   "voice": "AI Studio (manual)",
+   "words": 36
+  },
+  "bm-focus-60a": {
+   "bytes": 49359,
+   "file": "audio/bm/bm-focus-60a.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.6,
+   "voice": "AI Studio (manual)",
+   "words": 43
+  },
+  "bm-focus-61": {
+   "bytes": 56232,
+   "file": "audio/bm/bm-focus-61.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.6,
+   "voice": "AI Studio (manual)",
+   "words": 36
+  },
+  "bm-focus-62": {
+   "bytes": 41876,
+   "file": "audio/bm/bm-focus-62.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 15.5,
+   "voice": "AI Studio (manual)",
+   "words": 36
+  },
+  "bm-focus-63": {
+   "bytes": 53132,
+   "file": "audio/bm/bm-focus-63.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.4,
+   "voice": "AI Studio (manual)",
+   "words": 56
+  },
+  "bm-focus-64": {
+   "bytes": 49246,
+   "file": "audio/bm/bm-focus-64.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.7,
+   "voice": "AI Studio (manual)",
+   "words": 49
+  },
+  "bm-focus-65": {
+   "bytes": 26848,
+   "file": "audio/bm/bm-focus-65.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 9.5,
+   "voice": "AI Studio (manual)",
+   "words": 24
+  },
+  "bm-focus-66": {
+   "bytes": 61669,
+   "file": "audio/bm/bm-focus-66.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 22.4,
+   "voice": "AI Studio (manual)",
+   "words": 52
+  },
+  "bm-focus-67": {
+   "bytes": 51124,
+   "file": "audio/bm/bm-focus-67.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.7,
+   "voice": "AI Studio (manual)",
+   "words": 37
+  },
+  "bm-focus-68": {
+   "bytes": 91606,
+   "file": "audio/bm/bm-focus-68.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 32.5,
+   "voice": "AI Studio (manual)",
+   "words": 66
+  },
+  "bm-focus-68a": {
+   "bytes": 30988,
+   "file": "audio/bm/bm-focus-68a.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 10.8,
+   "voice": "AI Studio (manual)",
+   "words": 26
+  },
+  "bm-focus-69": {
+   "bytes": 66046,
+   "file": "audio/bm/bm-focus-69.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 23.7,
+   "voice": "AI Studio (manual)",
+   "words": 54
+  },
+  "bm-focus-70": {
+   "bytes": 82775,
+   "file": "audio/bm/bm-focus-70.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 30.0,
+   "voice": "AI Studio (manual)",
+   "words": 55
+  },
+  "bm-focus-71": {
+   "bytes": 57931,
+   "file": "audio/bm/bm-focus-71.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.8,
+   "voice": "AI Studio (manual)",
+   "words": 50
+  },
+  "bm-focus-72": {
+   "bytes": 25720,
+   "file": "audio/bm/bm-focus-72.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 9.1,
+   "voice": "AI Studio (manual)",
+   "words": 20
+  },
+  "bm-focus-73": {
+   "bytes": 70940,
+   "file": "audio/bm/bm-focus-73.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 25.3,
+   "voice": "AI Studio (manual)",
+   "words": 50
+  },
+  "bm-focus-74": {
+   "bytes": 62768,
+   "file": "audio/bm/bm-focus-74.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 22.2,
+   "voice": "AI Studio (manual)",
+   "words": 44
+  },
+  "bm-focus-75": {
+   "bytes": 67645,
+   "file": "audio/bm/bm-focus-75.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 24.2,
+   "voice": "AI Studio (manual)",
+   "words": 59
+  },
+  "hc0-0": {
+   "bytes": 62523,
+   "file": "audio/hc/hc0-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 22.6,
+   "voice": "AI Studio (manual)",
+   "words": 44
+  },
+  "hc0-1": {
+   "bytes": 30773,
+   "file": "audio/hc/hc0-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 10.9,
+   "voice": "AI Studio (manual)",
+   "words": 22
+  },
+  "hc0-2": {
+   "bytes": 54918,
+   "file": "audio/hc/hc0-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.0,
+   "voice": "AI Studio (manual)",
+   "words": 36
+  },
+  "hc1-0": {
+   "bytes": 39795,
+   "file": "audio/hc/hc1-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 14.4,
+   "voice": "AI Studio (manual)",
+   "words": 30
+  },
+  "hc1-1": {
+   "bytes": 43650,
+   "file": "audio/hc/hc1-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 15.6,
+   "voice": "AI Studio (manual)",
+   "words": 29
+  },
+  "hc1-2": {
+   "bytes": 53550,
+   "file": "audio/hc/hc1-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.3,
+   "voice": "AI Studio (manual)",
+   "words": 35
+  },
+  "hc10-0": {
+   "bytes": 25476,
+   "file": "audio/hc/hc10-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 9.0,
+   "voice": "AI Studio (manual)",
+   "words": 26
+  },
+  "hc10-1": {
+   "bytes": 41517,
+   "file": "audio/hc/hc10-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 15.0,
+   "voice": "AI Studio (manual)",
+   "words": 36
+  },
+  "hc11-0": {
+   "bytes": 47159,
+   "file": "audio/hc/hc11-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.0,
+   "voice": "AI Studio (manual)",
+   "words": 39
+  },
+  "hc11-1": {
+   "bytes": 90465,
+   "file": "audio/hc/hc11-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 33.1,
+   "voice": "AI Studio (manual)",
+   "words": 64
+  },
+  "hc12-0": {
+   "bytes": 20668,
+   "file": "audio/hc/hc12-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 7.5,
+   "voice": "AI Studio (manual)",
+   "words": 14
+  },
+  "hc12-1": {
+   "bytes": 33478,
+   "file": "audio/hc/hc12-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.3,
+   "voice": "AI Studio (manual)",
+   "words": 22
+  },
+  "hc13-0": {
+   "bytes": 18629,
+   "file": "audio/hc/hc13-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 6.7,
+   "voice": "AI Studio (manual)",
+   "words": 12
+  },
+  "hc13-1": {
+   "bytes": 32827,
+   "file": "audio/hc/hc13-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 11.9,
+   "voice": "AI Studio (manual)",
+   "words": 31
+  },
+  "hc14-0": {
+   "bytes": 48618,
+   "file": "audio/hc/hc14-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.6,
+   "voice": "AI Studio (manual)",
+   "words": 37
+  },
+  "hc14-1": {
+   "bytes": 50318,
+   "file": "audio/hc/hc14-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.4,
+   "voice": "AI Studio (manual)",
+   "words": 32
+  },
+  "hc14-2": {
+   "bytes": 52243,
+   "file": "audio/hc/hc14-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.9,
+   "voice": "AI Studio (manual)",
+   "words": 41
+  },
+  "hc15-0": {
+   "bytes": 30629,
+   "file": "audio/hc/hc15-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 11.1,
+   "voice": "AI Studio (manual)",
+   "words": 20
+  },
+  "hc15-1": {
+   "bytes": 34483,
+   "file": "audio/hc/hc15-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.6,
+   "voice": "AI Studio (manual)",
+   "words": 24
+  },
+  "hc15-2": {
+   "bytes": 69920,
+   "file": "audio/hc/hc15-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 25.8,
+   "voice": "AI Studio (manual)",
+   "words": 46
+  },
+  "hc15-3": {
+   "bytes": 74328,
+   "file": "audio/hc/hc15-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 27.5,
+   "voice": "AI Studio (manual)",
+   "words": 47
+  },
+  "hc16-0": {
+   "bytes": 45471,
+   "file": "audio/hc/hc16-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 16.2,
+   "voice": "AI Studio (manual)",
+   "words": 27
+  },
+  "hc16-1": {
+   "bytes": 108668,
+   "file": "audio/hc/hc16-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 39.7,
+   "voice": "AI Studio (manual)",
+   "words": 64
+  },
+  "hc17-0": {
+   "bytes": 104641,
+   "file": "audio/hc/hc17-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 37.8,
+   "voice": "AI Studio (manual)",
+   "words": 60
+  },
+  "hc17-1": {
+   "bytes": 25596,
+   "file": "audio/hc/hc17-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 9.2,
+   "voice": "AI Studio (manual)",
+   "words": 19
+  },
+  "hc18-0": {
+   "bytes": 27148,
+   "file": "audio/hc/hc18-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 9.8,
+   "voice": "AI Studio (manual)",
+   "words": 18
+  },
+  "hc18-1": {
+   "bytes": 69619,
+   "file": "audio/hc/hc18-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 25.2,
+   "voice": "AI Studio (manual)",
+   "words": 49
+  },
+  "hc18-2": {
+   "bytes": 36641,
+   "file": "audio/hc/hc18-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 13.2,
+   "voice": "AI Studio (manual)",
+   "words": 30
+  },
+  "hc18-3": {
+   "bytes": 26666,
+   "file": "audio/hc/hc18-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 9.8,
+   "voice": "AI Studio (manual)",
+   "words": 20
+  },
+  "hc19-0": {
+   "bytes": 45030,
+   "file": "audio/hc/hc19-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 16.6,
+   "voice": "AI Studio (manual)",
+   "words": 26
+  },
+  "hc19-1": {
+   "bytes": 32451,
+   "file": "audio/hc/hc19-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 11.8,
+   "voice": "AI Studio (manual)",
+   "words": 22
+  },
+  "hc2-0": {
+   "bytes": 56670,
+   "file": "audio/hc/hc2-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.4,
+   "voice": "AI Studio (manual)",
+   "words": 29
+  },
+  "hc2-1": {
+   "bytes": 20613,
+   "file": "audio/hc/hc2-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 7.3,
+   "voice": "AI Studio (manual)",
+   "words": 13
+  },
+  "hc2-2": {
+   "bytes": 50704,
+   "file": "audio/hc/hc2-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.6,
+   "voice": "AI Studio (manual)",
+   "words": 31
+  },
+  "hc20-0": {
+   "bytes": 23396,
+   "file": "audio/hc/hc20-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 8.4,
+   "voice": "AI Studio (manual)",
+   "words": 16
+  },
+  "hc20-1": {
+   "bytes": 92682,
+   "file": "audio/hc/hc20-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 33.4,
+   "voice": "AI Studio (manual)",
+   "words": 63
+  },
+  "hc20-2": {
+   "bytes": 69982,
+   "file": "audio/hc/hc20-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 25.7,
+   "voice": "AI Studio (manual)",
+   "words": 34
+  },
+  "hc21-0": {
+   "bytes": 36367,
+   "file": "audio/hc/hc21-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 13.3,
+   "voice": "AI Studio (manual)",
+   "words": 22
+  },
+  "hc21-1": {
+   "bytes": 46632,
+   "file": "audio/hc/hc21-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.1,
+   "voice": "AI Studio (manual)",
+   "words": 37
+  },
+  "hc21-2": {
+   "bytes": 138642,
+   "file": "audio/hc/hc21-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 51.0,
+   "voice": "AI Studio (manual)",
+   "words": 89
+  },
+  "hc22-0": {
+   "bytes": 171192,
+   "file": "audio/hc/hc22-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 62.3,
+   "voice": "AI Studio (manual)",
+   "words": 106
+  },
+  "hc23-0": {
+   "bytes": 43077,
+   "file": "audio/hc/hc23-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 15.9,
+   "voice": "AI Studio (manual)",
+   "words": 29
+  },
+  "hc3-0": {
+   "bytes": 23501,
+   "file": "audio/hc/hc3-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 8.7,
+   "voice": "AI Studio (manual)",
+   "words": 15
+  },
+  "hc3-1": {
+   "bytes": 35163,
+   "file": "audio/hc/hc3-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.5,
+   "voice": "AI Studio (manual)",
+   "words": 27
+  },
+  "hc4-0": {
+   "bytes": 41513,
+   "file": "audio/hc/hc4-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 15.1,
+   "voice": "AI Studio (manual)",
+   "words": 33
+  },
+  "hc5-0": {
+   "bytes": 51029,
+   "file": "audio/hc/hc5-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.5,
+   "voice": "AI Studio (manual)",
+   "words": 34
+  },
+  "hc5-1": {
+   "bytes": 29923,
+   "file": "audio/hc/hc5-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 10.8,
+   "voice": "AI Studio (manual)",
+   "words": 23
+  },
+  "hc6-0": {
+   "bytes": 49928,
+   "file": "audio/hc/hc6-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 18.2,
+   "voice": "AI Studio (manual)",
+   "words": 44
+  },
+  "hc6-1": {
+   "bytes": 47555,
+   "file": "audio/hc/hc6-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.6,
+   "voice": "AI Studio (manual)",
+   "words": 33
+  },
+  "hc6-2": {
+   "bytes": 58925,
+   "file": "audio/hc/hc6-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 21.4,
+   "voice": "AI Studio (manual)",
+   "words": 52
+  },
+  "hc7-0": {
+   "bytes": 48454,
+   "file": "audio/hc/hc7-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.7,
+   "voice": "AI Studio (manual)",
+   "words": 38
+  },
+  "hc7-1": {
+   "bytes": 79056,
+   "file": "audio/hc/hc7-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 28.6,
+   "voice": "AI Studio (manual)",
+   "words": 46
+  },
+  "hc7-2": {
+   "bytes": 47408,
+   "file": "audio/hc/hc7-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.1,
+   "voice": "AI Studio (manual)",
+   "words": 29
+  },
+  "hc7-3": {
+   "bytes": 40239,
+   "file": "audio/hc/hc7-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 14.4,
+   "voice": "AI Studio (manual)",
+   "words": 29
+  },
+  "hc8-0": {
+   "bytes": 39019,
+   "file": "audio/hc/hc8-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 14.1,
+   "voice": "AI Studio (manual)",
+   "words": 29
+  },
+  "hc8-1": {
+   "bytes": 34045,
+   "file": "audio/hc/hc8-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.2,
+   "voice": "AI Studio (manual)",
+   "words": 23
+  },
+  "hc8-2": {
+   "bytes": 77152,
+   "file": "audio/hc/hc8-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 28.0,
+   "voice": "AI Studio (manual)",
+   "words": 54
+  },
+  "hc8-3": {
+   "bytes": 66268,
+   "file": "audio/hc/hc8-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 24.0,
+   "voice": "AI Studio (manual)",
+   "words": 45
+  },
+  "hc9-0": {
+   "bytes": 105203,
+   "file": "audio/hc/hc9-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 37.6,
+   "voice": "AI Studio (manual)",
+   "words": 68
+  },
+  "hc9-1": {
+   "bytes": 25624,
+   "file": "audio/hc/hc9-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 9.1,
+   "voice": "AI Studio (manual)",
+   "words": 18
+  },
+  "hc9-2": {
+   "bytes": 60535,
+   "file": "audio/hc/hc9-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 21.6,
+   "voice": "AI Studio (manual)",
+   "words": 41
+  },
+  "hc9-3": {
+   "bytes": 37556,
+   "file": "audio/hc/hc9-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 13.5,
+   "voice": "AI Studio (manual)",
+   "words": 28
+  },
+  "hc9-4": {
+   "bytes": 43939,
+   "file": "audio/hc/hc9-4.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 15.8,
+   "voice": "AI Studio (manual)",
+   "words": 33
+  },
+  "iso0-0": {
+   "bytes": 23986,
+   "file": "audio/iso/iso0-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 8.5,
+   "voice": "AI Studio (manual)",
+   "words": 17
+  },
+  "iso0-1": {
+   "bytes": 37502,
+   "file": "audio/iso/iso0-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 13.4,
+   "voice": "AI Studio (manual)",
+   "words": 22
+  },
+  "iso0-2": {
+   "bytes": 33600,
+   "file": "audio/iso/iso0-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.0,
+   "voice": "AI Studio (manual)",
+   "words": 19
+  },
+  "iso1-0": {
+   "bytes": 31992,
+   "file": "audio/iso/iso1-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 11.5,
+   "voice": "AI Studio (manual)",
+   "words": 28
+  },
+  "iso1-1": {
+   "bytes": 34326,
+   "file": "audio/iso/iso1-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.3,
+   "voice": "AI Studio (manual)",
+   "words": 28
+  },
+  "iso1-2": {
+   "bytes": 52288,
+   "file": "audio/iso/iso1-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.2,
+   "voice": "AI Studio (manual)",
+   "words": 32
+  },
+  "iso1-3": {
+   "bytes": 41743,
+   "file": "audio/iso/iso1-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 15.1,
+   "voice": "AI Studio (manual)",
+   "words": 29
+  },
+  "iso1-4": {
+   "bytes": 38999,
+   "file": "audio/iso/iso1-4.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 14.2,
+   "voice": "AI Studio (manual)",
+   "words": 28
+  },
+  "iso10-0": {
+   "bytes": 22720,
+   "file": "audio/iso/iso10-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 8.1,
+   "voice": "AI Studio (manual)",
+   "words": 17
+  },
+  "iso10-1": {
+   "bytes": 99621,
+   "file": "audio/iso/iso10-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 36.3,
+   "voice": "AI Studio (manual)",
+   "words": 49
+  },
+  "iso2-0": {
+   "bytes": 58661,
+   "file": "audio/iso/iso2-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 21.2,
+   "voice": "AI Studio (manual)",
+   "words": 36
+  },
+  "iso3-0": {
+   "bytes": 40998,
+   "file": "audio/iso/iso3-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 14.9,
+   "voice": "AI Studio (manual)",
+   "words": 22
+  },
+  "iso3-1": {
+   "bytes": 72624,
+   "file": "audio/iso/iso3-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 26.5,
+   "voice": "AI Studio (manual)",
+   "words": 54
+  },
+  "iso4-0": {
+   "bytes": 65069,
+   "file": "audio/iso/iso4-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 23.3,
+   "voice": "AI Studio (manual)",
+   "words": 46
+  },
+  "iso4-1": {
+   "bytes": 64725,
+   "file": "audio/iso/iso4-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 23.1,
+   "voice": "AI Studio (manual)",
+   "words": 54
+  },
+  "iso4-2": {
+   "bytes": 55847,
+   "file": "audio/iso/iso4-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 20.1,
+   "voice": "AI Studio (manual)",
+   "words": 46
+  },
+  "iso4-3": {
+   "bytes": 20628,
+   "file": "audio/iso/iso4-3.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 7.4,
+   "voice": "AI Studio (manual)",
+   "words": 18
+  },
+  "iso5-0": {
+   "bytes": 65907,
+   "file": "audio/iso/iso5-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 23.8,
+   "voice": "AI Studio (manual)",
+   "words": 61
+  },
+  "iso5-1": {
+   "bytes": 48736,
+   "file": "audio/iso/iso5-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.3,
+   "voice": "AI Studio (manual)",
+   "words": 40
+  },
+  "iso5-2": {
+   "bytes": 33935,
+   "file": "audio/iso/iso5-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 12.0,
+   "voice": "AI Studio (manual)",
+   "words": 28
+  },
+  "iso6-0": {
+   "bytes": 47169,
+   "file": "audio/iso/iso6-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 16.9,
+   "voice": "AI Studio (manual)",
+   "words": 39
+  },
+  "iso6-1": {
+   "bytes": 26639,
+   "file": "audio/iso/iso6-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 9.4,
+   "voice": "AI Studio (manual)",
+   "words": 21
+  },
+  "iso6-2": {
+   "bytes": 54840,
+   "file": "audio/iso/iso6-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.6,
+   "voice": "AI Studio (manual)",
+   "words": 47
+  },
+  "iso7-0": {
+   "bytes": 37928,
+   "file": "audio/iso/iso7-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 13.7,
+   "voice": "AI Studio (manual)",
+   "words": 23
+  },
+  "iso7-1": {
+   "bytes": 52847,
+   "file": "audio/iso/iso7-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 19.5,
+   "voice": "AI Studio (manual)",
+   "words": 35
+  },
+  "iso7-2": {
+   "bytes": 25171,
+   "file": "audio/iso/iso7-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 9.0,
+   "voice": "AI Studio (manual)",
+   "words": 18
+  },
+  "iso8-0": {
+   "bytes": 47698,
+   "file": "audio/iso/iso8-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 17.3,
+   "voice": "AI Studio (manual)",
+   "words": 34
+  },
+  "iso8-1": {
+   "bytes": 31484,
+   "file": "audio/iso/iso8-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 11.6,
+   "voice": "AI Studio (manual)",
+   "words": 21
+  },
+  "iso8-2": {
+   "bytes": 31883,
+   "file": "audio/iso/iso8-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 11.4,
+   "voice": "AI Studio (manual)",
+   "words": 20
+  },
+  "iso9-0": {
+   "bytes": 38594,
+   "file": "audio/iso/iso9-0.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 13.9,
+   "voice": "AI Studio (manual)",
+   "words": 28
+  },
+  "iso9-1": {
+   "bytes": 82660,
+   "file": "audio/iso/iso9-1.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 29.8,
+   "voice": "AI Studio (manual)",
+   "words": 48
+  },
+  "iso9-2": {
+   "bytes": 57105,
+   "file": "audio/iso/iso9-2.webm",
+   "hash": "manual",
+   "manual": true,
+   "seconds": 21.0,
+   "voice": "AI Studio (manual)",
+   "words": 37
+  }
+ },
+ "tts_model": "gemini-3.8-flash-tts",
+ "version": 1,
+ "voice": "Kore"
+}
