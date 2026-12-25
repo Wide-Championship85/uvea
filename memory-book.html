@@ -103,6 +103,18 @@ summary{font-size:16px}
 .foot{padding:6px;background:#35335a}
 }
 .fig img{display:block;max-width:100%;height:auto;margin:6px auto}.fig summary{font-size:16px}
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+.pts .key,.ex .pts .key{font:inherit;color:inherit;background:none}
+.pts mark,.pts mark.ex,details mark,details mark.ex,details .hi,details .hn,details .hx{background:none!important;color:inherit!important}
+h1 span{background:none;animation:none}
+.ex .pts li::marker,.pts li::marker{content:"▸ ";color:var(--navy);font-size:1em}
+.card small:before{color:var(--navy)}
+.imp{color:#c0102f;font-weight:700}
+.pts .katex{font-size:1.02em}
 </style></head><body><div id="intro" aria-hidden="true"><div class="ib"><div class="ip">Ready to<br><mark>remember?</mark></div><i class="il" style="--d:1.70s"></i><i class="il" style="--d:1.86s"></i><i class="il" style="--d:2.02s"></i><i class="il" style="--d:2.18s"></i><i class="il" style="--d:2.34s"></i><i class="il" style="--d:2.50s"></i><div class="ic"><div class="if">⚛<b>Memory<br>Book</b><small>UVEA</small></div><div class="iv"></div></div><em style="--x:-290px;--y:-160px">N &gt; O</em><em style="--x:280px;--y:-140px">Cu⁺</em><em style="--x:-300px;--y:90px">SN2</em><em style="--x:290px;--y:110px">exception!</em><em style="--x:-40px;--y:-240px">Be &gt; B</em><em style="--x:60px;--y:230px">why?</em></div><span>Tap to skip</span></div>
 <style>
 #intro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:radial-gradient(#fff8cf,#eef0fb 60%);animation:iout .7s 3.9s forwards}
@@ -136,7 +148,7 @@ summary{font-size:16px}
 <script src="supabase-config.js"></script><script src="published-loader.js"></script><script src="revision-pointers.js"></script>
 <script>
 const $=id=>document.getElementById(id),wide=matchMedia('(min-width:761px)');
-const K={ex:['Exceptions','#d0183c','<path class="bt" d="M30 5L55 43H5ZM30 19v10M30 36v1"/>'],
+const K={ex:['Exceptions','#1b1894','<path class="bt" d="M30 5L55 43H5ZM30 19v10M30 36v1"/>'],
 order:['Orders and trends','#0b6a84',[10,23,36,49].map((x,i)=>`<path class="bar" style="animation-delay:${i*.2}s" d="M${x} 43V${34-i*9}"/>`).join('')],
 name:['Names, laws, tests','#b45a1f','<path class="draw" d="M8 11H52M8 24H38M8 37H48"/>'],
 num:['Figures and formulas','#2f6db0','<g class="spin"><ellipse cx="30" cy="24" rx="25" ry="9"/><ellipse cx="30" cy="24" rx="9" ry="21"/></g><circle class="bt" cx="30" cy="24" r="3"/>']};
@@ -186,7 +198,10 @@ function card(e,i){
   el.querySelector('h2').append(kind==='ex'&&(window.UVEA_HEADS||{})[e.p.id]||(pt.toLowerCase().includes(sec.toLowerCase())?pt:sec+': '+pt));
   el.querySelector('small').textContent=plain(e.c.name);
   const ul=el.querySelector('ul'),tip=TIPS[e.p.id];
-  if(kind==='ex'&&tip){const n=document.createElement('li'),k=document.createElement('span');k.className='key';k.textContent=tip;n.append(k);ul.append(n)}
+  if(kind==='ex'&&tip){const n=document.createElement('li'),k=document.createElement('span');const imp=(window.UVEA_IMP||{})[e.p.id];
+    let t=tip.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b class="imp">$1</b>');
+    if(imp&&!t.includes('class="imp"'))t=t.split(/(\$[^$]*\$)/).reduce((o,q)=>o.done||q[0]==='$'||!q.includes(imp)?(o.s+=q,o):(o.s+=q.replace(imp,'<b class="imp">'+imp+'</b>'),o.done=1,o),{s:''}).s;
+    k.innerHTML=t;n.append(k);ul.append(n)}
   else ul.append(...e.hits[kind].map(n=>n.cloneNode(true)));
   if(e.p.img&&e.p.imgKind!=='none'||e.p.img){
     const plainFig=e.p.imgKind==='none',f=document.createElement(plainFig?'div':'details');f.className='fig';
@@ -200,6 +215,7 @@ function card(e,i){
   b.onclick=()=>{done[e.p.id]=!done[e.p.id];lab();try{localStorage.setItem('uvea-exceptions',JSON.stringify(done))}catch(x){}if($('left').ariaPressed==='true'){const k=at;filter();at=k;draw()}};
   el.querySelector('ul').onclick=()=>el.classList.add('show');
   el.querySelector('details.note').ontoggle=ev=>{if(ev.target.open&&!ev.target.querySelector('div')){const f=document.createElement('div');f.innerHTML=e.full;ev.target.append(f)}};
+  if(window.renderMathInElement)for(const x of [el.querySelector('h2'),...(kind==='ex'&&tip?[ul]:[])])renderMathInElement(x,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false});
   const shown=ul.textContent.trim(),note=el.querySelector('details.note');
   if(!(kind==='ex'&&tip)&&!e.p.img&&words(shown)<20&&words(plain(e.full))>words(shown)+8)note.open=true;
   return el;
