@@ -44,7 +44,7 @@ body{background:radial-gradient(#4a4770,#35335a)}
 .sheet svg{display:block;width:260px;max-width:90%;height:14px}.sheet path{fill:none;stroke:var(--navy);stroke-width:3;stroke-dasharray:300;animation:pen 1.2s both}
 .sheet b{display:inline-block;margin:4px 0 16px;padding:2px 16px;border:3px solid #d0183c;border-radius:50%;font:700 22px Caveat,cursive;color:var(--navy);transform:rotate(-2deg)}
 .card{border:0;border-bottom:1px dashed #cfc9b4;padding:0 0 10px;margin-bottom:12px}
-.card h2{font:800 16px Inter,sans-serif;margin:0;padding-right:70px}.num{display:inline-grid;place-items:center;width:21px;height:21px;margin-right:8px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;vertical-align:2px}
+.card h2{font:800 16px Inter,sans-serif;margin:0;padding-right:70px}.cno{display:inline-grid;place-items:center;width:21px;height:21px;margin-right:8px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;vertical-align:2px}
 .card small{margin:2px 0}.card small:before{content:"● ";color:var(--c)}
 .hot{position:relative;padding-left:22px;font-size:23px;color:var(--ink)}
 .hot:before{content:"▸";position:absolute;left:2px;color:var(--navy)}
@@ -58,8 +58,28 @@ aside{gap:6px;padding-top:8px}.cat{border:0;border-radius:0 14px 14px 0;border-r
 @keyframes pen{from{stroke-dashoffset:300}}@keyframes beat{50%{transform:scale(1.3)}}
 @media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr) 92px}.page:first-child{padding:14px 12px 26px 24px;background:linear-gradient(90deg,transparent 14px,#efa9b4 14px 16px,transparent 16px)}.hot{font-size:21px}.cat{margin-right:6px;padding:7px 5px}aside select,aside>button:not(.cat){margin-left:5px;width:calc(100% - 5px)}}
 @media(prefers-reduced-motion:reduce){.sheet path,.ex .hot:before{animation:none!important}}
-</style></head><body>
-<div id="intro" aria-hidden="true"><div class="ib"><div class="ip">Ready to<br><mark>remember?</mark></div><i class="il" style="--d:1.70s"></i><i class="il" style="--d:1.86s"></i><i class="il" style="--d:2.02s"></i><i class="il" style="--d:2.18s"></i><i class="il" style="--d:2.34s"></i><i class="il" style="--d:2.50s"></i><div class="ic"><div class="if">⚛<b>Memory<br>Book</b><small>UVEA</small></div><div class="iv"></div></div><em style="--x:-290px;--y:-160px">N &gt; O</em><em style="--x:280px;--y:-140px">Cu⁺</em><em style="--x:-300px;--y:90px">SN2</em><em style="--x:290px;--y:110px">exception!</em><em style="--x:-40px;--y:-240px">Be &gt; B</em><em style="--x:60px;--y:230px">why?</em></div><span>Tap to skip</span></div>
+</style><style>
+.logo{font-size:36px}.logo-mark{width:76px;height:57px}
+h1{font-size:28px;font-weight:800}h1 span{animation:sweep2 3.5s ease-in-out infinite;background-position:0 85%}
+@keyframes sweep2{0%{background-size:0 60%}35%,90%{background-size:100% 60%}100%{background-size:100% 0}}
+.card{padding-bottom:8px;margin-bottom:12px;overflow-x:auto}.card h2{font-size:15px;padding-right:52px}
+.plus{position:absolute;right:2px;top:0;font:700 22px Caveat,cursive;color:#d0183c;border:2px solid;border-radius:50%;padding:0 7px;transform:rotate(-9deg);animation:beat 2s infinite}
+.pts{margin:5px 0;padding-left:18px;font:16px/1.55 'Source Serif 4',serif}.pts li{margin:3px 0}.pts li::marker{color:var(--c);content:"▸ "}.ex .pts li::marker{content:"! ";font-weight:800;font-size:20px}
+.pts mark,.pts mark.ex{background:none;color:inherit}.pts .key{font:700 1.3em Caveat,cursive;color:#c0103a;background:linear-gradient(transparent 64%,#ffe14d 64%)}
+sub,sup{font-size:.72em;line-height:0}
+.pts table{border-collapse:collapse;font:13px Inter,sans-serif}.pts td,.pts th{border:1px solid #d5d0bc;padding:2px 7px}
+.recall .pts .key,.recall .pts table{filter:blur(6px)}.recall .show .key,.recall .show table{filter:none}
+.foot2{display:flex;gap:14px;align-items:center}.got{font:600 12px Inter,sans-serif;padding:3px 9px}
+summary{font-size:18px}
+.sheet svg.scene{width:190px;height:auto;margin:0 0 8px;overflow:visible}.sheet .scene path{stroke-dasharray:none;animation:none}.sheet .scene .ring{stroke-dasharray:200;animation:ring 5s infinite}.sheet .scene .ln{stroke:#b9bedb}
+.cat{display:flex;align-items:center;gap:8px}.cat svg{width:38px;height:30px;flex:none;fill:none;stroke:var(--k);stroke-width:5;stroke-linecap:round}.cat.on svg{stroke:#fff}.cat b:after{content:none!important}
+.spin{transform-origin:50% 50%;transform-box:fill-box;animation:spin 6s linear infinite}.bar{transform-origin:bottom;transform-box:fill-box;animation:grow 1.6s ease-in-out infinite alternate}.draw{stroke-dasharray:120;animation:ring 4s infinite}.bt{transform-origin:center;transform-box:fill-box;animation:beat 1.6s infinite}
+.hi{fill:#ffe14d;transform-box:fill-box;transform-origin:left;animation:swipe 5s infinite}.pen{animation:write 5s ease-in-out infinite}.ring{fill:none;stroke:#d0183c;stroke-width:3}
+@keyframes swipe{0%{transform:scaleX(0)}35%,90%{transform:scaleX(1)}100%{opacity:0}}@keyframes write{35%{transform:translate(105px,0)}60%,100%{transform:translate(150px,45px)}}
+@keyframes ring{0%{stroke-dashoffset:200}55%,100%{stroke-dashoffset:0}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes grow{from{transform:scaleY(.35)}}
+@media(max-width:760px){.logo{font-size:22px}.logo-mark{width:48px;height:36px}.cat svg{display:none}}
+@media(prefers-reduced-motion:reduce){.spin,.bar,.draw,.bt,.hi,.pen,.ring,.plus,h1 span{animation:none!important}}
+</style></head><body><div id="intro" aria-hidden="true"><div class="ib"><div class="ip">Ready to<br><mark>remember?</mark></div><i class="il" style="--d:1.70s"></i><i class="il" style="--d:1.86s"></i><i class="il" style="--d:2.02s"></i><i class="il" style="--d:2.18s"></i><i class="il" style="--d:2.34s"></i><i class="il" style="--d:2.50s"></i><div class="ic"><div class="if">⚛<b>Memory<br>Book</b><small>UVEA</small></div><div class="iv"></div></div><em style="--x:-290px;--y:-160px">N &gt; O</em><em style="--x:280px;--y:-140px">Cu⁺</em><em style="--x:-300px;--y:90px">SN2</em><em style="--x:290px;--y:110px">exception!</em><em style="--x:-40px;--y:-240px">Be &gt; B</em><em style="--x:60px;--y:230px">why?</em></div><span>Tap to skip</span></div>
 <style>
 #intro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:radial-gradient(#fff8cf,#eef0fb 60%);animation:iout .7s 3.9s forwards}
 #intro>span{position:absolute;bottom:24px;font:600 13px Inter,sans-serif;color:#565a7c}
@@ -92,36 +112,59 @@ aside{gap:6px;padding-top:8px}.cat{border:0;border-radius:0 14px 14px 0;border-r
 <script src="supabase-config.js"></script><script src="published-loader.js"></script>
 <script>
 const $=id=>document.getElementById(id),wide=matchMedia('(min-width:761px)');
-const K={ex:['Exceptions','Exception!','#d0183c',/except|anomal|unlike|contrary|abnormal|unusual|irregular/i],
-order:['Orders and trends','Order','#0b6a84',/[<>≫≪]|\border\b|increases?\b|decreases?\b|highest|lowest|maximum|minimum|strongest|weakest/i],
-name:['Names, laws, tests','Remember','#b45a1f',/called|known as|defined|\blaw\b|\brule\b|reagent|\btest\b|catalyst|named/i],
-num:['Numbers and tables','Number','#2f6db0',/=|\d\s?(K\b|kJ|pm\b|V\b|°C|%|mol\b)/i],
-rest:['All other notes','Note','#1b1894',null]};
+const K={ex:['Exceptions','#d0183c','<path class="bt" d="M30 5L55 43H5ZM30 19v10M30 36v1"/>'],
+order:['Orders and trends','#0b6a84',[10,23,36,49].map((x,i)=>`<path class="bar" style="animation-delay:${i*.2}s" d="M${x} 43V${34-i*9}"/>`).join('')],
+name:['Names, laws, tests','#b45a1f','<path class="draw" d="M8 11H52M8 24H38M8 37H48"/>'],
+num:['Formulas and tables','#2f6db0','<g class="spin"><ellipse cx="30" cy="24" rx="25" ry="9"/><ellipse cx="30" cy="24" rx="9" ry="21"/></g><circle class="bt" cx="30" cy="24" r="3"/>']};
+const RULE={
+ex:t=>/\bexcept(ion|ions|ional)?\b|anomal(y|ous|ously|ies)\b|abnormal|irregular|unexpected|contrary to/i.test(t),
+order:t=>/[\w)⁺⁻\]]\s*[<>≫≪]\s*[\w(\[]/.test(t),
+name:t=>/\b(is|are) (called|known as|defined as)\b|\blaw states\b|\brule states\b|\btest for\b|'s test\b/i.test(t),
+num:t=>/[\w)\]]\s*=\s*[-−\d(A-ZΔ√]/.test(t)};
+const SKIP=/^(here|this (unit|chapter|section)|we |in this|let us|now |consider|solution|answer|example|problem)|\?$|\b(discussed|studied|learn|later units?|table \d|fig(ure|\.))/i;
 let all=[],list=[],at=0,kind='ex',done={};
 try{done=JSON.parse(localStorage.getItem('uvea-exceptions'))||{}}catch(e){}
+const clean=el=>{for(const x of [...el.querySelectorAll('*')]){
+  if(!/^(SUB|SUP|MARK|B|TABLE|THEAD|TBODY|TR|TD|TH|BR)$/.test(x.tagName))x.replaceWith(...x.childNodes);
+  else for(const a of [...x.attributes])if(!/span$/.test(a.name)&&!(x.tagName==="MARK"&&a.name==="class"))x.removeAttribute(a.name)}return el};
 function parse(c,s,p){
-  const d=document.createElement('div');d.innerHTML=p.h;d.querySelectorAll('.hl-leg').forEach(x=>x.remove());
-  let u=[...d.querySelectorAll('li,p,table')].filter(x=>!x.parentElement.closest('li,table'));
-  if(!u.length)u=[d];
-  const hits={};
-  for(const k in K){if(!K[k][3])continue;
-    const h=u.filter(x=>(k==='ex'&&(x.matches('mark.ex')||x.querySelector('mark.ex')))||(k==='num'&&x.tagName==='TABLE')||K[k][3].test(x.textContent));
-    if(h.length)hits[k]=h.slice(0,3).map(x=>x.tagName==='TABLE'?x.outerHTML:x.innerHTML);
+  const d=document.createElement('div');d.innerHTML=p.h;d.querySelectorAll('.hl-leg,script,style,img').forEach(x=>x.remove());
+  let u=[...d.querySelectorAll('li,p')].filter(x=>!x.closest('table')&&!x.querySelector('li,p,table'));
+  if(!u.length&&!d.querySelector('table'))u=[d];
+  const hits={},seen=new Set();
+  for(const x of u)for(const part of clean(x.cloneNode(true)).innerHTML.split(/(?<=[.;])(?<!e\.g\.|i\.e\.)\s+(?=[A-Z(<])/)){
+    const n=document.createElement('li');n.innerHTML=part;const t=n.textContent.trim();
+    if(t.length<18||t.length>(RULE.ex(t)?280:170)||SKIP.test(t)||seen.has(t))continue;seen.add(t);
+    const k=n.querySelector("mark.ex")&&/\b(does not|do not|cannot|never|only)\b/i.test(t)?"ex":Object.keys(RULE).find(k=>RULE[k](t));if(!k||(hits[k]||[]).length>=3)continue;
+    const m=n.querySelector('mark,b');if(m&&m.textContent.length<70){const e=document.createElement('span');e.className='key';e.append(...m.childNodes);m.replaceWith(e)}
+    (hits[k]=hits[k]||[]).push(n);
   }
-  if(!Object.keys(hits).length)hits.rest=[u[0].tagName==='TABLE'?u[0].outerHTML:u[0].innerHTML];
+  const tb=d.querySelector('table');
+  if(tb&&tb.rows.length<=7&&tb.rows[0]?.cells.length<=5){const n=document.createElement('li');n.append(clean(tb.cloneNode(true)));(hits.num=hits.num||[]).push(n)}
   return {c,s,p,hits,full:d.innerHTML};
 }
-const card=(e,i)=>`<section class="card ${kind}">
-<button class="done" data-id="${e.p.id}" aria-pressed="${!!done[e.p.id]}">${done[e.p.id]?'✓ Learnt':'Got it?'}</button>
-<h2><span class="num">${at+i+1}</span>${e.p.t}</h2><small>${e.c.name} · ${e.s.t}</small>
-${e.hits[kind].map(h=>`<div class="hot">${h}</div>`).join('')}
-<details><summary>read it here</summary>${e.full}</details></section>`;
-const size=()=>wide.matches?6:3;
+function card(e,i){
+  const el=document.createElement('section');el.className='card '+kind;
+  el.innerHTML=`${kind==='ex'||kind==='order'?'<span class="plus">+4</span>':''}<h2><span class="cno">${i+1}</span></h2><small>${e.c.name}</small><ul class="pts"></ul><div class="foot2"><button class="got"></button></div><details><summary>read it here</summary></details>`;
+  el.querySelector('h2').append(e.p.t);
+  el.querySelector('ul').append(...e.hits[kind].map(n=>n.cloneNode(true)));
+  const b=el.querySelector('.got'),lab=()=>b.textContent=done[e.p.id]?'✓ Learnt':'Got it?';lab();
+  b.onclick=()=>{done[e.p.id]=!done[e.p.id];lab();try{localStorage.setItem('uvea-exceptions',JSON.stringify(done))}catch(x){}if($('left').ariaPressed==='true'){const k=at;filter();at=k;draw()}};
+  el.querySelector('ul').onclick=()=>el.classList.add('show');
+  el.querySelector('details').ontoggle=ev=>{if(ev.target.open&&ev.target.children.length<2){const f=document.createElement('div');f.innerHTML=e.full;ev.target.append(f)}};
+  return el;
+}
+const SCENE='<svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><path d="M20 25Q90 8 160 28Q230 8 300 25V150Q230 135 160 155Q90 135 20 150Z" fill="#fff" stroke="#1b1894" stroke-width="4"/><rect class="hi" x="40" y="55" width="100" height="13"/><path class="ln" stroke-width="4" d="M160 28V155M42 45H138M42 62H136M42 98H138M42 116H110M180 45H275M180 116H260"/><text x="198" y="87" font-size="22" fill="#16144a">N &gt; O</text><ellipse class="ring" cx="224" cy="80" rx="42" ry="19"/><g class="pen"><path d="M38 61l8-16 30-38 12 9-32 38z" fill="#1b1894"/></g></svg>';
+const size=()=>wide.matches?8:4;
 function draw(){
   at=Math.max(0,Math.min(at,list.length-1));at-=at%size();
-  const v=list.slice(at,at+size()),pages=wide.matches?[v.slice(0,3),v.slice(3)]:[v];
-  $('book').innerHTML=pages.map((g,n)=>`<div class="page">${n?'':`<div class="sheet"><small>MEMORY SHEET</small><h3>${K[kind][0]}</h3><svg viewBox="0 0 260 14"><path d="M3 9Q70 3 130 7T257 6"/></svg><b>${list.length} cards</b></div>`}${g.map((e,i)=>card(e,n*3+i)).join('')||(list.length?'':'<p class="hot">All done here!</p>')}<span class="folio">page ${Math.floor(at/size())*pages.length+n+1}</span></div>`).join('');
-  $('book').style.setProperty('--c',K[kind][2]);
+  const n=wide.matches?2:1,per=4;
+  $('book').replaceChildren(...Array.from({length:n},(_,g)=>{
+    const pg=document.createElement('div');pg.className='page';
+    if(!g&&!at)pg.innerHTML=`<div class="sheet"><small>MEMORY SHEET</small><h3>${K[kind][0]}</h3>${SCENE}<br><b>${list.length} cards</b></div>`;
+    list.slice(at+g*per,at+(g+1)*per).forEach((e,i)=>pg.append(card(e,at+g*per+i)));
+    pg.insertAdjacentHTML('beforeend',`<span class="folio">page ${at/size()*n+g+1}</span>`);return pg;
+  }));
   $('count').textContent=`${list.length?at+1:0}–${Math.min(at+size(),list.length)} of ${list.length}`;
 }
 function filter(){
@@ -143,14 +186,6 @@ for(const id of ['left','recall'])$(id).onclick=()=>{
   const b=$(id);b.ariaPressed=b.ariaPressed!=='true';
   if(id==='left')filter();else $('book').classList.toggle('recall');
 };
-$('book').onclick=e=>{
-  e.target.closest('.hot')?.classList.add('show');
-  const id=e.target.dataset.id;if(!id)return;
-  done[id]=!done[id];
-  try{localStorage.setItem('uvea-exceptions',JSON.stringify(done))}catch(x){}
-  if($('left').ariaPressed==='true'){const keep=at;filter();at=keep;draw()}
-  else{e.target.ariaPressed=done[id];e.target.textContent=done[id]?'✓ Learnt':'Got it?'}
-};
 (async()=>{
   try{
     const data=window.__PUB?.chapters||await fetch('seed-chapters.json').then(r=>{if(!r.ok)throw 0;return r.json()})
@@ -159,8 +194,8 @@ $('book').onclick=e=>{
     $('ch').add(new Option('All chapters',''));
     for(const c of data)$('ch').add(new Option(c.name,c.id));
     for(const k in K){
-      const b=document.createElement('button');b.className='cat';b.dataset.k=k;b.style.setProperty('--k',K[k][2]);
-      b.innerHTML=`<b>${K[k][0]}</b><small>${all.filter(e=>e.hits[k]).length} notes</small>`;
+      const b=document.createElement('button');b.className='cat';b.dataset.k=k;b.style.setProperty('--k',K[k][1]);
+      b.innerHTML=`<svg viewBox="0 0 60 48" aria-hidden="true">${K[k][2]}</svg><span><b>${K[k][0]}</b><br><small>${all.filter(e=>e.hits[k]).length} cards</small></span>`;
       b.onclick=()=>{kind=k;filter()};$('cats').append(b);
     }
     filter();
