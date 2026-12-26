@@ -351,3 +351,7 @@
 - Repo clean-up: removed 17 stray `amnX-Y.webm` files and an older `manifest.json` that had been uploaded to the repo root by mistake (byte-identical copies already live in `audio/amn/`; `audio/manifest.json` is the real manifest).
 - `docs/ARCHITECTURE.md`: added Memory Book rows and section.
 
+## 2026-12-26 (First render without Supabase or font waits)
+* Public notes now render from the built-in chapter data while the published Supabase copy loads in the background; the current chapter and concept-search bridge refresh when the data arrives. Studio still loads its private draft before enabling the editor. The Memory Book renders from local seed data first and then refreshes from published content.
+* Google Fonts and Memory Book's KaTeX scripts/styles no longer block initial HTML parsing and paint. JavaScript syntax and whitespace checks passed; local browser checks confirmed visible first-screen content on the home, notes and Memory Book pages. Live Supabase timing and real-device low-power behavior are not yet verified.
+

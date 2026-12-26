@@ -31,6 +31,7 @@
   s.onload = start; document.head.appendChild(s);
 
   async function start() {
+    if (window.__PUB_READY) await window.__PUB_READY;
     sb = supabase.createClient(C.url, C.anon);
     const { data: { session } } = await sb.auth.getSession();
     if (!session) return loginUI();

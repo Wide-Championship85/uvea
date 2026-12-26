@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UVEA Memory Book</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Inter:wght@400;600;800&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Inter:wght@400;600;800&family=Caveat:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" media="print" onload="this.media='all'">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>
 :root{--pen:#1d2a8a;--red:#c2182f;--ink:#25263a;--paper:#fbf7ea;--rule:#c9d9ea;--navy:#1b1894;--hand:Caveat,'Comic Relief','Comic Sans MS',cursive}
 *{box-sizing:border-box}
@@ -247,21 +247,30 @@ function turn(d){
 $('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
 onkeydown=e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')turn(-1);if(e.key==='ArrowRight')turn(1)};
 wide.onchange=()=>{pages=layout();draw()};
+function populate(data, images){
+  if(!Array.isArray(data))return;
+  const was=chap;
+  all=[];CNAME={};IMG=images||{};
+  for(const c of data)for(const s of c.secs)for(const p of s.p)all.push(parse(c,s,p));
+  CHS=data.map(c=>c.id);data.forEach(c=>CNAME[c.id]=plain(c.name));
+  if(was&&!CHS.includes(was))chap='';
+  const K=$('kinds');K.replaceChildren();
+  for(const k in KIND){const b=document.createElement('button');b.type='button';b.role='tab';b.dataset.k=k;b.style.setProperty('--k',KIND[k][1]);
+    b.innerHTML='<span></span><b></b>';b.firstChild.textContent=KIND[k][0];b.onclick=()=>{kind=k;if(chap&&!all.some(e=>e.hits[k]&&e.c.id===chap))chap='';filter()};K.append(b)}
+  const t=document.createElement('div');t.className='tools';
+  t.innerHTML='<button type="button" id="left" aria-pressed="false">Only not learnt</button><button type="button" id="recall" aria-pressed="false">Recall mode</button>';K.append(t);
+  $('left').onclick=e=>{onlyLeft=!onlyLeft;e.currentTarget.setAttribute('aria-pressed',onlyLeft);filter()};
+  $('recall').onclick=e=>{recall=!recall;e.currentTarget.setAttribute('aria-pressed',recall);draw()};
+  filter();
+}
 (async()=>{
   try{
-    const data=window.__PUB?.chapters||await fetch('seed-chapters.json').then(r=>{if(!r.ok)throw 0;return r.json()})
-      .catch(()=>fetch('https://raw.githubusercontent.com/Wide-Championship85/uvea/main/seed-chapters.json').then(r=>r.json()));
-    IMG=window.__PUB?.images||await fetch('seed-images.json').then(r=>r.json()).catch(()=>({}));
-    for(const c of data)for(const s of c.secs)for(const p of s.p)all.push(parse(c,s,p));
-    CHS=data.map(c=>c.id);data.forEach(c=>CNAME[c.id]=plain(c.name));
-    const K=$('kinds');
-    for(const k in KIND){const b=document.createElement('button');b.type='button';b.role='tab';b.dataset.k=k;b.style.setProperty('--k',KIND[k][1]);
-      b.innerHTML='<span></span><b></b>';b.firstChild.textContent=KIND[k][0];b.onclick=()=>{kind=k;if(chap&&!all.some(e=>e.hits[k]&&e.c.id===chap))chap='';filter()};K.append(b)}
-    const t=document.createElement('div');t.className='tools';
-    t.innerHTML='<button type="button" id="left" aria-pressed="false">Only not learnt</button><button type="button" id="recall" aria-pressed="false">Recall mode</button>';K.append(t);
-    $('left').onclick=e=>{onlyLeft=!onlyLeft;e.currentTarget.setAttribute('aria-pressed',onlyLeft);filter()};
-    $('recall').onclick=e=>{recall=!recall;e.currentTarget.setAttribute('aria-pressed',recall);draw()};
-    filter();
+    const [seed,seedImages]=await Promise.all([
+      fetch('seed-chapters.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch('https://raw.githubusercontent.com/Wide-Championship85/uvea/main/seed-chapters.json').then(r=>r.json())),
+      fetch('seed-images.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
+    ]);
+    populate(window.__PUB?.chapters||seed,window.__PUB?.images||seedImages);
+    if(window.__PUB_READY)window.__PUB_READY.then(pub=>{if(pub?.chapters)populate(pub.chapters,pub.images||{})}).catch(()=>{});
   }catch(e){console.error(e);$('book').innerHTML='<p class="pg empty">The notes did not load. Check your internet connection, then refresh.</p>'}
 })();
 </script></body></html>

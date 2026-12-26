@@ -12,7 +12,7 @@ small **Supabase** backend that lets the owner edit notes from a private Studio 
 | `contact.html`, `privacy-policy.html` | Static pages. |
 | `memory-book.html`, `revision-pointers.js` | The **Memory Book**: a two-page notebook of exceptions, orders and trends, names/laws/tests, and figures/formulas, picked automatically from the chapter data. Loads `seed-chapters.json` (or `window.__PUB` from `published-loader.js`) and `seed-images.json`; never calls Gemini. `revision-pointers.js` holds the hand-written one-line pointers (`UVEA_TIPS`, keyed by note id), card headings (`UVEA_HEADS`) and the one red word per card (`UVEA_IMP`). If a note id changes in Studio its pointer silently stops showing. |
 | `supabase-config.js` | Public Supabase URL + publishable (anon) key. Safe to commit; database rules protect the data. **Never commit a secret key.** |
-| `published-loader.js` | Runs *before* the notes render; loads the published (or, in studio, draft) content from Supabase into `window.__PUB`. Any failure → built-in content in `highlights.html` is used. |
+| `published-loader.js` | Public pages start a non-blocking request for published content. `highlights.html` renders its built-in chapter data immediately, then swaps in the published copy when it arrives. The Memory Book starts from the local seed files and refreshes from the published copy in the background. Studio loads its private draft before the editor starts. Any public request failure leaves the built-in/local content usable. |
 | `edit-mode.js`, `editor-tools.js` | The visual **Studio** editor. Only loaded when the URL has `?studio` (cache-busted with `?v=Date.now()`). |
 | `studio-x9k2.html` | Separate, simpler admin page (chapter/section/note list editor, version history). Unlinked from the site. |
 | `seed-chapters.json`, `seed-images.json` | A copy of all chapters (`CH`) and image keys (`IMG`) as JSON. Used (a) to first-fill Supabase, (b) by the Studio's **↻ Load latest files** button. **Must be kept in sync with `highlights.html`.** |
@@ -23,16 +23,18 @@ small **Supabase** backend that lets the owner edit notes from a private Studio 
 ## Where the notes on the live site come from (important!)
 
 ```
- visitor ──▶ published-loader.js ──▶ Supabase  published_content (view)  ─┐
-                                      │ fails / empty                     ├─▶ window.__PUB.chapters
-                                      ▼                                   │
-                       built-in const CH in highlights.html ◀─────────────┘ (fallback)
+ visitor ──▶ built-in const CH in highlights.html ──▶ first render
+      └─────▶ published-loader.js ──async──▶ Supabase published_content
+                                                  └─▶ refresh chapter data when idle
 ```
 
-`highlights.html` does `const CH = (window.__PUB||{}).chapters || [ …built-in… ]`.
+`highlights.html` starts with `const CH = (window.__PUB||{}).chapters || [ …built-in… ]`.
 **So once the owner has published from the Studio, the live site shows the Supabase copy, not the repo copy.**
 Editing `highlights.html` alone does *not* change what visitors see until the owner loads it into the Studio
 (**↻ Load latest files** → choose chapter → **Publish**). This is the #1 reason "I pushed but the site is old".
+Public rendering no longer waits for this request: built-in chapter data is shown first; a successful response updates
+the current chapter, image map and search bridge in the background. The private `?studio` route still waits for its draft
+before starting the editor.
 
 ### Supabase objects
 * `site_content (key, draft, published, updated_at, published_at)` — keys `chapters` and `images`.
@@ -55,7 +57,7 @@ Editing `highlights.html` alone does *not* change what visitors see until the ow
 ## Notes page behaviour (`highlights.html`)
 * Chapter picker → `openChapter()` → `render()` builds cards with `card(p)`; left rail lists sections; search with suggestions
   (`buildQIndex`); filter chips by tag (`k` Highlight, `n` Handwritten note, `x` Beyond NCERT).
-* Global concept search is a dedicated `concept-search.html` page. A hidden same-origin frame loads `highlights.html` and exposes its runtime `CH` data through `getUVEASearchChapters()`, so the search indexes the same published-or-fallback notes as the app. The page builds a normalized local index, groups matching cards by chapter, and presents excerpts and detail cards in an animated book. Source links use `highlights.html?point=<id>` to open and focus the original card. No search query leaves the site; reduced-motion settings skip page-turn effects.
+* Global concept search is a dedicated `concept-search.html` page. A hidden same-origin frame loads `highlights.html` and exposes its runtime `CH` data through `getUVEASearchChapters()`, so the search indexes the same published-or-fallback notes as the app. If published data arrives after the fallback, the bridge refreshes the search index. The page builds a normalized local index, groups matching cards by chapter, and presents excerpts and detail cards in an animated book. Source links use `highlights.html?point=<id>` to open and focus the original card. No search query leaves the site; reduced-motion settings skip page-turn effects.
 * The front-page navigation and feature panel, plus the notes toolbar Concept button, link to `concept-search.html`; `?q=<term>` preloads and opens a query. The old `?concept-search=1` URL redirects to the dedicated page for compatibility.
 * Highlights paint when a card scrolls into view (`.pt.in`). Static by default; `hlAnim` opts a card into the sweep animation.
 * Sound (`ncert-snd` in localStorage) is synced to the highlight sweep.
