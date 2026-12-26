@@ -9,6 +9,9 @@
 * Added offline source registry, robots-aware collector, staging/dedupe/matching, SATHEE parser fixture, disabled-by-default source publication, source inventory and image audit. No source pages or new figures were fetched or published in this implementation. Existing `amn-basicity.json` was preserved exactly; its legacy source references remain unreviewed.
 * Verification: registry checker passes; image audit resolves 857/857 referenced keys. Chromium checks covered search aliases/typos, library filters, progress, single/multi/integer pager controls, figures and layouts at 1366, 390, 412 and 768 px with no horizontal overflow. It reports 173 existing NCERT image assets over 150 KB. Real phone Safari, real fonts, storage-blocked mode and slow-network behavior were not verified.
 
+## 2026-12-26 (Concept Search overview demo)
+* Replaced the rotating preview queries with a guided “Basicity of amines” search followed by “pKa of amines” inside the concept card. Added a one-start guard so a repeated notes-data refresh cannot run overlapping typing animations and duplicate the query text.
+
 ## 2026-12-26 (Purpose-based repository layout)
 * Grouped the application by purpose: pages in `site/pages/`, browser code in `site/scripts/`, chapter files in `site/data/`, and media in `site/assets/`. Kept the old root page URLs as immediate redirects. Updated documentation, chapter validation, audio generation, image upload, and the audio workflow to use the new paths.
 

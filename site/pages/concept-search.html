@@ -2428,9 +2428,12 @@
           await tap($(".cbk-x")); await sleep(1300);
           var gl = $("#heroGlass"); gl && gl.classList.remove("is-searching"); inp.value = "";
         }
+        var demoStarted = false;
         document.addEventListener("uvea-ready", async function () {
+          if (demoStarted) return;
+          demoStarted = true;
           await sleep(1200);
-          var plan = [["SN2 reaction", "Arrhenius equation", 1], ["Hund's rule", "equilibrium", 1]], n = 0;
+          var plan = [["Basicity of amines", "pKa of amines", 1]], n = 0;
           for (;;) { try { var p = plan[n++ % plan.length]; await scene(p[0], p[1], p[2]); } catch (e) { console.error(e); await sleep(2000); UVEABook.close(); } }
         });
       })();
