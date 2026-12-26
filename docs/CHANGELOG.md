@@ -12,6 +12,9 @@
 ## 2026-12-26 (Concept Search overview demo)
 * Replaced the rotating preview queries with a guided “Basicity of amines” search followed by “pKa of amines” inside the concept card. Added a one-start guard so a repeated notes-data refresh cannot run overlapping typing animations and duplicate the query text.
 
+## 2026-12-26 (Memory Book and Ultimate home cards)
+* Made both cards open from any click inside the card, added keyboard activation and a visible focus ring, and kept their existing CTA links intact.
+
 ## 2026-12-26 (Purpose-based repository layout)
 * Grouped the application by purpose: pages in `site/pages/`, browser code in `site/scripts/`, chapter files in `site/data/`, and media in `site/assets/`. Kept the old root page URLs as immediate redirects. Updated documentation, chapter validation, audio generation, image upload, and the audio workflow to use the new paths.
 
