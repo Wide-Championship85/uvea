@@ -361,3 +361,10 @@
 * Public notes now render from the built-in chapter data while the published Supabase copy loads in the background; the current chapter and concept-search bridge refresh when the data arrives. Studio still loads its private draft before enabling the editor. The Memory Book renders from local seed data first and then refreshes from published content.
 * Google Fonts and Memory Book's KaTeX scripts/styles no longer block initial HTML parsing and paint. JavaScript syntax and whitespace checks passed; local browser checks confirmed visible first-screen content on the home, notes and Memory Book pages. Live Supabase timing and real-device low-power behavior are not yet verified.
 
+
+## UVEA Ultimate: concept books (pilot: Basicity of amines)
+- New `site/pages/ultimate.html` (root `ultimate.html` redirects): shelf of concept books and a realistic notebook spread. Left page: NCERT core in printed text with handwritten key words. Right page: Beyond NCERT (own-words summary, credit with licence: Roberts and Caserio via LibreTexts, CC BY-NC-SA 4.0) and "How the exams ask it".
+- Problems come one per page with Previous/Next, tabs for JEE Main (6 real, labelled, with source links) and JEE Advanced style (4 original UVEA practice problems; no verified Advanced question with a year label was found). Options are clickable: single answer, multiple correct (Check button) and integer type; each shows right/wrong and the solution. Answers verified against pKb data; a 2025 aggregator page contradicted itself, so its answer was checked by chemistry.
+- Data: `site/data/ultimate/index.json` and `amn-basicity.json`. Validator `tools/check_ultimate.py` (RESULT: PASS). Procedure: `docs/sop/09-ultimate-concept-books.md`.
+- Home page: simple "UVEA Ultimate" section with a link, placed before Concept Search.
+- Tested in Chromium at 1366 and 390 px: no page errors, no horizontal overflow.

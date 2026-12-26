@@ -14,6 +14,7 @@ Read this index first, then open the SOP that matches the job. Each SOP is a num
 | Commit, push, publish through Studio, record in docs | [06-release.md](06-release.md) |
 | Add a new subject (physics, maths, biology…) | [07-new-subject.md](07-new-subject.md) |
 | Fix a bug or handle owner feedback | [08-bugs-and-feedback.md](08-bugs-and-feedback.md) |
+| Add a UVEA Ultimate concept book | [09-ultimate-concept-books.md](09-ultimate-concept-books.md) |
 
 Colour meanings: `docs/HIGHLIGHT_RULES.md`. Data shape: `docs/CONTENT_FORMAT.md`. Writing style: `docs/CONTENT_STYLE_GUIDE.md`. UI rules: `docs/UI_RULES.md`. How the site and Supabase work: `docs/ARCHITECTURE.md`. History: `docs/CHANGELOG.md`.
 

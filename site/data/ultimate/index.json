@@ -1,0 +1,12 @@
+{
+ "books": [
+  {
+   "id": "amn-basicity",
+   "title": "Basicity of amines",
+   "chapterId": "amn",
+   "chapter": "Amines",
+   "cls": "Class 12",
+   "blurb": "Why alkylamines beat ammonia, why water changes the order, and how JEE asks it."
+  }
+ ]
+}

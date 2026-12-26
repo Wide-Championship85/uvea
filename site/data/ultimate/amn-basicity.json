@@ -1,0 +1,196 @@
+{
+ "id": "amn-basicity",
+ "title": "Basicity of amines",
+ "chapterId": "amn",
+ "chapter": "Amines",
+ "cls": "Class 12",
+ "blurb": "Why alkylamines beat ammonia, why water changes the order, and how JEE asks it.",
+ "left": "<p class=\"crumb hw\">Chemistry · Class 12 · Amines</p>\n<h1 class=\"hw\">Basicity of amines\n <svg class=\"d\" viewBox=\"0 0 300 14\" style=\"left:0;bottom:2px;width:100%;height:14px\" preserveAspectRatio=\"none\"><path d=\"M2 8 C40 2,80 12,130 6 S230 11,298 4\" fill=\"none\" stroke=\"#c2182f\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></svg></h1>\n<p></p>\n<div class=\"pr\">\n<p>Amines are basic because nitrogen carries a <span class=\"mk hh\">lone pair of electrons</span> that it can donate to an acid. Bigger K<sub>b</sub> means smaller <span class=\"t hh\">pK<sub>b</sub></span> means <span class=\"t hh\">stronger base</span>.</p>\n<p>Alkyl groups push electrons towards N (<span class=\"t hh\">+I effect</span>), so <span class=\"mk hh\">alkylamines are stronger bases than ammonia</span>. But in water <span class=\"x hh\">a tertiary ion has the fewest N–H bonds to hydrogen-bond with</span>!</p>\n<table class=\"tbl\"><tr><th>Amine</th><th class=\"n\">pK<sub>b</sub></th></tr>\n<tr><td>NH<sub>3</sub></td><td class=\"n\">4.75</td></tr><tr><td>CH<sub>3</sub>NH<sub>2</sub></td><td class=\"n\">3.38</td></tr><tr><td>(CH<sub>3</sub>)<sub>2</sub>NH</td><td class=\"n\">3.27</td></tr><tr><td>(CH<sub>3</sub>)<sub>3</sub>N</td><td class=\"n\">4.22</td></tr><tr><td>C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub></td><td class=\"n\">3.29</td></tr>\n<tr><td>(C<sub>2</sub>H<sub>5</sub>)<sub>2</sub>NH</td><td class=\"n\"><span class=\"circ\">3.00<svg viewBox=\"0 0 80 36\" preserveAspectRatio=\"none\"><path d=\"M8 20 C4 6,40 -2,68 6 C84 12,76 32,42 32 C14 33,2 26,12 12\" fill=\"none\" stroke=\"#c2182f\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></span></td></tr>\n<tr><td>(C<sub>2</sub>H<sub>5</sub>)<sub>3</sub>N</td><td class=\"n\">3.25</td></tr><tr><td>C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub></td><td class=\"n\">9.38</td></tr></table>\n<p>In water: <span class=\"mk hh\">(C<sub>2</sub>H<sub>5</sub>)<sub>2</sub>NH &gt; (C<sub>2</sub>H<sub>5</sub>)<sub>3</sub>N &gt; C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub> &gt; NH<sub>3</sub></span>. <span class=\"x hh\">Aniline is far weaker</span>, its lone pair is spread into the ring.</p>\n</div>\n<div class=\"sticky hw\" style=\"margin-left:8px\"><span class=\"tape\"></span>more +I = more basic<br>but more bulk = less solvation!</div>\n<svg class=\"d side\" viewBox=\"0 0 90 60\" style=\"right:126px;top:668px;width:34px;height:20px\"><path d=\"M84 30 C64 34,40 30,10 30\" fill=\"none\" stroke=\"#c2182f\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M10 30 L26 20 M10 30 L26 42\" fill=\"none\" stroke=\"#c2182f\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg>\n<p class=\"hw x side\" style=\"position:absolute;right:18px;top:640px;font-size:13px;line-height:18px;transform:rotate(-3deg);width:104px;margin:0\">smallest pKb = strongest!</p>",
+ "beyond": "<div class=\"pr\"><p>In the gas phase, more and bigger alkyl groups on N make the amine a stronger base: <span class=\"mkg hh\">(CH<sub>3</sub>)<sub>3</sub>N &gt; (CH<sub>3</sub>)<sub>2</sub>NH &gt; CH<sub>3</sub>NH<sub>2</sub> &gt; NH<sub>3</sub></span>. In water this trend <span class=\"t hh\">does not appear</span>: the ions are stabilised by the solvent, so the differences shrink to about tenfold steps. Aniline is roughly <span class=\"x hh\">a million times weaker</span> than cyclohexylamine, because its lone pair is delocalised into the ring.</p>\n<p style=\"font-size:13.5px;line-height:20px;color:#5b5f88;margin:0\">Summarised from Roberts and Caserio, <i>Basic Principles of Organic Chemistry</i>, 2nd ed. (1977), via <a href=\"https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Basic_Principles_of_Organic_Chemistry_(Roberts_and_Caserio)/23%3A_Organonitrogen_Compounds_I_-_Amines/23.07%3A_Amines_as_Bases\" style=\"color:#5b5f88\">LibreTexts</a>. Licence: CC BY-NC-SA 4.0.</p></div>",
+ "trap": "<div class=\"hw\" style=\"color:var(--red);transform:rotate(-1.5deg);max-width:360px;margin-top:6px\">★ exam trap: same fact, two styles. Main asks for the answer, Advanced asks which statements survive.</div>",
+ "problems": {
+  "main": [
+   {
+    "t": "JEE Main 2023, 25 Jan, Shift 1",
+    "hint": "Order of methyl amines in water.",
+    "type": "single",
+    "q": "Which is the correct order of basic strength of the methyl-substituted amines in water?",
+    "o": [
+     "Me<sub>2</sub>NH &gt; MeNH<sub>2</sub> &gt; Me<sub>3</sub>N &gt; NH<sub>3</sub>",
+     "Me<sub>2</sub>NH &gt; Me<sub>3</sub>N &gt; MeNH<sub>2</sub> &gt; NH<sub>3</sub>",
+     "NH<sub>3</sub> &gt; Me<sub>3</sub>N &gt; MeNH<sub>2</sub> &gt; Me<sub>2</sub>NH",
+     "Me<sub>3</sub>N &gt; Me<sub>2</sub>NH &gt; MeNH<sub>2</sub> &gt; NH<sub>3</sub>"
+    ],
+    "a": [
+     0
+    ],
+    "s": "pK<sub>b</sub> from the table: 3.27, 3.38, 4.22, 4.75. Smallest is strongest.",
+    "src": [
+     "SATHEE (IIT Kanpur)",
+     "https://sathee.iitk.ac.in/jee-pyq/2023/chemistry/amines/amines_ques_4"
+    ]
+   },
+   {
+    "t": "JEE Main 2023",
+    "hint": "Match the amine with its pK<sub>b</sub>.",
+    "type": "single",
+    "q": "Match List I with List II.<br>List I: A Aniline, B Ethanamine, C N-Ethylethanamine, D N,N-Diethylethanamine.<br>List II (pK<sub>b</sub>): I 3.25, II 3.00, III 9.38, IV 3.29.",
+    "o": [
+     "A-III, B-IV, C-II, D-I",
+     "A-III, B-II, C-IV, D-I",
+     "A-I, B-IV, C-II, D-III",
+     "A-III, B-II, C-I, D-IV"
+    ],
+    "a": [
+     0
+    ],
+    "s": "Aniline is by far the weakest base, so 9.38. The secondary amine has the smallest pK<sub>b</sub> (3.00). Ethylamine is 3.29 and the tertiary amine 3.25.",
+    "src": [
+     "Collegedunia",
+     "https://questions.collegedunia.com/exams/questions/match-list-i-with-list-iilist-i-amines-list-ii-pkb-640f2039b18d9bda7ee3f995"
+    ]
+   },
+   {
+    "t": "JEE Main 2025",
+    "hint": "Aromatic amines against alkyl amines.",
+    "type": "single",
+    "q": "The descending order of basicity of these amines is: A aniline, B <i>p</i>-methoxyaniline, C <i>p</i>-nitroaniline, D methylamine, E dimethylamine.",
+    "o": [
+     "B &gt; E &gt; D &gt; A &gt; C",
+     "E &gt; D &gt; B &gt; A &gt; C",
+     "E &gt; D &gt; A &gt; B &gt; C",
+     "E &gt; A &gt; D &gt; C &gt; B"
+    ],
+    "a": [
+     1
+    ],
+    "s": "Alkyl amines beat aryl amines. Me<sub>2</sub>NH &gt; MeNH<sub>2</sub> in water. Among aryl amines, the donating OMe raises basicity, the withdrawing NO<sub>2</sub> lowers it: <i>p</i>-anisidine &gt; aniline &gt; <i>p</i>-nitroaniline.<br><span style=\"font-size:14px\">The original shows structures. They are given here as names, as in its solution.</span>",
+    "src": [
+     "Collegedunia",
+     "https://questions.collegedunia.com/exams/questions/the-descending-order-of-basicity-of-following-amin-680b86a0484b9e1630cffdca"
+    ]
+   },
+   {
+    "t": "JEE Main 2019, 8 April, Shift 1",
+    "hint": "Order of ethyl amines. Tertiary is not in the options.",
+    "type": "single",
+    "q": "In the following compounds, the decreasing order of basic strength is:",
+    "o": [
+     "C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub> &gt; NH<sub>3</sub> &gt; (C<sub>2</sub>H<sub>5</sub>)<sub>2</sub>NH",
+     "(C<sub>2</sub>H<sub>5</sub>)<sub>2</sub>NH &gt; NH<sub>3</sub> &gt; C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>",
+     "(C<sub>2</sub>H<sub>5</sub>)<sub>2</sub>NH &gt; C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub> &gt; NH<sub>3</sub>",
+     "NH<sub>3</sub> &gt; C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub> &gt; (C<sub>2</sub>H<sub>5</sub>)<sub>2</sub>NH"
+    ],
+    "a": [
+     2
+    ],
+    "s": "pK<sub>b</sub>: 3.00 &lt; 3.29 &lt; 4.75. The +I effect of ethyl groups beats the lost hydrogen bonding.",
+    "src": [
+     "SATHEE (IIT Kanpur)",
+     "https://sathee.iitk.ac.in/jee-pyq-chapterwise/chemistry/aliphatic-compounds-containing-nitrogen/aliphatic-compounds-containing-nitrogen---result-question-6"
+    ]
+   },
+   {
+    "t": "JEE Main 2019, 9 January, Shift 1",
+    "hint": "Ring nitrogens. Beyond NCERT, but asked often.",
+    "type": "single",
+    "q": "Arrange in decreasing order of basicity: piperidine, pyridine, pyrrole.",
+    "o": [
+     "pyridine &gt; pyrrole &gt; piperidine",
+     "piperidine &gt; pyrrole &gt; pyridine",
+     "pyridine &gt; piperidine &gt; pyrrole",
+     "piperidine &gt; pyridine &gt; pyrrole"
+    ],
+    "a": [
+     3
+    ],
+    "s": "Piperidine: sp<sup>3</sup> N, lone pair free. Pyridine: sp<sup>2</sup> N, lone pair free but less basic. Pyrrole: the lone pair is part of the aromatic ring.<br><span style=\"font-size:14px\">The original shows structures. They are given here as names, as in the SATHEE solution.</span>",
+    "src": [
+     "SATHEE (IIT Kanpur)",
+     "https://sathee.iitk.ac.in/jee-pyq-chapterwise/chemistry/aromatic-compounds-containing-nitrogen/aromatic-compounds-containing-nitrogen---result-question-15"
+    ]
+   },
+   {
+    "t": "JEE Main 2014",
+    "hint": "Smallest pK<sub>b</sub> means strongest base.",
+    "type": "single",
+    "q": "Considering the basic strength of amines in aqueous solution, which one has the smallest pK<sub>b</sub> value?",
+    "o": [
+     "(CH<sub>3</sub>)<sub>2</sub>NH",
+     "CH<sub>3</sub>NH<sub>2</sub>",
+     "(CH<sub>3</sub>)<sub>3</sub>N",
+     "C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>"
+    ],
+    "a": [
+     0
+    ],
+    "s": "pK<sub>b</sub>: 3.27, 3.38, 4.22, 9.38. Smallest is (CH<sub>3</sub>)<sub>2</sub>NH.",
+    "src": [
+     "SATHEE (IIT Kanpur)",
+     "https://sathee.iitk.ac.in/jee-pyq-chapterwise/chemistry/aliphatic-compounds-containing-nitrogen/aliphatic-compounds-containing-nitrogen---result-question-16"
+    ]
+   }
+  ],
+  "adv": [
+   {
+    "t": "UVEA practice, Advanced style",
+    "hint": "Several statements, any number can be right. Gas phase vs water.",
+    "type": "multi",
+    "q": "The correct statement(s) about basicity is/are:",
+    "o": [
+     "In the gas phase, 3&deg; &gt; 2&deg; &gt; 1&deg; &gt; NH<sub>3</sub>",
+     "In water, (CH<sub>3</sub>)<sub>3</sub>N is a weaker base than CH<sub>3</sub>NH<sub>2</sub>",
+     "Aniline is a weaker base than C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>",
+     "In water, (C<sub>2</sub>H<sub>5</sub>)<sub>3</sub>N is a stronger base than (C<sub>2</sub>H<sub>5</sub>)<sub>2</sub>NH"
+    ],
+    "a": [
+     0,
+     1,
+     2
+    ],
+    "s": "A: only +I acts, true. B: 4.22 vs 3.38, true. C: 9.38 vs 3.29, true. D: 3.25 vs 3.00, false."
+   },
+   {
+    "t": "UVEA practice, Advanced style",
+    "hint": "Integer type, answer 0 to 9. Count against ammonia.",
+    "type": "int",
+    "q": "How many of CH<sub>3</sub>NH<sub>2</sub>, (CH<sub>3</sub>)<sub>3</sub>N, C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>, (C<sub>2</sub>H<sub>5</sub>)<sub>2</sub>NH and CH<sub>3</sub>CONH<sub>2</sub> are stronger bases than NH<sub>3</sub> in water?",
+    "a": 3,
+    "s": "pK<sub>b</sub> below 4.75: CH<sub>3</sub>NH<sub>2</sub>, (CH<sub>3</sub>)<sub>3</sub>N, (C<sub>2</sub>H<sub>5</sub>)<sub>2</sub>NH. Aniline is weaker, and the amide is almost neutral."
+   },
+   {
+    "t": "UVEA practice, Advanced style",
+    "hint": "Steric inhibition of resonance. A favourite twist.",
+    "type": "multi",
+    "q": "N,N-dimethyl-<i>o</i>-toluidine is compared with N,N-dimethylaniline. The correct statement(s):",
+    "o": [
+     "N,N-dimethyl-<i>o</i>-toluidine is the stronger base",
+     "The <i>ortho</i> methyl group twists the NMe<sub>2</sub> group out of the ring plane",
+     "The <i>ortho</i> methyl group makes the lone pair more delocalised into the ring",
+     "N,N-dimethylaniline is the stronger base"
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "s": "B twists the group, so the lone pair cannot enter the ring (inhibited resonance). It stays on N, so the amine is more basic, so A is true. C and D are false."
+   },
+   {
+    "t": "UVEA practice, Advanced style",
+    "hint": "Which N is protonated, and why so basic.",
+    "type": "single",
+    "q": "Guanidine, HN=C(NH<sub>2</sub>)<sub>2</sub>, is a very strong organic base (pK<sub>a</sub> of its conjugate acid about 13.6). Protonation occurs on:",
+    "o": [
+     "the =NH nitrogen, because the ion has three equivalent resonance forms",
+     "an NH<sub>2</sub> nitrogen, because it is sp<sup>3</sup>",
+     "the =NH nitrogen, because it is sp<sup>2</sup> and holds its lone pair tightly",
+     "any nitrogen equally, with no resonance"
+    ],
+    "a": [
+     0
+    ],
+    "s": "Protonating the =NH nitrogen gives guanidinium, where the charge is shared over three nitrogens through three equivalent resonance forms. That stability makes the base strong."
+   }
+  ]
+ }
+}
