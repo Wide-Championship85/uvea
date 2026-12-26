@@ -1267,7 +1267,10 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
 .home-mosaic #ultimate .ultimate-mini{flex-basis:300px}
 .home-mosaic #memory-book{grid-area:3/1/4/4;min-width:0;margin:0;max-width:none;padding:30px 26px;gap:18px}
 .home-mosaic #memory-book .uvbook-art{transform:scale(.82);transform-origin:center}
-.home-mosaic #concept-search{grid-area:3/4/4/7;min-width:0;max-width:none;margin:0;padding:30px 26px;gap:22px}
+.home-mosaic #concept-search{grid-area:3/4/4/7;grid-template-columns:1fr;min-width:0;max-width:none;margin:0;padding:30px 26px;gap:18px}
+.home-mosaic #concept-search .concept-feature-copy{max-width:none}
+.home-mosaic #concept-search h2{max-width:18ch;font-size:clamp(30px,3.2vw,42px);line-height:1.1}
+.home-mosaic #concept-search .concept-feature-art{width:min(100%,380px);min-height:220px;margin:0 auto}
 .home-mosaic #concept-search .concept-feature-art{transform:scale(.86);transform-origin:center}
 @media(max-width:959px){.home-mosaic{gap:18px}.home-mosaic #pHl{grid-area:1/1/2/4}.home-mosaic #pRef{grid-area:1/4/2/7}.home-mosaic #ultimate{grid-area:2/2/3/6;max-width:760px}.home-mosaic #memory-book{grid-area:3/1/4/4}.home-mosaic #concept-search{grid-area:3/4/4/7;grid-template-columns:1fr}.home-mosaic #memory-book .uvbook-art,.home-mosaic #concept-search .concept-feature-art{transform:scale(.72)}}
 @media(max-width:699px){.home-mosaic{display:flex;flex-direction:column;gap:18px;margin-bottom:32px;padding:0 14px}.home-mosaic>.grid{display:contents}.home-mosaic #ultimate{order:-1;width:100%;max-width:none;min-height:0;margin:0;padding:24px 20px}.home-mosaic #ultimate .uvbook-copy h2{font-size:34px}.home-mosaic #memory-book,.home-mosaic #concept-search{width:100%;margin:0;padding:24px 20px}.home-mosaic #pHl,.home-mosaic #pRef{width:100%;margin:0}.home-mosaic #memory-book .uvbook-art,.home-mosaic #concept-search .concept-feature-art{transform:none}}
@@ -1526,6 +1529,9 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
  const dotBtns=[].slice.call(dots.children);
  let cur=0,drag=null,dx=0,started=false;
   const N=labels.length;
+  const motionOK=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let autoTimer=0,autoHovered=false,autoFocused=false,autoVisible=!('IntersectionObserver'in window);
+  function rotateNext(){clearTimeout(autoTimer);autoTimer=0;if(!motionOK||document.hidden||!autoVisible||autoHovered||autoFocused)return;autoTimer=setTimeout(()=>go((cur+1)%N),10000)}
  function load(k){const f=slides[k].querySelector('iframe');if(f&&srcs[k]&&!f.getAttribute('src'))f.setAttribute('src',srcs[k])}
  function paint(){
   track.style.transform='translate3d(calc('+(-cur*100)+'% + '+dx+'px),0,0)';
@@ -1550,6 +1556,7 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
   /* the live demo behind a laptop that slid away is paused by unloading it, so only one preview runs at a time */
   for(let i=1;i<N;i++){if(i!==k){const f=slides[i].querySelector('iframe');if(f&&f.getAttribute('src'))setTimeout(()=>{if(cur!==i){f.removeAttribute('src')}},900)}}
   paint();
+   rotateNext();
  }
  prev.addEventListener('click',()=>go(cur-1));
  next.addEventListener('click',()=>go(cur+1));
@@ -1570,6 +1577,12 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
   if(was){const th=Math.min(80,stage.clientWidth*.15);if(m<-th)go(cur+1);else if(m>th)go(cur-1);else{dx=0;paint()}}
  }
  stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+  sec.addEventListener('mouseenter',()=>{autoHovered=true;rotateNext()});
+  sec.addEventListener('mouseleave',()=>{autoHovered=false;rotateNext()});
+  sec.addEventListener('focusin',()=>{autoFocused=true;rotateNext()});
+  sec.addEventListener('focusout',e=>{if(!sec.contains(e.relatedTarget)){autoFocused=false;rotateNext()}});
+  document.addEventListener('visibilitychange',rotateNext);
+  if('IntersectionObserver'in window)new IntersectionObserver(es=>{autoVisible=!!(es[0]&&es[0].isIntersecting);rotateNext()},{threshold:.15}).observe(sec);
 
  /* trackpad: two-finger horizontal swipe */
  let lastWheel=0,moved=0,locked=false;
