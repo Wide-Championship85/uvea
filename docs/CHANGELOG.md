@@ -3,6 +3,12 @@
 
 # Changelog (features and logic, newest first)
 
+## 2026-12-26 (UVEA Ultimate concept library)
+* Reworked Ultimate into a static live concept search and paginated library generated from NCERT cards: 818 section-level concepts across 26 chapters, with rich NCERT linkage in Amines, Haloalkanes, Alcohols/Phenols/Ethers, Aldehydes/Ketones, Solutions and Equilibrium. The remaining chapters are deliberately documented as thin section coverage. Exam weight is a note-count review-priority heuristic, not a measured exam statistic.
+* Added an 83,175-byte gzipped search index, lazy chapter payloads, filters, progress states, NCERT image-map reuse and an accessible figure lightbox. Improved the home Ultimate preview. Chromium checks caught and fixed missing note IDs and a missing lazy image-map load before completion.
+* Added offline source registry, robots-aware collector, staging/dedupe/matching, SATHEE parser fixture, disabled-by-default source publication, source inventory and image audit. No source pages or new figures were fetched or published in this implementation. Existing `amn-basicity.json` was preserved exactly; its legacy source references remain unreviewed.
+* Verification: registry checker passes; image audit resolves 857/857 referenced keys. Chromium checks covered search aliases/typos, library filters, progress, single/multi/integer pager controls, figures and layouts at 1366, 390, 412 and 768 px with no horizontal overflow. It reports 173 existing NCERT image assets over 150 KB. Real phone Safari, real fonts, storage-blocked mode and slow-network behavior were not verified.
+
 ## 2026-12-26 (Purpose-based repository layout)
 * Grouped the application by purpose: pages in `site/pages/`, browser code in `site/scripts/`, chapter files in `site/data/`, and media in `site/assets/`. Kept the old root page URLs as immediate redirects. Updated documentation, chapter validation, audio generation, image upload, and the audio workflow to use the new paths.
 

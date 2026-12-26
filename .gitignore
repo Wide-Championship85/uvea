@@ -6,3 +6,7 @@ supabase/.temp/
 node_modules/
 __pycache__/
 *.py[cod]
+tools/ultimate/raw/
+tools/ultimate/inbox/*
+tools/ultimate/staging/*
+!tools/ultimate/staging/.gitkeep

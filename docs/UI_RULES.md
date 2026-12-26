@@ -53,3 +53,8 @@
 - The stage must not be focusable (`tabindex`), because every focusable element plays the front-page click sound.
 
 - Phone fit rule: an open laptop must never be wider than the screen. The Overview push-in zoom is capped (`push()`: at most `.96 * screen width / laptop width`), mobile laptop width is `90vw`, and the Concept Search page clips the orbiting chips (`.cs-orbit{overflow:hidden}`) so the page is never wider than the phone. Check at 360, 390, 412 and 768 px.
+
+# UVEA Ultimate
+- Ultimate uses the shared dotted-paper and notebook palette; its library cards assemble with transform/opacity transitions and only decorative loops calm under reduced motion.
+- On phone widths, keep search sticky and figures within the card width. Figures are taped-paper cutouts with explicit dimensions, meaningful alt text and a keyboard-accessible lightbox.
+- Show progress as text labels and guard every localStorage read/write so blocked storage never prevents search or reading.

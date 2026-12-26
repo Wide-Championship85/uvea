@@ -1,0 +1,44 @@
+{
+  "sources": [
+    {
+      "id": "sathee",
+      "name": "SATHEE",
+      "base_url": "https://sathee.iitk.ac.in/",
+      "terms_url": "",
+      "terms_note": "not inspected yet; record page-specific terms before collection",
+      "publish_ok": false,
+      "recorded_date": "2026-12-26",
+      "terms_checked_date": null
+    },
+    {
+      "id": "nta",
+      "name": "National Testing Agency",
+      "base_url": "https://nta.ac.in/",
+      "terms_url": "",
+      "terms_note": "not inspected yet; record page-specific terms before collection",
+      "publish_ok": false,
+      "recorded_date": "2026-12-26",
+      "terms_checked_date": null
+    },
+    {
+      "id": "libretexts",
+      "name": "Chemistry LibreTexts",
+      "base_url": "https://chem.libretexts.org/",
+      "terms_url": "",
+      "terms_note": "not inspected yet; record page-specific terms before collection",
+      "publish_ok": false,
+      "recorded_date": "2026-12-26",
+      "terms_checked_date": null
+    },
+    {
+      "id": "collegedunia-legacy",
+      "name": "Collegedunia (legacy pilot references)",
+      "base_url": "https://collegedunia.com/",
+      "terms_url": "",
+      "terms_note": "legacy URLs occur in preserved amn-basicity.json; not approved for new publication",
+      "publish_ok": false,
+      "recorded_date": "2026-12-26",
+      "terms_checked_date": null
+    }
+  ]
+}

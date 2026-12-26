@@ -1,0 +1,26 @@
+{
+  "sathee": {
+    "collected": 0,
+    "verified": 0,
+    "ready_to_ship": 0,
+    "published": 0
+  },
+  "nta": {
+    "collected": 0,
+    "verified": 0,
+    "ready_to_ship": 0,
+    "published": 0
+  },
+  "libretexts": {
+    "collected": 0,
+    "verified": 0,
+    "ready_to_ship": 0,
+    "published": 0
+  },
+  "collegedunia-legacy": {
+    "collected": 0,
+    "verified": 0,
+    "ready_to_ship": 0,
+    "published": 0
+  }
+}

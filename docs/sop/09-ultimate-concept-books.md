@@ -1,25 +1,33 @@
-# SOP 09 — UVEA Ultimate concept books
+# SOP 09 — UVEA Ultimate concept library
 
-A concept book is one notebook spread for one concept: left page = NCERT core (printed text, handwritten key words), right page = Beyond NCERT + "How the exams ask it" (one clickable problem per page). The page is `site/pages/ultimate.html`; each book is one JSON file in `site/data/ultimate/`, listed in `site/data/ultimate/index.json`. Pilot: `amn-basicity` (Basicity of amines).
+Ultimate is a static, data-driven concept search and library. `site/pages/ultimate.html` reads the compact registry/index first and fetches one chapter payload only when a concept opens. The generated registry currently contains 818 section-derived concepts across 26 NCERT chemistry chapters. Rich NCERT linkage is currently limited to Amines, Haloalkanes, Alcohols/Phenols/Ethers, Aldehydes/Ketones, Solutions and Equilibrium. Other chapters are complete topic coverage but thin, section-level entries. The Basicity of amines pilot JSON remains the preserved visual reference.
 
-## Rules (owner's decisions)
-* UVEA is free, no ads, no paid plans. Because of that, CC BY-NC-SA material is usable **with credit**. If UVEA ever turns commercial, remove every non-commercial source first.
-* Never copy a source's text. Beyond NCERT is a short summary in our own words plus a credit line that names the book, links the page and states the licence. Allowed so far: LibreTexts books marked CC BY-NC-SA 4.0 (for example Roberts and Caserio). **Not allowed:** OpenStax-derived pages (OpenStax forbids AI use), Allen, PW, Vedantu, Toppr and similar coaching sites.
-* Real exam problems: only with an exam label (exam, year, shift if known) that the source page shows, and a source link. Reword nothing that you cannot verify; give structures that are images as names and say so. Check each answer against the chemistry; if an aggregator page contradicts itself or standard theory, do not use it.
-* JEE Advanced: use a real question only if a source shows an "Advanced" label with a year. Otherwise write an original problem in Advanced style and label it `UVEA practice, Advanced style`.
-* The site must not say "new", "launch" or "latest".
-* Visitors never trigger scraping or AI. All content is written ahead of time into the JSON files.
+## Data and build
 
-## Steps
-1. Pick the concept. Restate the plan to the owner in one line.
-2. Write the left page HTML (`left`): crumb `<p class="crumb hw">`, title `<h1 class="hw">`, printed text inside `<div class="pr">`, key words in `hh` spans: `mk` yellow, `t` blue underline, `x` red. Copy the structure of `amn-basicity.json`.
-3. Write `beyond` (summary + credit line with licence) and `problems.main` / `problems.adv`. Problem fields: `t` label, `hint`, `type` (`single`, `multi` or `int`), `q`, `o` (options), `a` (answer index list, or an integer for `int`), `s` solution, `src` `[name, url]`.
-4. Add the book to `index.json` (`id`, `title`, `chapterId`, `chapter`, `cls`, `blurb`).
-5. `python3 tools/check_ultimate.py` must print `RESULT: PASS`.
-6. Test with a local server (`python3 -m http.server`) at 1366 and 390 px: shelf, book, click a wrong and a right option, multi-select, integer, Previous/Next across tabs, no horizontal scroll, no page errors.
-7. Append `docs/CHANGELOG.md`, commit locally, ask before pushing ([SOP 06](06-release.md)). No Studio publish is needed (these files are not chapter data).
+1. `tools/build_ultimate.py --init` regenerates candidate concepts from `site/data/seed-chapters.json`; review stable IDs, aliases, chapters and note links before accepting the result. Never edit `seed-chapters.json` or `highlights.html` for this task.
+2. `python tools/build_ultimate.py` creates `concepts.json`, one lazy chapter payload per chapter, `images.json`, and `index.json`. It does not copy optional source content into the site.
+3. `python tools/check_ultimate.py` validates the registry, links, aliases, answer formats, provenance gates and optional content.
+4. `python tools/check_ultimate_images.py` resolves every NCERT image reference, verifies local files and dimensions, and prints the largest local assets. Existing library images over 150 KB are reported, not silently rewritten.
+5. Keep the gzipped index below 150 KB. `weight` is a note-count review-priority heuristic, not measured exam frequency. Thin concept entries must not imply they have verified questions or Beyond NCERT text.
 
-## Pitfalls
-* Handwriting jitter (`jit()`) splits text into letters: never nest `hh` elements inside `hh` elements.
-* Fonts (Comic Relief, Crimson Text) come from Google Fonts; they are unreachable in the sandbox, so screenshots there use fallback fonts.
-* The root `ultimate.html` is only a redirect to `site/pages/ultimate.html`.
+## Source collection and publication gate
+
+`tools/ultimate/sources.json` records source identity, terms notes, date and `publish_ok` (false by default). `collect.py --source <id> --url <https-url>` fetches one registered host after checking robots.txt, with a one-second minimum wait and no login, CAPTCHA or block bypass. Raw pages and metadata go under ignored `tools/ultimate/raw/`. The explicit SATHEE parser is a review extractor; its fixture test is `python tools/ultimate/test_parser.py`.
+
+Put manually reviewed JSON records in ignored `tools/ultimate/staging/`, then run `python tools/ultimate/ingest.py` to normalize, hash-dedupe, match by registered names/aliases and list unmatched records. A match is not verification. A problem is publishable only after an independent answer check and checking its chemistry against the linked NCERT notes; set `status: verified`, `answer_verified_by`, source ID/URL and an explicit exam label. `publish_staged.py` only writes records from sources whose `publish_ok` is true; run it before `python tools/build_ultimate.py` so the index reflects eligible problem files. The checker rejects new records from disabled sources. Never label a practice question as an actual exam question.
+
+The legacy `amn-basicity.json` is preserved byte-for-byte and is excluded from the new publication gate. Its historical source URLs have not been re-reviewed here. `site/data/ultimate/SOURCES.md` describes this caveat and source status. Run `python tools/ultimate/drop_noncommercial.py --apply` to switch off enabled sources whose recorded terms include NC.
+
+## Images and presentation
+
+Ultimate reuses the same NCERT image keys as the existing notes app. Images have width/height, lazy loading after the first visible item, async decoding, descriptive note-title alt text, an accessible button/lightbox and a small taped-paper treatment. Extra images marked `imgKind: extra` are not presented as NCERT figures. The addendum's tight-crop rules apply to new problem/Beyond figures; none were added in this implementation, so there are no crop sidecars or contact sheets to review.
+
+At the card level, keep the existing notebook look and interaction. The library stays paginated, with status in localStorage key `uvea-ultimate` guarded against storage exceptions. On phones, keep the search sticky, targets usable, and content inside the viewport. Reduced motion only calms decorative Ultimate loops; do not change Overview or Concept Search laptop motion.
+
+## Visual and interaction verification
+
+Use the repo's local static server and Chromium. Check 1366, 390, 412 and 768 px, including search, a generic concept, the Basicity pilot, library filters and progress. Verify `document.documentElement.scrollWidth === innerWidth`, keyboard focus, direct `?c=`/`?q=` routes, and the image lightbox. For search ranking, include pKa/basicity, SN2, NH3, Kohlrausch, Le Chatelier, benzene, typo `enthalphy`, and random concept. Report if real phone Safari, external fonts or blocked storage could not be verified.
+
+## Release
+
+Append `docs/CHANGELOG.md`, update `docs/ARCHITECTURE.md` when behavior or data flow changes, and keep this procedure current. Commit locally only. Never push unless the owner explicitly asks in a later instruction.
