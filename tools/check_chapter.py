@@ -6,12 +6,15 @@ Exit code 1 = at least one HARD FAIL. See docs/STRICT_RULES.md for the meaning o
 import json, re, sys, os
 from html.parser import HTMLParser
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
+SITE = R + 'site/'
+PAGES = SITE + 'pages/'
+DATA = SITE + 'data/'
 cid = sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__)
 REF = '--ref' in sys.argv
-seed = {c['id']: c for c in json.load(open(R + 'seed-chapters.json', encoding='utf-8'))}
-imgs = json.load(open(R + 'seed-images.json', encoding='utf-8'))
-html = open(R + 'highlights.html', encoding='utf-8').read()
-if cid not in seed: sys.exit(f'chapter {cid} not in seed-chapters.json')
+seed = {c['id']: c for c in json.load(open(DATA + 'seed-chapters.json', encoding='utf-8'))}
+imgs = json.load(open(DATA + 'seed-images.json', encoding='utf-8'))
+html = open(PAGES + 'highlights.html', encoding='utf-8').read()
+if cid not in seed: sys.exit(f'chapter {cid} not in site/data/seed-chapters.json')
 c = seed[cid]; secs = c['secs']; pts = [p for s in secs for p in s['p']]
 fails, warns = [], []
 F = lambda m: fails.append(m); W = lambda m: warns.append(m)
@@ -20,16 +23,16 @@ words = lambda h: len(re.sub(r'<[^>]+>', ' ', h).split())
 # 1. metadata
 if not re.fullmatch(r'(Unit \d+(, Lab Manual)?|Lab Manual|Reaction library)', c.get('unit', '')): F(f"unit label '{c.get('unit')}' is not 'Unit N'")
 if not c.get('cls'): F('missing cls')
-# 2. highlights.html and seed agree
+# 2. site/pages/highlights.html and site/data/seed-chapters.json agree
 i0 = [m.start() for m in re.finditer(r'\n\s*"?id"?: "%s",\n\s*"?name"?:' % cid, html)]
-if not i0: F('chapter block not found in highlights.html (must exist in highlights.html AND seed-chapters.json)')
+if not i0: F('chapter block not found in site/pages/highlights.html (must exist in site/pages/highlights.html AND site/data/seed-chapters.json)')
 else:
     blk = html[i0[0]:i0[0] + 4000000]
     nxt = re.search(r'\n\s*"?id"?: "(?!%s)[a-z0-9]+",\n\s*"?name"?:' % cid, blk)
     if nxt: blk = blk[:nxt.start()]
     hid = re.findall(r'"?id"?: "(%s\d+-\d+)"' % cid, blk)
     sid = [p['id'] for p in pts]
-    if hid != sid: F(f'highlights.html and seed-chapters.json differ in point ids ({len(hid)} vs {len(sid)}) - update BOTH')
+    if hid != sid: F(f'site/pages/highlights.html and site/data/seed-chapters.json differ in point ids ({len(hid)} vs {len(sid)}) - update BOTH')
 # 3. structure
 if len(set(p['id'] for p in pts)) != len(pts): F('duplicate point ids')
 if secs[-1]['t'] != 'Summary Wrap-Up Points': F("last section must be 'Summary Wrap-Up Points'")
@@ -98,13 +101,14 @@ for p in withimg:
     if words(p['h']) < 10: F(f"point {p['id']} has an image but almost no text takeaway ({words(p['h'])} words)")
     for k in p['img']:
         f = imgs.get(k)
-        if not f: F(f'image key {k} missing from seed-images.json'); continue
+        if not f: F(f'image key {k} missing from site/data/seed-images.json'); continue
         # Legacy image entries store [URL, page_numbers]; rebuilt chapters may
         # use a local repository path string. Validate the actual image source.
         if isinstance(f, (list, tuple)): f = f[0] if f else ''
         if f.startswith('http'): continue
-        if not os.path.isfile(R + f) or os.path.getsize(R + f) < 1500: F(f'image file {f} missing or empty')
-        if not re.search(r'["\']?%s["\']?\s*:' % re.escape(k), html): F(f'image key {k} missing from the IMG map in highlights.html')
+        image_path = PAGES + f
+        if not os.path.isfile(image_path) or os.path.getsize(image_path) < 1500: F(f'image file {f} missing or empty')
+        if not re.search(r'["\']?%s["\']?\s*:' % re.escape(k), html): F(f'image key {k} missing from the IMG map in site/pages/highlights.html')
 ids = set(k for p in withimg for k in p['img'])
 dup = [k for k in ids if sum(k in q['img'] for q in withimg) > 1]
 if dup and not REF: W(f'image used on more than one point: {dup[:5]}')

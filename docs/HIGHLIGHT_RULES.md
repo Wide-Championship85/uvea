@@ -1,7 +1,7 @@
 # UVEA highlighting rules (the rule set)
 
 **Every person or AI agent that edits notes must follow this file.** It is the single source of truth for how text is
-highlighted in `highlights.html` (the `CH` data), `seed-chapters.json`, and the Studio editor palette.
+highlighted in `site/pages/highlights.html` (the `CH` data), `site/data/seed-chapters.json`, and the Studio editor palette.
 Reference style: the **Solutions** chapter (`sol`) for how much / what kind of text gets highlighted; the exact
 classes below for markup.
 
@@ -62,5 +62,5 @@ plain `<mark>` → `m2`; `span.hn` → `b.nm`; `span.hl-name` → `b.nm`; `hl-ex
 2. `tags` follow the rule (`k` ⇔ has highlight).
 3. HTML is balanced (every `<mark>`, `<b>`, `<span>` closed; no marks nested in marks).
 4. Tables use `<div class='tw'><table>…` (single-quoted class so the renderer does not wrap it in `<p>`).
-5. Both `highlights.html` (`const CH`) and `seed-chapters.json` were updated (see `docs/ARCHITECTURE.md`).
+5. Both `site/pages/highlights.html` (`const CH`) and `site/data/seed-chapters.json` were updated (see `docs/ARCHITECTURE.md`).
 6. Rendered once in the browser and looked at.

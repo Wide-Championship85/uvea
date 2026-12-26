@@ -14,7 +14,7 @@ Companion docs (still mandatory, this file does not replace them): `HIGHLIGHT_RU
 2. Never paste or ask for tokens/secret keys. Say plainly when Supabase or the live site is unreachable; never claim a live or DB test you did not run.
 3. Do not invent facts. Everything comes from the NCERT PDF the owner supplied (current reprint). Added material (comparison table, "why", answers to unanswered intext questions) must be correct NCERT-level chemistry and **labelled as added** (heading "Comparison: …" or title "Added …").
 4. Work on a copy of attachments; never edit uploads. Do not touch other chapters while rebuilding one.
-5. Before pushing (after approval): `git fetch`; if `origin/main` moved, rebase and **re-apply your chapter to `seed-chapters.json` / `seed-images.json` from the merged files** (never overwrite another agent's chapters; re-run the checker on every chapter you touched and on the neighbours).
+5. Before pushing (after approval): `git fetch`; if `origin/main` moved, rebase and **re-apply your chapter to `site/data/seed-chapters.json` / `site/data/seed-images.json` from the merged files** (never overwrite another agent's chapters; re-run the checker on every chapter you touched and on the neighbours).
 
 ## 1. Coverage — nothing from the NCERT unit may be dropped
 Read **every page** of the PDF (if the text layer is damaged, read page images). The chapter must contain, in NCERT order:
@@ -53,7 +53,7 @@ Missing a figure or table that exists in the PDF is a defect. Count them (`pdfim
 * **Look at every crop** (contact sheet) before using it. Fix clipped, empty or cluttered crops.
 * A chapter needs screenshots on **≥ 7 % of its points** (reference rebuilds: 11–60 %). Organic and bonding chapters (many structures) are expected to be well above that.
 * The point that carries an image **also carries a text takeaway** of ≥ 10 words (numbers from tables stated in text or in an HTML table). Never leave information only inside a picture.
-* Files: `ncert-images/<chapter-prefix>-<name>.png`; keys `nc_<prefix>_<name>` (quoted in the `IMG` map in `highlights.html`, and in `seed-images.json`). Do not reuse one key on several points.
+* Files: `site/assets/images/ncert-images/<chapter-prefix>-<name>.png`; keys `nc_<prefix>_<name>` (quoted in the `IMG` map in `site/pages/highlights.html`, and in `site/data/seed-images.json`). Do not reuse one key on several points.
 * The repo copy is what the site shows; the Supabase copy only exists if the owner runs `upload-ncert-images.ps1`. Say so; do not claim otherwise.
 
 ## 5. Tables and writing quality
@@ -64,8 +64,8 @@ Missing a figure or table that exists in the PDF is a defect. Count them (`pdfim
 * Point `h` starts with `<p`, `<ul` or `<div class='tw'`, and all tags balance.
 
 ## 6. Files that must change together (every chapter change)
-1. `highlights.html` (chapter block + `IMG` entries) **and** `seed-chapters.json` **and** `seed-images.json` — identical point ids. (Do not leave a chapter in only one of them.)
-2. `ncert-images/<prefix>-*.png` (new crops).
+1. `site/pages/highlights.html` (chapter block + `IMG` entries) **and** `site/data/seed-chapters.json` **and** `site/data/seed-images.json` — identical point ids. (Do not leave a chapter in only one of them.)
+2. `site/assets/images/ncert-images/<prefix>-*.png` (new crops).
 3. `docs/CHANGELOG.md` — dated entry: chapter, section/point/crop counts, unit-label fixes, what was added, remaining gaps.
 4. `docs/ARCHITECTURE.md` only if logic changed. Never write secrets or tool-specific notes into the repo docs.
 5. Commit message states chapter, counts, and ends with the required attribution lines.

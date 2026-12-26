@@ -8,7 +8,7 @@ Read this index first, then open the SOP that matches the job. Each SOP is a num
 | Build or rebuild a chapter from an NCERT PDF | [01-chapter-build.md](01-chapter-build.md) |
 | Crop and attach NCERT figures, tables, examples | [02-images.md](02-images.md) |
 | Build the voice (audio) of a chapter | [../VOICE_SOP.md](../VOICE_SOP.md) |
-| Change Interactive mode (`interactive.js`) | [03-interactive-mode.md](03-interactive-mode.md) |
+| Change Interactive mode (`site/scripts/interactive.js`) | [03-interactive-mode.md](03-interactive-mode.md) |
 | Change the home page, Concept Search page, laptops, animations | [04-ui-changes.md](04-ui-changes.md) |
 | Test anything (Playwright recipes, phone checks) | [05-testing.md](05-testing.md) |
 | Commit, push, publish through Studio, record in docs | [06-release.md](06-release.md) |

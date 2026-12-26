@@ -49,7 +49,7 @@
     const sel = $(".uv-sc", m), go = $(".uv-go", m), er = $(".uv-e", m); let files;
     $(".uv-no", m).onclick = () => m.remove();
     try {
-      const v = "?v=" + Date.now(), [c, i] = await Promise.all(["seed-chapters.json", "seed-images.json"].map((f) => fetch(f + v, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); })));
+      const v = "?v=" + Date.now(), [c, i] = await Promise.all(["../data/seed-chapters.json", "../data/seed-images.json"].map((f) => fetch(f + v, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); })));
       files = { c: Array.isArray(c) ? c : c.chapters, i };
       sel.innerHTML = `<option value="">Choose…</option><option value="*">ALL chapters and images</option>` + files.c.map((x) => `<option value="${x.id}">${(x.name || x.id).replace(/</g, "&lt;")}</option>`).join("");
       go.disabled = false;

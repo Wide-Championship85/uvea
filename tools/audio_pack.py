@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Manual voice route (no API key): make scripts to paste into Google AI Studio, then cut the audio you get back.
 
-  python3 tools/audio_pack.py export bc [--per 8]        -> audio/pack/bc/STYLE.txt, chunk-01.txt, ... and index.json
-  python3 tools/audio_pack.py import bc 1 chunk-01.wav   -> cuts the chunk into one clip per card, saves audio/bc/<card>.webm
+  python3 tools/audio_pack.py export bc [--per 8]        -> site/assets/audio/pack/bc/STYLE.txt, chunk-01.txt, ... and index.json
+  python3 tools/audio_pack.py import bc 1 chunk-01.wav   -> cuts the chunk into one clip per card, saves site/assets/audio/bc/<card>.webm
                                                            and marks the cards "manual" so make_audio.py never overwrites them
 
 Cutting uses the pauses between cards (ffmpeg silencedetect) and checks every clip against the words of its card.
@@ -12,6 +12,9 @@ import argparse, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+SITE = os.path.join(ROOT, "site")
+DATA = os.path.join(SITE, "data")
+AUDIO = os.path.join(SITE, "assets", "audio")
 sys.path.insert(0, HERE)
 import make_audio as M  # reuse the card reader and the pronunciation layer
 
@@ -45,10 +48,10 @@ def spoken_for(card, scripts):
 
 def export(a):
     cards = M.cards_of(a.chapter, a.source)
-    scripts = jload(os.path.join(ROOT, "audio", "scripts", a.chapter + ".json"), {})
-    manifest = jload(os.path.join(ROOT, "audio", "manifest.json"), {"cards": {}})
+    scripts = jload(os.path.join(AUDIO, "scripts", a.chapter + ".json"), {})
+    manifest = jload(os.path.join(AUDIO, "manifest.json"), {"cards": {}})
     todo = cards if a.all else [c for c in cards if c["id"] not in manifest.get("cards", {})]
-    out = os.path.join(ROOT, "audio", "pack", a.chapter)
+    out = os.path.join(AUDIO, "pack", a.chapter)
     idxp = os.path.join(out, "index.json")
     if os.path.exists(idxp) and not a.force:
         raise SystemExit(f"{idxp} exists. Use --force to rebuild the chunks (chunk numbers will change).")
@@ -136,7 +139,7 @@ def choose_cuts(gs, words, total):
 
 
 def do_import(a):
-    idx = jload(os.path.join(ROOT, "audio", "pack", a.chapter, "index.json"), None)
+    idx = jload(os.path.join(AUDIO, "pack", a.chapter, "index.json"), None)
     if not idx:
         raise SystemExit("Run export first.")
     if not (1 <= a.chunk <= len(idx["chunks"])):
@@ -173,12 +176,12 @@ def do_import(a):
     if problems and not a.accept:
         raise SystemExit("The cut points look wrong, so nothing was saved:\n  " + "\n  ".join(problems) +
                          "\nRedo the chunk with clearer pauses, or add --accept to save anyway.")
-    manifest = jload(os.path.join(ROOT, "audio", "manifest.json"), {"version": 1, "cards": {}})
-    spath = os.path.join(ROOT, "audio", "scripts", a.chapter + ".json")
+    manifest = jload(os.path.join(AUDIO, "manifest.json"), {"version": 1, "cards": {}})
+    spath = os.path.join(AUDIO, "scripts", a.chapter + ".json")
     scripts = jload(spath, {})
-    os.makedirs(os.path.join(ROOT, "audio", a.chapter), exist_ok=True)
+    os.makedirs(os.path.join(AUDIO, a.chapter), exist_ok=True)
     for k, it in enumerate(items):
-        out = os.path.join(ROOT, "audio", a.chapter, it["id"] + ".webm")
+        out = os.path.join(AUDIO, a.chapter, it["id"] + ".webm")
         tmp = out + ".cut.wav"
         # step 1: exact cut (start/end AFTER -i; fast seek before -i is wrong on AI Studio WAVs), no filters
         r = run(["ffmpeg", "-y", "-loglevel", "error", "-i", a.audio, "-ss", f"{starts[k]:.3f}", "-to", f"{ends[k]:.3f}",
@@ -198,12 +201,12 @@ def do_import(a):
         if secs < 0.85 * span - 2.5:  # the clip must hold nearly all of the audio between its two cuts
             os.remove(out)
             raise SystemExit(f"{it['id']}: clip is {secs:.1f}s but its cut span is {span:.1f}s, so the cut failed. Nothing more was saved for this chunk; run it again or tell me.")
-        manifest["cards"][it["id"]] = {"hash": "manual", "manual": True, "file": f"audio/{a.chapter}/{it['id']}.webm",
+        manifest["cards"][it["id"]] = {"hash": "manual", "manual": True, "file": f"../assets/audio/{a.chapter}/{it['id']}.webm",
                                        "seconds": round(secs, 1), "bytes": os.path.getsize(out), "words": it["words"],
                                        "voice": "AI Studio (manual)"}
         scripts[it["id"]] = {"title": it["title"], "src_hash": "manual", "spoken": it["text"], "fallback": False, "locked": True}
         print(f"  {it['id']}: {secs:.1f}s  ({os.path.getsize(out) // 1024} KB)")
-    M.save_json(os.path.join(ROOT, "audio", "manifest.json"), manifest)
+    M.save_json(os.path.join(AUDIO, "manifest.json"), manifest)
     M.save_json(spath, scripts)
     print(f"Saved {len(items)} cards. Shortest pause used: {minpause:.2f}s.")
 
@@ -212,7 +215,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("export"); e.add_argument("chapter"); e.add_argument("--per", type=int, default=8)
-    e.add_argument("--force", action="store_true"); e.add_argument("--all", action="store_true", help="include cards that already have audio (to redo a whole chapter in a new voice)"); e.add_argument("--sep", default="", help="text placed between cards, e.g. \"[long pause]\" (AI Studio tag)"); e.add_argument("--source", default=os.path.join(ROOT, "seed-chapters.json"))
+    e.add_argument("--force", action="store_true"); e.add_argument("--all", action="store_true", help="include cards that already have audio (to redo a whole chapter in a new voice)"); e.add_argument("--sep", default="", help="text placed between cards, e.g. \"[long pause]\" (AI Studio tag)"); e.add_argument("--source", default=os.path.join(DATA, "seed-chapters.json"))
     i = sub.add_parser("import"); i.add_argument("chapter"); i.add_argument("chunk", type=int); i.add_argument("audio")
     i.add_argument("--accept", action="store_true")
     a = ap.parse_args()

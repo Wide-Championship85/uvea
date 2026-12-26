@@ -4,9 +4,9 @@
 For every chapter card it makes (1) a short spoken script and (2) a small Opus audio file.
 Everything is cached, so Gemini is called ONLY for cards that are new or whose text changed.
 
-  audio/<chapter>/<card id>.webm      the voice-over (mono Opus, ~20 kbps)
-  audio/scripts/<chapter>.json        the spoken wording per card (editable; "locked": true keeps your edit)
-  audio/manifest.json                 fingerprint of every finished audio file
+  site/assets/audio/<chapter>/<card id>.webm      the voice-over (mono Opus, ~20 kbps)
+  site/assets/audio/scripts/<chapter>.json        the spoken wording per card (editable; "locked": true keeps your edit)
+  site/assets/audio/manifest.json                 fingerprint of every finished audio file
 
 Usage (from the repo root):
   python3 tools/make_audio.py sa --dry-run                 show what would be sent, no network, no key
@@ -21,6 +21,9 @@ import argparse, base64, getpass, hashlib, html, json, os, re, subprocess, sys, 
 import http.client, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.path.join(ROOT, "site")
+DATA = os.path.join(SITE, "data")
+AUDIO = os.path.join(SITE, "assets", "audio")
 PROMPT_VERSION = "v1"
 DEFAULT_TTS_MODEL = "gemini-3.8-flash-tts"
 DEFAULT_TEXT_MODEL = "gemini-3.8-flash"
@@ -316,7 +319,7 @@ def main():
                     help="how the voice style is sent (default plain = text only, nothing else can be read aloud)")
     ap.add_argument("--tts-model", default=DEFAULT_TTS_MODEL)
     ap.add_argument("--text-model", default=DEFAULT_TEXT_MODEL)
-    ap.add_argument("--source", default=os.path.join(ROOT, "seed-chapters.json"), help="chapter data file (default seed-chapters.json)")
+    ap.add_argument("--source", default=os.path.join(DATA, "seed-chapters.json"), help="chapter data file (default site/data/seed-chapters.json)")
     ap.add_argument("--delay", type=float, default=3.0, help="seconds between Gemini calls")
     ap.add_argument("--list-models", action="store_true")
     a = ap.parse_args()
@@ -355,8 +358,8 @@ def main():
         cards = [c for c in cards if c["id"] in a.card]
         if not cards:
             raise SystemExit("No such card id in this chapter.")
-    spath = os.path.join(ROOT, "audio", "scripts", a.chapter + ".json")
-    mpath = os.path.join(ROOT, "audio", "manifest.json")
+    spath = os.path.join(AUDIO, "scripts", a.chapter + ".json")
+    mpath = os.path.join(AUDIO, "manifest.json")
     scripts = load_json(spath, {})
     manifest = load_json(mpath, {"version": 1, "cards": {}})
     manifest.setdefault("cards", {})
@@ -404,7 +407,7 @@ def main():
             spoken = sc["spoken"]
             ahash = sha(PROMPT_VERSION, TTS_DIRECTION if a.direction != "plain" else "", a.direction, a.lang, a.voice, a.tts_model, spoken)
             rec = manifest["cards"].get(c["id"])
-            out = os.path.join(ROOT, "audio", a.chapter, c["id"] + ".webm")
+            out = os.path.join(AUDIO, a.chapter, c["id"] + ".webm")
             if rec and rec.get("manual") and os.path.exists(out):  # made by hand via audio_pack.py: never overwrite
                 summary["skipped"] += 1
                 continue
@@ -421,12 +424,12 @@ def main():
                 secs = len(pcm) / (rate * 2)
                 if words / 4.4 <= secs <= words / 1.2:
                     break
-                print(f"   odd length {secs:.1f}s for {words} words (format: {mime or 'unknown'}), retrying" if attempt == 0 else "   still odd length; NOT saved in audio/sa")
+                print(f"   odd length {secs:.1f}s for {words} words (format: {mime or 'unknown'}), retrying" if attempt == 0 else "   still odd length; NOT saved in site/assets/audio/sa")
                 if attempt == 1:
-                    sus = os.path.join(ROOT, "audio", "_suspect", f"{c['id']}.webm")
+                    sus = os.path.join(AUDIO, "_suspect", f"{c['id']}.webm")
                     os.makedirs(os.path.dirname(sus), exist_ok=True)
                     to_opus(pcm, sus, rate)
-                    print(f"   kept a copy to listen to: audio/_suspect/{c['id']}.webm")
+                    print(f"   kept a copy to listen to: site/assets/audio/_suspect/{c['id']}.webm")
                 pcm = None
                 time.sleep(a.delay)
             if pcm is None:
@@ -434,7 +437,7 @@ def main():
                 continue
             os.makedirs(os.path.dirname(out), exist_ok=True)
             to_opus(pcm, out, rate)
-            manifest["cards"][c["id"]] = {"hash": ahash, "file": f"audio/{a.chapter}/{c['id']}.webm", "seconds": round(secs, 1),
+            manifest["cards"][c["id"]] = {"hash": ahash, "file": f"../assets/audio/{a.chapter}/{c['id']}.webm", "seconds": round(secs, 1),
                                           "bytes": os.path.getsize(out), "words": words, "fallback": bool(sc.get("fallback")),
                                           "voice": a.voice, "model": a.tts_model}
             manifest["voice"], manifest["tts_model"] = a.voice, a.tts_model

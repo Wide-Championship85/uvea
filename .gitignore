@@ -4,3 +4,5 @@ supabase/.temp/
 !.env.example
 .vercel/
 node_modules/
+__pycache__/
+*.py[cod]

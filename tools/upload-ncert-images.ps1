@@ -5,7 +5,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$source = Join-Path $PSScriptRoot 'ncert-images'
+$source = Join-Path $PSScriptRoot '..\site\assets\images\ncert-images'
+$source = (Resolve-Path -LiteralPath $source).Path
 if (-not (Test-Path -LiteralPath $source -PathType Container)) {
   throw "Image folder not found: $source"
 }

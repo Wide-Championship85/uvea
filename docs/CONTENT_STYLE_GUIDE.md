@@ -79,4 +79,4 @@ NCERT-accurate; if unsure, leave it out and tell the owner.
 4. Highlights per `HIGHLIGHT_RULES.md`; tags consistent.
 5. Ends with **Summary Wrap-Up Points**.
 6. No cut lines; spelled-out symbols; units kept.
-7. `highlights.html` and `seed-chapters.json` both updated; changelog line added.
+7. `site/pages/highlights.html` and `site/data/seed-chapters.json` both updated; changelog line added.

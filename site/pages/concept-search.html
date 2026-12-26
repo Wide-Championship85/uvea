@@ -1,0 +1,2439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fafbfd" />
+    <title>Concept Search · UVEA</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-5%20-8%2070%2070%22%3E%3Crect%20x=%22-5%22%20y=%22-8%22%20width=%2270%22%20height=%2270%22%20rx=%2215%22%20fill=%22%23fafbfd%22/%3E%3Cpath%20d=%22M5%206%2024%2039q4%208%208%200L49%206%22%20fill=%22none%22%20stroke=%22%2316144a%22%20stroke-width=%228%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M32%2010%2055%204%2044%2042q-2%204-7%204H30%22%20fill=%22%23fff%22%20stroke=%22%2316144a%22%20stroke-width=%223.5%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22m39%2017%2012-3M37%2023l12-3M35%2029l12-3%22%20stroke=%22%2316144a%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M40%2016%2034%2031q-3%208%204%2011%207%202%2010-6l7-20%22%20fill=%22none%22%20stroke=%22%23ffe14d%22%20stroke-width=%2210%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M40%2016%2034%2031q-3%208%204%2011%207%202%2010-6l7-20%22%20fill=%22none%22%20stroke=%22%23d0183c%22%20stroke-width=%225%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E" />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <script>var UVEA_DEMO=/[?&]uvea-demo=1/.test(location.search);if(UVEA_DEMO)document.documentElement.classList.add("uvea-demo-mode")</script>
+    <script src="../scripts/supabase-config.js"></script>
+    <style>
+      :root{--paper:#fafbfd;--grid:#e7eaf4;--card:#fff;--ink:#16144a;--mut:#565a7c;--ln:#dce1ef;--navy:#1b1894;--teal:#0b6a84;--yellow:#ffe14d;--red:#d0183c;--shadow:0 24px 65px -36px #12144360;color-scheme:light}
+      *{box-sizing:border-box}html{min-height:100%;background:var(--paper);scroll-behavior:smooth}body{min-height:100vh;margin:0;overflow-x:hidden;color:var(--ink);background-color:var(--paper);background-image:radial-gradient(#dfe3f0 1px,transparent 1px);background-size:22px 22px;font:16px/1.6 'Source Serif 4',Georgia,serif}body:before{position:fixed;z-index:-1;inset:0;content:"";pointer-events:none;background:radial-gradient(ellipse at 15% 7%,#eeedffcc,transparent 36%),radial-gradient(ellipse at 88% 65%,#fff4c888,transparent 34%)}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #625de0;outline-offset:3px}
+      .topbar{height:72px;max-width:1320px;margin:auto;padding:0 28px;display:flex;align-items:center;gap:14px}.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 17px Inter,sans-serif;letter-spacing:-.03em}.brand-mark{width:42px;height:34px}.topbar-spacer{flex:1}.top-link{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid var(--ln);border-radius:10px;background:#ffffffc9;text-decoration:none;font:600 13px Inter,sans-serif;transition:background .2s,border-color .2s}.top-link:hover{border-color:#a9add5;background:#fff}.top-link svg{width:17px;height:17px}
+      .hero{position:relative;max-width:1320px;min-height:min(690px,calc(100svh - 72px));margin:auto;padding:62px 38px 76px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);align-items:center;gap:32px}.hero-copy{position:relative;z-index:2;max-width:720px}.hero h1{margin:0 0 16px;font:800 clamp(44px,6.5vw,82px)/.99 'Bricolage Grotesque',sans-serif;letter-spacing:-.055em}.hero h1 span{position:relative;display:inline-block;color:#393688}.hero h1 span:after{position:absolute;right:0;bottom:-7px;left:0;height:5px;border-radius:90% 35% 80% 40%;content:"";background:var(--yellow);transform:rotate(-1.5deg);z-index:-1}.hero-copy>p{max-width:600px;margin:24px 0 28px;color:#555873;font:400 19px/1.6 'Source Serif 4',serif}
+      .search-form{position:relative;z-index:3;display:flex;align-items:center;gap:9px;max-width:720px;padding:9px;border:1px solid #cfd5e8;border-radius:17px;background:#fff;box-shadow:0 14px 36px -25px #19194c8c,0 0 0 5px #fff9}.search-icon{width:29px;height:29px;flex:none;margin-left:6px;color:#625daa}.search-form input{width:100%;min-width:0;padding:11px 2px;border:0;outline:0!important;background:transparent;color:var(--ink);font:500 16px Inter,sans-serif}.search-form input::placeholder{color:#888ba5}.search-submit{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border:0;border-radius:11px;background:var(--navy);color:white;cursor:pointer;font:600 13px Inter,sans-serif;transition:background .2s,scale .2s}.search-submit:hover{background:#302da8}.search-submit:active{scale:.97}.search-submit svg{width:17px;height:17px}.search-hint{display:flex;align-items:center;gap:8px;margin:12px 4px 0;color:#757891;font:12px Inter,sans-serif}.search-hint kbd{padding:3px 6px;border:1px solid #dfe1ed;border-radius:5px;background:#fff;color:#4f5272;font:600 10px Inter,sans-serif}
+      .examples{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:24px}.examples-label{margin-right:3px;color:#777a94;font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em}.example{padding:7px 10px;border:1px solid #dfe2ef;border-radius:999px;background:#ffffffc9;color:#44446f;cursor:pointer;font:500 11px Inter,sans-serif;transition:border-color .2s,background .2s,translate .2s}.example:hover{translate:0 -2px;border-color:#aaa9d7;background:white}.hero-status{min-height:22px;margin:13px 3px 0;color:#656986;font:12px Inter,sans-serif}
+      .hero-visual{position:relative;display:grid;min-height:410px;place-items:center}.visual-orbit{position:absolute;width:min(90%,430px);aspect-ratio:1;border:1px dashed #bfc4de;border-radius:50%;animation:orbit 36s linear infinite}.visual-orbit:before,.visual-orbit:after{position:absolute;width:11px;height:11px;border:2px solid white;border-radius:50%;content:"";background:#7774c8;box-shadow:0 0 0 4px #7774c822}.visual-orbit:before{top:13%;right:13%}.visual-orbit:after{bottom:15%;left:12%;background:#deae2b}.hero-glass{position:relative;z-index:1;width:min(78%,330px);overflow:visible;transform:rotate(-9deg);animation:glass-float 5s ease-in-out infinite;filter:drop-shadow(0 22px 26px #27275c24)}.hero-glass.is-searching{animation:glass-search .7s cubic-bezier(.2,.8,.2,1) both,glass-float 5s ease-in-out .7s infinite}@keyframes glass-search{50%{transform:translateY(-14px) rotate(9deg) scale(1.08)}}.glass-lens{fill:#f7f7ffb8;stroke:#28267b;stroke-width:14}.glass-inner{fill:none;stroke:#8480cc;stroke-width:2;stroke-dasharray:5 8}.glass-handle{fill:none;stroke:#28267b;stroke-width:25;stroke-linecap:round}.glass-handle-light{fill:none;stroke:#ffe14d;stroke-width:7;stroke-linecap:round}.glass-note{fill:#333174;font:700 25px Caveat,cursive}.glass-mark{stroke:#d3a820;stroke-width:3;stroke-linecap:round}.lens-spark{fill:#fff;opacity:.85;animation:spark 2.7s ease-in-out infinite}.visual-caption{position:absolute;right:0;bottom:25px;padding:11px 14px;border:1px solid #e1e3ef;border-radius:12px;background:#ffffffdf;box-shadow:0 10px 25px #1a1d5020;color:#525575;font:500 11px/1.5 Inter,sans-serif}.visual-caption b{display:block;color:#28265f;font-size:12px}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes glass-float{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-12px) rotate(-5deg)}}@keyframes spark{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+      .why-strip{max-width:1244px;margin:0 auto 70px;padding:0 38px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.why-item{display:flex;gap:12px;align-items:flex-start;padding:17px 18px;border:1px solid #e0e3ef;border-radius:14px;background:#ffffffb8}.why-icon{display:grid;width:29px;height:29px;flex:none;place-items:center;border-radius:9px;background:#efeffb;color:#393688;font:700 13px Inter,sans-serif}.why-item b{display:block;margin:1px 0 4px;font:700 12px Inter,sans-serif}.why-item span{display:block;color:#6e718b;font:12px/1.45 Inter,sans-serif}
+      .data-bridge{position:fixed;left:-2px;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none}@keyframes cover-open{to{transform:rotateY(-155deg)}}@keyframes note-open{from{opacity:0;transform:translateY(14px) rotateX(4deg)}to{opacity:1;transform:none}}
+      @media(max-width:800px){.hero{grid-template-columns:1fr;gap:0;min-height:auto;padding:48px 26px 30px}.hero-copy{max-width:720px}.hero-visual{min-height:285px;margin-top:-8px}.hero-glass{width:215px}.visual-orbit{width:250px}.visual-caption{right:5%;bottom:4px}.why-strip{grid-template-columns:1fr;gap:9px;margin-bottom:40px}.why-item{padding:12px 14px}}
+      @media(max-width:520px){.topbar{height:62px;padding:0 15px}.brand{font-size:15px}.brand-mark{width:36px}.top-link{padding:8px 10px;font-size:11px}.hero{padding:36px 17px 22px}.hero h1{font-size:clamp(43px,13vw,59px);margin-top:19px}.hero-copy>p{margin:18px 0 22px;font-size:16px}.search-form{gap:5px;padding:7px;border-radius:13px}.search-icon{width:22px;margin-left:4px}.search-form input{padding:10px 1px;font-size:13px}.search-submit{padding:12px 11px;font-size:11px}.search-submit svg{display:none}.search-hint{font-size:10px}.examples{gap:6px;margin-top:18px}.example{padding:7px 9px;font-size:10px}.hero-visual{min-height:230px}.hero-glass{width:185px}.visual-orbit{width:214px}.visual-caption{right:0;font-size:10px}.why-strip{padding:0 17px}}
+      @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.visual-orbit,.hero-glass{animation:none}}
+    </style>
+    <style id="concept-book">
+      /* ---------- Concept book: search everything, shown as an opening book ---------- */
+      .cbk {
+        position: fixed;
+        inset: 0;
+        display: none;
+        --mk: #ffe680;
+        --ok: #1a7f3c;
+        z-index: 95;
+        background: rgba(14, 12, 60, 0.82);
+        --pen: #1b1894;
+        --penr: #d0183c;
+        --page: #fffdf6;
+      }
+      /* while the book is open the page behind is invisible anyway: stop painting it and its animations */
+      html.cb-hide body > *:not(#cbook):not(#cbLb):not(.tour-block):not(.tour-hole):not(.tour-pop) { visibility: hidden !important; }
+      .cbk-stage {
+        position: relative;
+        margin: auto;
+        width: min(1180px, 97vw);
+        height: min(760px, 92vh);
+        perspective: 2400px;
+      }
+      .cbk-book {
+        position: absolute;
+        inset: 0;
+        transform: translateX(-25%) scale(0.94);
+        transition: transform 1.15s cubic-bezier(0.5, 0.05, 0.2, 1);
+      }
+      .cbk.flipped .cbk-book {
+        transform: none;
+      }
+      .cbk.open .cbk-stage {
+        animation: cbRise 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      @keyframes cbRise {
+        from {
+          opacity: 0;
+          transform: translateY(70px) rotateX(24deg) scale(0.86);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          filter: none;
+        }
+      }
+      .cbk.open {
+        animation: cbFade 0.5s ease both;
+      }
+      @keyframes cbFade {
+        from {
+          background-color: rgba(14, 12, 60, 0);
+        }
+      }
+      .cbk-front::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(105deg, transparent 35%, rgba(255, 233, 168, 0.5) 50%, transparent 65%);
+        transform: translateX(-120%);
+        pointer-events: none;
+      }
+      .cbk.open:not(.flipped) .cbk-front::before {
+        animation: cbShine 1.1s 0.5s ease-in-out both;
+      }
+      @keyframes cbShine {
+        to {
+          transform: translateX(120%);
+        }
+      }
+      .cbk.open:not(.flipped) .cbk-front b {
+        animation: cbPop 0.8s 0.25s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+      }
+      @keyframes cbPop {
+        from {
+          opacity: 0;
+          transform: scale(0.7);
+          letter-spacing: 0.4em;
+        }
+      }
+      .cbk-leaf {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        z-index: 5;
+        transform-origin: left center;
+        background: linear-gradient(90deg, #efe9d4, var(--page) 12%);
+        border-radius: 3px 12px 12px 3px;
+        box-shadow: 0 0 14px rgba(40, 30, 10, 0.25);
+        opacity: 0;
+        pointer-events: none;
+        transition: none;
+      }
+      .cbk.flipped .cbk-leaf {
+        animation: cbLeaf 0.85s var(--ld) cubic-bezier(0.55, 0.05, 0.25, 1) both;
+      }
+      @keyframes cbLeaf {
+        0% {
+          opacity: 1;
+          transform: rotateY(0);
+        }
+        85% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: rotateY(-178deg);
+        }
+      }
+      .cbk-edge {
+        position: absolute;
+        inset: 8px -6px -8px;
+        border-radius: 10px;
+        background: #e9e3cf;
+        box-shadow: 0 50px 90px -30px rgba(5, 4, 40, 0.75);
+        opacity: 0;
+        transition: opacity 0.8s 0.3s;
+      }
+      .cbk.flipped .cbk-edge {
+        opacity: 1;
+      }
+      .cbk-pg {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        background: var(--page);
+        overflow: hidden;
+      }
+      .cbk-pl {
+        left: 0;
+        border-radius: 12px 0 0 12px;
+        opacity: 0;
+        transition: opacity 0.4s 0.55s;
+        background:
+          linear-gradient(90deg, transparent 94%, rgba(60, 40, 10, 0.16) 100%), var(--page);
+      }
+      .cbk.flipped .cbk-pl {
+        opacity: 1;
+      }
+      .cbk-pl::before {
+        content: "";
+        position: absolute;
+        left: 58px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: rgba(208, 24, 60, 0.35);
+        z-index: 1;
+      }
+      .cbk-pr {
+        right: 0;
+        border-radius: 0 12px 12px 0;
+        background:
+          linear-gradient(270deg, transparent 94%, rgba(60, 40, 10, 0.16) 100%), var(--page);
+      }
+      .cbk-spine {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 46px;
+        margin-left: -23px;
+        background: linear-gradient(90deg, transparent, rgba(60, 40, 10, 0.22) 46%, rgba(60, 40, 10, 0.3) 50%, rgba(60, 40, 10, 0.22) 54%, transparent);
+        pointer-events: none;
+        z-index: 4;
+        opacity: 0;
+        transition: opacity 0.6s 0.7s;
+      }
+      .cbk.flipped .cbk-spine {
+        opacity: 1;
+      }
+      .cbk-flip {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        transform-origin: left center;
+        transform-style: preserve-3d;
+        transition: transform 1.15s cubic-bezier(0.55, 0.05, 0.25, 1);
+        z-index: 6;
+      }
+      .cbk.settled .cbk-stage {
+        perspective: none;
+        animation: none;
+      }
+      .cbk.settled .cbk-flip,
+      .cbk.settled .cbk-leaf {
+        display: none;
+      }
+      .cbk.settled .cbk-book {
+        transition: none;
+      }
+      .cb-crux {
+        position: relative;
+        margin: 4px 0 6px;
+        padding: 12px 16px 12px 18px;
+        border-radius: 4px 14px 14px 4px;
+        border-left: 4px solid var(--penr);
+        background: rgba(255, 225, 77, 0.2);
+        font: 400 18.5px / 1.6 "Source Serif 4", Georgia, serif;
+        color: #14123a;
+      }
+      .cb-dym b {
+        font-weight: 700;
+      }
+      .cbk.flipped .cbk-flip {
+        transform: rotateY(-180deg);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 1.15s cubic-bezier(0.55, 0.05, 0.25, 1), opacity 0.12s 0.4s;
+      }
+      .cbk-face *,
+      .cbk-face::before {
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+      .cbk-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+      .cbk-front {
+        border-radius: 4px 14px 14px 4px;
+        background:
+          radial-gradient(120% 90% at 20% 10%, rgba(255, 255, 255, 0.14), transparent 55%),
+          linear-gradient(135deg, #2a26b8, #14126a 60%, #0b0a45);
+        box-shadow: inset 0 0 0 10px rgba(255, 255, 255, 0.04), inset 0 0 0 11px rgba(255, 214, 120, 0.55), 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        text-align: center;
+        padding: 40px;
+      }
+      .cbk-front b {
+        font: 800 clamp(34px, 6vw, 64px) / 1 "Bricolage Grotesque", Inter, sans-serif;
+        letter-spacing: 0.08em;
+        color: #ffe9a8;
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+      }
+      .cbk-front small {
+        font: 600 13px Inter, sans-serif;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255, 233, 168, 0.8);
+      }
+      .cbk-label {
+        margin-top: 12px;
+        max-width: 80%;
+        background: #fffdf6;
+        color: var(--pen);
+        font: 700 clamp(22px, 3vw, 32px) / 1.1 Caveat, cursive;
+        padding: 10px 22px 12px;
+        border-radius: 4px;
+        transform: rotate(-2deg);
+        box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .cbk-back {
+        transform: rotateY(180deg);
+        border-radius: 14px 4px 4px 14px;
+        background: var(--page);
+      }
+      .cbk-in {
+        position: absolute;
+        inset: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-gutter: stable;
+        overscroll-behavior: contain;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        padding: 26px 30px 30px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(27, 24, 148, 0.3) transparent;
+      }
+      .cbk-pl .cbk-in {
+        padding-left: 74px;
+      }
+      .cbk-x {
+        position: absolute;
+        top: -14px;
+        right: -10px;
+        z-index: 20;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 0;
+        background: #fff;
+        color: var(--ink);
+        font: 700 20px/1 Inter, sans-serif;
+        cursor: pointer;
+        box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.5);
+      }
+      /* the book's own search, written on a bookmark ribbon */
+      .cbk-find {
+        position: absolute;
+        left: 50%;
+        top: -24px;
+        transform: translateX(-50%);
+        z-index: 20;
+        width: min(460px, 80vw);
+        opacity: 0;
+        transition: opacity 0.5s 0.9s;
+      }
+      .cbk.flipped .cbk-find {
+        opacity: 1;
+      }
+      .cbk-find input {
+        width: 100%;
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 18px;
+        font: 700 22px / 1.1 Caveat, cursive;
+        color: var(--pen);
+        background: #fffdf6;
+        box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55);
+        outline: 2px solid transparent;
+      }
+      .cbk-find input:focus {
+        outline-color: #ffd24a;
+      }
+      /* handwriting */
+      .cbk .hand {
+        font-family: Caveat, "Segoe Script", cursive;
+        font-weight: 700;
+        color: var(--pen);
+      }
+      .cbk-kick {
+        font: 700 12px Inter, sans-serif;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--penr);
+      }
+      .cbk-title {
+        font: 700 clamp(40px, 5.4vw, 64px) / 1 Caveat, cursive;
+        color: var(--pen);
+        margin: 4px 0 0;
+        word-break: break-word;
+      }
+      .cbk h4 {
+        font: 700 28px / 1.1 Caveat, cursive;
+        color: var(--penr);
+        margin: 22px 0 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      /* body text is inked in with a layout-neutral fade (no inline-blocks: lines and sub/superscripts never shift) */
+      .cbk .w {
+        animation: cbInk 0.3s ease-out both;
+      }
+      @keyframes cbInk {
+        from {
+          opacity: 0;
+        }
+      }
+      /* short handwritten bits (titles, chips) are wiped in left to right */
+      .cbk .w.wc {
+        display: inline-block;
+        animation: cbWrite 0.22s cubic-bezier(0.35, 0.1, 0.3, 1) both;
+      }
+      @keyframes cbWrite {
+        from {
+          clip-path: inset(-4px 100% -4px 0);
+          opacity: 0.2;
+          transform: translateY(2px) rotate(-1.2deg);
+        }
+        to {
+          clip-path: inset(-4px -4px -4px 0);
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .cbk .draw path {
+        fill: none;
+        stroke: var(--pen);
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: cbDraw 0.7s var(--dl, 0s) ease-out forwards;
+      }
+      .cbk .draw.red path {
+        stroke: var(--penr);
+      }
+      @keyframes cbDraw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      .cb-ul {
+        display: block;
+        width: min(340px, 80%);
+        height: 14px;
+        margin-top: 2px;
+        overflow: visible;
+      }
+      .cb-sub {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 12px;
+        font: 700 24px Caveat, cursive;
+        color: var(--pen);
+      }
+      .cb-circ {
+        position: relative;
+        padding: 2px 12px;
+        display: inline-block;
+      }
+      .cb-circ svg {
+        position: absolute;
+        inset: -8px -6px;
+        width: calc(100% + 12px);
+        height: calc(100% + 16px);
+        overflow: visible;
+      }
+      .cb-star {
+        width: 26px;
+        height: 26px;
+        overflow: visible;
+      }
+      .cb-star path {
+        stroke: #e0a100 !important;
+      }
+      .cb-dym {
+        margin-top: 8px;
+        font: 700 22px Caveat, cursive;
+        color: var(--penr);
+      }
+      .cb-dym {
+        font-size: 21px;
+      }
+      .cb-dym span {
+        display: block;
+        font: 600 12px Inter, sans-serif;
+        color: #7a7ea0;
+        margin-top: 2px;
+      }
+      .cb-dym s {
+        opacity: 0.6;
+      }
+      ol.cb-tk {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        counter-reset: tk;
+      }
+      ol.cb-tk > li {
+        position: relative;
+        padding: 6px 0 8px 34px;
+        font: 400 15.5px / 1.62 "Source Serif 4", Georgia, serif;
+        color: #1c1b3a;
+      }
+      ol.cb-tk > li .cb-tick {
+        position: absolute;
+        left: 2px;
+        top: 9px;
+        width: 22px;
+        height: 22px;
+        overflow: visible;
+      }
+      ol.cb-tk > li .cb-tick path {
+        stroke: var(--ok);
+      }
+      .cb-src {
+        display: block;
+        margin-top: 2px;
+        font: 600 11.5px Inter, sans-serif;
+        color: #7a7ea0;
+        letter-spacing: 0.01em;
+      }
+      .cb-src button {
+        all: unset;
+        cursor: pointer;
+        color: var(--navy);
+        text-decoration: underline dotted;
+      }
+      .cbk mark.m1,
+      .cbk mark.m2,
+      .cbk mark.ex {
+        --bh: 100%;
+        animation: cbSweep 0.7s var(--mdl, 0.6s) both, cbInk 0.2s var(--mdl, 0.6s) both;
+      }
+      .cbk mark.m2 {
+        --bh: 42%;
+      }
+      .cbk mark.ex {
+        --bh: 100%;
+      }
+      @keyframes cbSweep {
+        from {
+          background-size: 0% var(--bh);
+        }
+        to {
+          background-size: 100% var(--bh);
+        }
+      }
+      .cbk mark.m1,
+      .cbk mark.m2 {
+        background-size: 100% var(--bh);
+      }
+      .cb-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 8px;
+      }
+      .cb-chip {
+        all: unset;
+        cursor: pointer;
+        font: 700 20px / 1 Caveat, cursive;
+        color: var(--pen);
+        padding: 3px 12px 5px;
+        border: 2px solid rgba(27, 24, 148, 0.5);
+        border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+        background: rgba(255, 255, 255, 0.55);
+        transition: transform 0.15s, background 0.15s;
+      }
+      .cb-chip:hover,
+      .cb-chip:focus-visible {
+        transform: rotate(-2deg) scale(1.05);
+        background: #fff3c4;
+      }
+      .cb-chip.num {
+        color: #166534;
+        border-color: rgba(22, 101, 52, 0.5);
+        cursor: default;
+      }
+      .cb-warn {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .cb-warn li {
+        position: relative;
+        padding: 4px 0 6px 26px;
+        font: 400 15px / 1.55 "Source Serif 4", Georgia, serif;
+        color: #3a1020;
+      }
+      .cb-warn li::before {
+        content: "!";
+        position: absolute;
+        left: 4px;
+        top: 3px;
+        font: 700 24px Caveat, cursive;
+        color: var(--penr);
+      }
+      .cb-empty {
+        padding: 30px 4px;
+        font: 700 30px / 1.2 Caveat, cursive;
+        color: var(--pen);
+      }
+      /* right page */
+      .cbk-pr .cbk-in {
+        padding-left: 40px;
+        padding-right: 30px;
+      }
+      .cb-tabs {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 4px 2px 8px;
+        scrollbar-width: none;
+      }
+      .cb-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .cb-tab {
+        all: unset;
+        flex: none;
+        cursor: pointer;
+        font: 700 12px Inter, sans-serif;
+        padding: 6px 12px 7px;
+        border-radius: 8px 8px 2px 2px;
+        background: color-mix(in srgb, var(--tc, #888) 14%, #fff);
+        color: color-mix(in srgb, var(--tc, #555) 70%, #000);
+        border-bottom: 3px solid var(--tc, #888);
+        white-space: nowrap;
+      }
+      .cb-tab.on {
+        background: var(--tc, #888);
+        color: #fff;
+      }
+      .cb-tab:focus-visible {
+        outline: 2px solid var(--navy);
+      }
+      #cbList {
+        transform-origin: left center;
+      }
+      #cbList.out {
+        transition: transform 0.26s ease-in, opacity 0.26s;
+        transform: perspective(1400px) rotateY(-75deg);
+        opacity: 0;
+      }
+      #cbList.in {
+        animation: cbTurnIn 0.42s ease-out;
+      }
+      @keyframes cbTurnIn {
+        from {
+          transform: perspective(1400px) rotateY(60deg);
+          opacity: 0;
+        }
+      }
+      .cb-ref { all: unset; cursor: pointer; display: inline-block; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: var(--navy); color: #fff; font: 700 10.5px/17px Inter, sans-serif; text-align: center; vertical-align: 2px; margin-left: 2px; }
+      .cb-ref:hover, .cb-ref:focus-visible { background: var(--penr); }
+      ul.cb-pts { list-style: none; margin: 0; padding: 0; }
+      ul.cb-pts > li { position: relative; padding: 5px 0 7px 22px; font: 400 15.5px / 1.62 "Source Serif 4", Georgia, serif; color: #1c1b3a; }
+      ul.cb-pts > li::before { content: "▸"; position: absolute; left: 4px; top: 5px; color: var(--navy); font-size: 14px; }
+      ul.cb-ex > li::before { content: "!"; color: var(--penr); font: 700 22px Caveat, cursive; top: 2px; }
+      .cb-st { font-style: normal; color: #d49a00; margin-right: 3px; }
+      .cb-eq { margin: 6px 0; padding: 9px 14px; background: rgba(255, 255, 255, 0.75); border: 1px solid var(--ln); border-left: 4px solid var(--navy); border-radius: 4px 12px 12px 4px; font: 400 17px / 1.7 "Source Serif 4", Georgia, serif; color: #14123a; overflow-wrap: anywhere; }
+      .cb-eq .eq-l { font: 700 11.5px Inter, sans-serif; color: #6b6f92; line-height: 1.4; margin-bottom: 2px; }
+      .cb-eq .arr { display: inline-block; margin: 0 0.25em; color: var(--penr); font-weight: 700; font-size: 1.2em; line-height: 1; transform: scaleX(1.2); }
+      .cb-eq .eq-n { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--ln); font: 400 14.5px / 1.55 "Source Serif 4", Georgia, serif; color: #2f2e52; }
+      .cb-eq .pl { color: #6b6f92; margin: 0 0.1em; }
+      .cb-stp { margin: 8px 0; }
+      .cb-stp p { margin: 0 0 4px; font: 400 15.5px / 1.6 "Source Serif 4", Georgia, serif; }
+      .cb-stp ol { margin: 0; padding: 0; list-style: none; counter-reset: st; }
+      .cb-stp li { counter-increment: st; position: relative; padding: 4px 0 6px 32px; font: 400 15.5px / 1.6 "Source Serif 4", Georgia, serif; }
+      .cb-stp li::before { content: counter(st); position: absolute; left: 2px; top: 5px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--navy); color: var(--navy); font: 700 12px/18px Inter, sans-serif; text-align: center; }
+      .cb-fig { margin: 6px 0 10px; padding: 8px; background: #fff; border: 1px solid var(--ln); border-radius: 10px; }
+      .cb-fig img { display: block; width: 100%; max-height: 260px; object-fit: contain; cursor: zoom-in; }
+      .cb-zm { float: right; font-weight: 600; color: #9a9db8; }
+      .cbe .full img, .cbe .th { cursor: zoom-in; }
+      /* zoom viewer (same behaviour as the chapter pages) */
+      .cblb { position: fixed; inset: 0; z-index: 140; display: none; align-items: center; justify-content: center; background: rgba(12, 10, 52, 0.97); overscroll-behavior: contain; }
+      .cblb.open { display: flex; }
+      .cblb img { max-width: 94vw; max-height: 84vh; border-radius: 10px; background: #fff; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; transform-origin: center center; cursor: zoom-in; }
+      .cblb .x { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 16px); right: 16px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: #16144a; font: 600 24px/1 Inter, sans-serif; cursor: pointer; }
+      .cblb .tb { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 99px; background: #fff; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5); font: 600 14px Inter, sans-serif; color: #16144a; }
+      .cblb .tb button { border: 0; background: transparent; border-radius: 99px; min-width: 38px; height: 34px; padding: 0 10px; font: 600 18px/1 Inter, sans-serif; cursor: pointer; color: inherit; }
+      .cblb .tb button.rs { font-size: 13px; }
+      .cblb .tb button:hover { background: #eef0fb; }
+      .cblb .tb .lz { min-width: 48px; text-align: center; color: #6b6f92; font-size: 13px; }
+      .cb-fig figcaption { margin-top: 6px; font: 600 12px Inter, sans-serif; color: #6b6f92; }
+      .cb-tbl { margin: 4px 0; }
+      .cb-tbl figcaption { font: 600 12px Inter, sans-serif; color: #6b6f92; margin-bottom: 4px; }
+      .cb-tbl .ov { overflow-x: auto; }
+      .cb-tbl table { border-collapse: collapse; width: 100%; font: 400 14px / 1.45 "Source Serif 4", Georgia, serif; }
+      .cb-tbl th, .cb-tbl td { border: 1px solid var(--ln); padding: 5px 8px; text-align: left; vertical-align: top; }
+      .cb-tbl th { background: rgba(27, 24, 148, 0.08); font-family: Inter, sans-serif; font-weight: 700; font-size: 12.5px; }
+      .cb-where .cw { padding: 6px 0 8px; border-bottom: 1px dashed rgba(27, 24, 148, 0.2); }
+      .cb-where .cw > b { display: flex; align-items: center; gap: 6px; font: 700 13px Inter, sans-serif; color: var(--ink); margin-bottom: 4px; }
+      .cb-where .cw > b i { width: 8px; height: 8px; border-radius: 50%; background: var(--tc, #888); flex: none; }
+      .cb-where .cw > b em { font-style: normal; font-weight: 600; font-size: 11.5px; color: #6b6f92; }
+      .cb-where .cw > div { display: flex; flex-wrap: wrap; gap: 6px; }
+      .cb-wchip { all: unset; cursor: pointer; display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 10px 3px 4px; border: 1px solid var(--ln); border-radius: 14px; background: rgba(255, 255, 255, 0.8); font: 600 12.5px/1.4 Inter, sans-serif; color: var(--navy); }
+      .cb-wchip u { text-decoration: none; min-width: 18px; border-radius: 9px; background: var(--navy); color: #fff; font-size: 10.5px; text-align: center; padding: 0 4px; }
+      .cb-wchip.more { padding-left: 10px; color: #6b6f92; }
+      .cb-wchip:hover, .cb-wchip:focus-visible { border-color: var(--navy); }
+      .cbe h5 .tt { flex: 1; min-width: 0; }
+      .cbe h5 { display: flex; gap: 8px; align-items: baseline; }
+      .cbe h5 .num { flex: none; min-width: 20px; padding: 0 5px; border-radius: 10px; background: var(--navy); color: #fff; font: 700 11px/20px Inter, sans-serif; text-align: center; }
+      ul.sn { list-style: none; margin: 4px 0 0; padding: 0; }
+      ul.sn > li { position: relative; padding: 2px 0 3px 16px; font: 400 14.5px / 1.6 "Source Serif 4", Georgia, serif; color: #25243f; }
+      ul.sn > li::before { content: "▸"; position: absolute; left: 2px; color: var(--navy); font-size: 12px; top: 3px; }
+      .cbe.flash { animation: cbFlash 1.5s ease; }
+      @keyframes cbFlash { 0%, 60% { background: rgba(255, 225, 77, 0.45); } 100% { background: transparent; } }
+      .cbe {
+        padding: 12px 4px 12px 0;
+        border-bottom: 1px dashed rgba(27, 24, 148, 0.25);
+      }
+      .cbe h5 {
+        margin: 0;
+        font: 700 16px / 1.3 Inter, sans-serif;
+        color: var(--ink);
+      }
+      .cbe small {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 2px 0 4px;
+        font: 600 11.5px Inter, sans-serif;
+        color: #6b6f92;
+      }
+      .cbe small i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--tc, #888);
+        flex: none;
+      }
+      .cbe p.sn {
+        margin: 0;
+        font: 400 14.5px / 1.6 "Source Serif 4", Georgia, serif;
+        color: #25243f;
+      }
+      .qh {
+        background: linear-gradient(#ffe14d, #ffe14d) no-repeat 0 85% / 100% 55%;
+        border-radius: 2px;
+      }
+      .cbe .act {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .cbe .act button {
+        all: unset;
+        cursor: pointer;
+        font: 700 19px Caveat, cursive;
+        color: var(--navy);
+        border-bottom: 2px solid rgba(27, 24, 148, 0.35);
+      }
+      .cbe .act button:hover,
+      .cbe .act button:focus-visible {
+        color: var(--penr);
+        border-color: var(--penr);
+      }
+      .cbe .full {
+        margin-top: 10px;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid var(--ln);
+        border-radius: 10px;
+        font: 400 14.5px / 1.62 "Source Serif 4", Georgia, serif;
+        overflow-x: auto;
+      }
+      .cbe .full .hl-leg {
+        display: none;
+      }
+      .cbe .full img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin-top: 8px;
+        border: 1px solid var(--ln);
+        border-radius: 8px;
+        background: #fff;
+      }
+      .cbe .full .tw table {
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .cbe .full .tw th,
+      .cbe .full .tw td {
+        border: 1px solid var(--ln);
+        padding: 3px 7px;
+      }
+      /* chapter tabs + back/next stay together at the top while the cards scroll under them */
+      .cb-sticky {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        margin: 0 -4px;
+        padding: 6px 4px 0;
+        background: var(--page);
+        /* the upward shadow paints over the page's top padding, so scrolled cards never peek out above the bar */
+        box-shadow: 0 -40px 0 0 var(--page), 0 6px 8px -8px rgba(40, 30, 10, 0.4);
+      }
+      .cb-pager {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2px 0 8px;
+        font: 700 20px Caveat, cursive;
+        color: var(--pen);
+      }
+      ul.cb-vals {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      ul.cb-vals li {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        padding: 4px 0;
+        font: 600 12px Inter, sans-serif;
+        color: #6b6f92;
+      }
+      ul.cb-vals b.hi {
+        font: 700 20px Caveat, cursive;
+        padding: 0 8px;
+      }
+      .cb-pager button {
+        all: unset;
+        cursor: pointer;
+        padding: 2px 10px;
+        border: 2px solid rgba(27, 24, 148, 0.45);
+        border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      }
+      .cb-pager button[disabled] {
+        opacity: 0.3;
+        cursor: default;
+      }
+      .cb-mtabs {
+        display: none;
+      }
+      .cbk .hl-leg {
+        display: none;
+      }
+      @media (max-width: 820px) {
+        .cbk-stage {
+          width: 100vw;
+          height: 100vh;
+          height: 100dvh;
+        }
+        .cbk-book,
+        .cbk.flipped .cbk-book {
+          transform: none;
+        }
+        .cbk-pg {
+          width: 100%;
+          border-radius: 0;
+        }
+        .cbk-pl,
+        .cbk-pr {
+          display: none;
+          left: 0;
+          right: 0;
+          top: 52px;
+          bottom: 52px;
+        }
+        .cbk-pl::before,
+        .cbk-spine,
+        .cbk-leaf,
+        .cbk-edge {
+          display: none;
+        }
+        .cbk-pl .cbk-in {
+          padding-left: 22px;
+        }
+        .cbk.flipped.show-l .cbk-pl,
+        .cbk.flipped:not(.show-l) .cbk-pr {
+          display: block;
+        }
+        .cbk-flip {
+          width: 100%;
+          border-radius: 0;
+        }
+        .cbk.flipped .cbk-flip {
+          transform: rotateY(-100deg);
+          opacity: 0;
+          pointer-events: none;
+          transition: transform 0.9s cubic-bezier(0.55, 0.05, 0.25, 1), opacity 0.1s 0.46s;
+        }
+        .cbk-front {
+          border-radius: 0;
+        }
+        .cbk-find {
+          top: 8px;
+          width: calc(100% - 70px);
+          left: 12px;
+          transform: none;
+        }
+        .cbk-x {
+          top: 6px;
+          right: 10px;
+        }
+        .cb-mtabs {
+          display: flex;
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          height: 52px;
+          z-index: 20;
+          background: #fffdf6;
+          border-top: 1px solid var(--ln);
+        }
+        .cb-mtabs button {
+          all: unset;
+          flex: 1;
+          text-align: center;
+          cursor: pointer;
+          font: 700 22px / 52px Caveat, cursive;
+          color: var(--mut);
+        }
+        .cb-mtabs button.on {
+          color: var(--pen);
+          box-shadow: inset 0 -3px 0 var(--penr);
+        }
+        .cbk-in {
+          padding: 16px 16px 22px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cbk-book,
+        .cbk-flip,
+        .cbk-pl,
+        .cbk-find,
+        .cbk-edge,
+        .cbk-spine {
+          transition-duration: 0.01s !important;
+          transition-delay: 0s !important;
+        }
+        .cbk-leaf {
+          display: none;
+        }
+        .cbk.open,
+        .cbk.open .cbk-stage,
+        .cbk.open .cbk-front::before,
+        .cbk.open .cbk-front b {
+          animation: none !important;
+        }
+        .cbk .w,
+        .cbk .draw path,
+        .cbk mark {
+          animation: none !important;
+        }
+        .cbk .draw path {
+          stroke-dashoffset: 0;
+        }
+      }
+      
+      /* a card with a picture: heading + chapter line on the left, the thumbnail in its own column (never over the text) */
+      .cbe.hasth { display: grid; grid-template-columns: minmax(0, 1fr) 88px; column-gap: 12px; align-items: start; }
+      .cbe.hasth > * { grid-column: 1 / -1; min-width: 0; }
+      .cbe.hasth > h5 { grid-column: 1; grid-row: 1; }
+      .cbe.hasth > small { grid-column: 1; grid-row: 2; flex-wrap: wrap; }
+      .cbe.hasth > .th { grid-column: 2; grid-row: 1 / span 2; float: none; width: 88px; height: 64px; margin: 0; object-fit: contain; }
+      .cbe .th {
+        float: right;
+        width: 74px;
+        height: 54px;
+        object-fit: cover;
+        margin: 0 0 6px 10px;
+        border: 1px solid var(--ln);
+        border-radius: 6px;
+        background: #fff;
+      }
+      .cb-note {
+        font: 700 20px Caveat, cursive;
+        color: var(--mut);
+        margin: 4px 0 2px;
+      }
+    
+      .cbk.open { display: flex; }
+      .cbk mark { color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(var(--mk), var(--mk)) no-repeat 0 82% / 100% 72%; }
+      .cbk mark.m1 { padding: 0 0.16em; border-radius: 3px; font-weight: 700; background-position: 0 60%; background-size: 100% 100%; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18); }
+      .cbk mark.m1::before { content: "★"; font-size: 0.72em; margin-right: 0.3em; color: #d0183c; vertical-align: 0.1em; }
+      .cbk mark.m2 { padding: 0 0.05em; background: linear-gradient(color-mix(in srgb, var(--mk) 75%, transparent), color-mix(in srgb, var(--mk) 75%, transparent)) no-repeat 0 100% / 100% 42%; }
+      .cbk mark.ex { background: linear-gradient(#fecaca, #fecaca) no-repeat 0 0 / 100% 100%; box-shadow: inset 3px 0 0 #dc2626; }
+      .cbk b.nm { font-weight: 700; color: #1b1894; }
+      .cbk .hi { color: #166534; font-weight: 700; background: #dcfce7; border-radius: 3px; padding: 0 2px; }
+</style>
+    <style id="concept-arrive">
+      @view-transition{navigation:auto}
+      ::view-transition-old(root){animation:uveaOut .15s ease both}
+      ::view-transition-new(root){animation:uveaIn .15s ease both}
+      @keyframes uveaOut{to{opacity:0}}
+      @keyframes uveaIn{from{opacity:0}}
+      .cbx-wrap{position:fixed;inset:0;z-index:300;perspective:2400px;pointer-events:none;overflow:hidden}
+      .cbx-cv,.cbx-cv *{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+      .cbx-cv{position:absolute;inset:0;transform-origin:left center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#ffe9a8;text-align:center;background:radial-gradient(120% 90% at 20% 10%,#ffffff24,transparent 55%),linear-gradient(135deg,#2a26b8,#14126a 60%,#0b0a45);box-shadow:inset 0 0 0 10px #ffffff0a,inset 0 0 0 11px #ffd67899;animation:cbxOpen 1.05s .4s cubic-bezier(.6,.02,.2,1) forwards}
+      .cbx-cv b{font:800 clamp(30px,6vw,64px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:.08em}
+      .cbx-cv small{font:600 clamp(10px,1.4vw,13px) Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+      @keyframes cbxOpen{0%{transform:rotateY(0)}70%{opacity:1}100%{transform:rotateY(-118deg);opacity:0}}
+      .cbx-shadow{position:absolute;inset:0;background:linear-gradient(90deg,#0b0a4555,transparent 40%);opacity:0;animation:cbxSh 1.05s .4s ease-out forwards}
+      @keyframes cbxSh{40%{opacity:1}100%{opacity:0}}
+      html.cbx-in .topbar,html.cbx-in .hero-copy>*,html.cbx-in .hero-visual,html.cbx-in .why-item{animation:cbxUp .75s cubic-bezier(.2,.8,.2,1) both}
+      html.cbx-in .hero-copy>*:nth-child(1){animation-delay:.85s}html.cbx-in .hero-copy>*:nth-child(2){animation-delay:.95s}html.cbx-in .hero-copy>*:nth-child(3){animation-delay:1.05s}html.cbx-in .hero-copy>*:nth-child(n+4){animation-delay:1.15s}
+      html.cbx-in .hero-visual{animation-delay:1s}html.cbx-in .why-item{animation-delay:1.25s}html.cbx-in .topbar{animation-delay:.8s}
+      @keyframes cbxUp{from{opacity:0;transform:translateY(26px)}}
+      @media(prefers-reduced-motion:reduce){.cbx-wrap{display:none}html.cbx-in *{animation:none!important}}
+    </style>
+    <script>
+      (function(){
+        var go=false;try{go=sessionStorage.getItem("uvea-cb-tr")==="1";sessionStorage.removeItem("uvea-cb-tr")}catch(e){}
+        if(UVEA_DEMO||!go||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+        var h=document.documentElement;h.classList.add("cbx-in");
+        var w=document.createElement("div");w.className="cbx-wrap";w.setAttribute("aria-hidden","true");
+        w.innerHTML='<div class="cbx-cv"><small>UVEA</small><b>CONCEPT<br>BOOK</b></div><div class="cbx-shadow"></div>';
+        h.appendChild(w);
+        setTimeout(function(){w.remove();h.classList.remove("cbx-in")},2800);
+      })();
+    </script>
+    <style id="concept-logo">
+      .topbar{height:92px}
+      .brand{gap:10px}.brand .logo-mark{width:112px;height:84px;overflow:visible;transition:transform .25s}.brand:hover .logo-mark{transform:translateY(-1px) rotate(-2deg)}
+      .logo-sheet{filter:drop-shadow(0 2px 2px rgba(22,20,74,.14))}
+      .logo-clip{stroke-dasharray:95;animation:lt 5.2s ease-in-out infinite}.logo-shine{animation:ls 5.2s ease-in-out infinite}
+      @keyframes lt{0%,12%{stroke-dashoffset:95}48%,100%{stroke-dashoffset:0}}@keyframes ls{0%,42%,100%{opacity:0}52%{opacity:.9}62%{opacity:0}}
+      .uvea-word{font:800 38px/1 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.04em;color:var(--ink);animation:uin 1s cubic-bezier(.2,.8,.2,1) both .2s}
+      @keyframes uin{from{opacity:0;transform:translateX(-12px)}}
+      @media(max-width:520px){.topbar{height:72px;gap:8px}.brand .logo-mark{width:60px;height:45px}.uvea-word{font-size:24px}.brand{gap:6px}}
+      @media(max-width:400px){.brand .logo-mark{width:52px;height:39px}.uvea-word{font-size:21px}.top-link{padding:7px 9px}}
+      @media(prefers-reduced-motion:reduce){.logo-clip,.logo-shine,.uvea-word{animation:none}.logo-clip{stroke-dashoffset:0}}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Uvea home"><svg class="logo-mark" viewBox="0 0 64 48" aria-hidden="true"><path d="M5 6 24 39q4 8 8 0L49 6" fill="none" stroke="#16144a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g class="logo-sheet"><path d="M32 10 55 4 44 42q-2 4-7 4H30" fill="#fff" stroke="#16144a" stroke-width="3.5" stroke-linejoin="round"/><path d="m39 17 12-3M37 23l12-3M35 29l12-3" stroke="#16144a" stroke-width="1.8" stroke-linecap="round"/><path d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#ffe14d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-clip" d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#d0183c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="logo-shine" d="m52 8 2-3" stroke="#ffe14d" stroke-width="2" stroke-linecap="round"/></g></svg><span class="uvea-word">Uvea</span></a>
+      <span class="topbar-spacer"></span>
+      <a class="top-link" href="highlights.html" title="Browse chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 5.5c3.2-.9 6-.3 9 1.8v12c-3-2-5.8-2.7-9-1.8zM21 5.5c-3.2-.9-6-.3-9 1.8v12c3-2 5.8-2.7 9-1.8z"/></svg>All chapters</a>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <h1 id="heroTitle">Find a concept.<br /><span>See it in context.</span></h1>
+          <p>Search across UVEA’s NCERT notes. See the connected cards, the short explanation, and where each point appears in the book.</p>
+          <form class="search-form" id="conceptForm" role="search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5" stroke-linecap="round"/></svg>
+            <input id="conceptInput" type="search" autocomplete="off" placeholder="Try SN2 reaction, equilibrium, Cu⁺…" aria-label="Search every chapter" />
+            <button class="search-submit" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5" stroke-linecap="round"/></svg>Search notes</button>
+          </form>
+          <div class="search-hint"><kbd>ENTER</kbd> opens your concept book <span>·</span> results stay linked to their NCERT chapter</div>
+          <div class="examples" aria-label="Example searches"><span class="examples-label">Try</span><button class="example" type="button" data-example="SN2 reaction">SN2 reaction</button><button class="example" type="button" data-example="equilibrium">Equilibrium</button><button class="example" type="button" data-example="oxidation number">Oxidation number</button><button class="example" type="button" data-example="Cu⁺">Cu⁺</button></div>
+          <p class="hero-status" id="searchStatus" role="status" aria-live="polite">Loading the notes index…</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-orbit"></div>
+          <svg class="hero-glass" id="heroGlass" viewBox="0 0 320 320">
+            <circle class="glass-lens" cx="132" cy="122" r="86"/><circle class="glass-inner" cx="132" cy="122" r="70"/><path class="glass-handle" d="m194 184 73 82"/><path class="glass-handle-light" d="m201 192 57 64"/><circle class="lens-spark" cx="91" cy="83" r="6"/><text class="glass-note" x="93" y="119">look closer</text><path class="glass-mark" d="M93 130q35 9 74-1"/><text class="glass-note" x="111" y="157" style="font-size:20px">one concept</text>
+          </svg>
+          <div class="visual-caption"><b>Across the notes</b>Topic cards · sources · connections</div>
+        </div>
+      </section>
+    </main>
+
+    <section class="cs-ov" id="csOverview" aria-labelledby="csOvTitle">
+      <div class="cs-head">
+        <span class="pill">Overview</span>
+        <h2 id="csOvTitle">See Concept Search run live.</h2>
+      </div>
+      <div class="cs-stage" id="csStage" aria-label="Live, self-playing preview of Concept Search on a laptop">
+        <div class="cs-orbit" id="csOrbit" aria-hidden="true"></div>
+        <div class="cs-hover" id="csHover"><div class="cs-levit">
+          <div class="cs-cam" id="csCam">
+            <div class="mb">
+              <div class="mb-lid">
+                <div class="mb-lid-front"><i class="mb-cam"></i><i class="mb-lglow"></i>
+                  <div class="cs-screen"><iframe id="csFrame" title="Live Concept Search demo" src="concept-search.html?uvea-demo=1&amp;v=1" loading="lazy" tabindex="-1"></iframe><i class="mb-sheen"></i></div>
+                </div>
+                <div class="mb-lid-back"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M5 6 24 39q4 8 8 0L49 6" fill="none" stroke="#eef0fa" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#ffe14d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 16 34 31q-3 8 4 11 7 2 10-6l7-20" fill="none" stroke="#d0183c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+              <div class="mb-shadow"></div>
+              <div class="mb-deck"><i class="mb-dglow"></i><i class="mb-grille l"></i><i class="mb-grille r"></i><div class="mb-keys"><svg viewBox="0 0 273 112" preserveAspectRatio="none" aria-hidden="true"><g fill="#0f1119"><rect x="0.9" y="2" width="25.5" height="8.5" rx="2.2"/><rect x="28.2" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="46.4" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="64.6" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="82.8" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="101.0" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="119.2" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="137.4" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="155.6" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="173.8" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="192.0" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="210.2" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="228.4" y="2" width="16.4" height="8.5" rx="2.2"/><rect x="246.6" y="2" width="25.5" height="8.5" rx="2.2"/><rect x="0.9" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="19.1" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="37.3" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="55.5" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="73.7" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="91.9" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="110.1" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="128.3" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="146.5" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="164.7" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="182.9" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="201.1" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="219.3" y="13.5" width="16.4" height="15" rx="2.2"/><rect x="237.5" y="13.5" width="34.6" height="15" rx="2.2"/><rect x="0.9" y="30.1" width="25.5" height="15" rx="2.2"/><rect x="28.2" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="46.4" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="64.6" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="82.8" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="101.0" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="119.2" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="137.4" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="155.6" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="173.8" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="192.0" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="210.2" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="228.4" y="30.1" width="16.4" height="15" rx="2.2"/><rect x="246.6" y="30.1" width="25.5" height="15" rx="2.2"/><rect x="0.9" y="46.7" width="30.0" height="15" rx="2.2"/><rect x="32.8" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="50.9" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="69.2" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="87.4" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="105.6" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="123.8" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="142.0" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="160.2" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="178.3" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="196.5" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="214.7" y="46.7" width="16.4" height="15" rx="2.2"/><rect x="232.9" y="46.7" width="39.1" height="15" rx="2.2"/><rect x="0.9" y="63.300000000000004" width="39.1" height="15" rx="2.2"/><rect x="41.8" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="60.0" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="78.2" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="96.5" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="114.7" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="132.8" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="151.0" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="169.2" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="187.4" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="205.6" y="63.300000000000004" width="16.4" height="15" rx="2.2"/><rect x="223.8" y="63.300000000000004" width="48.2" height="15" rx="2.2"/><rect x="0.9" y="79.9" width="16.4" height="15" rx="2.2"/><rect x="19.1" y="79.9" width="16.4" height="15" rx="2.2"/><rect x="37.3" y="79.9" width="16.4" height="15" rx="2.2"/><rect x="55.5" y="79.9" width="20.9" height="15" rx="2.2"/><rect x="78.2" y="79.9" width="89.2" height="15" rx="2.2"/><rect x="169.2" y="79.9" width="20.9" height="15" rx="2.2"/><rect x="192.0" y="79.9" width="16.4" height="15" rx="2.2"/><rect x="210.2" y="79.9" width="16.4" height="15" rx="2.2"/><rect x="228.4" y="79.9" width="16.4" height="7" rx="2.2"/><rect x="228.4" y="87.9" width="16.4" height="7" rx="2.2"/><rect x="246.6" y="79.9" width="16.4" height="15" rx="2.2"/></g></svg></div><div class="mb-pad"></div><div class="mb-notch"></div></div>
+              <div class="mb-edge"></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+      <ol class="cs-steps" id="csSteps" aria-label="What the demo shows">
+        <li><span>1</span><em>Type a concept</em></li>
+        <li><span>2</span><em>The book opens</em></li>
+        <li><span>3</span><em>Filter by chapter</em></li>
+        <li><span>4</span><em>Turn the pages</em></li>
+        <li><span>5</span><em>Read it in place</em></li>
+        <li><span>6</span><em>Search again, live</em></li>
+      </ol>
+    </section>
+    <footer style="padding:0 18px 28px;text-align:center;color:#8588a0;font:10px Inter,sans-serif">UVEA · Clear notes for focused revision.</footer>
+    <iframe class="data-bridge" id="dataBridge" data-src="highlights.html?concept-search-data=1" title="NCERT notes search data" aria-hidden="true" tabindex="-1"></iframe>
+    <script>(function(){var b=document.getElementById("dataBridge");if(!UVEA_DEMO)b.src=b.dataset.src})()</script>
+        <div class="cblb" id="cbLb" role="dialog" aria-modal="true" aria-label="Enlarged picture"><button type="button" class="x" data-lbx aria-label="Close picture">×</button><img id="cbLbImg" alt="Enlarged picture" draggable="false"><div class="tb" id="cbLbTb" role="toolbar" aria-label="Zoom"><button type="button" data-z="out" aria-label="Zoom out">−</button><span class="lz" id="cbLbZ">100%</span><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" class="rs" data-z="reset">Reset</button></div></div>
+        <div class="cbk" id="cbook" role="dialog" aria-modal="true" aria-label="Concept book">
+      <div class="cbk-stage">
+        <button type="button" class="cbk-x" data-close aria-label="Close concept book">×</button>
+        <div class="cbk-find">
+          <input id="cbQ" type="search" placeholder="Search a concept…" autocomplete="off" aria-label="Search the concept book" />
+        </div>
+        <div class="cbk-book">
+          <div class="cbk-edge"></div>
+          <div class="cbk-pg cbk-pl"><div class="cbk-in" id="cbL" aria-live="polite"></div></div>
+          <div class="cbk-pg cbk-pr"><div class="cbk-in" id="cbR"></div></div>
+          <div class="cbk-spine"></div>
+          <div class="cbk-leaf" style="--ld:0.12s"></div>
+          <div class="cbk-leaf" style="--ld:0.24s"></div>
+          <div class="cbk-leaf" style="--ld:0.36s"></div>
+          <div class="cbk-flip">
+            <div class="cbk-face cbk-front">
+              <small>UVEA</small>
+              <b>CONCEPT<br />BOOK</b>
+              <small>everything on the site, on one page</small>
+              <div class="cbk-label" id="cbLabel">…</div>
+            </div>
+            <div class="cbk-face cbk-back"></div>
+          </div>
+        </div>
+        <div class="cb-mtabs" role="tablist">
+          <button type="button" data-cbt="l" class="on" role="tab">Concluded</button>
+          <button type="button" data-cbt="r" role="tab">NCERT says</button>
+        </div>
+      </div>
+    </div>
+
+    <script id="concept-zoom-js">
+      (function () {
+        var lb = document.getElementById("cbLb"), im = document.getElementById("cbLbImg"), zl = document.getElementById("cbLbZ");
+        if (!lb || !im) return;
+        var s = 1, x = 0, y = 0, MAX = 8, ptr = new Map(), pinch = null, pan = null, moved = false, ret = null;
+        function clamp() {
+          if (s <= 1) { s = 1; x = 0; y = 0; return; }
+          var mx = (im.offsetWidth * s) / 2, my = (im.offsetHeight * s) / 2;
+          x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
+        }
+        function ap(mode) {
+          clamp();
+          im.style.transition = mode == "smooth" ? "transform .38s cubic-bezier(.22,.7,.2,1)" : mode == "wheel" ? "transform .18s ease-out" : "none";
+          im.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")";
+          im.style.cursor = s > 1 ? "grab" : "zoom-in";
+          zl.textContent = Math.round(s * 100) + "%";
+        }
+        function zoomAt(ns, cx, cy, mode) {
+          var cap = Math.max(1.5, Math.min(MAX, im.naturalWidth / Math.max(1, im.offsetWidth), im.naturalHeight / Math.max(1, im.offsetHeight)));
+          ns = Math.max(1, Math.min(cap, ns));
+          var r = im.getBoundingClientRect(), lcx = r.left + r.width / 2 - x, lcy = r.top + r.height / 2 - y, qx = (cx - lcx - x) / s, qy = (cy - lcy - y) / s;
+          s = ns; x = cx - lcx - qx * s; y = cy - lcy - qy * s; ap(mode);
+        }
+        function reset(instant) { s = 1; x = 0; y = 0; ap(instant === true ? "" : "smooth"); }
+        function mid() { return { x: innerWidth / 2, y: innerHeight / 2 }; }
+        function open(src, from) { ret = from || null; im.src = src; lb.classList.add("open"); reset(true); lb.querySelector(".x").focus(); }
+        function close() { if (!lb.classList.contains("open")) return; lb.classList.remove("open"); im.removeAttribute("src"); ret && ret.focus && ret.focus(); }
+        im.addEventListener("load", function () { reset(true); });
+        lb.addEventListener("wheel", function (e) { if (!lb.classList.contains("open")) return; e.preventDefault(); zoomAt(s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.006 : 0.0009)), e.clientX, e.clientY, "wheel"); }, { passive: false });
+        im.addEventListener("pointerdown", function (e) {
+          moved = false; im.setPointerCapture && im.setPointerCapture(e.pointerId);
+          ptr.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY });
+          if (ptr.size == 2) { var a = [...ptr.values()]; pinch = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), s: s }; pan = null; }
+          else if (ptr.size == 1) pan = { x: e.clientX, y: e.clientY, ox: x, oy: y };
+        });
+        im.addEventListener("pointermove", function (e) {
+          var p = ptr.get(e.pointerId); if (!p) return;
+          p.x = e.clientX; p.y = e.clientY;
+          if (Math.hypot(p.x - p.sx, p.y - p.sy) > 5) moved = true;
+          if (ptr.size == 2 && pinch) { var a = [...ptr.values()], d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); zoomAt((pinch.s * d) / pinch.d, (a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2); moved = true; }
+          else if (ptr.size == 1 && pan && s > 1) { x = pan.ox + (e.clientX - pan.x); y = pan.oy + (e.clientY - pan.y); im.style.cursor = "grabbing"; ap(); }
+        });
+        function up(e) {
+          var p = ptr.get(e.pointerId); ptr.delete(e.pointerId);
+          if (ptr.size < 2) pinch = null;
+          if (ptr.size == 1) { var q = [...ptr.values()][0]; pan = { x: q.x, y: q.y, ox: x, oy: y }; } else if (!ptr.size) pan = null;
+          if (p && !moved && e.type == "pointerup") { if (s > 1) reset(); else zoomAt(1.5, e.clientX, e.clientY, "smooth"); }
+          im.style.cursor = s > 1 ? "grab" : "zoom-in";
+        }
+        im.addEventListener("pointerup", up); im.addEventListener("pointercancel", up);
+        lb.addEventListener("click", function (e) {
+          if (e.target.closest("[data-lbx]")) return close();
+          if (e.target === lb) { if (moved) { moved = false; return; } close(); }
+        });
+        document.getElementById("cbLbTb").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-z]"); if (!b) return; e.stopPropagation();
+          var m = mid(), k = b.dataset.z;
+          if (k == "in") zoomAt(s * 1.15, m.x, m.y, "smooth"); else if (k == "out") zoomAt(s / 1.15, m.x, m.y, "smooth"); else reset();
+        });
+        /* while the viewer is open it owns the keyboard: Esc closes only the picture, not the book */
+        document.addEventListener("keydown", function (e) {
+          if (!lb.classList.contains("open")) return;
+          var m = mid();
+          if (e.key == "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close(); }
+          else if (e.key == "+" || e.key == "=") zoomAt(s * 1.15, m.x, m.y, "smooth");
+          else if (e.key == "-" || e.key == "_") zoomAt(s / 1.15, m.x, m.y, "smooth");
+          else if (e.key == "0") reset();
+        }, true);
+        /* every picture inside the book opens the viewer */
+        document.addEventListener("click", function (e) {
+          var g = e.target && e.target.closest && e.target.closest("#cbook img");
+          if (!g || g.closest("button,a")) return;
+          var src = g.currentSrc || g.src; if (!src) return;
+          e.preventDefault(); e.stopPropagation(); open(src, g);
+        }, true);
+        window.UVEAZoom = { open: open, close: close };
+      })();
+      </script>
+    <script>
+      let CH = [], IMG = {};
+      const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+      const RM = matchMedia("(prefers-reduced-motion: reduce)");
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const go = (id) => { location.href = "highlights.html?point=" + encodeURIComponent(id); };
+(function () {
+        const bk = document.querySelector("#cbook"),
+          L = $("#cbL"),
+          R = $("#cbR"),
+          inp = $("#cbQ"),
+          label = $("#cbLabel");
+        const SUB = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9",
+          "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁺": "+", "⁻": "-" };
+        const STOP = new Set("a an the of in on and or to is are was for with what about from by its it as at be how why when which that this these those do does me my tell show all".split(" "));
+        const norm = (s) =>
+          s
+            .toLowerCase()
+            .replace(/[₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g, (c) => SUB[c])
+            .replace(/[^\p{L}\p{N}+°\s]/gu, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+        const dec = document.createElement("textarea");
+        const plainOf = (h) => {
+          let t = h.replace(/<\/?(sub|sup)>/gi, "").replace(/<[^>]+>/g, " ");
+          if (t.indexOf("&") >= 0) { dec.innerHTML = t.replace(/</g, "&lt;"); t = dec.value; }
+          return t.replace(/\s+/g, " ").replace(/\s+([.,;:!?)\]])/g, "$1").replace(/([(\[])\s+/g, "$1").trim();
+        };
+        const rx = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+        let returnFocus = null,
+          idx = null,
+          vocab = null;
+        function build() {
+          if (idx) return idx;
+          idx = [];
+          const V = new Map();
+          CH.forEach((c, ci) =>
+            c.secs.forEach((s) =>
+              s.p.forEach((p) => {
+                const plain = plainOf(p.h + (p.x ? " " + p.x : ""));
+                const body = norm(plain);
+                const e = {
+                  id: p.id, ci, p, c, sec: s.t,
+                  t: plainOf(p.t), tt: norm(plainOf(p.t)), sc: norm(plainOf(s.t)), ch: norm(plainOf(c.name)),
+                  plain, secp: plainOf(s.t), body, comp: body.replace(/ /g, ""),
+                };
+                e.bw = wordsOf(plain); e.tw = wordsOf(e.t); e.sw = wordsOf(e.secp); e.cw = wordsOf(plainOf(c.name));
+                idx.push(e);
+                body.split(" ").forEach((w) => w.length > 2 && V.set(w, (V.get(w) || 0) + 1));
+              }),
+            ),
+          );
+          vocab = V;
+          return idx;
+        }
+        const ed = (a, b) => {
+          const m = a.length, n = b.length;
+          let p2 = null, prev = Array.from({ length: n + 1 }, (_, j) => j);
+          for (let i = 1; i <= m; i++) {
+            const cur = [i];
+            for (let j = 1; j <= n; j++) {
+              let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+              if (p2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+              cur[j] = v;
+            }
+            p2 = prev; prev = cur;
+          }
+          return prev[n];
+        };
+        const nearSub = (t, w) => {
+          if (t.length < 4 || w.length <= t.length || t.slice(0, 2) !== w.slice(0, 2)) return false;
+          for (let k = 2; k < t.length; k++) {
+            const u = t.slice(0, k) + t.slice(k + 1);
+            let i = 0;
+            for (let j = 0; j < w.length && i < u.length; j++) if (w[j] === u[i]) i++;
+            if (i === u.length) return true;
+          }
+          return false;
+        };
+        function fix(tok) {
+          const lim = tok.length >= 8 ? 2 : tok.length >= 4 ? 1 : 0;
+          let best = null, bd = 9, bf = -1;
+          if (lim) for (const [w, f] of vocab) {
+            if (Math.abs(w.length - tok.length) > lim || (w[0] !== tok[0] && w[1] !== tok[1])) continue;
+            const d = ed(tok, w);
+            if (d > lim) continue;
+            if (d < bd || (d === bd && f > bf)) { bd = d; bf = f; best = w; }
+          }
+          if (best) return best;
+          /* abbreviations typed by feel ("reaxn" for "reaction") */
+          let bs = -1;
+          if (tok.length >= 5) for (const [w, f] of vocab) if (nearSub(tok, w) && f > bs) { bs = f; best = w; }
+          return best;
+        }
+        /* two words typed as one ("aminoacid" is "amino acid") */
+        function splitFix(tok) {
+          if (tok.length < 6) return null;
+          let best = null, bs = 0;
+          for (let k = 3; k <= tok.length - 3; k++) {
+            const x = tok.slice(0, k), y = tok.slice(k), fx = vocab.get(x), fy = vocab.get(y);
+            if (fx && fy && Math.min(fx, fy) > bs) { bs = Math.min(fx, fy); best = [x, y]; }
+          }
+          return best;
+        }
+        /* ---- the "brain": tight, weighted relevance ---- */
+        /* "non-essential" is one concept, so "non " is glued to the next word; single letters and filler words never count */
+        const normN = (s) => norm(s).replace(/\bnon (?=[a-z])/g, "non");
+        const FILLER = new Set("vs versus between difference differences define definition explain explanation meaning mean overview short note notes concept".split(" "));
+        const stem = (w) => {
+          if (w.length <= 4) return w;
+          const x = w.replace(/(ically|ations?|ities|ity|ical|ic|ing|ed|ies|es|s)$/, (m) => (m === "ies" ? "y" : ""));
+          return x.length < 3 ? w : x;
+        };
+        const SUFX = new Set(["s", "es", "ed", "ing", "ic", "al", "ion", "ions", "ate", "ates", "ly", "er", "ers", "ide", "ides", "ity", "y", "e", "d"]);
+        const smatch = (a, b) => a === b || (a.length >= 3 && b.length >= 3 && (a.length > b.length ? a.startsWith(b) && SUFX.has(a.slice(b.length)) : b.startsWith(a) && SUFX.has(b.slice(a.length))));
+        const wordsOf = (s) => normN(s).split(" ").filter((w) => w && (w.length > 1 || /\d/.test(w))).map(stem);
+        const cntW = (arr, ts) => { let n = 0; for (let i = 0; i < arr.length; i++) if (smatch(arr[i], ts)) n++; return n; };
+        const hasSeq = (arr, seq) => {
+          if (seq.length < 2) return false;
+          for (let i = 0; i + seq.length <= arr.length; i++) { let ok = true; for (let j = 0; j < seq.length; j++) if (!smatch(arr[i + j], seq[j])) { ok = false; break; } if (ok) return true; }
+          return false;
+        };
+        const tokenize = (q) => {
+          const all = normN(q).split(" ").filter(Boolean);
+          let t = all.filter((w) => !STOP.has(w) && !FILLER.has(w) && (w.length > 1 || /\d/.test(w)));
+          if (!t.length) t = all.filter((w) => !STOP.has(w));
+          if (!t.length) t = all;
+          return [...new Set(t)];
+        };
+        /* SN1/SN2 (the mechanism, capital S and N) is not Sn2+ (tin ion): such tokens are matched case-sensitively on the raw text */
+        const mechRe = (t) => { const m = /^sn([12])$/.exec(t); return m ? new RegExp("S\\s?N\\s?" + m[1] + "(?![\\d+⁺²⁻])") : null; };
+        const isSym = (t) => /[\d+°]/.test(t);
+        function flags(e, t, ts) {
+          const MR = mechRe(t);
+          if (MR) { const B = MR.test(e.plain); return { B, T: MR.test(e.t), S: MR.test(e.secp), C: false, n: B ? (e.plain.match(new RegExp(MR.source, "g")) || []).length : 0 }; }
+          if (isSym(t)) return { B: e.body.includes(t) || (t.length >= 3 && e.comp.includes(t)), T: e.tt.includes(t), S: e.sc.includes(t), C: e.ch.includes(t), n: e.body.split(t).length - 1 };
+          const nT = cntW(e.tw, ts), nB = cntW(e.bw, ts);
+          return { B: nT + nB > 0, T: nT > 0, S: cntW(e.sw, ts) > 0, C: cntW(e.cw, ts) > 0, n: nT + nB };
+        }
+        const anyHit = (f) => f.B || f.T || f.S || f.C;
+        function search(q) {
+          const I = build();
+          let toks = tokenize(q);
+          const fixed = [];
+          toks = toks.flatMap((t) => {
+            const ts = stem(t);
+            if (I.some((e) => anyHit(flags(e, t, ts)))) return [t];
+            const sp = splitFix(t);
+            if (sp) { fixed.push([t, sp.join(" ")]); return sp; }
+            const f = t.length >= 3 ? fix(t) : null;
+            if (f) { fixed.push([t, f]); return [f]; }
+            return [t];
+          });
+          toks = [...new Set(toks)];
+          /* the query as it should read: each mistyped word replaced, the rest left exactly as typed */
+          const fm = new Map(fixed.map((x) => [x[0], x[1]]));
+          const caps = q.trim().length > 4 && q.trim() === q.trim().toUpperCase() && !/\d/.test(q);
+          let shown = (caps ? q.trim().toLowerCase() : q.trim()).split(/\s+/).map((wd) => fm.get(normN(wd)) || wd).join(" ");
+          if (caps) shown = shown.charAt(0).toUpperCase() + shown.slice(1);
+          const empty = { toks, ts: [], w: [], res: [], fixed, shown, partial: false, total: 0 };
+          if (!toks.length) return empty;
+          let ts = toks.map(stem);
+          let F = I.map((e) => toks.map((t, i) => flags(e, t, ts[i])));
+          let df = toks.map((_, i) => F.reduce((a, f) => a + (anyHit(f[i]) ? 1 : 0), 0));
+          /* words the notes never use are ignored rather than allowed to sink the whole search */
+          const keep = toks.map((_, i) => df[i] > 0);
+          if (!keep.some(Boolean)) return empty;
+          if (keep.some((k) => !k)) { toks = toks.filter((_, i) => keep[i]); ts = ts.filter((_, i) => keep[i]); F = F.map((f) => f.filter((_, i) => keep[i])); df = df.filter((_, i) => keep[i]); }
+          const N = I.length;
+          /* rare words carry the meaning ("non-essential"), common ones ("acids") carry little */
+          const w = df.map((d) => Math.max(0.35, Math.log((N + 1) / (d + 1))));
+          const wmax = Math.max(...w), wsum = w.reduce((a, b) => a + b, 0), anchor = w.indexOf(wmax);
+          const rows = I.map((e, k) => {
+            let s = 0, cw = 0, n = 0;
+            toks.forEach((t, i) => {
+              const f = F[k][i];
+              if (!anyHit(f)) return;
+              n++; cw += w[i];
+              let x = 0;
+              if (f.T) x += 12;
+              if (f.S) x += 6;
+              if (f.C) x += 3;
+              if (f.B) x += 2 + Math.min(5, f.n);
+              s += x * (0.4 + w[i] / wmax);
+            });
+            const hl = (e.p.h.match(/<mark[ >]|<b class="nm"/g) || []).length;
+            if (n) s += Math.min(3, hl) * 1.3;
+            const s0 = s;
+            let phr = false;
+            if (n && toks.length > 1) { if (hasSeq(e.tw, ts)) { s += 30; phr = true; } else if (hasSeq(e.bw, ts)) { s += 12; phr = true; } }
+            return { e, s, s0, n, phr, cov: cw / wsum, anc: anyHit(F[k][anchor]) };
+          });
+          let res = rows.filter((r) => r.n === toks.length), partial = false, ext = [];
+          /* drop the tail: anything far weaker than the best card is noise, unless it states the exact phrase */
+          const trim = (list) => { if (!list.length) return list; const top = Math.max(...list.map((r) => r.s0)); return list.filter((r) => r.phr || r.s0 >= top * 0.3); };
+          res = trim(res);
+          if (res.length < 3 && toks.length > 1) {
+            /* near-misses must still carry at least 55% of the query's meaning by weight, so generic words alone can never qualify a card */
+            ext = trim(rows.filter((r) => r.n < toks.length && r.n > 0 && r.cov >= 0.55));
+            ext.forEach((r) => { r.s *= r.cov * r.cov; });
+            if (ext.length) partial = true;
+          }
+          res.sort((a, b) => b.s - a.s);
+          ext.sort((a, b) => b.s - a.s);
+          res = res.concat(ext);
+          return { toks, ts, w, anchor, wsum, res: res.slice(0, 60), fixed, shown, partial, total: res.length };
+        }
+
+        /* ---- summary helpers ---- */
+        const OKT = new Set(["MARK", "B", "SUB", "SUP", "I", "EM", "STRONG", "SPAN"]);
+        const OKC = new Set(["m1", "m2", "ex", "nm", "hi"]);
+        function clean(n) {
+          if (n.nodeType === 3) return esc(n.nodeValue);
+          if (n.nodeType !== 1) return "";
+          const inner = [...n.childNodes].map(clean).join("");
+          if (!OKT.has(n.tagName)) return inner;
+          const t = n.tagName.toLowerCase();
+          const c = [...n.classList].filter((x) => OKC.has(x));
+          if (t === "span" && !c.length) return inner;
+          return "<" + t + (c.length ? ' class="' + c.join(" ") + '"' : "") + ">" + inner + "</" + t + ">";
+        }
+        function lines(h) {
+          const d = new DOMParser().parseFromString("<div>" + h + "</div>", "text/html").body.firstChild;
+          /* keep the first table (as clean rows) before tables are removed from the running text */
+          let tbl = null;
+          const t0 = d.querySelector("table");
+          if (t0) tbl = [...t0.querySelectorAll("tr")].map((tr) => [...tr.children].filter((c) => /^T[HD]$/.test(c.tagName)).map((c) => ({ h: clean(c).trim(), th: c.tagName === "TH", cs: c.colSpan || 1 }))).filter((r) => r.length);
+          d.querySelectorAll("table,svg,.hl-leg").forEach((x) => x.remove());
+          const out = [];
+          d.querySelectorAll("li,p").forEach((el) => {
+            if (el.tagName === "P" && el.closest("li")) return;
+            if (el.tagName === "LI" && el.querySelector("li")) return;
+            const html = clean(el);
+            const txt = plainOf(html);
+            if (txt.split(" ").length >= 4) out.push({ html, txt, n: txt.split(" ").length });
+          });
+          return { out, d, tbl };
+        }
+        const LN = new Map();
+        const linesOf = (e) => { let v = LN.get(e.id); if (!v) LN.set(e.id, (v = lines(e.p.h))); return v; };
+
+        /* ---- typesetting: chemistry written the way a textbook prints it (subscripts, charges, S_N1/S_N2) ---- */
+        function mapText(html, fn) {
+          let depth = 0;
+          return html.split(/(<[^>]+>)/).map((p) => {
+            if (!p) return p;
+            if (p[0] === "<") { const m = /^<(\/?)(sub|sup)\b/i.exec(p); if (m) depth += m[1] ? -1 : 1; return p; }
+            return depth > 0 ? p : fn(p);
+          }).join("");
+        }
+        const FORM = /(?<![A-Za-z0-9])((?:[A-Z][a-z]?\d*){2,})([+−](?![A-Za-z0-9+−]))?(?![A-Za-z0-9])/g;
+        const CHG = /(?<![A-Za-z0-9])([A-Z][a-z]?)(\d?)([+−])(?![A-Za-z0-9+−])/g;
+        const DIA = /(?<![A-Za-z0-9(])(H|O|N|F|Cl|Br|I|P|S)(2|3|4|8)(?![A-Za-z0-9])/g;
+        function typeset(html) {
+          let h = mapText(html, (s) => s.replace(/(?<![A-Za-z0-9])S(N)(?=[12](?![\d+⁺⁻]))/g, "S<sub>$1</sub>"));
+          h = mapText(h, (s) => s
+            .replace(FORM, (m, f, c) => (/\d/.test(f) ? f.replace(/\d+/g, "<sub>$&</sub>") + (c ? "<sup>" + c + "</sup>" : "") : m))
+            .replace(DIA, (m, a, n) => ((a === "O" && n !== "2" && n !== "3") || (a === "H" && n !== "2") || (a === "N" && n !== "2") || (a === "P" && n !== "4") || (a === "S" && n !== "8") ? m : a + "<sub>" + n + "</sub>"))
+            .replace(CHG, (m, a, n, c) => (a === "A" || a === "B" || a === "C" || a === "D" ? m : a + "<sup>" + n + c + "</sup>")));
+          return h;
+        }
+        /* highlight the searched words inside cleaned HTML (never inside a tag) */
+        function hlHtml(html, toks) {
+          let h = html;
+          toks.forEach((t) => {
+            const MR = mechRe(t);
+            if (MR) { h = h.replace(new RegExp("S\\s?(?:<sub>N</sub>|N)\\s?" + t.slice(2) + "(?![\\d+⁺²⁻])", "g"), '<span class="qh">$&</span>'); return; }
+            const re = new RegExp("(" + t.split("").map((ch) => rx(ch)).join("[\\s\\-]?") + ")", "gi");
+            let q = 0, dp = 0;
+            h = h.split(/(<[^>]+>)/).map((p) => {
+              if (!p) return p;
+              if (p[0] === "<") { if (/^<span class="qh"/.test(p)) q++; else if (q && p === "</span>") q--; const m = /^<(\/?)(sub|sup)\b/i.exec(p); if (m) dp += m[1] ? -1 : 1; return p; }
+              return q || dp ? p : p.replace(re, '<span class="qh">$1</span>');
+            }).join("");
+          });
+          return h;
+        }
+        /* "(i) … (ii) …" → intro + numbered steps; null if it does not split cleanly */
+        function stepsOf(html) {
+          const parts = html.split(/\s*\(\s*(?:i{1,3}|iv|v|vi{1,3}|ix|x|[a-f]|\d)\s*\)\s+/i);
+          if (parts.length < 3) return null;
+          const bal = (s) => (s.match(/<(?!\/)[a-z]/gi) || []).length === (s.match(/<\//g) || []).length;
+          if (!parts.every(bal)) return null;
+          const intro = parts[0].replace(/[\s:,;–-]+$/, "").trim();
+          const st = parts.slice(1).map((s) => s.replace(/[;,\s]*\b(and|or)?\s*$/i, "").replace(/[;,]\s*$/, "").trim()).filter(Boolean);
+          return st.length >= 2 && st.length <= 7 ? { intro, st } : null;
+        }
+        const ARR = /[→⇌↔⟶⇄⟹]/;
+        /* "Label: A + B → C" → label above, equation set in display style */
+        function eqHtml(html) {
+          let label = "", body = html;
+          const bal = (t) => (t.match(/<(?!\/)[a-z]/gi) || []).length === (t.match(/<\//g) || []).length;
+          let pos = -1;
+          html.split(/(<[^>]+>)/).reduce((acc, p) => { if (pos < 0 && p && p[0] !== "<") { const k = p.indexOf(":"); if (k >= 0) pos = acc + k; } return acc + p.length; }, 0);
+          if (pos > 0) {
+            let pre = html.slice(0, pos), rest = html.slice(pos + 1);
+            const m = /^(<\/[a-z]+>)+/i.exec(rest);
+            if (!bal(pre) && m) { pre += m[0]; rest = rest.slice(m[0].length); }
+            const pt = plainOf(pre);
+            if (bal(pre) && pt.split(" ").length <= 16 && !ARR.test(pt) && pt.length > 1) { label = pre.trim(); body = rest.trim(); }
+          }
+          const b = mapText(typeset(body), (s) => s.replace(/\s*([→⇌↔⟶⇄⟹])\s*/g, ' <span class="arr">$1</span> ').replace(/\s\+\s/g, ' <span class="pl">+</span> '));
+          return (label ? '<div class="eq-l">' + typeset(label.replace(/<\/?b[^>]*>/g, "")) + "</div>" : "") + '<div class="eq-b">' + b + "</div>";
+        }
+        /* sentences of one cleaned line, never splitting inside a tag, an abbreviation or a number */
+        function sentences(html) {
+          const parts = html.split(/(<[^>]+>)/), out = [];
+          let depth = 0, cur = "";
+          const flush = () => { if (cur.replace(/<[^>]+>/g, "").trim()) out.push(cur.trim()); cur = ""; };
+          for (const p of parts) {
+            if (!p) continue;
+            if (p[0] === "<") { cur += p; depth += p[1] === "/" ? -1 : 1; continue; }
+            if (depth > 0) { cur += p; continue; }
+            let last = 0, m;
+            const re = /([.?!])\s+(?=[A-Z(\[★])/g;
+            while ((m = re.exec(p))) {
+              const before = (cur + p.slice(last, m.index + 1)).replace(/<[^>]+>/g, "");
+              if (m[1] === "." && /(?:\be\.g|\bi\.e|\betc|\bvs|\bFig|\bNo|\bEq|\bcf|\bviz|\bapprox)\.$|\b[A-Z]\.$/i.test(before)) continue;
+              cur += p.slice(last, m.index + 1); flush(); last = m.index + m[0].length;
+            }
+            cur += p.slice(last);
+          }
+          flush();
+          return out;
+        }
+        const LEAD = /^\s*(\(?(?:[ivx]+|[a-z]|\d+)\)\s*)+/i;
+        const PRON = /^(They|It|Its|Their|This|These|Those|Such|He|She|Here|Thus|Hence|However|Also|Therefore|Moreover|Both|Each|Another|Then|Now|So)\b/;
+        const DEFN = /\b(is|are|means|refers to|defined as|called|known as|termed|states that|consists? of|polymers? of|obtained|formed|gives?|yields?)\b/i;
+        const JUNK = /^(for|in|ex\.?|exercise|q\.?|ans\.?)\s*\d+\.\d+|\banswers? (is|are)\b|\brespectively\b|^(note|example|e\.g)\b/i;
+        const EXC = /\b(except(?:ion|ions)?|however|unlike|anomal\w*|not (?:possible|follow\w*|obey\w*|show\w*|react\w*)|fails?|cannot|only (?:if|when)|special case|irregular|abnormal|contrary|whereas|no longer)\b/i;
+        /* what kind of concept is this? decides which sections the sheet needs */
+        function kindOf(q) {
+          const t = " " + q.toLowerCase().replace(/[^a-z0-9+−\s'-]/g, " ") + " ";
+          if (/\b(equation|formula|expression)\b/.test(t)) return "eq";
+          if (/(^|\s)(?!s[nN][12]\b)([A-Z][a-z]?\d*(\([IVX]+\))?[+−]|[A-Z][a-z]?\d+|[A-Z][a-z]?[A-Z][a-z]?\d*)(\s|$)/.test(" " + q + " ") && !/\b(reaction|mechanism)\b/i.test(q) && !/^\s*s[nN][12]\b/i.test(q)) return "species";
+          if (/\b(rule|law|principle|postulates?|theorem)\b/.test(t)) return "law";
+          if (/\b(reaction|mechanism|synthesis|rearrangement|condensation|test|process|polymeri[sz]ation|hydrolysis|halogenation|nitration|sulphonation|coupling|sn1|sn2|e1|e2)\b/.test(t)) return "rx";
+          if (/\b(trend|order|vs|versus|difference|comparison|compare|stability|strength|series|variation)\b/.test(t)) return "trend";
+          return "term";
+        }
+        const COP = /\b(is|are|means|refers to|defined as|called|known as|termed)\b(?!\s+(?:due|not|also|found|used|more|less|obtained|formed|prepared|stable|unstable|favour\w*|the (?:most|least)|because|only|always|usually|generally)\b)/i;
+        /* a sentence that leans on an earlier one ("this reaction", "It …", "Hence …") can only be shown together with that earlier sentence */
+        const CTX = /^(Thus|Hence|Therefore|So|But|Also|Moreover|Furthermore|Further|Similarly|Likewise|However|Then|Here|Now|And|Yet|Still|Consequently|Accordingly|In contrast|On the other hand|In addition|For this|Because of this)\b|\b(this|these|those|such\b(?!\s+as)|it|its|they|their|them|the former|the latter|the same|the above|the following|aforementioned|respectively)\b/i;
+        const STATE = /\b(states?|stated|says|according to|proposed|postulates?)\b|^(If|When|In an?|For an?|Any)\b/;
+        function conclude(r, out, q) {
+          const { toks, ts, w, anchor, wsum } = out;
+          const top = r.slice(0, 25);
+          const cand = [], loose = [], excs = [], terms = new Map(), nums = [], eqs = [], stp = [], eqn = [], figs = [];
+          let tbl = null, top0All = false;
+          const kind = kindOf(q || toks.join(" "));
+          /* how well does one sentence cover the query? (weighted; the rarest word must be there) */
+          const cover = (txt) => {
+            const lw = wordsOf(txt), nl = norm(txt), cm = nl.replace(/ /g, "");
+            let cw = 0, all = true, anc = false;
+            toks.forEach((t, i) => {
+              const MR = mechRe(t);
+              const h = MR ? MR.test(txt) : isSym(t) ? nl.includes(t) || (t.length >= 3 && cm.includes(t)) : cntW(lw, ts[i]) > 0;
+              if (h) { cw += w[i]; if (i === anchor) anc = true; } else all = false;
+            });
+            return { cov: cw / wsum, all, anc, seq: toks.length > 1 && hasSeq(lw, ts) };
+          };
+          const okLine = (c) => (toks.length === 1 ? c.anc : toks.length === 2 ? c.all : c.cov >= 0.55);
+          const eqSeen = new Set(), eqCard = new Map();
+          top.forEach((x, rank) => {
+            const { out: ls, d, tbl: tb } = linesOf(x.e);
+            const fl = toks.map((t, i) => flags(x.e, t, ts[i]));
+            const titleAll = fl.every((f) => f.T || f.S);
+            const titleAny = fl.some((f) => f.T);
+            if (rank === 0) top0All = titleAll;
+            if (!tbl && tb && rank < 8 && (titleAll || (titleAny && rank < 4))) {
+              const nc = Math.max(...tb.map((r0) => r0.reduce((a, c) => a + c.cs, 0))), chars = tb.reduce((a, r0) => a + r0.reduce((b, c) => b + plainOf(c.h).length, 0), 0);
+              if (tb.length >= 2 && tb.length <= 9 && nc >= 2 && nc <= 5 && chars <= 900) tbl = { rows: tb, x };
+            }
+            if (figs.length < 2 && x.e.p.img && x.e.p.img[0] && rank < 6 && titleAll) {
+              const src = imgSrc(x.e.p.img[0]);
+              if (src && !figs.some((f) => f.src === src)) figs.push({ src, x });
+            }
+            const flat = [], skip = new Set();
+            ls.forEach((l, li) => sentences(l.html).forEach((sh) => { const html = sh.replace(LEAD, ""); flat.push({ html, txt: plainOf(html), li }); }));
+            ls.forEach((l, li) => {
+              const lc = cover(l.txt);
+              if (kind === "eq" && rank < 4 && titleAll) {
+                const mm = [...l.html.matchAll(/<mark[^>]*>([\s\S]*?)<\/mark>/g)].map((m0) => m0[1]).filter((t0) => /=/.test(plainOf(t0)) && plainOf(t0).length <= 70);
+                mm.forEach((t0) => { if (eqn.length < 3 && !eqn.some((e0) => norm(plainOf(e0.html)) === norm(plainOf(t0)))) eqn.push({ html: t0, lab: plainOf(x.e.p.t), x, rank }); });
+              }
+              if (kind === "eq" && /=/.test(l.txt) && !ARR.test(l.txt) && l.n <= 32 && rank < 6 && ((titleAll && rank < 4) || lc.cov >= 0.55) && eqn.length < 3 && !eqn.some((e0) => norm(plainOf(e0.html)) === norm(l.txt)) && !eqn.some((e0) => e0.x === x)) eqn.push({ html: l.html, x, rank });
+              if (ARR.test(l.txt) && l.n <= 40 && rank < 14 && ((titleAll && rank < 8) || (titleAny && rank < 5) || lc.cov >= 0.55 || (rank < 14 && x.n === toks.length))) {
+                const k = norm(l.txt);
+                if (!eqSeen.has(k) && (eqCard.get(x.e.id) || 0) < 3) { eqSeen.add(k); eqCard.set(x.e.id, (eqCard.get(x.e.id) || 0) + 1); eqs.push({ html: l.html, x, rank }); }
+              }
+              if (/\(\s*(?:i|a|1)\s*\)/i.test(l.txt) && /\(\s*(?:ii|b|2)\s*\)/i.test(l.txt) && l.n <= 100 && rank < 8 && (okLine(lc) || (titleAll && rank < 5))) {
+                const so = stepsOf(l.html);
+                if (so && stp.length < 2) { stp.push({ ...so, x }); skip.add(li); return; }
+              }
+            });
+            flat.forEach((f, fi) => {
+                if (skip.has(f.li)) return;
+                let html = f.html, txt = f.txt, glued = false;
+                if (CTX.test(txt)) {
+                  /* find the sentence(s) it leans on; no antecedent in this card, or an equation/step list in the way, means it cannot stand alone */
+                  const parts = []; let j = fi - 1, ok = false;
+                  for (let hop = 0; hop < 2 && j >= 0; hop++, j--) {
+                    const pv = flat[j];
+                    if (skip.has(pv.li)) break;
+                    if (ARR.test(pv.txt)) {
+                      const eq0 = eqs.find((e0) => e0.x === x && plainOf(e0.html) === pv.txt);
+                      if (eq0 && !eq0.note && !ARR.test(txt)) eq0.note = html;
+                      break;
+                    }
+                    parts.unshift(pv.html);
+                    if (!CTX.test(pv.txt)) { ok = true; break; }
+                  }
+                  if (!ok) return;
+                  html = parts.join(" ") + " " + html; txt = plainOf(html); glued = true;
+                }
+                const n = txt.split(" ").length;
+                if (n < 5 || n > (glued ? 62 : 45) || JUNK.test(txt) || /[?:]$/.test(txt) || /\bis:$/.test(txt)) return;
+                const c = cover(txt);
+                const m1 = (html.match(/class="m1"/g) || []).length, m2 = (html.match(/class="m2"/g) || []).length;
+                const mk = (html.match(/<mark/g) || []).length, ex = /class="ex"/.test(html);
+                const isEx = ex || EXC.test(txt);
+                const viaTitle = titleAll && ((rank < 6 && c.cov > 0) || rank < 2) && (m1 || m2 || mk);
+                const head = norm(txt.split(" ").slice(0, 7).join(" "));
+                const topic = toks.some((t, i) => (isSym(t) ? head.includes(t) : cntW(wordsOf(head), ts[i]) > 0)) ? 3 : 0;
+                let s = c.cov * 10 + (c.seq ? 6 : 0) + (c.all ? 3 : 0) + m1 * 3 + m2 * 2 + Math.min(2, mk) * 1.5 + (titleAll ? 3 : titleAny ? 1 : 0);
+                s += (DEFN.test(txt) ? 2 : 0) + topic - (PRON.test(txt) ? 4 : 0) - Math.max(0, n - 30) * 0.25 - (n < 8 ? 2 : 0) - rank * 0.2;
+                const nt = norm(txt);
+                const head3 = norm(txt.split(" ").slice(0, 3).join(" "));
+                const lead = toks.some((t, i) => (isSym(t) ? head3.includes(t) : cntW(wordsOf(head3), ts[i]) > 0));
+                const cs = s + (lead ? 5 : 0) + (DEFN.test(txt) ? 2 : 0) - (/\(i{1,3}\)|\bi\)/.test(txt) ? 5 : 0) - (/^(Except|However|Unlike|Although|If|When|For)\b/.test(txt) ? 4 : 0) - (rank > 2 ? 3 : 0) - Math.max(0, n - 26) * 0.3 - (txt.match(/[=\[\]\/–⁻⁺→]/g) || []).length * 0.8;
+                const o = { l: { html, txt }, x, s, cs, nt, all: c.all, defn: DEFN.test(txt) || topic > 0, ci: x.e.ci, id: x.e.id };
+                if (isEx && c.cov > 0 && !ARR.test(txt) && (okLine(c) || (ex && c.cov >= 0.5) || (titleAll && rank < 5 && ex))) { excs.push({ ...o, s: s + (ex ? 3 : 0) }); return; }
+                if (isEx && !m1) return;
+                if (ARR.test(txt)) return;
+                if (!(okLine(c) || viaTitle)) return;
+                if (m1 || m2 || mk) cand.push(o); else if (n <= 36) loose.push({ ...o, s: s - 2 });
+            });
+            if (rank < 4 || (titleAll && rank < 8)) d.querySelectorAll("b.nm").forEach((b) => {
+              const t = b.textContent.trim(), tw = wordsOf(t);
+              if (t.length < 3 || t.length > 28 || /\band\b|,|\/|^\d|[()]|\d{3,}/.test(t) || tw.every((k) => ts.some((q) => smatch(k, q)))) return;
+              terms.set(t, (terms.get(t) || 0) + 1);
+            });
+            if (rank < 10) d.querySelectorAll("span.hi").forEach((b) => {
+              const t = b.textContent.replace(/\s+/g, " ").trim();
+              const unit = /\d\s*(kJ|J|K|mol|pm|nm|Å|eV|atm|bar|Pa|L|dm|mL|kg|min|%|°C|M|Hz|cm)(?![a-z²])/.test(t);
+              if (!unit || t.length < 5 || t.length > 40 || /\band\b|,|[<>()]|^\d+[spdf]\d*$/.test(t) || nums.some((n) => n.v === t)) return;
+              const par = b.closest("li,p"); if (!par || !okLine(cover(par.textContent))) return;
+              nums.push({ v: t, from: plainOf(x.e.p.t) });
+            });
+          });
+          cand.sort((a, b) => b.s - a.s); loose.sort((a, b) => b.s - a.s); excs.sort((a, b) => b.s - a.s);
+          /* pick: at most 2 sentences per card, at most 3 per chapter (when several chapters match), no near-duplicates */
+          const chosen = [], perCard = new Map(), perCh = new Map();
+          const multi = new Set(top.map((x) => x.e.ci)).size > 1;
+          const tryAdd = (c, capCh) => {
+            if ((perCard.get(c.id) || 0) >= 2 || (multi && capCh && (perCh.get(c.ci) || 0) >= capCh)) return false;
+            const wd = new Set(c.nt.split(" "));
+            if (chosen.some((p) => { const v = new Set(p.nt.split(" ")); let i = 0; wd.forEach((k) => v.has(k) && i++); return i / (wd.size + v.size - i) > 0.5 || i / Math.min(wd.size, v.size) > 0.8; })) return false;
+            chosen.push(c); perCard.set(c.id, (perCard.get(c.id) || 0) + 1); perCh.set(c.ci, (perCh.get(c.ci) || 0) + 1);
+            return true;
+          };
+          /* the definition: the best sentence that states the idea (covers every word, names it near its start) */
+          let crux = null;
+          const head0 = top0All ? cand.filter((c) => c.x === top[0] && /class="m1"/.test(c.l.html)).sort((a, b) => b.cs - a.cs)[0] : null;
+          const cx = head0 || [...cand].filter((c) => c.all).sort((a, b) => b.cs - a.cs)[0] || cand[0] || null;
+          if (cx && tryAdd(cx, 3)) crux = cx;
+          const rest = [];
+          for (const c of cand) { if (rest.length === 6) break; if (c !== crux && tryAdd(c, 3)) rest.push(c); }
+          for (const c of loose) { if (rest.length + (crux ? 1 : 0) >= 4) break; if (tryAdd(c, 3)) rest.push(c); }
+          const exc = [];
+          perCard.clear(); perCh.clear();
+          for (const c of excs) { if (exc.length === 5) break; if (tryAdd(c, 0)) exc.push(c); }
+          /* the definition box only appears when a sentence really defines the concept (or states the law); otherwise that sentence is just the first key point */
+          let defCard = null;
+          if (crux && kind !== "species" && kind !== "eq" && kind !== "trend") {
+            const m = COP.exec(crux.l.txt);
+            const ok = kind === "law" ? (crux.x === top[0] && /class="m1"/.test(crux.l.html)) || STATE.test(crux.l.txt) || (m && cover(crux.l.txt.slice(0, m.index)).anc) : m && m.index > 0 && cover(crux.l.txt.slice(0, m.index)).anc && !PRON.test(crux.l.txt);
+            if (ok) defCard = crux;
+          }
+          if (crux && !defCard) rest.unshift(crux);
+          return {
+            kind, crux: defCard, pick: rest.slice(0, 7), eqn, figs, exc, rx: eqs.slice(0, 6), steps: stp, tbl,
+            nums: nums.slice(0, 4),
+            terms: [...terms].sort((a, b) => b[1] - a[1]).slice(0, 6).map((x) => x[0]),
+          };
+        }
+
+        /* ---- handwriting ---- */
+        function handwrite(root, start, span) {
+          if (RM.matches) return;
+          const ws = [];
+          const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: (n) => (n.parentElement.closest("svg,script,style") || !n.nodeValue.trim() ? 2 : 1),
+          });
+          const nodes = [];
+          while (tw.nextNode()) nodes.push(tw.currentNode);
+          nodes.forEach((n) => {
+            const parts = n.nodeValue.split(/(\s+)/);
+            const f = document.createDocumentFragment();
+            parts.forEach((p) => {
+              if (!p) return;
+              if (/^\s+$/.test(p)) { f.appendChild(document.createTextNode(p)); return; }
+              const s = document.createElement("span");
+              s.className = n.parentElement.closest("h2,h4,.cb-chip,.cb-sub,.cb-dym,.cb-note,.cb-pager,.cb-tab,.cbk-kick,.cb-empty,.cb-vals") ? "w wc" : "w";
+              s.textContent = p;
+              ws.push(s);
+              f.appendChild(s);
+            });
+            n.parentNode.replaceChild(f, n);
+          });
+          const d = Math.min(0.07, span / Math.max(1, ws.length));
+          ws.forEach((s, i) => (s.style.animationDelay = start + i * d + "s"));
+          root.querySelectorAll("mark").forEach((m) => { const w1 = m.querySelector(".w"); m.style.setProperty("--mdl", (w1 ? parseFloat(w1.style.animationDelay) : start) + 0.05 + "s"); });
+          root.querySelectorAll(".draw path").forEach((p, i) => p.style.setProperty("--dl", start + Math.min(i * 0.35, 1.8) + "s"));
+        }
+        const UL = '<svg class="cb-ul draw" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 9 C 60 2, 120 13, 180 6 S 270 4, 298 8"/></svg>';
+        const CIRC = '<svg class="draw red" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M50 3 C 85 1, 99 12, 96 22 C 93 34, 65 39, 40 37 C 12 35, 2 26, 4 16 C 7 6, 30 3, 58 4"/></svg>';
+        const STAR = '<svg class="cb-star draw" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 2 L14.8 9 L22 9.6 L16.5 14.4 L18.2 21.6 L12 17.8 L5.8 21.6 L7.5 14.4 L2 9.6 L9.2 9 Z"/></svg>';
+        const TICK = '<svg class="cb-tick draw" viewBox="0 0 22 22" aria-hidden="true"><path pathLength="1" d="M3 12 L9 18 L19 4"/></svg>';
+
+        /* ---- state & paint ---- */
+        let S = { q: "", out: null, sum: null, chap: -1, page: 0 };
+        const PER = 5;
+        const hlSnipOld = null;
+        /* right page: the card's own sentences that carry the query, whole, in their original order */
+        function snipSents(e, toks, ts) {
+          const all = [];
+          linesOf(e).out.forEach((l) => sentences(l.html).forEach((sh) => {
+            const html = sh.replace(LEAD, ""), txt = plainOf(html);
+            if (txt.split(" ").length >= 3) all.push({ html, txt, i: all.length });
+          }));
+          const sc = all.map((s) => { const n = normN(s.txt), lw = wordsOf(s.txt); return { ...s, v: toks.filter((t, k) => { const m = mechRe(t); return m ? m.test(s.txt) : isSym(t) ? n.includes(t) || n.replace(/ /g, "").includes(t) : cntW(lw, ts[k]) > 0; }).length }; });
+          let hit = sc.filter((x) => x.v).sort((a, b) => b.v - a.v || a.i - b.i).slice(0, 3);
+          /* a sentence that leans on an earlier one comes with it */
+          const have = new Set(hit.map((x) => x.i));
+          hit.slice().forEach((x) => { let j = x.i; for (let hop = 0; hop < 2 && CTX.test(sc[j].txt) && j > 0; hop++) { j--; have.add(j); } });
+          hit = [...have].sort((a, b) => a - b).map((i) => sc[i]).slice(0, 5);
+          return (hit.length ? hit : sc.slice(0, 2)).map((x) => x.html);
+        }
+        const imgSrc = (k) => (Array.isArray(IMG[k]) ? IMG[k][0] : IMG[k] || "");
+        function paintLeft() {
+          const { q, out, sum } = S;
+          if (!out.res.length) {
+            L.innerHTML = `<div class="cbk-kick">Concept book</div><h2 class="cbk-title">Nothing found</h2>${UL}<p class="cb-empty">Hmm, no page mentions “${esc(q)}”.<br>Try a shorter word, or one of these:</p><div class="cb-chips">${["SN2 reaction", "Hund's rule", "Arrhenius equation", "hybridisation"].map((x) => `<button type="button" class="cb-chip" data-cbq="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
+            handwrite(L, 0.1, 1.2);
+            return;
+          }
+          const nch = new Set(out.res.map((r) => r.e.ci)).size;
+          const ref = (c) => { const id = c.x.e.id, n = S.num.get(id); return n ? `<button type="button" class="cb-ref" data-cbref="${esc(id)}" title="${esc(plainOf(c.x.e.c.name) + " · " + plainOf(c.x.e.p.t))}">${n}</button>` : ""; };
+          let h = `<div class="cbk-kick">Concept sheet</div><h2 class="cbk-title">${esc(out.shown || q)}</h2>${UL}`;
+          h += `<div class="cb-sub"><span class="cb-circ">${out.res.length >= 60 ? "60+" : out.res.length} cards · ${nch} chapter${nch > 1 ? "s" : ""}${CIRC}</span></div>`;
+          if (out.fixed.length) h += `<div class="cb-dym">Showing results for <b>“${esc(out.shown)}”</b><span>you typed “${esc(q)}”</span></div>`;
+          if (out.partial) h += `<div class="cb-note">includes close matches: cards covering most of these words</div>`;
+          let sn = 0;
+          const sec = (t, star) => `<h4>${star ? STAR : ""}${++sn} · ${t}</h4>`;
+          const kd = sum.kind;
+          const pass = [];
+          const B = {};
+          if (sum.crux) B.def = () => sec(kd === "law" ? "Statement" : "Definition", true) + `<div class="cb-crux">${typeset(sum.crux.l.html)} ${ref(sum.crux)}<span class="cb-src">${esc(plainOf(sum.crux.x.e.c.name))} · ${esc(plainOf(sum.crux.x.e.p.t))}</span></div>`;
+          if (sum.eqn.length) B.eqn = () => sec("The equation", true) + sum.eqn.map((c) => `<div class="cb-eq">${c.lab ? '<div class="eq-l">' + esc(c.lab) + '</div><div class="eq-b">' + typeset(c.html) + " " + ref(c) + "</div>" : eqHtml(c.html).replace(/<\/div>$/, " " + ref(c) + "</div>")}</div>`).join("");
+          if (sum.pick.length) B.pts = () => sec(kd === "species" ? "Key facts" : kd === "eq" ? "What it tells us" : "Key points", !sum.crux && !sum.eqn.length) + `<ul class="cb-pts cb-tk">${sum.pick.map((c) => `<li>${/class="m1"/.test(c.l.html) ? '<i class="cb-st">★</i>' : ""}${typeset(c.l.html)} ${ref(c)}</li>`).join("")}</ul>`;
+          if (sum.rx.length || sum.steps.length) B.rx = () => sec(kd === "rx" ? "Reaction & mechanism" : "Reactions & steps", kd === "rx") +
+            sum.rx.map((c) => `<div class="cb-eq">${eqHtml(c.html).replace(/<\/div>$/, " " + ref(c) + "</div>")}${c.note ? `<div class="eq-n">${typeset(c.note)}</div>` : ""}</div>`).join("") +
+            sum.steps.map((s0) => `<div class="cb-stp">${s0.intro ? `<p>${typeset(s0.intro)} ${ref(s0)}</p>` : ""}<ol>${s0.st.map((t) => `<li>${typeset(t)}</li>`).join("")}</ol></div>`).join("");
+          if (sum.figs.length) B.fig = () => sum.figs.map((f) => sec(plainOf(f.x.e.p.t)) + `<figure class="cb-fig"><img loading="lazy" alt="${esc(plainOf(f.x.e.p.t))}" src="${esc(f.src)}" title="Click to zoom"><figcaption>${esc(plainOf(f.x.e.c.name))} · ${esc(plainOf(f.x.e.sec))} ${ref(f)}<span class="cb-zm">click to zoom</span></figcaption></figure>`).join("");
+          if (sum.tbl) B.tbl = () => sec("At a glance") + `<figure class="cb-tbl"><figcaption>${plainOf(sum.tbl.x.e.p.t)} ${ref(sum.tbl)}</figcaption><div class="ov"><table>${sum.tbl.rows.map((r) => "<tr>" + r.map((c) => `<${c.th ? "th" : "td"}${c.cs > 1 ? ` colspan="${c.cs}"` : ""}>${typeset(c.h)}</${c.th ? "th" : "td"}>`).join("") + "</tr>").join("")}</table></div></figure>`;
+          if (sum.exc.length) B.exc = () => sec("Exceptions & special cases") + `<ul class="cb-pts cb-ex">${sum.exc.map((c) => `<li>${typeset(c.l.html)} ${ref(c)}</li>`).join("")}</ul>`;
+          /* each kind of concept needs a different sheet */
+          const ORDER = {
+            term: ["def", "pts", "rx", "fig", "tbl", "exc"],
+            rx: ["def", "rx", "fig", "pts", "tbl", "exc"],
+            law: ["def", "pts", "rx", "fig", "tbl", "exc"],
+            eq: ["eqn", "fig", "pts", "rx", "tbl", "exc"],
+            species: ["pts", "rx", "exc", "fig", "tbl"],
+            trend: ["pts", "tbl", "fig", "rx", "exc"],
+          }[kd] || ["def", "pts", "rx", "fig", "tbl", "exc"];
+          ORDER.forEach((k) => { if (B[k]) h += B[k](); });
+          /* where it shows up: the cards grouped by chapter, each a numbered reference */
+          const g = [];
+          out.res.forEach((r) => { let o = g.find((x) => x.ci === r.e.ci); if (!o) g.push((o = { ci: r.e.ci, c: r.e.c, l: [] })); o.l.push(r); });
+          h += sec("Where it shows up") + `<div class="cb-where">${g.map((o) => `<div class="cw" style="--tc:${o.c.acc}"><b><i></i>${esc(plainOf(o.c.name))}<em>${o.l.length} card${o.l.length > 1 ? "s" : ""}</em></b><div>${o.l.slice(0, 4).map((r) => `<button type="button" class="cb-wchip" data-cbref="${esc(r.e.id)}"><u>${S.num.get(r.e.id)}</u>${esc(plainOf(r.e.p.t))}</button>`).join("")}${o.l.length > 4 ? `<button type="button" class="cb-wchip more" data-cbc="${o.ci}">+${o.l.length - 4} more</button>` : ""}</div></div>`).join("")}</div>`;
+          if (sum.terms.length) h += `<h4>Related terms</h4><div class="cb-chips">${sum.terms.map((t) => `<button type="button" class="cb-chip" data-cbq="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
+          if (sum.nums.length) h += `<h4>Key values</h4>` + `<ul class="cb-vals">${sum.nums.map((n) => `<li><b class="hi">${esc(n.v)}</b><span>${esc(n.from)}</span></li>`).join("")}</ul>`;
+          L.innerHTML = h;
+          L.scrollTop = 0;
+          handwrite(L, 0.1, 2.4);
+        }
+        function paintRight(turn, ink) {
+          const { out } = S;
+          if (!out.res.length) { R.innerHTML = '<div class="cbk-kick">NCERT says</div><p class="cb-empty">…nothing yet.</p>'; return; }
+          const chs = [];
+          out.res.forEach((r) => { if (!chs.some((c) => c.ci === r.e.ci)) chs.push({ ci: r.e.ci, c: r.e.c, n: 0 }); chs.find((c) => c.ci === r.e.ci).n++; });
+          const list = S.chap < 0 ? out.res : out.res.filter((r) => r.e.ci === S.chap);
+          const pages = Math.max(1, Math.ceil(list.length / PER));
+          S.page = Math.min(S.page, pages - 1);
+          const rows = list.slice(S.page * PER, S.page * PER + PER);
+          const tabs = `<div class="cb-tabs" role="tablist"><button type="button" class="cb-tab${S.chap < 0 ? " on" : ""}" data-cbc="-1">All (${out.res.length})</button>${chs.map((c) => `<button type="button" class="cb-tab${S.chap === c.ci ? " on" : ""}" style="--tc:${c.c.acc}" data-cbc="${c.ci}">${esc(plainOf(c.c.name))} (${c.n})</button>`).join("")}</div>`;
+          const body = rows.map((r) => {
+            const e = r.e, th = e.p.img && e.p.img[0] && imgSrc(e.p.img[0]);
+            const sn = snipSents(e, out.toks, out.ts).map((s) => `<li>${typeset(hlHtml(s, out.toks))}</li>`).join("");
+            return `<div class="cbe${th ? " hasth" : ""}" data-id="${esc(e.id)}" style="--tc:${e.c.acc}">${th ? `<img class="th" loading="lazy" alt="" src="${esc(th)}">` : ""}<h5><span class="num">${S.num.get(e.id)}</span><span class="tt">${e.p.t}</span></h5><small><i></i>${esc(plainOf(e.c.name))} · ${esc(plainOf(e.sec))}</small><ul class="sn">${sn}</ul><div class="act"><button type="button" data-cbgo="${esc(e.id)}">open card →</button><button type="button" data-cbx="${esc(e.id)}" aria-expanded="false">read it here ▾</button></div><div class="full" hidden></div></div>`;
+          }).join("");
+          const pager = `<div class="cb-pager"><button type="button" data-cbp="-1"${S.page ? "" : " disabled"}>← back</button><span>page ${S.page + 1} of ${pages}</span><button type="button" data-cbp="1"${S.page < pages - 1 ? "" : " disabled"}>next →</button></div>`;
+          const head = `<div class="cbk-kick">NCERT cards</div>`, bar = `<div class="cb-sticky">${tabs}${pager}</div>`;
+          const wrap = `<div id="cbList">${body}</div>`;
+          if (!turn) { R.innerHTML = head + bar + wrap; R.scrollTop = 0; if (ink !== false) handwrite(R.querySelector("#cbList"), 0.5, 1.6); return; }
+          const old = R.querySelector("#cbList");
+          if (!old || RM.matches) { R.innerHTML = head + bar + wrap; R.scrollTop = 0; return; }
+          old.classList.add("out");
+          setTimeout(() => { R.innerHTML = head + bar + wrap; R.scrollTop = 0; R.querySelector("#cbList").classList.add("in"); }, 260);
+        }
+        function run(q) {
+          S.q = q.trim();
+          S.chap = -1; S.page = 0;
+          if (S.q.length < 2) { L.innerHTML = '<div class="cbk-kick">Concept book</div><h2 class="cbk-title">Ask me anything</h2>' + UL + '<p class="cb-empty">Type a concept on the bookmark above, e.g. “SN2 reaction”.</p>'; R.innerHTML = ""; handwrite(L, 0.1, 1); return; }
+          const pre = open.pre; open.pre = null;
+          if (pre && pre.q === S.q && pre.sum) { S.out = pre.out; S.num = new Map(S.out.res.map((x, i) => [x.e.id, i + 1])); S.sum = pre.sum; }
+          else {
+            S.out = search(S.q);
+            S.num = new Map(S.out.res.map((x, i) => [x.e.id, i + 1]));
+            S.sum = conclude(S.out.res, S.out, S.q);
+          }
+          paintLeft();
+          paintRight(false);
+        }
+        function open(q) {
+          q = (q || "").trim();
+          clearTimeout(open.t1); clearTimeout(open.t2);
+          clearTimeout(open.t3);
+          bk.classList.remove("flipped", "show-l", "settled");
+          document.documentElement.classList.remove("cb-hide");
+          clearTimeout(open.t4);
+          inp.value = q;
+          label.textContent = q || "Anything";
+          L.innerHTML = R.innerHTML = "";
+          $$(".cb-mtabs button").forEach((b) => b.classList.toggle("on", b.dataset.cbt === "l"));
+          bk.classList.add("show-l");
+          returnFocus = document.activeElement;
+          bk.classList.add("open");
+          document.body.style.overflow = "hidden";
+          const rm = RM.matches;
+          open.t1 = setTimeout(() => bk.classList.add("flipped"), rm ? 0 : 450);
+          open.t4 = setTimeout(() => { if (q.trim().length >= 2) { open.pre = { q: q.trim(), out: search(q.trim()) }; open.pre.sum = conclude(open.pre.out.res, open.pre.out, open.pre.q); } }, rm ? 0 : 120);
+          open.t2 = setTimeout(() => { run(q); inp.focus(); }, rm ? 40 : 1000);
+          /* once the opening is over, drop every 3D layer so the pages scroll and render like plain text */
+          open.t3 = setTimeout(() => { bk.classList.add("settled"); document.documentElement.classList.add("cb-hide"); }, rm ? 0 : 2400);
+        }
+        window.openConceptBook = open;
+        function close() {
+          if (!bk.classList.contains("open")) return;
+          bk.classList.remove("open", "settled");
+          document.documentElement.classList.remove("cb-hide");
+          document.body.style.overflow = "";
+          returnFocus && returnFocus.focus && returnFocus.focus();
+        }
+        bk.addEventListener("click", (e) => { if (e.target === bk || e.target.closest("[data-close]")) close(); });
+        bk.addEventListener("error", (e) => { if (e.target.tagName === "IMG") { const f = e.target.closest(".cb-fig"); (f || e.target).remove(); } }, true);
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bk.classList.contains("open")) { e.preventDefault(); close(); } });
+        /* ---- keyword suggestions: built from real card titles, section titles, chapter names and the notes' own vocabulary ---- */
+        let SG = null;
+        const SGSTOP = new Set("their there where other also have been will than then into more such used each both only some when form called known given same between during after before about being could would should while under over very much many most these those which what with from that this they them then thus here".split(" "));
+        const KR = { Card: 0, Topic: 1, Chapter: 2, Keyword: 3 };
+        function buildSG() {
+          if (SG) return SG;
+          build();
+          const m = new Map();
+          const add = (text, kind, w) => {
+            text = (text || "").replace(/\s+/g, " ").replace(/^\d+(\.\d+)*\s+/, "").split(" · ")[0].replace(/[:;,\s]+$/, "").trim();
+            if (text.length < 3 || text.length > 58) return;
+            const n = norm(text);
+            if (n.length < 3) return;
+            const o = m.get(n);
+            if (o) { o.w += w; if (KR[kind] < KR[o.kind]) { o.kind = kind; o.text = text; } }
+            else m.set(n, { text, n, ws: n.split(" "), kind, w });
+          };
+          idx.forEach((e) => { add(e.t, "Card", 2); add(e.secp, "Topic", 1); });
+          CH.forEach((c) => add(plainOf(c.name), "Chapter", 1));
+          vocab.forEach((f, w) => { if (f >= 4 && w.length >= 5 && !SGSTOP.has(w) && !/\d/.test(w)) add(w, "Keyword", Math.min(8, f * 0.08)); });
+          SG = { list: [...m.values()] };
+          return SG;
+        }
+        function suggest(q, n) {
+          n = n || 7;
+          const nq = norm(q || "");
+          if (nq.length < 2 || !window.UVEABook.isReady) return [];
+          const toks = nq.split(" "), out = [];
+          for (const o of buildSG().list) {
+            const nt = o.n;
+            if (nt === nq) continue;
+            let sc;
+            if (nt.startsWith(nq)) sc = 100;
+            else if (nt.includes(" " + nq)) sc = 86;
+            else if (toks.every((t) => o.ws.some((w) => w.startsWith(t)))) sc = 66;
+            else if (nq.length >= 3 && nt.includes(nq)) sc = 40;
+            else continue;
+            sc += Math.min(10, o.w) - nt.length * 0.1 - (o.kind === "Keyword" ? 3 : 0) + (o.kind === "Keyword" && toks.length === 1 && nt.startsWith(nq) ? 14 : 0);
+            out.push([sc, o]);
+          }
+          out.sort((a, b) => b[0] - a[0]);
+          const cap = { Card: 5, Topic: 2, Chapter: 1, Keyword: 3 }, used = { Card: 0, Topic: 0, Chapter: 0, Keyword: 0 }, res = [];
+          for (const [, o] of out) {
+            if (used[o.kind] >= cap[o.kind]) continue;
+            used[o.kind]++;
+            res.push({ text: o.text, kind: o.kind });
+            if (res.length >= n) break;
+          }
+          return res;
+        }
+        window.UVEABook = { open, close, suggest, isReady: false, setData(c, i) { CH = c; IMG = i || {}; idx = null; LN.clear(); const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300)); idle(() => { try { build(); idle(() => { try { buildSG(); } catch (e) {} }); } catch (e) {} }); this.isReady = true; setTimeout(() => document.dispatchEvent(new Event("uvea-ready")), 0); } };
+        let dt;
+        inp.addEventListener("input", () => {
+          clearTimeout(dt);
+          dt = setTimeout(() => { label.textContent = inp.value.trim() || "Anything"; run(inp.value); }, 250);
+        });
+        inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { clearTimeout(dt); run(inp.value); } });
+        bk.addEventListener("click", (e) => {
+          const t = e.target;
+          let b;
+          if ((b = t.closest("[data-cbref]"))) {
+            const id = b.dataset.cbref, i = S.out.res.findIndex((x) => String(x.e.id) === id);
+            if (i >= 0) {
+              S.chap = -1; S.page = Math.floor(i / PER); paintRight(false, false);
+              bk.classList.remove("show-l"); $$(".cb-mtabs button").forEach((x) => x.classList.toggle("on", x.dataset.cbt === "r"));
+              const el = R.querySelector('.cbe[data-id="' + id.replace(/"/g, "") + '"]');
+              if (el) { el.scrollIntoView({ block: "center", behavior: RM.matches ? "auto" : "smooth" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); }
+            }
+          } else if ((b = t.closest("[data-cbq]"))) { inp.value = b.dataset.cbq; run(b.dataset.cbq); }
+          else if ((b = t.closest("[data-cbgo]"))) { go(b.dataset.cbgo); }
+          else if ((b = t.closest("[data-cbc]"))) { S.chap = Number(b.dataset.cbc); S.page = 0; paintRight(true); }
+          else if ((b = t.closest("[data-cbp]"))) { S.page += Number(b.dataset.cbp); paintRight(true); }
+          else if ((b = t.closest("[data-cbt]"))) {
+            bk.classList.toggle("show-l", b.dataset.cbt === "l");
+            $$(".cb-mtabs button").forEach((x) => x.classList.toggle("on", x === b));
+          } else if ((b = t.closest("[data-cbx]"))) {
+            const box = b.closest(".cbe").querySelector(".full"), id = b.dataset.cbx;
+            if (box.hidden) {
+              if (!box.innerHTML) {
+                const e = build().find((x) => x.id == id), p = e.p;
+                const body = /^\s*<(p|ul|div class='tw')/.test(p.h) ? p.h : "<p>" + p.h + "</p>";
+                box.innerHTML = body + (p.x ? "<p><b>Beyond NCERT:</b> " + p.x + "</p>" : "") + (p.img || []).map((k) => '<img loading="lazy" alt="" src="' + esc(imgSrc(k)) + '">').join("");
+              }
+              box.hidden = false; b.textContent = "hide ▴"; b.setAttribute("aria-expanded", "true");
+            } else { box.hidden = true; b.textContent = "read it here ▾"; b.setAttribute("aria-expanded", "false"); }
+          }
+        });
+      })();
+      (() => {
+        const input=document.querySelector("#conceptInput"),form=document.querySelector("#conceptForm"),status=document.querySelector("#searchStatus"),bridge=document.querySelector("#dataBridge");
+        let ready=false;
+        function submit(q){q=(q??input.value).trim();if(!q)return;input.value=q;document.querySelector("#heroGlass").classList.add("is-searching");if(!ready){status.textContent="Still loading the chapter cards…";return}window.openConceptBook(q)}
+        let refreshBound=false;
+        function receiveData(refresh){if(ready&&!refresh)return;try{const w=(UVEA_DEMO&&demoWin())||bridge.contentWindow;if(typeof w.getUVEASearchChapters!=="function")throw Error("The notes index is not ready yet.");const ch=w.getUVEASearchChapters();UVEABook.setData(ch,typeof w.getUVEASearchImages==="function"?w.getUVEASearchImages():{});if(!ready){ready=true;status.textContent="Ready · "+ch.reduce((n,c)=>n+c.secs.reduce((m,s)=>m+s.p.length,0),0)+" cards from "+ch.length+" chapters.";const q=new URLSearchParams(location.search).get("q");if(q)input.value=q;if(input.value.trim())submit(input.value)}else if(input.value.trim())window.openConceptBook(input.value.trim());if(!refreshBound&&w.__PUB_READY){refreshBound=true;w.__PUB_READY.then(pub=>{if(pub&&pub.chapters)receiveData(true)}).catch(()=>{})}}catch(e){status.textContent="The notes index could not be loaded. Refresh the page to try again.";console.error("Concept Search index unavailable",e)}}
+        function demoWin(){try{var pw=parent.document.getElementById("dataBridge").contentWindow;return typeof pw.getUVEASearchChapters==="function"?pw:null}catch(e){return null}}
+        if(UVEA_DEMO){var t0=Date.now(),fb=false;(function poll(){if(ready)return;if(demoWin())return receiveData();if(!fb&&Date.now()-t0>15000){fb=true;bridge.src=bridge.dataset.src;return}setTimeout(poll,400)})()}
+        bridge.addEventListener("load",receiveData);if(bridge.contentWindow&&bridge.contentWindow.getUVEASearchChapters)setTimeout(receiveData,0);
+        form.addEventListener("submit",e=>{e.preventDefault();submit()});document.querySelectorAll("[data-example]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.example;submit()}));
+      })();
+    </script>
+  
+
+    <style id="concept-overview">
+      /* ===== Overview: the whole feature, running live (surreal night scene) ===== */
+      .cs-ov{--w:min(86vw,880px,calc((100svh - 190px)*1.3));position:relative;isolation:isolate;max-width:1320px;margin:10px auto 54px;padding:78px 24px 96px;overflow:hidden;border-radius:34px;color:#eef0ff;text-align:center;background:radial-gradient(120% 70% at 50% -8%,#3b2a9a 0%,#1d1666 34%,#0c0a35 66%,#060520 100%);box-shadow:0 40px 90px -46px #0c0a4a,inset 0 0 0 1px #ffffff14}
+      .cs-ov *{box-sizing:border-box}
+      .cs-sky,.cs-sky i{position:absolute;pointer-events:none}.cs-sky{inset:0;z-index:0;overflow:hidden}
+      .cs-stars{inset:0;background:radial-gradient(1.2px 1.2px at 8% 22%,#fff9,transparent),radial-gradient(1px 1px at 17% 64%,#fff8,transparent),radial-gradient(1.4px 1.4px at 29% 12%,#ffe9a8cc,transparent),radial-gradient(1px 1px at 41% 38%,#fff7,transparent),radial-gradient(1.3px 1.3px at 53% 8%,#fff9,transparent),radial-gradient(1px 1px at 66% 30%,#cfd2ffaa,transparent),radial-gradient(1.5px 1.5px at 78% 14%,#fff9,transparent),radial-gradient(1px 1px at 88% 48%,#fff8,transparent),radial-gradient(1.2px 1.2px at 94% 20%,#ffe9a8bb,transparent),radial-gradient(1px 1px at 12% 84%,#fff6,transparent),radial-gradient(1px 1px at 72% 76%,#fff6,transparent),radial-gradient(1.2px 1.2px at 35% 90%,#cfd2ff88,transparent);animation:csTw 5s ease-in-out infinite}
+      @keyframes csTw{50%{opacity:.45}}
+      .cs-aur{width:60%;height:55%;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;opacity:.55;animation:csDrift 16s ease-in-out infinite}
+      .cs-aur.a1{left:-12%;top:8%;background:#0fb5a0}.cs-aur.a2{right:-14%;top:2%;background:#d0183c;animation-delay:-5s;opacity:.4}.cs-aur.a3{left:26%;top:38%;background:#6a5cff;animation-delay:-9s;opacity:.5}
+      @keyframes csDrift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(7%,9%) scale(1.15)}66%{transform:translate(-6%,3%) scale(.92)}}
+      .cs-moon{left:50%;top:16%;width:min(560px,74vw);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 36% 30%,#fff1c2 0,#ffd067 22%,#f0795c 52%,#a02a6b 70%,transparent 72%);opacity:.3;box-shadow:0 0 120px 30px #ff9f5a33;animation:csMoon 12s ease-in-out infinite}
+      @keyframes csMoon{50%{transform:translateX(-50%) translateY(-14px) scale(1.03);opacity:.38}}
+      .cs-ring{left:50%;top:16%;width:min(760px,96vw);aspect-ratio:1;margin-left:calc(min(760px,96vw)/-2);margin-top:calc(min(760px,96vw)/-2 + min(560px,74vw)/2);border:1px dashed #ffffff30;border-radius:50%;animation:csSpin 70s linear infinite}
+      .cs-ring:after{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#ffe14d;box-shadow:0 0 18px 4px #ffe14d99}
+      @keyframes csSpin{to{transform:rotate(360deg)}}
+      .cs-floor{left:-30%;right:-30%;bottom:-2%;height:44%;transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;background:repeating-linear-gradient(90deg,#8f86ff3d 0 1px,transparent 1px 72px),repeating-linear-gradient(0deg,#8f86ff3d 0 1px,transparent 1px 72px);-webkit-mask-image:linear-gradient(to top,#000 5%,transparent 92%);mask-image:linear-gradient(to top,#000 5%,transparent 92%);animation:csFloor 2.6s linear infinite}
+      @keyframes csFloor{to{background-position:0 72px,0 72px}}
+      .cs-mote{position:absolute;bottom:-30px;left:var(--x);z-index:1;pointer-events:none;color:#ffe9a8;font:700 var(--s,13px)/1 Caveat,cursive;white-space:nowrap;opacity:0;text-shadow:0 0 12px #ffe14d99;animation:csRise var(--t) linear var(--d) infinite}
+      .cs-mote.pg{width:calc(var(--s)*1.6);height:calc(var(--s)*2.1);border-radius:3px;background:#ffffff22;border:1px solid #ffffff44;box-shadow:inset 0 6px 0 -4px #ffffff55,inset 0 12px 0 -10px #ffffff40;text-shadow:none}
+      @keyframes csRise{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}12%{opacity:.85}85%{opacity:.6}100%{opacity:0;transform:translate3d(var(--dx),-112vh,0) rotate(var(--r))}}
+      .cs-head{position:relative;z-index:5;max-width:760px;margin:0 auto}
+      .cs-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid #ffffff2e;border-radius:999px;background:#ffffff12;color:#ffe9a8;font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(6px)}
+      .cs-pill i{width:7px;height:7px;border-radius:50%;background:#2be3b9;box-shadow:0 0 0 0 #2be3b9aa;animation:csPing 2s ease-out infinite}
+      @keyframes csPing{to{box-shadow:0 0 0 9px #2be3b900}}
+      .cs-head h2{margin:16px 0 12px;font:800 clamp(30px,4.6vw,54px)/1.04 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.035em;background:linear-gradient(100deg,#fff 10%,#ffe9a8 45%,#b7b0ff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .cs-head p{margin:0 auto;max-width:600px;color:#c9ccf2;font:400 17px/1.65 'Source Serif 4',serif}
+      .cs-stage{position:relative;z-index:2;width:100%;margin-top:44px;min-height:calc(var(--w)*.84);display:flex;align-items:center;justify-content:center}
+      .cs-hover{position:relative}
+      .cs-levit{animation:none}
+      @keyframes csLevit{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(.5deg)}}
+      .cs-halo{position:absolute;left:50%;top:44%;width:130%;aspect-ratio:1.5;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#7d73ff55,#ffd06622 55%,transparent 72%);filter:blur(10px);pointer-events:none;animation:csHalo 6s ease-in-out infinite}
+      @keyframes csHalo{50%{opacity:.6;transform:translate(-50%,-50%) scale(1.07)}}
+      .cs-glow{position:absolute;left:50%;bottom:-3%;width:96%;height:11%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,#9b92ffaa,transparent);filter:blur(12px);animation:csGl 7s ease-in-out infinite;pointer-events:none}
+      @keyframes csGl{50%{transform:translateX(-50%) scale(.82);opacity:.55}}
+      .cs-orbit{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+      .cs-orb{position:absolute;left:0;top:0;padding:8px 15px;border:1px solid #ffffff40;border-radius:999px;background:linear-gradient(135deg,#ffffff2e,#ffffff0d);backdrop-filter:blur(8px);color:#fff;font:600 13px Inter,sans-serif;white-space:nowrap;box-shadow:0 10px 30px -10px #0008,inset 0 1px 0 #ffffff44;will-change:transform}
+      .cs-orb b{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+      .cs-cam{--on:1}
+      .cs-ov .cs-screen{background:#fafbfd}
+      .cs-steps{position:relative;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:900px;margin:58px auto 0;padding:0;list-style:none}
+      .cs-steps li{display:flex;align-items:center;gap:8px;padding:8px 13px 8px 9px;border:1px solid #ffffff22;border-radius:999px;background:#ffffff0d;color:#aeb2e0;font:600 12.5px Inter,sans-serif;transition:background .4s,color .4s,border-color .4s,transform .4s,box-shadow .4s}
+      .cs-steps li em{font-style:normal}.cs-steps li span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ffffff1a;font:700 11px Inter,sans-serif;transition:background .4s,color .4s}
+      .cs-steps li.on{transform:translateY(-3px);border-color:#ffe14d88;background:#ffe14d22;color:#fff;box-shadow:0 10px 26px -12px #ffe14d88}
+      .cs-steps li.on span{background:#ffe14d;color:#16144a}
+      .cs-sub{position:relative;z-index:5;min-height:3.4em;max-width:640px;margin:20px auto 0;color:#d6d8f6;font:400 17px/1.55 'Source Serif 4',serif;transition:opacity .35s}
+      .cs-sub b{display:block;margin-bottom:3px;color:#ffe9a8;font:700 30px/1.05 Caveat,cursive}
+      .cs-sub.swap{opacity:0}
+      .cs-cta{position:relative;z-index:5;display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:13px 20px;border-radius:12px;background:#ffe14d;color:#16144a;text-decoration:none;font:700 14px Inter,sans-serif;box-shadow:0 12px 30px -10px #ffe14daa;transition:transform .2s,box-shadow .2s}
+      .cs-cta:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px #ffe14dcc}
+      @media(max-width:720px){.cs-ov{--w:min(78vw,430px,calc((100svh - 240px)*1.3));margin:8px 12px 40px;padding:54px 12px 64px;border-radius:24px}.cs-stage{margin-top:26px}.cs-head p{font-size:15px}.cs-steps{margin-top:40px;gap:6px}.cs-steps li{font-size:11.5px;padding:7px 10px 7px 7px}.cs-steps li:not(.on) em{display:none}.cs-orb{font-size:11px;padding:6px 11px}.cs-sub{font-size:15px}.cs-sub b{font-size:26px}.cs-mote{animation-name:csRiseSm}}
+      @keyframes csRiseSm{0%{opacity:0}15%{opacity:.5}85%{opacity:.35}100%{opacity:0;transform:translate3d(var(--dx),-112vh,0)}}
+      @media(prefers-reduced-motion:reduce){.cs-ov *,.cs-ov *:before,.cs-ov *:after{animation:none!important}.cs-mote{display:none}}
+.cs-cam{position:relative;width:var(--w);padding-bottom:calc(var(--w)*.08);perspective:5200px;perspective-origin:50% 30%;--on:1}
+.mb{position:relative;width:100%;transform-style:preserve-3d;transform:translateY(calc(var(--w)*-.06)) scale(1.18) rotateX(-4deg);will-change:transform}
+.mb-lid{position:relative;width:100%;transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateX(4deg) translateZ(-2px);will-change:transform}
+.mb-lid-front,.mb-lid-back{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:calc(var(--w)*.018) calc(var(--w)*.018) calc(var(--w)*.005) calc(var(--w)*.005)}
+.mb-lid-front{position:relative;padding:1.1% 1.1% 1.9%;background:#07080d;box-shadow:inset 0 0 0 1px #4a4f63,inset 0 0 0 2px #23263a}
+.mb-lid-front .cs-screen{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:0;border-radius:calc(var(--w)*.004);background:#000}
+.mb-lid-front .mb-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.04) 28%,transparent 46%)}
+.mb-lid-front iframe{display:block;width:100%;height:100%;border:0;background:#fafbfd;pointer-events:none}
+.mb-cam{position:absolute;left:50%;top:.45%;width:.5%;aspect-ratio:1;margin-left:-.25%;border-radius:50%;background:#171a28;box-shadow:inset 0 0 0 1px #2d3146}
+.mb-lid-back{position:absolute;inset:0;transform:rotateY(180deg);display:grid;place-items:center;background:linear-gradient(158deg,#7a8097 0,#565b72 46%,#6a7087 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.25)}
+.mb-lid-back svg{width:9%;height:auto;opacity:.95;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.mb-deck{position:absolute;left:0;top:100%;width:100%;height:calc(var(--w)*.6);transform-origin:50% 0;transform:rotateX(90deg);background:linear-gradient(180deg,#4b5066 0,#6c7288 10%,#5f647b 55%,#585d73 100%);border-radius:calc(var(--w)*.005) calc(var(--w)*.005) calc(var(--w)*.03) calc(var(--w)*.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.mb-deck .mb-dglow{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(75% 80% at 50% 0,rgba(130,165,255,.38),transparent 70%);pointer-events:none}
+.mb-lid-front .mb-lglow{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 calc(var(--w)*.07) rgba(110,140,255,.22);pointer-events:none}
+.cs-cam{transform-origin:50% 10%}
+.cs-cam.moving,.cs-cam.moving .mb,.cs-cam.moving .mb-lid{will-change:transform}
+.mb-grille{position:absolute;top:6%;bottom:42%;width:3.2%;background:radial-gradient(circle,#232637 28%,transparent 32%) 0 0/calc(var(--w)*.0065) calc(var(--w)*.0065)}
+.mb-grille.l{left:1.2%}.mb-grille.r{right:1.2%}
+.mb-keys{position:absolute;left:5.2%;right:5.2%;top:7%;height:46%;border-radius:calc(var(--w)*.006);background:#0b0c12;padding:calc(var(--w)*.004);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.18)}
+.mb-keys svg{display:block;width:100%;height:100%}
+.mb-pad{position:absolute;left:31%;right:31%;bottom:7%;height:29%;border-radius:calc(var(--w)*.009);background:linear-gradient(#6b7188,#5d6379);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.3)}
+.mb-notch{position:absolute;left:42%;right:42%;bottom:0;height:2.6%;border-radius:0 0 999px 999px;background:#3e4357}
+.mb-edge{position:absolute;left:0;top:100%;width:100%;height:calc(var(--w)*.011);transform:translateZ(calc(var(--w)*.6));background:linear-gradient(#8b91a8,#4a4f63);border-radius:0 0 calc(var(--w)*.03) calc(var(--w)*.03)/0 0 calc(var(--w)*.008) calc(var(--w)*.008)}
+.mb-shadow{position:absolute;left:-7%;top:100%;width:114%;height:calc(var(--w)*.68);transform-origin:50% 0;transform:rotateX(90deg) translateZ(calc(var(--w)*-.012));background:radial-gradient(closest-side,rgba(120,130,255,.55) 0,rgba(120,130,255,.3) 30%,rgba(120,130,255,.1) 68%,rgba(120,130,255,0) 100%);pointer-events:none}
+
+      html:not(.uvea-demo-mode) .hero{min-height:0;padding-bottom:12px}
+      @media(max-width:800px){html:not(.uvea-demo-mode) .hero{padding-bottom:6px}}
+      /* ===== Overview, restyled to match the site (original paper background, index-style heading) ===== */
+      .cs-ov{--w:min(88vw,860px,calc((100svh - 150px)*1.3));max-width:none;margin:0 auto;padding:34px 20px 40px;overflow:visible;border-radius:0;background:none;box-shadow:none;color:var(--ink)}
+      .cs-ov .pill{display:inline-block;padding:3px 14px;border-radius:99px;background:#e4e8fb;color:var(--navy);font:500 13px Inter,sans-serif}
+      .cs-head{max-width:760px}.cs-head h2{margin:10px 0 0;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font:800 clamp(26px,3.3vw,40px)/1.08 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.035em}
+      .cs-stage{margin-top:34px;min-height:calc(var(--w)*.8)}
+      .cs-orb{will-change:transform,opacity;border-color:var(--ln);background:#ffffffe6;color:var(--ink);backdrop-filter:none;box-shadow:0 8px 22px -14px #19194c66}
+      .cs-ov .mb-shadow{background:radial-gradient(closest-side,rgba(22,20,74,.34) 0,rgba(22,20,74,.24) 30%,rgba(22,20,74,.1) 68%,rgba(22,20,74,0) 100%)}
+      .cs-steps{gap:6px 22px;max-width:900px;margin:56px auto 0}.cs-steps li{gap:5px}
+      .cs-steps li{padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#777a94;font:500 13px Inter,sans-serif;transform:none}
+      .cs-steps li span{display:inline;width:auto;height:auto;background:none;color:inherit;font:600 13px Inter,sans-serif}.cs-steps li span:after{content:"."}
+      .cs-steps li.on{transform:none;border:0;background:none;box-shadow:none;color:var(--ink);font-weight:700}
+      .cs-steps li.on em{background:linear-gradient(transparent 62%,var(--yellow) 62%)}.cs-steps li.on span{background:none;color:var(--ink)}
+      @media(max-width:720px){.cs-ov{--w:min(94vw,520px,calc((100svh - 200px)*1.3));margin:0;padding:22px 14px 30px}.cs-stage{margin-top:22px}.cs-steps li:not(.on) em{display:inline}}
+    </style>
+    <style id="concept-suggest">
+      .sg{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:80;padding:7px;border:1px solid #d6dbee;border-radius:16px;background:#fff;box-shadow:0 26px 54px -22px #12144378,0 0 0 4px #ffffffb0;transform-origin:50% 0;animation:sgIn .16s ease-out}
+      .sg[hidden]{display:none}
+      @keyframes sgIn{from{opacity:0;transform:translateY(-6px) scale(.985)}}
+      .sg-h{display:flex;align-items:center;gap:6px;padding:7px 10px 5px;color:#8588a6;font:700 10.5px Inter,sans-serif;letter-spacing:.11em;text-transform:uppercase}
+      .sg-h svg{flex:none;width:13px;height:13px}
+      .sg-i{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;color:#16144a;font:500 14.5px Inter,sans-serif;cursor:pointer;user-select:none}
+      .sg-i svg{flex:none;width:17px;height:17px;color:#9a9dc0}
+      .sg-i .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .sg-i b{font-weight:800;color:#1b1894;background:linear-gradient(transparent 62%,#ffe14d99 62%)}
+      .sg-i .tg{flex:none;padding:2px 8px;border-radius:999px;background:#f0f2fb;color:#6a6d92;font:600 10px Inter,sans-serif;letter-spacing:.04em}
+      .sg-i .tg.Keyword{background:#fff4c2;color:#7a5a00}.sg-i .tg.Chapter{background:#e4f6f1;color:#0b6a54}.sg-i .tg.Topic{background:#e9e7ff;color:#3b35a8}
+      .sg-i.on,.sg-i:hover{background:#f1f3ff}.sg-i.on svg{color:#1b1894}
+      .sg-i kbd{flex:none;padding:1px 6px;border:1px solid #d5d9ee;border-radius:5px;background:#fff;color:#6a6d92;font:600 10px Inter,sans-serif;opacity:0}.sg-i.on kbd{opacity:1}
+      .sg.bk{left:7%;right:7%;top:calc(100% + 8px);background:#fffdf6;border-color:#ead9a8;box-shadow:0 24px 50px -14px #000a}
+      @media(max-width:520px){.sg-i{font-size:13.5px;padding:9px 8px}.sg-i kbd{display:none}.sg-i .tg{display:none}}
+      @media(prefers-reduced-motion:reduce){.sg{animation:none}}
+    </style>
+    <style id="concept-demo-mode">
+      html.uvea-demo-mode,html.uvea-demo-mode body{overflow:hidden!important;height:100%}
+      html.uvea-demo-mode .why-strip,html.uvea-demo-mode footer,html.uvea-demo-mode #csOverview,html.uvea-demo-mode .tour-help,html.uvea-demo-mode .topbar .top-link{display:none!important}
+      html.uvea-demo-mode .topbar{height:70px}html.uvea-demo-mode .brand .logo-mark{width:84px;height:62px}html.uvea-demo-mode .uvea-word{font-size:30px}
+      html.uvea-demo-mode .hero{min-height:calc(100vh - 70px);padding-top:16px;padding-bottom:30px}
+      .demo-cur{position:fixed;left:0;top:0;z-index:900;width:30px;height:30px;margin:-3px 0 0 -4px;pointer-events:none;opacity:0;transform:translate(-60px,-60px);transition:transform .75s cubic-bezier(.45,.05,.2,1),opacity .3s;filter:drop-shadow(0 3px 5px rgba(10,8,60,.4))}
+      .demo-cur.on{opacity:1}.demo-cur svg{display:block;width:100%;height:100%;transition:transform .12s}.demo-cur.press svg{transform:scale(.8)}
+      .demo-cur:after{content:"";position:absolute;left:1px;top:1px;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #ffe14d;border-radius:50%;opacity:0;transform:scale(.3)}
+      .demo-cur.press:after{animation:demoRip .55s ease-out}
+      @keyframes demoRip{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
+    </style>
+      <style id="concept-tour">
+      .tour-block{position:fixed;inset:0;z-index:400}
+      .tour-hole{position:fixed;z-index:401;pointer-events:none;border-radius:14px;box-shadow:0 0 0 9999px rgba(14,12,60,.62),0 0 0 3px #ffe14d,0 0 26px 4px rgba(255,225,77,.45);transition:opacity .25s,left .45s cubic-bezier(.3,.8,.2,1),top .45s cubic-bezier(.3,.8,.2,1),width .45s cubic-bezier(.3,.8,.2,1),height .45s cubic-bezier(.3,.8,.2,1)}
+      .tour-pop{position:fixed;z-index:402;width:min(330px,calc(100vw - 24px));padding:16px 18px 14px;border-radius:16px;background:#fffdf6;color:#16144a;box-shadow:0 22px 50px -12px rgba(5,4,40,.65);transition:left .45s cubic-bezier(.3,.8,.2,1),top .45s cubic-bezier(.3,.8,.2,1),opacity .2s}
+      .tour-pop.swap{opacity:0}
+      .tour-step{font:700 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d0183c}
+      .tour-pop h3{margin:2px 0 6px;font:700 30px/1.05 Caveat,cursive;color:#1b1894}
+      .tour-pop p{margin:0 0 14px;font:400 15px/1.55 'Source Serif 4',Georgia,serif;color:#34335a}
+      .tour-row{display:flex;align-items:center;gap:8px}
+      .tour-dots{display:flex;gap:5px;margin-right:auto}.tour-dots i{width:6px;height:6px;border-radius:50%;background:#d6d9ec}.tour-dots i.on{background:#1b1894;width:16px;border-radius:4px}
+      .tour-pop button{border:0;cursor:pointer;font:600 13px Inter,sans-serif;border-radius:10px;padding:8px 13px}
+      .tour-next{background:#1b1894;color:#fff}.tour-back{background:#eef0fa;color:#1b1894}.tour-skip{background:none;color:#6b6f92;padding:8px 4px!important}
+      .tour-pop button:focus-visible{outline:3px solid #625de0;outline-offset:2px}
+      .tour-help{font:inherit;cursor:pointer}
+      .tour-hole.trk,.tour-pop.trk{transition:none}
+      @media(prefers-reduced-motion:reduce){.tour-hole,.tour-pop{transition:none}}
+    </style>
+    <script>
+      (function () {
+        var KEY = "uvea-concept-tour", mobile = matchMedia("(max-width: 820px)");
+        var steps = [
+          { sel: "#conceptForm", t: "Search anything", x: "Type a reaction, reagent or idea: SN2, Hund’s rule, Arrhenius. Press Enter to open your concept book." },
+          { sel: ".examples", t: "Not sure what to type?", x: "Tap an example. We’ll open one now so you can see how the book works." },
+          { sel: "#cbL .cb-crux, #cbL .cb-pts", page: "l", book: "SN2 reaction", t: "Left page: the concept sheet", x: "Definition first, then fundamentals, reactions, exceptions and where it appears, all written from the NCERT notes. The small numbered buttons are card references: tap one to jump to that card on the right." },
+          { sel: "#cbL .cb-tk", page: "l", opt: true, t: "Key points", x: "The fundamentals as pointers, each ending with the number of the card it came from. Related-term chips at the bottom search straight away." },
+          { sel: ".cb-tabs", page: "r", t: "Right page: filter by chapter", x: "See which chapters mention the concept and tap one to narrow the list." },
+          { sel: ".cb-pager", page: "r", t: "Turn the pages", x: "Back and next are right here at the top, so you never have to scroll for them." },
+          { sel: "#cbR .cbe .act", page: "r", t: "Read it or jump to it", x: "“Read it here” shows the full card in place. “Open card” takes you to the original note in its chapter." },
+          { sel: ".cbk-find", page: "r", t: "Search again, live", x: "Type in the bookmark and both pages rewrite themselves. Press Esc or × to close the book. You can replay this tour with the Tour button." }
+        ];
+        var i = 0, on = false, openedBook = false, hole, pop, block, last = null;
+        var $ = function (s) { return document.querySelector(s); };
+        var wait = function (sel, ms) { return new Promise(function (r) { var t0 = Date.now(); (function p() { var e = $(sel); if (e && e.offsetParent !== null) return r(e); if (Date.now() - t0 > ms) return r(null); setTimeout(p, 120); })(); }); };
+        function build() {
+          block = document.createElement("div"); block.className = "tour-block";
+          hole = document.createElement("div"); hole.className = "tour-hole";
+          pop = document.createElement("div"); pop.className = "tour-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-live", "polite"); pop.setAttribute("aria-label", "Concept search tour");
+          document.body.append(block, hole, pop);
+        }
+        function place(el) {
+          var r = el.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, pad = 8;
+          var x0 = Math.max(8, r.left - pad), y0 = Math.max(8, r.top - pad), x1 = Math.min(vw - 8, r.right + pad), y1 = Math.min(vh - 8, r.bottom + pad);
+          hole.style.left = x0 + "px"; hole.style.top = y0 + "px"; hole.style.width = Math.max(30, x1 - x0) + "px"; hole.style.height = Math.max(30, y1 - y0) + "px";
+          var pw = Math.min(330, vw - 24), ph = pop.offsetHeight, g = 14, best = null;
+          var cands = [[x0, y1 + g], [x0, y0 - g - ph], [x1 + g, y0], [x0 - g - pw, y0]];
+          for (var c = 0; c < cands.length && !best; c++) { var L = cands[c][0], T = cands[c][1]; if (L >= 8 && L + pw <= vw - 8 && T >= 8 && T + ph <= vh - 8) best = [L, T]; }
+          if (!best) best = [Math.max(12, (vw - pw) / 2), vh - ph - 16];
+          var L2 = Math.min(Math.max(8, best[0]), vw - pw - 8);
+          pop.style.left = L2 + "px"; pop.style.top = best[1] + "px";
+        }
+        var cur = null, tok = 0, raf = 0, settle = 0, lastKey = "";
+        function track() {
+          cancelAnimationFrame(raf);
+          (function f() {
+            if (!on) return;
+            if (cur) {
+              if (!cur.isConnected) { var q = $(steps[i].sel); if (q) cur = q; }
+              var r = cur.getBoundingClientRect(), k = [r.left, r.top, r.width, r.height].map(Math.round).join();
+              if (k !== lastKey) {
+                lastKey = k;
+                if (Date.now() > settle) { hole.classList.add("trk"); pop.classList.add("trk"); }
+                place(cur);
+              }
+            }
+            raf = requestAnimationFrame(f);
+          })();
+        }
+        async function show() {
+          var my = ++tok, s = steps[i], sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+          pop.classList.add("swap"); hole.classList.remove("trk"); pop.classList.remove("trk");
+          if (s.book && !openedBook) {
+            cur = null; hole.style.opacity = "0";
+            pop.innerHTML = '<div class="tour-step">Step ' + (i + 1) + " of " + steps.length + '</div><h3>Opening a sample book…</h3><p>Searching every chapter for “' + s.book + '”.</p>';
+            pop.style.left = Math.max(12, (innerWidth - Math.min(330, innerWidth - 24)) / 2) + "px"; pop.style.top = Math.max(12, innerHeight / 2 - 60) + "px"; pop.classList.remove("swap");
+            UVEABook.open(s.book); openedBook = true;
+            await wait("#cbL .cb-crux, #cbL .cb-pts li", 8000); if (my !== tok || !on) return; await sleep(2000); if (my !== tok || !on) return;
+            pop.classList.add("swap");
+          }
+          hole.style.opacity = "1";
+          if (mobile.matches && s.page) { var tb = $('[data-cbt="' + s.page + '"]'); tb && tb.click(); await sleep(120); if (my !== tok || !on) return; }
+          var el = await wait(s.sel, 1200);
+          if (my !== tok || !on) return;
+          if (!el) { if (s.opt) return step(dir || 1); el = $(".cbk-stage") || document.body; }
+          el.scrollIntoView({ block: "nearest", inline: "nearest" });
+          var isLast = i === steps.length - 1;
+          pop.innerHTML = '<div class="tour-step">Step ' + (i + 1) + " of " + steps.length + "</div><h3>" + s.t + "</h3><p>" + s.x + '</p><div class="tour-row"><div class="tour-dots">' + steps.map(function (_, k) { return '<i class="' + (k === i ? "on" : "") + '"></i>'; }).join("") + "</div>" + (isLast ? "" : '<button class="tour-skip" type="button" data-t="skip">Skip</button>') + (i ? '<button class="tour-back" type="button" data-t="back">Back</button>' : "") + '<button class="tour-next" type="button" data-t="next">' + (isLast ? "Got it" : "Next") + "</button></div>";
+          cur = el; settle = Date.now() + 520; place(el);
+          var r0 = el.getBoundingClientRect(); lastKey = [r0.left, r0.top, r0.width, r0.height].map(Math.round).join();
+          pop.classList.remove("swap");
+          var nb = pop.querySelector(".tour-next"); nb && nb.focus({ preventScroll: true });
+          track();
+        }
+        var dir = 1;
+        function step(d) {
+          dir = d; var n = i + d;
+          if (n < 0) return;
+          if (n >= steps.length) return end();
+          i = n;
+          if (!steps[i].page && openedBook && !steps[i].book) { /* going back to the hero steps */ UVEABook.close(); openedBook = false; }
+          show();
+        }
+        function end() {
+          if (!on) return; on = false; tok++; cancelAnimationFrame(raf);
+          try { localStorage.setItem(KEY, "1"); } catch (e) {}
+          [block, hole, pop].forEach(function (n) { n && n.remove(); });
+          document.removeEventListener("keydown", key, true); removeEventListener("resize", re);
+          if (openedBook) { UVEABook.close(); openedBook = false; }
+          var q = $("#conceptInput"); q && q.focus({ preventScroll: true });
+        }
+        function key(e) {
+          if (!on) return;
+          if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); end(); }
+          else if (e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); step(1); }
+          else if (e.key === "ArrowLeft") { e.preventDefault(); e.stopPropagation(); step(-1); }
+          else if (e.key === "Tab") { var f = pop.querySelectorAll("button"); if (f.length) { var a = document.activeElement; if (!pop.contains(a)) { e.preventDefault(); f[0].focus(); } else if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } } }
+        }
+        function re() { cur && on && place(cur); }
+        function start() {
+          if (on) return;
+          if (!UVEABook.isReady) { var st = $("#searchStatus"); st && (st.textContent = "Still loading the chapter cards…"); return; }
+          UVEABook.close(); on = true; i = 0; openedBook = false; dir = 1; build();
+          pop.addEventListener("click", function (e) { var b = e.target.closest("[data-t]"); if (!b) return; var a = b.dataset.t; a === "next" ? step(1) : a === "back" ? step(-1) : end(); });
+          block.addEventListener("click", function (e) { e.stopPropagation(); });
+          document.addEventListener("keydown", key, true); addEventListener("resize", re);
+          show();
+        }
+        window.UVEATour = { start: start };
+        var hb = document.createElement("button"); hb.type = "button"; hb.className = "top-link tour-help"; hb.id = "tourBtn";
+        hb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8"/><circle cx="12" cy="16.8" r=".7" fill="currentColor"/></svg>Tour';
+        hb.addEventListener("click", start);
+        var tb = $(".topbar"); tb && tb.insertBefore(hb, $(".top-link"));
+        document.addEventListener("uvea-ready", function () {
+          var seen = false; try { seen = localStorage.getItem(KEY) === "1"; } catch (e) {}
+          if (UVEA_DEMO || seen || /[?&]q=/.test(location.search)) return;
+          var t0 = Date.now();
+          (function go() {
+            if (on || $("#cbook.open") || $("#conceptInput").value.trim()) return;
+            if (document.documentElement.classList.contains("cbx-in") && Date.now() - t0 < 5000) return setTimeout(go, 400);
+            setTimeout(function () { if (!on && !$("#cbook.open") && !$("#conceptInput").value.trim()) start(); }, 900);
+          })();
+        });
+      })();
+    </script>
+    <script id="concept-overview-js">
+      (function () {
+        var sec = document.getElementById("csOverview"), frame = document.getElementById("csFrame");
+        if (!sec || !frame || window.UVEA_DEMO) return;
+        var screen = frame.closest(".cs-screen"), cam = document.getElementById("csCam"), mb = sec.querySelector(".mb"), lid = sec.querySelector(".mb-lid"), stage = document.getElementById("csStage");
+        var hover = document.getElementById("csHover"), orbit = document.getElementById("csOrbit");
+        var RMq = matchMedia("(prefers-reduced-motion: reduce)"), small = matchMedia("(max-width: 720px)");
+        /* the lid opens fast (0.65 s) everywhere; phones and tablets skip only the orbiting chips (they lag there) and show them still */
+        var lite = matchMedia("(max-width: 820px), (hover: none) and (pointer: coarse)");
+        var clamp = function (v, a, b) { return Math.min(b == null ? 1 : b, Math.max(a == null ? 0 : a, v)); };
+        var soft = function (t) { return t * t * t * (t * (t * 6 - 15) + 10); };
+
+        /* fit the 1120x630 demo page into the screen */
+        var W = 1120, H = 630;
+        function fit() { var s = screen.clientWidth / W; frame.style.width = W + "px"; frame.style.height = H + "px"; frame.style.maxWidth = "none"; frame.style.transformOrigin = "top left"; frame.style.transform = "scale(" + s + ")"; }
+        fit(); addEventListener("resize", fit, { passive: true });
+        if ("ResizeObserver" in window) new ResizeObserver(fit).observe(screen);
+        /* load the live demo before it scrolls into view */
+        (function () { var warm = function () { frame.setAttribute("loading", "eager"); io && io.disconnect(); }, io = null; if ("IntersectionObserver" in window) { io = new IntersectionObserver(function (es) { es.some(function (e) { e.isIntersecting && warm(); }); }, { rootMargin: "2600px 0px" }); io.observe(sec); } else warm(); })();
+
+        /* orbiting concept chips: pass behind the lid, then in front of the keyboard */
+        var chips = [["SN2 reaction", "#ffe14d"], ["Hund’s rule", "#2be3b9"], ["Arrhenius", "#ff6b8b"], ["hybridisation", "#9b92ff"], ["Le Chatelier", "#ffb35c"], ["pKa", "#5ad1ff"], ["Cu⁺", "#ff6b8b"], ["Gibbs energy", "#2be3b9"]];
+        if (small.matches) chips = chips.slice(0, 5);
+        var orbs = chips.map(function (c) { var e = document.createElement("div"); e.className = "cs-orb"; e.style.setProperty("--c", c[1]); e.innerHTML = "<b></b>" + c[0]; orbit.appendChild(e); return e; });
+        var lidOpen = 0;
+        function orb(t) {
+          var Wd = orbit.clientWidth, Hd = orbit.clientHeight, cx = Wd / 2, cy = Hd * .66, rx = Math.min(Wd * .54, 640), ry = Hd * .16;
+          for (var i = 0; i < orbs.length; i++) {
+            var a = t * .00016 + i * 6.2832 / orbs.length, s = Math.sin(a), depth = (s + 1) / 2, e = orbs[i];
+            e.style.transform = "translate3d(" + (cx + Math.cos(a) * rx).toFixed(1) + "px," + (cy + s * ry).toFixed(1) + "px,0) translate(-50%,-50%) scale(" + (.72 + depth * .4).toFixed(3) + ")";
+            e.style.opacity = ((.28 + depth * .72) * (.2 + lidOpen * .8)).toFixed(3);
+            var zi = depth > .5 ? 4 : -1; if (e._z !== zi) { e._z = zi; e.style.zIndex = zi; }
+          }
+        }
+
+        /* lid: opens once, on a fixed timeline, when the laptop first comes into view. Nothing here is tied to scroll position, so scrolling never moves it. */
+        var lastOn = -1;
+        function render(p) {
+          var e = soft(clamp(p / .72)), z = soft(clamp(p / .7)), on = soft(clamp((p - .72) / .28));
+          lid.style.transform = "rotateX(" + (-90 + e * 104 - z * 10).toFixed(2) + "deg) translateZ(-2px)";
+          mb.style.transform = "translateY(calc(var(--w)*" + (-.2 + e * .14 - z * .01).toFixed(4) + ")) scale(" + (.92 + e * .06 + z * .03).toFixed(4) + ") rotateX(" + (-17 + e * 3 + z * 11).toFixed(2) + "deg)";
+          lidOpen = e;
+          if (Math.abs(on - lastOn) > .002 || on === 0 || on === 1) {
+            lastOn = on; var o = on.toFixed(3);
+            [frame, sec.querySelector(".mb-sheen"), sec.querySelector(".mb-lglow"), sec.querySelector(".mb-dglow")].forEach(function (n) { n && (n.style.opacity = o); });
+            frame.style.visibility = on < .01 ? "hidden" : "";
+          }
+        }
+        render(0);
+        var p = 0, target = 0, raf = 0, t0 = 0, visible = false, lastP = -1;
+        function loop(now) {
+          raf = 0; if (!visible) return;
+          var dt = Math.min(.05, (now - t0) / 1000); t0 = now;
+          if (p < target) p = Math.min(target, p + dt / .65);
+          if (p !== lastP) { lastP = p; render(p); }
+          if (!lite.matches) orb(now); else if (p >= target && p === lastP) { orb(0); raf = 0; return; }
+          raf = requestAnimationFrame(loop);
+        }
+        function kick() { if (!raf && visible) { t0 = performance.now(); raf = requestAnimationFrame(loop); } }
+        if (lite.matches) orb(0);
+        {
+          if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) { var r = stage.getBoundingClientRect(), vis = (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / Math.max(1, Math.min(r.height, innerHeight)); if (vis > .35) target = 1; kick(); } else { cancelAnimationFrame(raf); raf = 0; } }, { threshold: [0, .1, .2, .35, .5, .6, .8, 1], rootMargin: "120px 0px" }).observe(stage);
+          else { visible = true; target = 1; kick(); }
+        }
+
+        /* captions follow the demo */
+        var items = [].slice.call(document.querySelectorAll("#csSteps li"));
+        var T = [
+          ["Type a concept", "Any reaction, reagent or idea: SN2, Hund’s rule, Arrhenius."],
+          ["The book opens", "Every card that mentions it, from every chapter, is gathered into one concept book. The left page concludes it."],
+          ["Filter by chapter", "The right page shows which chapters mention the concept. Tap one to narrow the list."],
+          ["Turn the pages", "Back and next sit at the top, so you never have to scroll for them."],
+          ["Read it in place", "“Read it here” opens the full card without leaving the book. “Open card” jumps to the original note."],
+          ["Search again, live", "Type on the bookmark and both pages rewrite themselves. No reload."]
+        ], now = -1;
+        function setStep(i) {
+          if (i === now || i < 0 || i >= T.length) return; now = i;
+          items.forEach(function (li, k) { li.classList.toggle("on", k === i); });
+          
+        }
+        setStep(0);
+        addEventListener("message", function (e) { if (e.source === frame.contentWindow && e.data && e.data.uveaConcept === "step") setStep(e.data.i); });
+      })();
+    </script>
+    <script id="concept-suggest-js">
+      (function () {
+        var POP = ["SN2 reaction", "Hund's rule", "Arrhenius equation", "hybridisation", "equilibrium", "Le Chatelier's principle"];
+        var RK = "uvea-concept-recent", DEMO = !!window.UVEA_DEMO;
+        var ICON = {
+          Card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>',
+          Topic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h13"/></svg>',
+          Chapter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5c3.2-.9 6-.3 9 1.8v12c-3-2-5.8-2.7-9-1.8zM21 5.5c-3.2-.9-6-.3-9 1.8v12c3-2 5.8-2.7 9-1.8z"/></svg>',
+          Keyword: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>',
+          Popular: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>',
+          Recent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'
+        };
+        var E = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+        function recent() { if (DEMO) return []; try { return JSON.parse(localStorage.getItem(RK) || "[]"); } catch (e) { return []; } }
+        function remember(q) {
+          q = (q || "").trim(); if (DEMO || q.length < 2) return;
+          try { var r = recent().filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); }); r.unshift(q); localStorage.setItem(RK, JSON.stringify(r.slice(0, 5))); } catch (e) {}
+        }
+        function mark(text, q) {
+          var t = E(text), toks = q.toLowerCase().split(/\s+/).filter(Boolean).map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+          if (!toks.length) return t;
+          try { return t.replace(new RegExp("(" + toks.map(E).join("|") + ")", "ig"), "<b>$1</b>"); } catch (e) { return t; }
+        }
+        function attach(input, host, o) {
+          var box = document.createElement("div"); box.className = "sg" + (o.cls ? " " + o.cls : ""); box.id = o.id; box.setAttribute("role", "listbox"); box.hidden = true; host.appendChild(box);
+          input.setAttribute("role", "combobox"); input.setAttribute("aria-autocomplete", "list"); input.setAttribute("aria-expanded", "false"); input.setAttribute("aria-controls", o.id);
+          var items = [], act = -1, quiet = false;
+          function hide() { box.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); act = -1; }
+          function setAct(i) {
+            act = i; [].forEach.call(box.querySelectorAll(".sg-i"), function (n, k) { n.classList.toggle("on", k === i); n.setAttribute("aria-selected", k === i ? "true" : "false"); });
+            if (i >= 0) input.setAttribute("aria-activedescendant", o.id + "-" + i); else input.removeAttribute("aria-activedescendant");
+          }
+          function paint(list, label, q, labelKind) {
+            items = list;
+            if (!list.length) return hide();
+            box.innerHTML = '<div class="sg-h">' + ICON[labelKind] + label + "</div>" + list.map(function (it, i) {
+              return '<div class="sg-i" role="option" id="' + o.id + "-" + i + '" data-i="' + i + '">' + ICON[it.kind === "Popular" || it.kind === "Recent" ? it.kind : it.kind] + '<span class="tx">' + (q ? mark(it.text, q) : E(it.text)) + "</span>" + (it.kind !== "Popular" && it.kind !== "Recent" ? '<span class="tg ' + it.kind + '">' + it.kind + "</span>" : "") + "<kbd>↵</kbd></div>";
+            }).join("");
+            box.hidden = false; input.setAttribute("aria-expanded", "true"); act = -1;
+          }
+          function show(force) {
+            var v = input.value.trim();
+            if (!v) {
+              if (!force) return hide();
+              var r = recent().slice(0, 3).map(function (t) { return { text: t, kind: "Recent" }; });
+              var pop = POP.filter(function (t) { return !r.some(function (x) { return x.text.toLowerCase() === t.toLowerCase(); }); }).slice(0, o.max - r.length).map(function (t) { return { text: t, kind: "Popular" }; });
+              return paint(r.concat(pop), r.length ? "Recent &amp; popular" : "Popular searches", "", r.length ? "Recent" : "Popular");
+            }
+            var list = window.UVEABook && window.UVEABook.suggest ? window.UVEABook.suggest(v, o.max) : [];
+            paint(list, "Suggestions", v, "Keyword");
+          }
+          function pick(i) { var it = items[i]; if (!it) return; input.value = it.text; hide(); remember(it.text); quiet = true; try { o.onPick(it.text); } finally { quiet = false; } }
+          input.addEventListener("input", function () { if (!quiet) show(false); });
+          input.addEventListener("click", function () { if (box.hidden) show(true); });
+          input.addEventListener("blur", function () { setTimeout(hide, 130); });
+          input.addEventListener("keydown", function (e) {
+            var open = !box.hidden;
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              if (!open) { show(true); return; }
+              e.preventDefault(); var n = items.length; setAct(e.key === "ArrowDown" ? (act + 1) % n : (act - 1 + n) % n);
+            } else if (e.key === "Enter" && open && act >= 0) { e.preventDefault(); e.stopPropagation(); pick(act); }
+            else if (e.key === "Escape" && open) { e.preventDefault(); e.stopPropagation(); hide(); }
+          }, true);
+          box.addEventListener("pointerdown", function (e) { e.preventDefault(); });
+          box.addEventListener("click", function (e) { var n = e.target.closest(".sg-i"); n && pick(Number(n.dataset.i)); });
+          box.addEventListener("pointermove", function (e) { var n = e.target.closest(".sg-i"); n && setAct(Number(n.dataset.i)); });
+          return { hide: hide };
+        }
+        var form = document.getElementById("conceptForm"), hero = document.getElementById("conceptInput");
+        if (form && hero) {
+          var h = attach(hero, form, { id: "sgHero", max: 7, onPick: function () { form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true })); } });
+          form.addEventListener("submit", function () { h.hide(); remember(hero.value); });
+        }
+        var bq = document.getElementById("cbQ"), bf = bq && bq.closest(".cbk-find");
+        if (bq && bf && !DEMO) attach(bq, bf, { id: "sgBook", cls: "bk", max: 5, onPick: function () { bq.dispatchEvent(new Event("input", { bubbles: true })); } });
+      })();
+    </script>
+    <script id="concept-demo">
+      /* Self-playing demo of the whole Concept Search flow. Only runs inside the Overview laptop (?uvea-demo=1). */
+      (function () {
+        if (!window.UVEA_DEMO) return;
+        var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+        var $ = function (s) { return document.querySelector(s); };
+        var cur = document.createElement("div"); cur.className = "demo-cur"; cur.setAttribute("aria-hidden", "true");
+        cur.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 2l17 8.2-7.2 2.2L10 20z" fill="#fff" stroke="#16144a" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+        document.body.appendChild(cur);
+        var step = function (i) { try { parent !== window && parent.postMessage({ uveaConcept: "step", i: i }, "*"); } catch (e) {} };
+        var until = function (sel, ms) { return new Promise(function (r) { var t0 = Date.now(); (function p() { var e = $(sel); if (e && e.offsetParent !== null) return r(e); if (Date.now() - t0 > ms) return r(null); setTimeout(p, 120); })(); }); };
+        async function point(el, fx, fy) {
+          if (!el) return;
+          var r = el.getBoundingClientRect();
+          cur.classList.add("on");
+          cur.style.transform = "translate(" + Math.round(r.left + r.width * (fx == null ? .5 : fx)) + "px," + Math.round(r.top + r.height * (fy == null ? .5 : fy)) + "px)";
+          await sleep(820);
+        }
+        async function tap(el, fx, fy) { if (!el) return; await point(el, fx, fy); cur.classList.add("press"); await sleep(160); cur.classList.remove("press"); el.click(); }
+        async function typeInto(inp, text, ms) {
+          inp.value = "";
+          for (var k = 0; k < text.length; k++) { inp.value += text[k]; inp.dispatchEvent(new Event("input", { bubbles: true })); await sleep(ms || 95); }
+        }
+        async function scene(first, second, tabNo) {
+          var inp = $("#conceptInput");
+          step(0);
+          await tap(inp, .35, .5); inp.focus({ preventScroll: true });
+          await typeInto(inp, first, 105); await sleep(500);
+          step(1);
+          await tap($(".search-submit"));
+          await until("#cbL .cb-tk li, #cbL .cb-empty", 9000); await sleep(3400);
+          var tab = document.querySelectorAll(".cb-tab")[tabNo] || document.querySelectorAll(".cb-tab")[1];
+          if (tab) {
+            step(2); await tap(tab); await sleep(1900);
+            var all = document.querySelector('.cb-tab[data-cbc="-1"]'); all && (await tap(all)); await sleep(900);
+          }
+          var nx = $('.cb-pager [data-cbp="1"]:not([disabled])');
+          if (nx) { step(3); await tap(nx); await sleep(1600); var bk = $('.cb-pager [data-cbp="-1"]:not([disabled])'); bk && (await tap(bk)); await sleep(900); }
+          var rd = $("#cbR [data-cbx]");
+          if (rd) { step(4); await tap(rd); await sleep(2600); await tap(rd); await sleep(700); }
+          var q = $("#cbQ");
+          if (q) {
+            step(5); await tap(q, .4, .5);
+            await typeInto(q, second, 110); await sleep(3600);
+          }
+          await tap($(".cbk-x")); await sleep(1300);
+          var gl = $("#heroGlass"); gl && gl.classList.remove("is-searching"); inp.value = "";
+        }
+        document.addEventListener("uvea-ready", async function () {
+          await sleep(1200);
+          var plan = [["SN2 reaction", "Arrhenius equation", 1], ["Hund's rule", "equilibrium", 1]], n = 0;
+          for (;;) { try { var p = plan[n++ % plan.length]; await scene(p[0], p[1], p[2]); } catch (e) { console.error(e); await sleep(2000); UVEABook.close(); } }
+        });
+      })();
+    </script>
+  </body>
+</html>

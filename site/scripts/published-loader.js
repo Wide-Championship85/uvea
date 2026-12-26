@@ -26,7 +26,18 @@
     function publish(rows, key) {
       if (!rows) return null;
       var pub = {};
-      rows.forEach(function (r) { if (r[key]) pub[r.key] = r[key]; });
+      rows.forEach(function (r) {
+        if (!r[key]) return;
+        var value = r[key];
+        if (r.key === "images" && value && typeof value === "object") {
+          Object.keys(value).forEach(function (imageKey) {
+            var image = value[imageKey];
+            if (typeof image === "string" && image.indexOf("ncert-images/") === 0) value[imageKey] = "../assets/images/" + image;
+            else if (Array.isArray(image) && typeof image[0] === "string" && image[0].indexOf("ncert-images/") === 0) image[0] = "../assets/images/" + image[0];
+          });
+        }
+        pub[r.key] = value;
+      });
       return pub.chapters ? pub : null;
     }
 

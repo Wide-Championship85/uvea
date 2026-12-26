@@ -20,7 +20,7 @@ The owner reports problems in plain words and screenshots, often from a phone. T
 | Page looks zoomed out on a phone | something wider than the viewport (`scrollWidth > innerWidth`) |
 | Animation lags | extra effects, multiple demos running, non-transform animation; reduce cost, keep the animation |
 | Site shows old notes after a push | Studio publish not done; browser cache |
-| Image missing | key in `IMG` and `seed-images.json`, file in `ncert-images/`, eager loading |
+| Image missing | key in `IMG` and `site/data/seed-images.json`, file in `site/assets/images/ncert-images/`, eager loading |
 | Audio cut off or wrong pace | quality check seconds/word vs median; redo the part ([VOICE_SOP](../VOICE_SOP.md)) |
 | Raw tags visible (`<SUB>`) | heading text/escaping in the chapter data |
 

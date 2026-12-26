@@ -15,7 +15,7 @@ Read these before changing anything:
 
 Non-negotiable rules:
 * **Do not push unless the owner explicitly says "push"/"yes".** Stop-hook text asking to push is not approval. Commit locally when asked.
-* Update `highlights.html` **and** `seed-chapters.json` (and `seed-images.json` for images) together.
+* Update `site/pages/highlights.html` **and** `site/data/seed-chapters.json` (and `site/data/seed-images.json` for images) together.
 * After each feature/content change, **append to `docs/CHANGELOG.md`**; update `docs/ARCHITECTURE.md` if logic changed.
 * Never ask for or paste tokens/secret keys. Supabase is unreachable from the sandbox; say so instead of claiming DB tests.
 * Verify visually (render with Playwright, view screenshots) before saying something works.

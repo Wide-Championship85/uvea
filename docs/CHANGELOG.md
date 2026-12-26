@@ -3,33 +3,39 @@
 
 # Changelog (features and logic, newest first)
 
+## 2026-12-26 (Purpose-based repository layout)
+* Grouped the application by purpose: pages in `site/pages/`, browser code in `site/scripts/`, chapter files in `site/data/`, and media in `site/assets/`. Kept the old root page URLs as immediate redirects. Updated documentation, chapter validation, audio generation, image upload, and the audio workflow to use the new paths.
+
+## 2026-12-26 (Repository layout cleanup)
+* Reworked the root README into a clear site and folder map. Moved the two obsolete, unapplied development patches into `docs/patches/` and removed a committed Python bytecode cache. Added ignore rules so future Python cache files stay out of Git.
+
 ## 2026-12-17 (Dedicated Concept Search page)
-* Replaced the in-notes destination with `concept-search.html`: a separate dotted-paper search page with a large animated magnifying glass, prominent query field, and a blurred-backdrop book that opens matching cards by chapter. Note cards reveal in a page-turn sequence and open into readable detail pages with links back to their source cards. Updated front-page and toolbar destinations, added point deep links, and documented the shared runtime chapter-data bridge.
+* Replaced the in-notes destination with `site/pages/concept-search.html`: a separate dotted-paper search page with a large animated magnifying glass, prominent query field, and a blurred-backdrop book that opens matching cards by chapter. Note cards reveal in a page-turn sequence and open into readable detail pages with links back to their source cards. Updated front-page and toolbar destinations, added point deep links, and documented the shared runtime chapter-data bridge.
 
 ## 2026-12-17 (Concept Search entry points)
-* Added a Concept Search panel and top navigation link on `index.html`, plus a Book launcher in the `highlights.html` toolbar. The front-page link opens the notes app directly to the focused global search field. Updated UI and architecture documentation.
+* Added a Concept Search panel and top navigation link on `site/pages/index.html`, plus a Book launcher in the `site/pages/highlights.html` toolbar. The front-page link opens the notes app directly to the focused global search field. Updated UI and architecture documentation.
 
 ## 2026-12-17 (Global concept search)
-* Added an all-chapter concept book to `highlights.html`: Enter searches the existing card index, normalizes common chemistry notation and reaction shorthand, groups every match by chapter, and shows concise excerpts with links back to their original cards. The book cover opens with a restrained page reveal and handwritten-style summary annotation; dialog keyboard handling and reduced-motion support are included. Updated `docs/ARCHITECTURE.md` and `docs/UI_RULES.md`.
+* Added an all-chapter concept book to `site/pages/highlights.html`: Enter searches the existing card index, normalizes common chemistry notation and reaction shorthand, groups every match by chapter, and shows concise excerpts with links back to their original cards. The book cover opens with a restrained page reveal and handwritten-style summary annotation; dialog keyboard handling and reduced-motion support are included. Updated `docs/ARCHITECTURE.md` and `docs/UI_RULES.md`.
 
 > Rule: whenever a feature, logic change or chapter rebuild is added, add an entry here (date, what, why/how, files, commit).
 
 ## 2026-12-15 (Equilibrium rebuild)
-* Rebuilt **Equilibrium** (`eq`) for NCERT Class 11 Unit 6 (2026–27 reprint): 47 focused sections and 132 note cards, with text versions of comparison data and a Summary Wrap-Up. Added 11 visually checked crops from Figs. 6.1–6.11, updated `highlights.html`, `seed-chapters.json`, `seed-images.json` and `ncert-images-manifest.json` together. Image files use relative repository paths; after deploying and uploading images, use Studio → Load latest files → Equilibrium → Publish.
+* Rebuilt **Equilibrium** (`eq`) for NCERT Class 11 Unit 6 (2026–27 reprint): 47 focused sections and 132 note cards, with text versions of comparison data and a Summary Wrap-Up. Added 11 visually checked crops from Figs. 6.1–6.11, updated `site/pages/highlights.html`, `site/data/seed-chapters.json`, `site/data/seed-images.json` and `ncert-images-manifest.json` together. Image files use relative repository paths; after deploying and uploading images, use Studio → Load latest files → Equilibrium → Publish.
 
 ## 2026-12-14 (Salt Analysis rebuild)
-* Reorganised **Salt Analysis** (`sa`) from the NCERT Laboratory Manual Unit 7 into 32 focused sections and 92 note cards, with a Summary Wrap-Up and separate chloride, bromide and iodide test tables. Added three verified textbook crops (Fig. 7.1, Fig. 7.2 and the cation group flow chart) in `ncert-images/sa-*.png`. Updated `highlights.html`, `seed-chapters.json` and `seed-images.json` together. After deploy, use Studio → Load latest files → Salt Analysis → Publish to make the notes live.
+* Reorganised **Salt Analysis** (`sa`) from the NCERT Laboratory Manual Unit 7 into 32 focused sections and 92 note cards, with a Summary Wrap-Up and separate chloride, bromide and iodide test tables. Added three verified textbook crops (Fig. 7.1, Fig. 7.2 and the cation group flow chart) in `site/assets/images/ncert-images/sa-*.png`. Updated `site/pages/highlights.html`, `site/data/seed-chapters.json` and `site/data/seed-images.json` together. After deploy, use Studio → Load latest files → Salt Analysis → Publish to make the notes live.
 
 ## 2026-12-12 (d- and f-Block rebuild)
-* Rebuilt **Haloalkanes and Haloarenes** (`hal`) from the NCERT Unit 6 reprint 2026-27 per the content-style and highlight rules: 76 sections / 168 cards in NCERT order, 71 new figure/table screenshots (`ncert-images/hal-*.png`, keys `nc_hal_*`), tables with text versions, intext-question conclusions only, and a Summary Wrap-Up Points section. Merged from the owner's updated files; the d- and f-Block chapter was left as rebuilt here. Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. Images still need uploading to Supabase with `upload-ncert-images.ps1` (sandbox cannot reach Supabase).
-* **d- and f-Block Elements (`df`)** rebuilt in the Solutions style from the new NCERT Unit 4 PDF: 58 sections, 151 points, 23 verified image crops (`ncert-images/df-*.png`: Tables 4.1-4.11, Figs 4.1-4.7, lattice table, chromate/permanganate structures). Unit label changed to "Unit 4"; new highlight rule set; examples, intext answers and selected exercises added; ends with Summary Wrap-Up. Updated `highlights.html`, `seed-chapters.json`, `seed-images.json`. After deploy: Studio -> Load latest files -> d- and f-Block -> Publish.
+* Rebuilt **Haloalkanes and Haloarenes** (`hal`) from the NCERT Unit 6 reprint 2026-27 per the content-style and highlight rules: 76 sections / 168 cards in NCERT order, 71 new figure/table screenshots (`site/assets/images/ncert-images/hal-*.png`, keys `nc_hal_*`), tables with text versions, intext-question conclusions only, and a Summary Wrap-Up Points section. Merged from the owner's updated files; the d- and f-Block chapter was left as rebuilt here. Updated `site/pages/highlights.html`, `site/data/seed-chapters.json`, `site/data/seed-images.json` together. Images still need uploading to Supabase with `upload-ncert-images.ps1` (sandbox cannot reach Supabase).
+* **d- and f-Block Elements (`df`)** rebuilt in the Solutions style from the new NCERT Unit 4 PDF: 58 sections, 151 points, 23 verified image crops (`site/assets/images/ncert-images/df-*.png`: Tables 4.1-4.11, Figs 4.1-4.7, lattice table, chromate/permanganate structures). Unit label changed to "Unit 4"; new highlight rule set; examples, intext answers and selected exercises added; ends with Summary Wrap-Up. Updated `site/pages/highlights.html`, `site/data/seed-chapters.json`, `site/data/seed-images.json`. After deploy: Studio -> Load latest files -> d- and f-Block -> Publish.
 
 ## 2026-12-12
 * **Ticker bar speed is now uniform** (fixed 60 px/s, computed duration; was width-based with a 60 s minimum, so chapters moved at different speeds).
   Rule recorded in `docs/UI_RULES.md`.
 * **Fix: chapter title showed "undefined"** after using Studio "↻ Load latest files" (it wiped the runtime icon field). The button now keeps/rebuilds `ico`, `acc`, `branch`.
 * **Content rule set derived from Solutions** → `docs/CONTENT_STYLE_GUIDE.md` (measured: 39 sections, 142 points, median 32 words/point, role-based point titles, table + text takeaway, summary section).
-* **Studio: ↻ Load latest files** (`48b8e2b`, `edit-mode.js`). Pulls `seed-chapters.json`/`seed-images.json` into the draft for one chapter or all;
+* **Studio: ↻ Load latest files** (`48b8e2b`, `site/scripts/edit-mode.js`). Pulls `site/data/seed-chapters.json`/`site/data/seed-images.json` into the draft for one chapter or all;
   publish afterwards. Solves "pushed to GitHub but live site still shows old notes" (live notes come from Supabase).
 * **Biomolecules highlighting** (`615f533`). Highlights cut from whole sentences (~75% of words) to key phrases (~14%); cards without highlights
   tagged `n`. Palettes, images and text untouched.
@@ -38,7 +44,7 @@
 
 ## 2026-12-11
 * **Amines chapter rebuilt** in the Solutions style from the Unit 9 PDF (`293ac8b`): 68 sections / 141 points / 51 tight, verified crops
-  (`ncert-images/amn-*.png`), tables for nomenclature, boiling points, pKb, basicity orders, tests; new-edition numbering; `src: null` to hide old page scans.
+  (`site/assets/images/ncert-images/amn-*.png`), tables for nomenclature, boiling points, pKb, basicity orders, tests; new-edition numbering; `src: null` to hide old page scans.
 * **Studio editor** (`3384421` … `a849499`): notebook-style editor, star, section and card controls (add, ▲▼, move chapter, delete), drag-and-drop move
   (`f66c911`), per-note image type NCERT / outside / none (`9d7f54e`), highlights static by default + per-note animate switch (`812f926`),
   image zoom ≥150% (`0a3af5c`), fractions + auto-LaTeX limited to the selection, one-step undo (`8373743`, `1140939`), paste sanitising (`1dc5930`),
@@ -46,7 +52,7 @@
 
 ## 2026-12-10
 * **Three-level highlighting + comparison tables** for Thermodynamics, p-Block 11 and Haloalkanes (`7683970`) — the origin of `m1` / `m2` / `b.nm` / `mark.ex`.
-* **Supabase Studio backend** added (`dbdcd6f` … `607d72b`): `published-loader.js`, `edit-mode.js`, `studio-x9k2.html`, seed files, upload script.
+* **Supabase Studio backend** added (`dbdcd6f` … `607d72b`): `site/scripts/published-loader.js`, `site/scripts/edit-mode.js`, `site/pages/studio-x9k2.html`, seed files, upload script.
 
 ## 2026-12-09
 * Reference-books link now branches (dotted line) to all three books (`1977d46`); smoother laptop-opening transition (`7e39668`).
@@ -61,85 +67,85 @@
 * Highlights page logo matched to the homepage (`a6aa99d`); initial static site (index, highlights, contact, privacy).
 
 ### 2026-12-13 — Alcohols, Phenols and Ethers rebuilt (Unit 7, Solutions style)
-- Chapter `alc` rebuilt from NCERT Class 12 Unit 7 (Reprint 2026-27): 69 sections, 154 points, 86 textbook crops (`ncert-images/alc-*.png`, keys `nc_alc_*`).
+- Chapter `alc` rebuilt from NCERT Class 12 Unit 7 (Reprint 2026-27): 69 sections, 154 points, 86 textbook crops (`site/assets/images/ncert-images/alc-*.png`, keys `nc_alc_*`).
 - Unit label corrected from "Unit 11" to "Unit 7". `branch: "organic"` kept.
 - Added comparison table, selected exercise quick answers and "Summary Wrap-Up Points". Highlights follow `HIGHLIGHT_RULES.md`; legend on first card.
-- Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
+- Updated `site/pages/highlights.html`, `site/data/seed-chapters.json`, `site/data/seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
 
 ### 2026-12-14 — Aldehydes, Ketones and Carboxylic Acids rebuilt (Unit 8, Solutions style)
-- Chapter `ald` rebuilt from NCERT Class 12 Unit 8 (Reprint 2026-27): 66 sections, 144 points, 91 textbook crops (`ncert-images/ald-*.png`, keys `nc_ald_*`).
+- Chapter `ald` rebuilt from NCERT Class 12 Unit 8 (Reprint 2026-27): 66 sections, 144 points, 91 textbook crops (`site/assets/images/ncert-images/ald-*.png`, keys `nc_ald_*`).
 - Unit label corrected from "Unit 12" to "Unit 8"; `branch: "organic"` kept.
 - Covers nomenclature (Tables 8.1, 8.3), preparation, nucleophilic addition (Table 8.2), reduction, oxidation, aldol/Cannizzaro, carboxylic acid acidity, esterification, HVZ; adds a comparison table, selected exercise answers and "Summary Wrap-Up Points".
-- Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
+- Updated `site/pages/highlights.html`, `site/data/seed-chapters.json`, `site/data/seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
 
 ### 2026-12-14 — Coordination Compounds rebuilt (Unit 5, Solutions style)
-- Chapter `cc` rebuilt from NCERT Class 12 Unit 5 (Reprint 2026-27): 43 sections, 113 points, 35 textbook crops (`ncert-images/cc-*.png`, keys `nc_cc_*`).
+- Chapter `cc` rebuilt from NCERT Class 12 Unit 5 (Reprint 2026-27): 43 sections, 113 points, 35 textbook crops (`site/assets/images/ncert-images/cc-*.png`, keys `nc_cc_*`).
 - Unit label corrected from "Unit 9" to "Unit 5".
 - Covers Werner's theory, nomenclature, isomerism, VBT, CFT, colour, metal carbonyls and applications, with intext questions and examples; adds a VBT vs CFT comparison table, selected exercise quick answers and "Summary Wrap-Up Points".
-- Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
+- Updated `site/pages/highlights.html`, `site/data/seed-chapters.json`, `site/data/seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
 
 ### 2026-12-15 — Chemical Bonding and Molecular Structure rebuilt (Class 11 Unit 4, Solutions style)
-- Chapter `cb` rebuilt from NCERT Class 11 Unit 4 (Reprint 2026-27): 60 sections, 149 points, 64 textbook crops (`ncert-images/cb-*.png`, keys `nc_cb_*`). `branch: "inorganic"` kept; unit label already "Unit 4".
+- Chapter `cb` rebuilt from NCERT Class 11 Unit 4 (Reprint 2026-27): 60 sections, 149 points, 64 textbook crops (`site/assets/images/ncert-images/cb-*.png`, keys `nc_cb_*`). `branch: "inorganic"` kept; unit label already "Unit 4".
 - Covers Kössel–Lewis approach, octet limitations, ionic bond and lattice enthalpy, bond parameters, resonance, dipole moment, Fajans' rules, VSEPR (Tables 4.6–4.8), VB theory and hybridisation (incl. d orbitals), MO theory, homonuclear diatomics and hydrogen bonding; adds comparison tables, selected exercise quick answers and "Summary Wrap-Up Points".
 - The PDF text layer was damaged, so content was read from page images. Highlight share is about 31% (slightly above the 15–30% guide).
-- Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
+- Updated `site/pages/highlights.html`, `site/data/seed-chapters.json`, `site/data/seed-images.json` together. Live site needs Studio → ↻ Load latest files → Publish.
 
 ### 2026-12-15 — Strict rules and chapter checker added
 - New `docs/STRICT_RULES.md` (the main source of rules, read first): full NCERT coverage, measurable limits, highlighting range, screenshot minimum, table format, files-together rule, verification gates, work order.
-- New `tools/check_chapter.py <id>`: enforces the rules (summary section, exercises and comparison sections, 20-50 median words, 15-32 % highlighting, legend on first card only, tags, tag balance, tables with `<thead>`, images present in seed and IMG map, `highlights.html` and seed ids equal).
+- New `tools/check_chapter.py <id>`: enforces the rules (summary section, exercises and comparison sections, 20-50 median words, 15-32 % highlighting, legend on first card only, tags, tag balance, tables with `<thead>`, images present in seed and IMG map, `site/pages/highlights.html` and seed ids equal).
 - `CLAUDE.md` now points to it first; new `AGENTS.md` does the same for Codex and other agents.
 - Legacy chapters that do not yet pass are listed by the checker and must be fixed when next touched.
 
-### 2026-12-15 — Smoother laptop opening animation (`index.html`)
+### 2026-12-15 — Smoother laptop opening animation (`site/pages/index.html`)
 - Removed the `filter:blur` on `.mb-shadow` (the big shadow under the laptop was re-blurred on every frame of the lid swing); the radial gradient now carries the soft edge. In a software-rendered test this cut swing frame time by roughly 15–25 %.
 - Re-timed the curve in `render()`: the lid swing and camera push-in now finish first (`z` runs over p 0–0.7), and the screen lights up only afterwards (`on` over p 0.72–1).
 - The live preview iframe is `display:none` while the screen is dark, so the notes page inside it is not laid out or painted during the swing.
 - Tested only in headless Chromium with software rendering (no GPU); a real GPU should be smoother still. Layer promotion of the deck/shadow was tried and dropped (no gain).
 
-### 2026-12-16 — Press feedback on buttons and tiles (`index.html`, `highlights.html`)
+### 2026-12-16 — Press feedback on buttons and tiles (`site/pages/index.html`, `site/pages/highlights.html`)
 - Small script before `</body>` in both pages: on pointer press a button, `.pick` chapter tile, `.abtn`, `.btn`, `[role=button]` or `summary` dips (scale 0.94 small, 0.96 medium, 0.985 large elements) and springs back over 320 ms on release.
 - Uses the independent CSS `scale` property through the Web Animations API, so it does not clash with existing transforms/transitions; no animation is left running after release. Skipped for `prefers-reduced-motion` and disabled buttons.
 - Tested in headless Chromium: dips while pressed, returns to none after release, no page errors. Not tested on a real touch device.
 
 ### 2026-12-17 — Structure of Atom (`soa`) rebuilt from NCERT Class 11 Unit 2 (`kech102_2.pdf`)
 - Replaced the old 8-section, 37-point chapter with 41 sections and 197 cards covering NCERT 2.1 to 2.6.6: sub-atomic particles, Thomson/Rutherford/Bohr models, radiation and the photoelectric effect, atomic spectra, de Broglie and Heisenberg, the quantum mechanical model, quantum numbers, orbital shapes and energies, aufbau/Pauli/Hund, electronic configurations and stability.
-- 58 image crops (`ncert-images/soa-*.png`, keys `nc_soa_*`): every figure, table, boxed discussion and worked Problem 2.1 to 2.18, each beside a text takeaway. Added "Comparison: …" tables (labelled as added), "Selected NCERT Exercises: Quick Answers" and "Summary Wrap-Up Points".
-- `highlights.html`, `seed-chapters.json` and `seed-images.json` updated together. `python3 tools/check_chapter.py soa` prints `RESULT: PASS` (median 35 words per card, 28% highlighted, 10 tables, 51 image cards; 4 cosmetic lower-case warnings for cards that start with a symbol).
+- 58 image crops (`site/assets/images/ncert-images/soa-*.png`, keys `nc_soa_*`): every figure, table, boxed discussion and worked Problem 2.1 to 2.18, each beside a text takeaway. Added "Comparison: …" tables (labelled as added), "Selected NCERT Exercises: Quick Answers" and "Summary Wrap-Up Points".
+- `site/pages/highlights.html`, `site/data/seed-chapters.json` and `site/data/seed-images.json` updated together. `python3 tools/check_chapter.py soa` prints `RESULT: PASS` (median 35 words per card, 28% highlighted, 10 tables, 51 image cards; 4 cosmetic lower-case warnings for cards that start with a symbol).
 - Rendered in headless Chromium: 197 cards, 58 images loaded, 0 broken, 0 page errors, 0 tables inside `<p>`. Supabase and the live site could not be reached from the sandbox, so Studio publishing is untested; the live site shows the Supabase copy until the chapter is published from Studio.
 - Exercise answers in the quick-answers cards were worked by hand from the unit's formulae; they have not been checked against the NCERT answer key.
 
 ### 2026-12-17 — Chemical Kinetics (`kin`) rebuilt from NCERT Class 12 Unit 3 (`lech103_1.pdf`)
 - Replaced the old 18-section, 52-point chapter (which failed the checker: no tables, no special-term highlights) with 24 sections and 82 cards covering NCERT 3.1 to 3.5: average and instantaneous rate, rate law, order, molecularity, units of k, zero and first order integrated equations, half-life, pseudo first order, Arrhenius equation, catalyst and collision theory.
 - Unit label now `Unit 3` as printed in the 2026-27 book (old label was `Unit 4`).
-- 32 image crops (`ncert-images/kin-*.png`, keys `nc_kin_*`): Figs 3.1 to 3.12, Tables 3.1 to 3.4, Examples 3.1 to 3.10 and the Intext Question boxes, each beside a text takeaway. Added "Comparison: …" tables (labelled as added), "Selected NCERT Exercises: Quick Answers" and "Summary Wrap-Up Points".
-- `highlights.html`, `seed-chapters.json` and `seed-images.json` updated together. `python3 tools/check_chapter.py kin` prints `RESULT: PASS` (median 46 words per card, 26.9% highlighted, 8 tables, 29 image cards; a few cards above 80 words and two lower-case-start warnings).
+- 32 image crops (`site/assets/images/ncert-images/kin-*.png`, keys `nc_kin_*`): Figs 3.1 to 3.12, Tables 3.1 to 3.4, Examples 3.1 to 3.10 and the Intext Question boxes, each beside a text takeaway. Added "Comparison: …" tables (labelled as added), "Selected NCERT Exercises: Quick Answers" and "Summary Wrap-Up Points".
+- `site/pages/highlights.html`, `site/data/seed-chapters.json` and `site/data/seed-images.json` updated together. `python3 tools/check_chapter.py kin` prints `RESULT: PASS` (median 46 words per card, 26.9% highlighted, 8 tables, 29 image cards; a few cards above 80 words and two lower-case-start warnings).
 - Rendered in headless Chromium: 82 cards, 32 images loaded, 0 broken, 0 page errors, 0 tables inside `<p>`. Supabase and the live site could not be reached from the sandbox; the live site shows the Supabase copy until the chapter is published from Studio.
 - Exercise answers were computed by hand/script from the unit's formulae and are not checked against the NCERT answer key; the exercise data tables themselves (3.10 to 3.22) were not cropped.
 
-### 2026-12-17 — Concept book replaced with the new handwritten book (`concept-search.html`)
-- Kept the dedicated Concept Search page, its big search tab, magnifying-glass animation, front-page card and the links from `index.html` and the notes toolbar. Replaced the book that opens after a search (old rules, overlay, search and summary code removed from the page).
-- New book: a cover swings open to two pages. Left: handwritten title, circled card/chapter count, "In short" lines taken from the ★ and important highlights, key terms (tap to re-search), "Watch out" exceptions, numbers. Right: every matching card across all chapters with chapter tabs, marked snippets, figure thumbnails, paging in fives, "read it here" inline expand and "open card →" (`highlights.html?point=<id>`). The book has its own box, so searches redraw live.
+### 2026-12-17 — Concept book replaced with the new handwritten book (`site/pages/concept-search.html`)
+- Kept the dedicated Concept Search page, its big search tab, magnifying-glass animation, front-page card and the links from `site/pages/index.html` and the notes toolbar. Replaced the book that opens after a search (old rules, overlay, search and summary code removed from the page).
+- New book: a cover swings open to two pages. Left: handwritten title, circled card/chapter count, "In short" lines taken from the ★ and important highlights, key terms (tap to re-search), "Watch out" exceptions, numbers. Right: every matching card across all chapters with chapter tabs, marked snippets, figure thumbnails, paging in fives, "read it here" inline expand and "open card →" (`site/pages/highlights.html?point=<id>`). The book has its own box, so searches redraw live.
 - Search: all-token match with fallback to partial matches, `SN2` = `S<sub>N</sub>2`, sub/superscripts normalised, typo correction ("sn2 reaxn" finds "reaction"). Extractive only; no AI at run time.
-- `highlights.html` now also exposes `getUVEASearchImages()` (the figure map) next to `getUVEASearchChapters()`.
+- `site/pages/highlights.html` now also exposes `getUVEASearchImages()` (the figure map) next to `getUVEASearchChapters()`.
 - Tested in headless Chromium at 1366 px and 390 px: page loads 2517 cards from 26 chapters, Enter opens the book, `?q=` preloads it, open card navigates to the card, Escape closes, 0 page errors. Supabase and the live site are unreachable from the sandbox.
 
-### 2026-12-18 — Concept book: key values, top pager, richer opening (`concept-search.html`)
+### 2026-12-18 — Concept book: key values, top pager, richer opening (`site/pages/concept-search.html`)
 - Left page "Numbers" replaced by "Key values": only measurements with a real unit (e.g. 52.897 kJ mol⁻¹) from cards that match the search, each with its card title; orbital labels, page ranges and lists are dropped, and the section is hidden when nothing qualifies.
 - Page back/next moved to the top of the right page and kept sticky while scrolling.
 - Opening: the book rises in with a tilt, the cover title pops and a gold shine sweeps over it, then the cover opens and three loose pages riffle past before the handwriting starts (all skipped for reduced motion; riffle hidden on phones).
 
-### 2026-12-18 — Transition from `index.html` into the concept book
-- Clicking the Concept Search card or the nav link on `index.html` now grows the book cover from the card (or the link) to fill the screen, then `concept-search.html` shows the same cover and swings it open to reveal the search page, whose title, search box, magnifier and tiles rise in one after another. The handoff uses a `sessionStorage` flag (`uvea-cb-tr`); plain visits to `concept-search.html` and modified clicks (new tab) skip it. Reduced-motion settings skip it entirely.
+### 2026-12-18 — Transition from `site/pages/index.html` into the concept book
+- Clicking the Concept Search card or the nav link on `site/pages/index.html` now grows the book cover from the card (or the link) to fill the screen, then `site/pages/concept-search.html` shows the same cover and swings it open to reveal the search page, whose title, search box, magnifier and tiles rise in one after another. The handoff uses a `sessionStorage` flag (`uvea-cb-tr`); plain visits to `site/pages/concept-search.html` and modified clicks (new tab) skip it. Reduced-motion settings skip it entirely.
 
 ### 2026-12-18 — Concept Search page uses the real UVEA logo
-- Replaced the simplified logo on `concept-search.html` with the exact animated mark and "Uvea" wordmark from `index.html` (white page behind the U, red pen stroke that draws on, shine), enlarged (112 × 84 px, 72 × 54 px on phones) with a taller top bar. Reduced-motion settings show it still.
+- Replaced the simplified logo on `site/pages/concept-search.html` with the exact animated mark and "Uvea" wordmark from `site/pages/index.html` (white page behind the U, red pen stroke that draws on, shine), enlarged (112 × 84 px, 72 × 54 px on phones) with a taller top bar. Reduced-motion settings show it still.
 
 ### 2026-12-18 — SN2 (mechanism) is no longer confused with Sn²⁺ (tin ion); notes search suggestions repaired
 - Concept book: tokens `sn1`/`sn2` are matched case-sensitively against the raw text (capital S and N, optionally with a subscript, not followed by `+`/`²`), so "SN2 reaction" no longer lists the tin(II) cards (17 cards became 14), and searching "Sn2+" finds the tin cards instead. Highlighting, scoring and the "In short" lines use the same rule.
-- `highlights.html`: the notes search box suggestions were throwing `qTokens is not defined` (the earlier concept-search commit removed `buildQIndex`, `hideQSuggest` and `selectQSuggest` and referenced undefined `qTokens`/`qHas`). Restored them, applied the same SN1/SN2 rule, and stripped `<sub>` tags from suggestion titles. Verified in Chromium: suggestions show, clicking one opens the card, 0 page errors.
+- `site/pages/highlights.html`: the notes search box suggestions were throwing `qTokens is not defined` (the earlier concept-search commit removed `buildQIndex`, `hideQSuggest` and `selectQSuggest` and referenced undefined `qTokens`/`qHas`). Restored them, applied the same SN1/SN2 rule, and stripped `<sub>` tags from suggestion titles. Verified in Chromium: suggestions show, clicking one opens the card, 0 page errors.
 
 ### 2026-12-18 — First-visit tour on the Concept Search page
-- `concept-search.html` now starts an 8-step spotlight tour the first time someone visits (search box, example chips, then it opens an "SN2 reaction" book and points at the left-page summary, key terms, chapter tabs, the top page controls, "Read it here / Open card" and the live search bookmark). Next/Back/Skip buttons, Left/Right arrows to move, Esc to leave; works on the phone layout (it flips between the book's two tabs). Seen-state is kept in `localStorage` (`uvea-concept-tour`); it never auto-starts when the page is opened with `?q=` or when the visitor has already typed. A "Tour" button in the top bar replays it any time. Reduced-motion settings turn off its movement.
+- `site/pages/concept-search.html` now starts an 8-step spotlight tour the first time someone visits (search box, example chips, then it opens an "SN2 reaction" book and points at the left-page summary, key terms, chapter tabs, the top page controls, "Read it here / Open card" and the live search bookmark). Next/Back/Skip buttons, Left/Right arrows to move, Esc to leave; works on the phone layout (it flips between the book's two tabs). Seen-state is kept in `localStorage` (`uvea-concept-tour`); it never auto-starts when the page is opened with `?q=` or when the visitor has already typed. A "Tour" button in the top bar replays it any time. Reduced-motion settings turn off its movement.
 
 ### 2026-12-18 — Concept book polish: typos, a tighter conclusion, glitch-free scrolling
 - **Typos**: the nearest spelling now wins (then the commonest), with transpositions counted, so "AAMINO ACID" is read as "amino acid" (it used to become "amine") and "aminoacid" splits into "amino acid". The title shows the corrected phrase ("Amino acid"; ALL CAPS input is tidied) with a small "you typed …" line instead of the raw text. `amino` no longer matches `amine`.
@@ -148,7 +154,7 @@
 - Tour: the spotlight no longer lingers while the sample book opens; step 3 points at the crux.
 
 ### 2026-12-18 — Concept book left page is now a structured revision sheet
-- **Left page** (`concept-search.html`) is organised as numbered sections, each shown only when the notes have material: Definition → Key points (▸ pointers, ★ = must-know) → Reactions & steps (equations set in display style with enlarged arrows, "(i) (ii) (iii)" lines split into numbered steps) → At a glance (the first small comparison table, copied whole) → Exceptions & special cases → Where it shows up (cards grouped by chapter) → related terms / key values.
+- **Left page** (`site/pages/concept-search.html`) is organised as numbered sections, each shown only when the notes have material: Definition → Key points (▸ pointers, ★ = must-know) → Reactions & steps (equations set in display style with enlarged arrows, "(i) (ii) (iii)" lines split into numbered steps) → At a glance (the first small comparison table, copied whole) → Exceptions & special cases → Where it shows up (cards grouped by chapter) → related terms / key values.
 - **Referencing**: every point ends with a small numbered button = the card's number on the right page. Clicking it clears any chapter filter, turns to the right page, scrolls to that card and flashes it (on phones it switches to the "NCERT says" tab). The right-page cards carry the same number.
 - **No cut lines**: the right-page snippet is now up to three whole sentences from the card as ▸ pointers (the old 260-character "…" cut is gone); sentences are never truncated.
 - **Typesetting** (`typeset()`): S<sub>N</sub>1/2, formula subscripts (CH₃CH₂OH, H₂SO₄), ion charges (Fe²⁺, NH₄⁺) and diatomic H₂/O₂/N₂ are rendered as in a textbook; query words are highlighted inside the typeset HTML.
@@ -158,7 +164,7 @@
 - Removed the full-screen `backdrop-filter` blur behind the concept book (the main cause of scroll lag: scrolling a page over a live-blurred backdrop re-blurred every frame) and the animated `filter: blur` in the opening rise; the dimmer is now a plain darker overlay.
 - While the book is fully open the page behind it is set `visibility:hidden` (`html.cb-hide`) so its animations and paints stop; removed again on close.
 - The notes index and suggestions are built in idle time right after the data arrives, and the search + summary for the typed concept is computed at 120 ms into the opening animation instead of after it. The left page now fills in at ~1.0 s (was ~1.45 s) as the cover swings past, with no long main-thread task during the opening.
-- `index.html`: sticky header no longer uses `backdrop-filter`; the index→book transition fades a plain colour instead of animating a 22 px backdrop blur.
+- `site/pages/index.html`: sticky header no longer uses `backdrop-filter`; the index→book transition fades a plain colour instead of animating a 22 px backdrop blur.
 - Measured in headless Chromium (software rendering): scrolling the left page 14 fps → 60 fps; longest task during the opening 345 ms → none over 50 ms.
 
 ### 2026-12-18 — Concept sheet adapts to the kind of concept; key pictures added
@@ -169,20 +175,20 @@
 - Tour selector for the left page updated (`.cb-crux, .cb-pts`). UI only; no Studio publish needed.
 
 ### 2026-12-19 — Floating concept tiles now pass behind the laptop
-- Overview section (`concept-search.html`): tiles on the far side of the orbit used `z-index: 1`, which painted them over the laptop screen. They now use `z-index: -1` inside the stage, so they disappear behind the laptop and re-emerge at the sides; tiles on the near side still float in front of the keyboard.
+- Overview section (`site/pages/concept-search.html`): tiles on the far side of the orbit used `z-index: 1`, which painted them over the laptop screen. They now use `z-index: -1` inside the stage, so they disappear behind the laptop and re-emerge at the sides; tiles on the near side still float in front of the keyboard.
 
 ### 2026-12-19 — No mirrored "CONCEPT BOOK" cover while the book opens
-- `concept-search.html`: the book cover swings open about its spine, and past 90° its back showed the cover text mirrored. The cover (`.cbk-flip`) now fades out between ~0.4 s and ~0.52 s of the swing, so it is gone before it turns edge-on (mobile: before 90° of its shorter swing). Measured: opacity 0 by the time the rotation passes 90°.
+- `site/pages/concept-search.html`: the book cover swings open about its spine, and past 90° its back showed the cover text mirrored. The cover (`.cbk-flip`) now fades out between ~0.4 s and ~0.52 s of the swing, so it is gone before it turns edge-on (mobile: before 90° of its shorter swing). Measured: opacity 0 by the time the rotation passes 90°.
 - Also set `backface-visibility: hidden` on the arrival cover (`.cbx-cv`, shown when coming from the home page) and on everything inside the book cover.
 
 ### 2026-12-19 — Search panel removed from the chapter header
-- `highlights.html`: the "Search any point…" box in the header is hidden (`.srch[hidden]`). The input stays in the DOM, unused, so the code that reads it (`$("#q")`) keeps working; Concept Search is reached through the "Concept" button. The "HIGHLIGHTED NCERT" title is no longer squeezed.
+- `site/pages/highlights.html`: the "Search any point…" box in the header is hidden (`.srch[hidden]`). The input stays in the DOM, unused, so the code that reads it (`$("#q")`) keeps working; Concept Search is reached through the "Concept" button. The "HIGHLIGHTED NCERT" title is no longer squeezed.
 
 ### 2026-12-19 — Home page sections no longer fade in on scroll
-- `index.html`: removed the scroll-reveal (`.rv` / `rv-in` and its IntersectionObserver script). The intro, About, contributors and footer sections are visible straight away instead of fading up as they scroll into view.
+- `site/pages/index.html`: removed the scroll-reveal (`.rv` / `rv-in` and its IntersectionObserver script). The intro, About, contributors and footer sections are visible straight away instead of fading up as they scroll into view.
 
 ### 2026-12-19 — "Search the whole site" pill removed from the home page Concept Search card
-- `index.html`: removed the small green-dot kicker tile above the card heading; the heading now leads the card.
+- `site/pages/index.html`: removed the small green-dot kicker tile above the card heading; the heading now leads the card.
 
 ### 2026-12-19 — Concept sheet never shows a sentence without its context
 - A sentence that leans on an earlier one (starts with Thus/Hence/However/But/Also…, or contains this/these/it/its/they/such/the same/the above/the following/respectively) is no longer shown alone. It is shown together with the sentence(s) it leans on (up to two back, across list items, ≤ 62 words); if there is nothing to lean on in that card it is dropped from the left page.
@@ -191,17 +197,17 @@
 - Duplicate check also drops a sentence that is largely contained in one already shown.
 
 ### 2026-12-19 — Original UVEA logo as the browser-tab icon
-- `index.html`, `concept-search.html` and `highlights.html` now use the real logo (navy pen-V, notes sheet, yellow/red U) as the tab icon, on a light rounded tile so it stays visible on dark tab bars. The old tab icon was a simplified V.
+- `site/pages/index.html`, `site/pages/concept-search.html` and `site/pages/highlights.html` now use the real logo (navy pen-V, notes sheet, yellow/red U) as the tab icon, on a light rounded tile so it stays visible on dark tab bars. The old tab icon was a simplified V.
 
 ### 2026-12-19 — Chapter tabs on the book's right page were hidden
 - The upward shadow I added to keep scrolled cards from peeking above the sticky back/next bar also painted over the chapter tabs sitting just above it, so the chapter filter vanished. The tabs and the back/next bar now live in one sticky container (`.cb-sticky`), so both stay visible while the cards scroll under them.
 
 ### 2026-12-19 — Home page Concept Search card: magnifier cursor, whole card is clickable
-- `index.html`: while the pointer is over the Concept Search card (mouse/trackpad devices) the cursor becomes a small hand-drawn SVG magnifying glass (navy lens, white outline, yellow handle accent; hotspot at the lens centre), no emoji.
+- `site/pages/index.html`: while the pointer is over the Concept Search card (mouse/trackpad devices) the cursor becomes a small hand-drawn SVG magnifying glass (navy lens, white outline, yellow handle accent; hotspot at the lens centre), no emoji.
 - Clicking (or tapping) anywhere on the card, not only the "Explore Concept Search" button, now opens Concept Search with the same cover-grow transition. Links, buttons and a text selection inside the card are left alone.
 
 ### 2026-12-19 — Concept Search card lifts on hover like the book cards
-- `index.html`: hovering the Concept Search card now lifts it 8 px with a deeper shadow and a navy border, the same hover as the "Explore books" cards (`.pick:hover`). Only on mouse/trackpad devices; off with reduced motion.
+- `site/pages/index.html`: hovering the Concept Search card now lifts it 8 px with a deeper shadow and a navy border, the same hover as the "Explore books" cards (`.pick:hover`). Only on mouse/trackpad devices; off with reduced motion.
 
 ### 2026-12-19 — Concept sheet pictures: contextual headings, tighter matching, zoom viewer
 - A picture section is no longer called "Picture". Each picture gets its own heading, the title of the card it comes from (e.g. "Fig. 3.10: ln k against 1/T"), and a caption with chapter · section and its card number.
@@ -212,11 +218,11 @@
 - A card with a picture is now a two-column grid (`.cbe.hasth`): heading and chapter/section line on the left (the line wraps), the thumbnail in its own right column (88×64, whole picture shown, click to zoom). Previously the floated thumbnail sat over the end of the "Chapter · Section" line.
 
 ### 2026-12-19 — Laptop lid in the Concept Search overview opens faster
-- `concept-search.html`: the overview laptop's lid-opening timeline is 1.8 s instead of 2.6 s (the screen content and the demo that starts afterwards follow it, so the whole intro is ~0.8 s quicker).
+- `site/pages/concept-search.html`: the overview laptop's lid-opening timeline is 1.8 s instead of 2.6 s (the screen content and the demo that starts afterwards follow it, so the whole intro is ~0.8 s quicker).
 
 ## 2026-12-20 — Salt Analysis (`sa`) rebuilt from the NCERT Lab Manual Unit 7 PDF
-- Rebuilt chapter `sa` per STRICT_RULES: 33 sections, 175 points, 36 tight 240-dpi crops (`ncert-images/sa-*.png`, keys `nc_sa_*`; every figure, table, flow chart, the specimen record and both Discussion Questions pages), every table rebuilt with `<thead>`, comparison tables, 36 discussion questions answered in "Selected NCERT Exercises: Quick Answers", Summary Wrap-Up Points.
-- Updated `highlights.html`, `seed-chapters.json`, `seed-images.json` together. `check_chapter.py sa`: RESULT: PASS (highlighted 18.7 %). Rendered with Playwright: 175 cards, 36 images loaded, 0 page errors.
+- Rebuilt chapter `sa` per STRICT_RULES: 33 sections, 175 points, 36 tight 240-dpi crops (`site/assets/images/ncert-images/sa-*.png`, keys `nc_sa_*`; every figure, table, flow chart, the specimen record and both Discussion Questions pages), every table rebuilt with `<thead>`, comparison tables, 36 discussion questions answered in "Selected NCERT Exercises: Quick Answers", Summary Wrap-Up Points.
+- Updated `site/pages/highlights.html`, `site/data/seed-chapters.json`, `site/data/seed-images.json` together. `check_chapter.py sa`: RESULT: PASS (highlighted 18.7 %). Rendered with Playwright: 175 cards, 36 images loaded, 0 page errors.
 - Studio publish needed after push (chapter data).
 
 ## 2026-12-20 — Voice audio generator (`tools/make_audio.py`, `docs/VOICE.md`)
@@ -225,19 +231,19 @@
 - No chapter data changed, so no Studio publish is needed.
 
 ## 2026-12-21 — Interactive mode (Salt Analysis only)
-- New `interactive.js`, loaded from `highlights.html`: a Read / Interactive chooser for `sa`, a notebook-style full-screen lesson (page turn, written title, highlights that appear as the voice plays, images that fade in, tables), controls (back, next, section skip, pause, speed, switch to Read, exit) and a mobile layout.
+- New `site/scripts/interactive.js`, loaded from `site/pages/highlights.html`: a Read / Interactive chooser for `sa`, a notebook-style full-screen lesson (page turn, written title, highlights that appear as the voice plays, images that fade in, tables), controls (back, next, section skip, pause, speed, switch to Read, exit) and a mobile layout.
 - Tested in Chromium with a placeholder audio file and with no audio (timed mode): 0 page errors, desktop and 390 px screenshots checked. Real Gemini voice files are not in the repo yet. No chapter data changed, so no Studio publish is needed.
 
 ## 2026-12-21 — Interactive mode fixes
 - Pictures were missing in Interactive mode (`IMG` is not on `window`); fixed, checked on cards `sa3-1` and `sa5-0`.
-- Text lines now sit on the ruled lines (subscripts no longer stretch line height, list gaps removed). Script cache-bust `interactive.js?v=2`.
-- Opening animation for Interactive mode (notebook cover with the chapter name swings open, click to skip, skipped for reduced motion). Colour legend card now shows in full; green key numbers match the Read page. Cache-bust `interactive.js?v=4`.
-- Interactive mode: section headings with subscripts/superscripts (e.g. CO₃²⁻) were printed as raw tags; now rendered properly in the page heading and the top bar (`interactive.js?v=6`).
+- Text lines now sit on the ruled lines (subscripts no longer stretch line height, list gaps removed). Script cache-bust `site/scripts/interactive.js?v=2`.
+- Opening animation for Interactive mode (notebook cover with the chapter name swings open, click to skip, skipped for reduced motion). Colour legend card now shows in full; green key numbers match the Read page. Cache-bust `site/scripts/interactive.js?v=4`.
+- Interactive mode: section headings with subscripts/superscripts (e.g. CO₃²⁻) were printed as raw tags; now rendered properly in the page heading and the top bar (`site/scripts/interactive.js?v=6`).
 
 ## 2026-12-21 — Interactive mode for every chapter, bulk audio workflow
-- `interactive.js` now offers Read / Interactive for all 26 chapters (`SUPPORTED = null`). Tested first, middle and last card of every chapter: 0 page errors, no missing pictures. Fixed picture captions showing raw `<sub>` tags (`interactive.js?v=8`).
+- `site/scripts/interactive.js` now offers Read / Interactive for all 26 chapters (`SUPPORTED = null`). Tested first, middle and last card of every chapter: 0 page errors, no missing pictures. Fixed picture captions showing raw `<sub>` tags (`site/scripts/interactive.js?v=8`).
 - `tools/make_audio.py all` runs chapter after chapter and exits with code 3 at the daily limit; `.github/workflows/make-audio.yml` runs it from GitHub (secret `GEMINI_API_KEY`) and commits the audio. The workflow is untested (cannot run GitHub Actions here).
-- Interactive mode: pictures now show instantly with the card (no fade or delay), and the next three cards' pictures are preloaded (`interactive.js?v=9`).
+- Interactive mode: pictures now show instantly with the card (no fade or delay), and the next three cards' pictures are preloaded (`site/scripts/interactive.js?v=9`).
 - `tools/make_audio.py`: network errors and read timeouts (e.g. `TimeoutError`) now wait and retry instead of crashing the run; after repeated failures the run stops cleanly like a quota stop. Found from a failed `bc` workflow run (it saved 4 cards before the timeout).
 
 ## 2026-12-21 — Manual voice route and `bc` spoken scripts
@@ -254,7 +260,7 @@
 - `bc` chunks 6 and 7 merged into one chunk (7 cards) so they can be generated in a single AI Studio run.
 - `bc` chunk 5 (cards `bc5-2` to `bc7-1`) imported from AI Studio (Sulafat).
 - `bc` chunk 6 (merged, cards `bc7-2` to `bc9-2`) imported. Chapter `bc` is complete: all 32 cards have voice (Sulafat, AI Studio, 666 s). Checked in Chromium that the real files play in Interactive mode.
-- Interactive mode opening redone as a 3D book: rises in, light sweep over the gold-embossed cover, cover opens to the endpaper and a ruled page with a ribbon bookmark, two pages flip, then the camera moves into the first notebook page (about 2.3 s, click to skip, off for reduced motion). `interactive.js?v=11`.
+- Interactive mode opening redone as a 3D book: rises in, light sweep over the gold-embossed cover, cover opens to the endpaper and a ruled page with a ribbon bookmark, two pages flip, then the camera moves into the first notebook page (about 2.3 s, click to skip, off for reduced motion). `site/scripts/interactive.js?v=11`.
 
 ## Voice: Isomerism (`iso`) wording and chunks
 - Hand-written spoken wording for all 32 `iso` cards in `audio/scripts/iso.json` (locked), 6 AI Studio chunks in `audio/pack/iso/` (last two merged). Audio still to be recorded (Sulafat) and imported with `tools/audio_pack.py import iso <n> <file>`.
@@ -285,7 +291,7 @@
 - hc11-0 to hc23-0 cut from one whole-part AI Studio recording (Sulafat, manual), matched by clip length vs word count (shortest pause 0.39 s). Not yet listened to; unusual rates: hc13-1 (fast, 0.38 s/word) and hc20-2 (slow, 0.76 s/word). `hc` now has audio on all 63 cards.
 
 ## Content: removed the word "rebuilt" from Salt Analysis card titles
-- 21 card titles in `sa` ("Table 7.1 rebuilt: ...", "Specimen record rebuilt: ...") now read "Table 7.1: ...", "Specimen record: ..." in both `highlights.html` and `seed-chapters.json`. `check_chapter.py sa` PASS. Studio publish needed so the live Supabase copy gets the same titles.
+- 21 card titles in `sa` ("Table 7.1 rebuilt: ...", "Specimen record rebuilt: ...") now read "Table 7.1: ...", "Specimen record: ..." in both `site/pages/highlights.html` and `site/data/seed-chapters.json`. `check_chapter.py sa` PASS. Studio publish needed so the live Supabase copy gets the same titles.
 
 ## Voice: Biomolecules (`bm`) wording and chunks
 - Hand-written spoken wording for all 77 `bm` cards in `audio/scripts/bm.json` (locked). Cards have "Key point" lines spoken as in the source. Recording is split in four parts (1: bm-focus-01 to 17 carbohydrate basics and glucose structure, 2: 18 to 32 fructose, disaccharides, polysaccharides, 3: 33 to 59 proteins, enzymes and vitamins, 4: 60 to 75 nucleic acids and hormones); `audio/pack/bm/index.json` lists the parts and 5-card fallback chunks. Audio still to be recorded (Sulafat).
@@ -301,20 +307,20 @@
 ## Voice: Biomolecules part 2 (bm-focus-18 to 32)
 - 15 cards cut from the owner's part 2 recording (file was unlabelled; assigned to part 2 from its upload time right after part 1 and its length, 347 s for 804 words = 0.43 s/word, same pace as part 1). Shortest pause 0.55 s. Parts 3 and 4 still to be recorded.
 
-## Interactive mode: phone fixes (`interactive.js?v=12`)
+## Interactive mode: phone fixes (`site/scripts/interactive.js?v=12`)
 - Replaced the text arrows and symbols in the buttons and the "Interactive" pill with inline SVG icons, so phones no longer show coloured emoji.
 - Voice now starts by itself on phones: the tap that opens Interactive unlocks the shared audio element (silent clip) before the book animation, and a "Tap anywhere to start the voice" fallback covers a phone that still refuses. Tested in Chromium with an iPhone-style rule (sound only allowed inside a tap): the old script was blocked and stayed paused, the new one plays from the first card; the fallback starts the sound on one tap. Real iPhone Safari was not available in the sandbox, so it has not been tested there.
 
 ## Home page showcase + lighter Concept Search laptop on phones
-- `index.html`: new section `#whats-new` ("Two new ways to revise") with a sliding two-slide carousel (Concept Search, Interactive view), feature lists, buttons, and a real "voice is loading" progress bar fed from `audio/manifest.json`. Checked at laptop and phone widths with Playwright (auto-slide, arrows, dots, progress count 191 of 2,600, no page errors).
-- `concept-search.html`: the Overview laptop no longer plays the lid-opening and orbiting animation on phones and tablets (lagging); it shows the open laptop still. Laptops keep the full effect. Checked: phone lid is at its open angle immediately, laptop lid animates from closed.
+- `site/pages/index.html`: new section `#whats-new` ("Two new ways to revise") with a sliding two-slide carousel (Concept Search, Interactive view), feature lists, buttons, and a real "voice is loading" progress bar fed from `site/assets/audio/manifest.json`. Checked at laptop and phone widths with Playwright (auto-slide, arrows, dots, progress count 191 of 2,600, no page errors).
+- `site/pages/concept-search.html`: the Overview laptop no longer plays the lid-opening and orbiting animation on phones and tablets (lagging); it shows the open laptop still. Laptops keep the full effect. Checked: phone lid is at its open angle immediately, laptop lid animates from closed.
 
 ## Home page Overview: slider of live laptops (replaces the "What's new" showcase)
-- Correction: the `#whats-new` showcase added in the previous entry was not what the owner asked for and is removed (`index.html` restored to the state before it). Its entry above is history only.
-- `index.html` `#overview`: the existing live laptop is now slide 1 of a slider. Slide 2 is a laptop showing a live Concept Search demo (`concept-search.html?uvea-demo=1`), slide 3 a laptop showing the Interactive notebook (`highlights.html?uvea-demo=1&iv=1`). Swipe on phones, two-finger horizontal swipe on a trackpad, or the frosted round arrow buttons; the whole laptop slides out and the next one slides in already open. The heading changes per slide.
+- Correction: the `#whats-new` showcase added in the previous entry was not what the owner asked for and is removed (`site/pages/index.html` restored to the state before it). Its entry above is history only.
+- `site/pages/index.html` `#overview`: the existing live laptop is now slide 1 of a slider. Slide 2 is a laptop showing a live Concept Search demo (`site/pages/concept-search.html?uvea-demo=1`), slide 3 a laptop showing the Interactive notebook (`site/pages/highlights.html?uvea-demo=1&iv=1`). Swipe on phones, two-finger horizontal swipe on a trackpad, or the frosted round arrow buttons; the whole laptop slides out and the next one slides in already open. The heading changes per slide.
 - Below the laptop: a vertical feature list (Highlighted NCERT, Concept Search, Interactive view) with the active row open, dots, and a "Next feature" button that slides on to the next laptop (wraps to the first).
 - Only the laptop on screen runs its live demo: the iframes of slides 2 and 3 load when reached and unload after sliding away. Slide 1 keeps the original lid-opening animation.
-- `interactive.js?v=14` (+ `highlights.html`): silent demo mode (`?uvea-demo=1&iv=1`): no sound, no saved settings, short timed pages; the early "demo = return" exit no longer applies to `iv=1`.
+- `site/scripts/interactive.js?v=14` (+ `site/pages/highlights.html`): silent demo mode (`?uvea-demo=1&iv=1`): no sound, no saved settings, short timed pages; the early "demo = return" exit no longer applies to `iv=1`.
 - Tested in Chromium at 1366 px and 390 px (arrow, drag/swipe, wheel, list, "Next feature"; no page errors, no horizontal overflow). Not tested on a real phone.
 
 ## Overview slider: smoother, lids animate, no reduce-motion cut-off
@@ -322,12 +328,12 @@
 - Removed the "prefers-reduced-motion" shortcuts from the Overview (slide transition and lid), so devices with reduce-motion on still see the animation.
 
 ## Concept Search overview laptop: fast lid on every device
-- `concept-search.html`: lid opening sped up from 1.8 s to 0.65 s; phones/tablets now open the lid too (only the orbiting chips stay still); reduce-motion no longer skips it.
+- `site/pages/concept-search.html`: lid opening sped up from 1.8 s to 0.65 s; phones/tablets now open the lid too (only the orbiting chips stay still); reduce-motion no longer skips it.
 - Fixed the lid opening before the laptop was on screen (the observer's 120 px margin counted as "visible"); it now opens when more than 35% is really in view. Measured in Chromium: about 0.4 to 0.6 s from first movement to open, on 1366 px and 390 px.
 
 ## Laptops fit phone screens
-- `index.html` Overview: the open laptop was wider than the phone (about 372 px on a 360 px screen, edges cut off) because of the push-in zoom; the zoom is now capped to the screen width, mobile `--w` is 90vw. Measured at 360/390/412/768 px: laptop edges 6 px inside the screen, no horizontal scroll, on all three slides.
-- `concept-search.html`: orbiting chips no longer make the page wider than the phone (the page was 409 px wide on a 360 px phone and looked zoomed out); header logo and link shrink a little on narrow phones.
+- `site/pages/index.html` Overview: the open laptop was wider than the phone (about 372 px on a 360 px screen, edges cut off) because of the push-in zoom; the zoom is now capped to the screen width, mobile `--w` is 90vw. Measured at 360/390/412/768 px: laptop edges 6 px inside the screen, no horizontal scroll, on all three slides.
+- `site/pages/concept-search.html`: orbiting chips no longer make the page wider than the phone (the page was 409 px wide on a 360 px phone and looked zoomed out); header logo and link shrink a little on narrow phones.
 
 ## SOPs for every kind of job (`docs/sop/`)
 - Added `docs/sop/README.md` (index) and SOPs 00 working rules, 01 chapter build, 02 images, 03 interactive mode, 04 UI changes, 05 testing, 06 release (commit/push/Studio publish), 07 new subject (physics, maths, biology), 08 bugs and feedback. The voice SOP stays at `docs/VOICE_SOP.md` and is linked from the index.
@@ -344,11 +350,11 @@
 - `audio/pack/amn/`: 29 fallback chunks and `index.json` with 6 parts (22, 26, 29, 25, 26 and 13 cards; 1,034 / 1,120 / 1,096 / 1,043 / 1,126 / 978 words), cut at topic boundaries. Part files sent to the owner; recordings awaited.
 
 ## Memory Book: notebook layout, All view and chapter-wise views
-- `memory-book.html` rebuilt on the same card logic (parser, rules, pointers, KaTeX, "Got it" ticks key `uvea-exceptions`, Recall mode, "Only not learnt") with a new notebook look: two-page spread, printed text, key words handwritten on a yellow marker, ruled paper, red margin line. Opening animation and animated Uvea logo kept.
+- `site/pages/memory-book.html` rebuilt on the same card logic (parser, rules, pointers, KaTeX, "Got it" ticks key `uvea-exceptions`, Recall mode, "Only not learnt") with a new notebook look: two-page spread, printed text, key words handwritten on a yellow marker, ruled paper, red margin line. Opening animation and animated Uvea logo kept.
 - New **All** view (every chapter in order, colour banner per chapter, "(continued)" banners) plus coloured chapter tabs on the page edge with card counts. Works for all four tabs.
 - Figures are open by default; every card has a "read it here" fold-out with the full original note.
 - Phone: one page at a time, tabs scroll sideways, chapter tabs sit in a row under the book.
-- Repo clean-up: removed 17 stray `amnX-Y.webm` files and an older `manifest.json` that had been uploaded to the repo root by mistake (byte-identical copies already live in `audio/amn/`; `audio/manifest.json` is the real manifest).
+- Repo clean-up: removed 17 stray `amnX-Y.webm` files and an older `manifest.json` that had been uploaded to the repo root by mistake (byte-identical copies already live in `audio/amn/`; `site/assets/audio/manifest.json` is the real manifest).
 - `docs/ARCHITECTURE.md`: added Memory Book rows and section.
 
 ## 2026-12-26 (First render without Supabase or font waits)

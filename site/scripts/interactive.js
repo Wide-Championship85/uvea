@@ -1,6 +1,6 @@
 /* UVEA Interactive mode: a notebook-style lesson that plays the saved voice, card by card.
    Loaded by highlights.html. Read mode is not touched. See docs/VOICE.md and docs/UI_RULES.md.
-   Voice files come from audio/manifest.json (made by tools/make_audio.py). A card with no audio file is shown
+   Voice files come from ../assets/audio/manifest.json (made by tools/make_audio.py). A card with no audio file is shown
    as a silent timed page, so the mode works before any audio exists. */
 (function () {
   "use strict";
@@ -113,12 +113,12 @@
   /* ---------- audio manifest ---------- */
   var manifest = null, manifestP = null;
   function loadManifest() {
-    if (!manifestP) manifestP = fetch("audio/manifest.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (m) { manifest = m; return m; });
+    if (!manifestP) manifestP = fetch("../assets/audio/manifest.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (m) { manifest = m; return m; });
     return manifestP;
   }
   function audioFor(chId, pid) {
     var rec = manifest && manifest.cards && manifest.cards[pid];
-    return rec && rec.file && rec.file.indexOf("audio/" + chId + "/") === 0 ? rec : null;
+    return rec && rec.file && rec.file.indexOf("../assets/audio/" + chId + "/") === 0 ? rec : null;
   }
 
   /* ---------- chooser ---------- */

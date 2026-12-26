@@ -1,10 +1,10 @@
-# SOP 03 — Interactive mode (`interactive.js`)
+# SOP 03 — Interactive mode (`site/scripts/interactive.js`)
 
-What it is: a notebook-style reading mode (chooser → "Interactive" pill in Read mode → 3D book intro ~2.3 s → pages), voice from `audio/manifest.json`, highlights synced to the audio. It never calls Gemini. Voice files come from [VOICE_SOP](../VOICE_SOP.md).
+What it is: a notebook-style reading mode (chooser → "Interactive" pill in Read mode → 3D book intro ~2.3 s → pages), voice from `site/assets/audio/manifest.json`, highlights synced to the audio. It never calls Gemini. Voice files come from [VOICE_SOP](../VOICE_SOP.md).
 
 ## Before changing it
 1. Read `docs/UI_RULES.md` → "Interactive mode on phones (rules)" and the Interactive part of `docs/ARCHITECTURE.md`.
-2. Know the demo mode: `highlights.html?uvea-demo=1&iv=1` (silent, no localStorage writes, short timed pages, wraps after 7 cards) is what the home-page slider shows. Do not break it.
+2. Know the demo mode: `site/pages/highlights.html?uvea-demo=1&iv=1` (silent, no localStorage writes, short timed pages, wraps after 7 cards) is what the home-page slider shows. Do not break it.
 
 ## Rules that must hold
 * **Icons are inline SVG** (`IC` map, `svg()` helper, `.iv svg.ic`), never text glyphs (▶ ◀ ⏭ ⏮ ⏸ ✕): phones draw them as emoji.
@@ -14,8 +14,8 @@ What it is: a notebook-style reading mode (chooser → "Interactive" pill in Rea
 * Cards without recorded voice must still read sensibly (silent timed page).
 
 ## Steps for a change
-1. Edit `interactive.js`; run `node --check interactive.js`.
-2. **Bump the cache number** in `highlights.html` (`interactive.js?v=N` → `N+1`) and in any iframe URL that carries `v=` (home-page slider).
+1. Edit `site/scripts/interactive.js`; run `node --check site/scripts/interactive.js`.
+2. **Bump the cache number** in `site/pages/highlights.html` (`site/scripts/interactive.js?v=N` → `N+1`) and in any iframe URL that carries `v=` (home-page slider).
 3. Test on desktop and phone width ([SOP 05](05-testing.md)): chooser, intro animation, first card plays, next/previous, pause, progress, highlights following the voice, exit.
 4. Phone autoplay: test with the iOS-style play gate (an init script that makes `play()` fail unless it happens inside a user tap). Old behaviour must be blocked, new behaviour must play.
 5. Demo mode: open `?uvea-demo=1&iv=1` and confirm it plays silently and loops.

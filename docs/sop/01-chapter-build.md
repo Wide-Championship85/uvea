@@ -16,7 +16,7 @@ Authority: `docs/STRICT_RULES.md` (measurable rules), `docs/HIGHLIGHT_RULES.md`,
    * Complete sentences, no cut lines, proper `<sub>/<sup>`, `−`, `→`, `⇌`. Three or more comparable items go in a `<div class='tw'><table><thead>…` table.
    * A card with an image also carries a text takeaway of at least 10 words.
 5. **Highlight** with `m1`, `m2`, `b.nm`, `mark.ex`, optional `span.hi` only; 15–32 % of words; legend (`hl-leg`) on the first card only; `tags: "k"` iff the card has a `<mark>`; `src: null`.
-6. **Apply the chapter to all three data files with identical point ids**: the block in `highlights.html` (plus `IMG` keys), `seed-chapters.json`, `seed-images.json`. Never leave it in only one.
+6. **Apply the chapter to all three data files with identical point ids**: the block in `site/pages/highlights.html` (plus `IMG` keys), `site/data/seed-chapters.json`, `site/data/seed-images.json`. Never leave it in only one.
 7. **Gate 1:** `python3 tools/check_chapter.py <id>` → `RESULT: PASS`. Fix every HARD FAIL, read every warning. Run it for every chapter you touched and for neighbours when merging. (Known older failures, not yours: `eq` 15, `ald` 1, `alc` 2.)
 8. **Gate 2 (render):** serve the folder (`python3 -m http.server <new port>`), open with `openChapter(CH.findIndex(c=>c.id==='<id>'),true)`; require card count = point count, all images loaded (`loading=eager`), 0 page errors, 0 `table` inside `p`.
 9. **Gate 3 (look):** screenshot the first card (legend), a table card, an image card, a formula/structure card, the last card; fix what looks wrong. Compare figure/table/example/intext/exercise counts with the PDF.
@@ -30,7 +30,7 @@ Checker PASS, render clean, screenshots looked at, counts reconciled with the PD
 ## Pitfalls
 * A "rebuild" that skips figures, tables, examples, intext questions, exercises or the summary is not a rebuild.
 * Wrong `Unit N` label copied from the old chapter: take it from the current book.
-* One image key reused on several points; image key missing from `IMG` or `seed-images.json`.
+* One image key reused on several points; image key missing from `IMG` or `site/data/seed-images.json`.
 * Table inside `<p>`; point text starting with anything other than `<p`, `<ul` or `<div class='tw'`.
 * Changing wording after the voice was recorded: the voice script and recording must be redone for those cards.
 * Banned words in card titles: "rebuilt" (removed everywhere on the owner's request).

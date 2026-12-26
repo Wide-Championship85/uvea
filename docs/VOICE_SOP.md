@@ -6,13 +6,13 @@ Background and the API route are in `docs/VOICE.md`. The general rules in `docs/
 ## 0. Fixed settings (do not change per chapter)
 - Voice: **Sulafat** in Google AI Studio (Playground > Audio). No style text in the box (it gets read aloud).
 - Pause tag between cards: `<long pause>`, one tag between every pair of cards.
-- Output per card: Opus mono ~20 kbps `.webm` in `audio/<chapter>/<card id>.webm`, recorded in `audio/manifest.json` with `"manual": true`.
+- Output per card: Opus mono ~20 kbps `.webm` in `site/assets/audio/<chapter>/<card id>.webm`, recorded in `site/assets/audio/manifest.json` with `"manual": true`.
 - One person records (the owner); the assistant writes the wording, cuts, checks, commits.
 
 ## 1. Pick the chapter and read the cards
-1. Chapter id and card count: read `seed-chapters.json` (`id`, sections, cards). If the chapter is big (more than about 35 cards) decide the **parts** now (step 5).
+1. Chapter id and card count: read `site/data/seed-chapters.json` (`id`, sections, cards). If the chapter is big (more than about 35 cards) decide the **parts** now (step 5).
 2. Dump the cards as the generator sees them:
-   `PYTHONDONTWRITEBYTECODE=1 python3 -I -c "import sys;sys.path.insert(0,'tools');import make_audio as M;[print(c['id'],'|',M.prepare(c['html'])[0],'\n') for c in M.cards_of('<id>','seed-chapters.json')]"`
+   `PYTHONDONTWRITEBYTECODE=1 python3 -I -c "import sys;sys.path.insert(0,'tools');import make_audio as M;[print(c['id'],'|',M.prepare(c['html'])[0],'\n') for c in M.cards_of('<id>','site/data/seed-chapters.json')]"`
    `[[MUST]]` = highlighted idea, `[[CAREFUL]]` = exception. Extraction glitches (flattened figure text, `K-E-Y P-O-I-N-T`, duplicated lines) show up here; handle them in the wording, never edit the card for audio reasons.
 3. Use `cards_of(id,...)[a:b]` when only part of a chapter is being voiced (e.g. `hc` part 1 = first 32).
 
@@ -36,14 +36,14 @@ Fix every message. These messages are **known harmless** and may be accepted:
 Anything else: rewrite the wording.
 
 ## 4. Save the wording
-Write `audio/scripts/<chapter>.json`:
+Write `site/assets/audio/scripts/<chapter>.json`:
 `{ "<card id>": {"fallback": false, "locked": true, "spoken": "...", "src_hash": "manual-claude", "title": "<card title>"} }`
 (`locked: true` stops any later automatic run from changing it). Keep the wording in this file, never only in `/tmp`.
 
 ## 5. Decide recordings and make the files
 Recording length decides cut quality. AI Studio shortens `<long pause>` as a recording gets longer (about 9 s at the start, under 1 s near the end after ~1,100 words).
 - Target **at most ~1,200 words (about 30 cards) per recording**. Bigger chapters become numbered **parts** at topic boundaries (`bm` = 4 parts of 15 to 27 cards).
-- Build the files: join the `spoken` texts of a part with `"\n\n<long pause>\n\n"`. Also write the 5-card fallback chunks `audio/pack/<chapter>/chunk-NN.txt` and `index.json` (`{"chapter", "parts": {"1":[ids],...}, "chunks":[[{id,title,text,words}]]}`) so a failed part can be redone in small pieces. Never let a final chunk have fewer than 3 cards (merge it into the previous one; compare with `a[-1] = a[-1] + last`, not `a[-2] += a.pop()` which overwrites).
+- Build the files: join the `spoken` texts of a part with `"\n\n<long pause>\n\n"`. Also write the 5-card fallback chunks `site/assets/audio/pack/<chapter>/chunk-NN.txt` and `index.json` (`{"chapter", "parts": {"1":[ids],...}, "chunks":[[{id,title,text,words}]]}`) so a failed part can be redone in small pieces. Never let a final chunk have fewer than 3 cards (merge it into the previous one; compare with `a[-1] = a[-1] + last`, not `a[-2] += a.pop()` which overwrites).
 - Send the part files to the owner with SendUserFile (one file per part, file name `<chapter>-part<N>-complete.txt`).
 - Commit locally before sending: `Voice: <Chapter> spoken wording and AI Studio chunks`.
 
@@ -54,12 +54,12 @@ If the voice sounds wrong in any card, the owner names the card ids; the assista
 
 ## 7. Import and cut (assistant)
 1. Convert to wav if needed: `ffmpeg -v error -y -i <file> -ar 24000 -ac 1 /tmp/work/<ch>/full.wav`. **Cut after `-i`** (never `-ss` before `-i`; it returns wrong audio on AI Studio wavs).
-2. Make `audio/pack/<chapter>/index.json` temporarily a single chunk holding exactly the cards of that part (keep a backup copy of the index; for the whole-chapter case the file is already that).
+2. Make `site/assets/audio/pack/<chapter>/index.json` temporarily a single chunk holding exactly the cards of that part (keep a backup copy of the index; for the whole-chapter case the file is already that).
 3. `PYTHONDONTWRITEBYTECODE=1 python3 tools/audio_pack.py import <chapter> 1 <wav>`
    - It cuts at the pauses, matching each clip's **length to its word count in speech time** (works even when the pauses shrink to 0.4 s).
    - It refuses and saves nothing if the cuts look wrong. Do not use `--accept` unless the owner agreed.
 4. Restore the index backup; `git checkout tools/__pycache__`; delete `tools/__pycache__/audio_pack*.pyc` (never commit pyc).
-5. **Quality check** (always): per card seconds per word from `audio/manifest.json`. Median is ~0.5. Flag cards outside 0.8x to 1.25x the median. Report them to the owner as "listen to these first" with the reason (too fast = maybe trimmed, too slow = maybe a stray pause or a spoken "long pause").
+5. **Quality check** (always): per card seconds per word from `site/assets/audio/manifest.json`. Median is ~0.5. Flag cards outside 0.8x to 1.25x the median. Report them to the owner as "listen to these first" with the reason (too fast = maybe trimmed, too slow = maybe a stray pause or a spoken "long pause").
 6. Also note the shortest pause used (printed by the tool). Under ~0.6 s means the cut relies on word-count matching, so the report must say the cuts could not be heard.
 
 ## 8. Commit and report
@@ -71,8 +71,8 @@ If the voice sounds wrong in any card, the owner names the card ids; the assista
 `git fetch`, check `git log --oneline HEAD..origin/main`, `git pull --rebase origin main` only if it moved (never overwrite others' work), `git push origin main`. Audio-only pushes need **no Studio publish**. Pushes that change card text or titles do (`?studio` > Load latest files > chapter > Publish).
 
 ## 10. Definition of done for a chapter
-- [ ] Wording validated (only the known glitches left) and saved in `audio/scripts/<chapter>.json`.
-- [ ] Every card has `audio/<chapter>/<id>.webm` and a manifest record with `manual: true`.
+- [ ] Wording validated (only the known glitches left) and saved in `site/assets/audio/scripts/<chapter>.json`.
+- [ ] Every card has `site/assets/audio/<chapter>/<id>.webm` and a manifest record with `manual: true`.
 - [ ] Quality check run, outliers reported.
 - [ ] Interactive mode opened on the chapter in Playwright (first/middle/last card plays; no page errors) when the chapter's UI or script changed.
 - [ ] CHANGELOG updated, committed, push approved and done, owner asked to hard-refresh and listen to the flagged cards.
@@ -95,4 +95,4 @@ If the voice sounds wrong in any card, the owner names the card ids; the assista
 | hc | 63 | done in two parts (plain style) |
 | bm | 77 | **done**: 4 recordings (parts of 17, 15, 27 and 18 cards), expressive style; listen first to bm-focus-18, 38, 53, 61, 63 |
 | amn | 141 | wording ready (expressive style), 6 parts of 13 to 29 cards (about 1,000 to 1,150 words each), waiting for the owner's recordings |
-| pur, gb, p11, th, others | see `seed-chapters.json` | not started |
+| pur, gb, p11, th, others | see `site/data/seed-chapters.json` | not started |

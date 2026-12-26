@@ -1,6 +1,6 @@
 # Content format (chapters, sections, notes, images)
 
-## Chapter object (`CH` in `highlights.html`, same shape in `seed-chapters.json`)
+## Chapter object (`CH` in `site/pages/highlights.html`, same shape in `site/data/seed-chapters.json`)
 ```js
 { id: "amn", name: "Amines", cls: "Class 12", unit: "Unit 9", branch: "organic",
   secs: [ { t: "Section title", p: [ /* notes */ ] } ] }
@@ -39,13 +39,13 @@
   checked by looking at every crop (no cut-off captions, labels or ring bottoms).
   Method used for Amines: render PDF pages at 240 dpi (`pdftoppm -r 240`), crop a rough box, auto-trim whitespace, pad ~14 px,
   then view a contact sheet of all crops.
-* `IMG` maps a key to a URL: `nc_<chapter>_<name>: "https://…supabase.co/storage/v1/object/public/ncert-images/image-0002.jpg"`.
-  Files created in the sandbox cannot be uploaded to Supabase, so they live in `ncert-images/` and the key points to the
-  relative path (e.g. `ncert-images/amn-fig91.png`). Mirror every key in `seed-images.json`.
+* `IMG` maps a key to a URL: `nc_<chapter>_<name>: "https://…supabase.co/storage/v1/object/public/site/assets/images/ncert-images/image-0002.jpg"`.
+  Files created in the sandbox cannot be uploaded to Supabase, so they live in `site/assets/images/ncert-images/` and the key points to the
+  relative path (e.g. `site/assets/images/ncert-images/amn-fig91.png`). Mirror every key in `site/data/seed-images.json`.
 
 ## Rebuilding a chapter (checklist)
 1. Read the NCERT PDF text **and view every page** (reaction schemes are images, not text).
 2. Design sections → crops → write content with the highlight rules → add image keys.
-3. Replace the chapter in `highlights.html` and in `seed-chapters.json`; keep ids unique; set `src: null` on rebuilt points.
+3. Replace the chapter in `site/pages/highlights.html` and in `site/data/seed-chapters.json`; keep ids unique; set `src: null` on rebuilt points.
 4. Verify: JS parses; every image loads (`naturalWidth > 0`); tables render; look at screenshots.
 5. Commit; wait for the owner's "push"; tell the owner to use **↻ Load latest files → Publish** if the live site uses Supabase.

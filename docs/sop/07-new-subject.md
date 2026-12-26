@@ -9,10 +9,10 @@ Today UVEA is a **chemistry** site: chapters carry `cls`, `unit`, `branch` (phys
 4. **Navigation.** Where the subject appears: subject switcher on the home page and the notes picker, branch tabs per subject, Concept Search scope (all subjects or per subject).
 
 ## Phase 2 — Platform work (one change per commit, each through [SOP 04](04-ui-changes.md) and [SOP 05](05-testing.md))
-1. **Data model:** add a `subject` field to chapters (default `"chemistry"` for all existing ones, so nothing breaks); update `docs/CONTENT_FORMAT.md`, `tools/check_chapter.py` (accept the field) and the Studio editor's chapter fields (`edit-mode.js`).
+1. **Data model:** add a `subject` field to chapters (default `"chemistry"` for all existing ones, so nothing breaks); update `docs/CONTENT_FORMAT.md`, `tools/check_chapter.py` (accept the field) and the Studio editor's chapter fields (`site/scripts/edit-mode.js`).
 2. **Unit labels / branches:** make the allowed `branch` values depend on subject.
 3. **UI text:** replace chemistry-only wording (titles, hero, about, metadata) with subject-aware text driven by the data.
-4. **Equations:** the Studio editor already has KaTeX helpers (`editor-tools.js`), but the public notes page does not load KaTeX. Before any maths/physics chapter, decide with the owner how equations are stored (preferably as pre-rendered KaTeX HTML inside the card, so the viewer needs only the KaTeX stylesheet and fonts) and test that equations render in notes, Concept Search excerpts, Interactive pages and on phones.
+4. **Equations:** the Studio editor already has KaTeX helpers (`site/scripts/editor-tools.js`), but the public notes page does not load KaTeX. Before any maths/physics chapter, decide with the owner how equations are stored (preferably as pre-rendered KaTeX HTML inside the card, so the viewer needs only the KaTeX stylesheet and fonts) and test that equations render in notes, Concept Search excerpts, Interactive pages and on phones.
 5. **Concept Search:** confirm the index handles the subject's symbols (`v=u+at`, `x^2`) and normalisation.
 6. **Voice:** confirm the validator (`tools/make_audio.py`) accepts the subject's spoken forms; add allowed patterns only for the new subject.
 Update `docs/ARCHITECTURE.md` and `docs/UI_RULES.md` as logic changes.
