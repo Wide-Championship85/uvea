@@ -1255,7 +1255,23 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
 <main>
 <div class="top"><h1>Study <span id="h1s"></span><br>the smart way</h1>
 <p>Pick how you want to study NCERT — highlighted notes, reference books mapped chapter by chapter, or search any concept across every chapter.</p></div>
-
+ </main>
+<section class="home-mosaic" aria-label="Choose how to study">
+<style>
+.home-mosaic{position:relative;z-index:1;max-width:1280px;margin:0 auto 48px;padding:0 24px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;align-items:stretch}
+.home-mosaic>.grid{display:contents}
+.home-mosaic #pHl{grid-area:1/1/2/4;min-width:0}
+.home-mosaic #pRef{grid-area:1/4/2/7;min-width:0}
+.home-mosaic #ultimate{grid-area:2/2/3/6;width:100%;max-width:900px;min-width:0;min-height:260px;margin:8px auto 0;padding:clamp(28px,4vw,48px);border-left-width:7px;background:linear-gradient(135deg,#fff 0%,#f5f5ff 58%,#fff9da 100%);box-shadow:0 24px 54px -32px #16144a66}
+.home-mosaic #ultimate .uvbook-copy h2{font-size:clamp(36px,4vw,56px)}
+.home-mosaic #ultimate .ultimate-mini{flex-basis:300px}
+.home-mosaic #memory-book{grid-area:3/1/4/4;min-width:0;margin:0;max-width:none;padding:30px 26px;gap:18px}
+.home-mosaic #memory-book .uvbook-art{transform:scale(.82);transform-origin:center}
+.home-mosaic #concept-search{grid-area:3/4/4/7;min-width:0;max-width:none;margin:0;padding:30px 26px;gap:22px}
+.home-mosaic #concept-search .concept-feature-art{transform:scale(.86);transform-origin:center}
+@media(max-width:959px){.home-mosaic{gap:18px}.home-mosaic #pHl{grid-area:1/1/2/4}.home-mosaic #pRef{grid-area:1/4/2/7}.home-mosaic #ultimate{grid-area:2/2/3/6;max-width:760px}.home-mosaic #memory-book{grid-area:3/1/4/4}.home-mosaic #concept-search{grid-area:3/4/4/7;grid-template-columns:1fr}.home-mosaic #memory-book .uvbook-art,.home-mosaic #concept-search .concept-feature-art{transform:scale(.72)}}
+@media(max-width:699px){.home-mosaic{display:flex;flex-direction:column;gap:18px;margin-bottom:32px;padding:0 14px}.home-mosaic>.grid{display:contents}.home-mosaic #ultimate{order:-1;width:100%;max-width:none;min-height:0;margin:0;padding:24px 20px}.home-mosaic #ultimate .uvbook-copy h2{font-size:34px}.home-mosaic #memory-book,.home-mosaic #concept-search{width:100%;margin:0;padding:24px 20px}.home-mosaic #pHl,.home-mosaic #pRef{width:100%;margin:0}.home-mosaic #memory-book .uvbook-art,.home-mosaic #concept-search .concept-feature-art{transform:none}}
+</style>
 <div class="grid">
 <div class="pick hlc" id="pHl" role="button" tabindex="0">
 <div class="art live"><div class="live-in" id="liveIn"><div class="lpop" id="lpop"></div></div></div>
@@ -1286,7 +1302,6 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
 <p>Every NCERT topic linked to Organic (Jonathan Clayden), Inorganic (J.D. Lee) and Physical (Peter Atkins).</p>
 <span class="go">Explore books <i>→</i></span></div>
 </div>
-</main>
 <section class="uvbook-feature" id="memory-book" aria-labelledby="uvbookTitle" aria-label="Open the Memory Book" role="link" tabindex="0">
 <style>
 .uvbook-feature{position:relative;z-index:1;isolation:isolate;max-width:1180px;margin:8px auto 60px;padding:clamp(24px,5vw,54px);display:flex;flex-wrap:wrap;gap:36px;align-items:center;justify-content:space-between;border-radius:28px;background:#fff;color:#16144a;border:1px solid #e3e6f3;border-left:5px solid #d0183c;box-shadow:0 14px 34px #1b189414;overflow:hidden}
@@ -1361,6 +1376,7 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
     <div class="concept-source-chip"><b>From your notes</b><span>Mechanism · Haloalkanes · Ethers</span></div>
   </div>
 </section>
+ </section>
 <div class="below">
 <section class="chapter-walkthrough" id="overview" aria-labelledby="walkTitle">
  <div class="walk-sticky">
@@ -1390,8 +1406,10 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
   <div class="walk-dots" aria-hidden="true"></div>
   <div class="walk-feats">
    <div class="walk-feat on"><button type="button"><i>1</i>Highlighted NCERT</button><p>Every chapter as short cards. Yellow marks what matters, blue the terms, red the exceptions.</p></div>
-   <div class="walk-feat"><button type="button"><i>2</i>Concept Search</button><p>Type a concept and see every note that mentions it, across chapters.</p></div>
-   <div class="walk-feat"><button type="button"><i>3</i>Interactive view</button><p>Turn the notebook page by page while the teacher reads and the highlights follow along.</p></div>
+    <div class="walk-feat"><button type="button"><i>2</i>Concept Search</button><p>Search a real topic such as basicity of amines and follow the connected NCERT cards back to their chapters.</p></div>
+    <div class="walk-feat"><button type="button"><i>3</i>Interactive view</button><p>Turn the notebook page by page while the teacher reads and the highlights follow along.</p></div>
+    <div class="walk-feat"><button type="button"><i>4</i>Memory Book</button><p>Review NCERT exceptions, orders, definitions and numbers, then mark the points you know.</p></div>
+    <div class="walk-feat"><button type="button"><i>5</i>UVEA Ultimate</button><p>Open a concept spread with its NCERT core, beyond-NCERT notes and JEE practice.</p></div>
    <button class="walk-down" type="button">Next feature <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
   </div>
  </div>
@@ -1465,15 +1483,15 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
  const title=document.getElementById('walkTitle'),dots=sec.querySelector('.walk-dots');
  const prev=sec.querySelector('.walk-arrow.prev'),next=sec.querySelector('.walk-arrow.next');
  const feats=[].slice.call(sec.querySelectorAll('.walk-feat')),down=sec.querySelector('.walk-down');
- const titles=['Open a chapter. Follow it as you revise.','Search a concept. See every note on it.','Listen to a chapter, card by card.'];
- const srcs=[null,'concept-search.html?uvea-demo=1&v=1','highlights.html?uvea-demo=1&iv=1&v=14'];
- const labels=['Live highlighted NCERT chapter','Live Concept Search','Live Interactive view'];
+  const titles=['Open a chapter. Follow it as you revise.','Search a concept. See every note on it.','Listen to a chapter, card by card.','Recall the NCERT details that matter.','Build a complete concept spread.'];
+  const srcs=[null,'concept-search.html?uvea-demo=1&v=1','highlights.html?uvea-demo=1&iv=1&v=14','memory-book.html','ultimate.html'];
+  const labels=['Live highlighted NCERT chapter','Live Concept Search','Live Interactive view','Memory Book','UVEA Ultimate'];
  const slides=[first];
  const W=1120;
  function fit(sl){const sc=sl.querySelector('.walk-screen'),f=sl.querySelector('iframe');if(!sc||!f)return;f.style.width=W+'px';f.style.height='630px';f.style.maxWidth='none';f.style.transformOrigin='top left';f.style.transform='scale('+(sc.clientWidth/W)+')'}
  /* extra laptops: clones of the first one, already open, screens lit, iframe loaded only when the slide is reached */
  const wide=innerWidth>720;
- for(let k=1;k<3;k++){
+  for(let k=1;k<labels.length;k++){
   const sl=first.cloneNode(true);sl.classList.remove('on');
   const f=sl.querySelector('iframe');f.removeAttribute('id');f.removeAttribute('src');f.setAttribute('loading','eager');f.title=labels[k];f.style.display='';f.style.visibility='';f.style.opacity='1';
   sl.__rig=rig(sl);
@@ -1504,10 +1522,10 @@ html.lid-moving header{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
  }
  slides.forEach(fit);addEventListener('resize',()=>slides.forEach(fit),{passive:true});
  if('ResizeObserver' in window)slides.forEach(sl=>{const sc=sl.querySelector('.walk-screen');if(sc)new ResizeObserver(()=>fit(sl)).observe(sc)});
- for(let k=0;k<3;k++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show '+labels[k]);b.addEventListener('click',()=>go(k));dots.appendChild(b)}
+  for(let k=0;k<labels.length;k++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show '+labels[k]);b.addEventListener('click',()=>go(k));dots.appendChild(b)}
  const dotBtns=[].slice.call(dots.children);
  let cur=0,drag=null,dx=0,started=false;
- const N=3;
+  const N=labels.length;
  function load(k){const f=slides[k].querySelector('iframe');if(f&&srcs[k]&&!f.getAttribute('src'))f.setAttribute('src',srcs[k])}
  function paint(){
   track.style.transform='translate3d(calc('+(-cur*100)+'% + '+dx+'px),0,0)';

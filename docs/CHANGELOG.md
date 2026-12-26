@@ -15,6 +15,12 @@
 ## 2026-12-26 (Memory Book and Ultimate home cards)
 * Made both cards open from any click inside the card, added keyboard activation and a visible focus ring, and kept their existing CTA links intact.
 
+## 2026-12-26 (Centered homepage Ultimate layout)
+* Arranged the five home entry cards in a symmetric desktop and tablet layout, with four equal-size cards around a moderately larger centered UVEA Ultimate card. On phones, UVEA Ultimate leads a single-column stack.
+
+## 2026-12-26 (Homepage Overview features)
+* Expanded the Overview carousel with Memory Book and UVEA Ultimate previews, updated the feature navigation to five items, and clarified the Concept Search preview using a real chemistry topic. The embedded Concept Search now reuses ready NCERT data from the homepage preview or starts its own data load after a short fallback delay.
+
 ## 2026-12-26 (Purpose-based repository layout)
 * Grouped the application by purpose: pages in `site/pages/`, browser code in `site/scripts/`, chapter files in `site/data/`, and media in `site/assets/`. Kept the old root page URLs as immediate redirects. Updated documentation, chapter validation, audio generation, image upload, and the audio workflow to use the new paths.
 
