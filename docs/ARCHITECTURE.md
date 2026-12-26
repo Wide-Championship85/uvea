@@ -10,6 +10,7 @@ small **Supabase** backend that lets the owner edit notes from a private Studio 
 | `index.html` | Front page: hero, laptop-opening transition, chapter walkthrough, about, reference-books animation (dotted line branches to all three books), contributions section, test-tube cursor on selection cards, click sound. |
 | `highlights.html` | The notes app (≈25k lines). Contains CSS, the notes data (`const CH`), the image map (`const IMG`), the page-scan map (`const SRC`) and all UI code. |
 | `contact.html`, `privacy-policy.html` | Static pages. |
+| `memory-book.html`, `revision-pointers.js` | The **Memory Book**: a two-page notebook of exceptions, orders and trends, names/laws/tests, and figures/formulas, picked automatically from the chapter data. Loads `seed-chapters.json` (or `window.__PUB` from `published-loader.js`) and `seed-images.json`; never calls Gemini. `revision-pointers.js` holds the hand-written one-line pointers (`UVEA_TIPS`, keyed by note id), card headings (`UVEA_HEADS`) and the one red word per card (`UVEA_IMP`). If a note id changes in Studio its pointer silently stops showing. |
 | `supabase-config.js` | Public Supabase URL + publishable (anon) key. Safe to commit; database rules protect the data. **Never commit a secret key.** |
 | `published-loader.js` | Runs *before* the notes render; loads the published (or, in studio, draft) content from Supabase into `window.__PUB`. Any failure → built-in content in `highlights.html` is used. |
 | `edit-mode.js`, `editor-tools.js` | The visual **Studio** editor. Only loaded when the URL has `?studio` (cache-busted with `?v=Date.now()`). |
@@ -78,3 +79,10 @@ Editing `highlights.html` alone does *not* change what visitors see until the ow
 
 ## Interactive mode
 `interactive.js` (loaded by `highlights.html`) reads the chapter from `CH`, images from `IMG`, and voice files from `audio/manifest.json`. It never calls Gemini. Audio is made offline by `tools/make_audio.py` (see `docs/VOICE.md`).
+
+## Memory Book
+`memory-book.html` builds its cards in the browser from the live chapter data: `parse()` splits each note into lines and four rules (`RULE`: exceptions, orders `>`/`<`, names/laws/tests, figures/formulas) pick the lines for each tab. For Exceptions, a hand-written pointer from `revision-pointers.js` is shown instead when one exists for the note id (`null` hides the note from Exceptions).
+* Views: **All** (every chapter in chapter order, each group under a colour banner; a "(continued)" banner when a chapter runs onto the next page) and one view per chapter (coloured tabs down the page edge, with card counts; empty chapters are greyed out). The same views exist for each of the four tabs.
+* Layout: `layout()` fills pages by an estimated weight per card (about 25 lines per page); only the visible spread is turned into DOM. Two pages side by side on wide screens, one page on phones (chapter tabs become a row under the book).
+* Every card: heading, one or two lines (key word handwritten on a yellow marker), figures open by default, a "read it here" fold-out with the full original note, and a "Got it" tick. Ticks are stored in `localStorage` key `uvea-exceptions` (per note id). **Recall mode** blurs the key words until a card is tapped; **Only not learnt** hides ticked cards.
+* Handwritten parts use the Caveat font (Google Fonts), formulas use KaTeX from jsDelivr. Offline both fall back (raw `$...$` formulas), as before.

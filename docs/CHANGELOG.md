@@ -342,3 +342,12 @@
 ## Voice: Amines spoken wording and AI Studio parts
 - `audio/scripts/amn.json`: hand-written expressive wording for all 141 Amines cards (6,397 spoken words, locked). Validator: only the known greeting message on the first card. Reading choices where the card text has extraction glitches: simple-amine example spoken as diethylamine; 1,4-dichlorobutane named in the hexane-1,6-diamine conversion; copper(I) ion spoken as "C-u-I ion, that is, copper-one ion".
 - `audio/pack/amn/`: 29 fallback chunks and `index.json` with 6 parts (22, 26, 29, 25, 26 and 13 cards; 1,034 / 1,120 / 1,096 / 1,043 / 1,126 / 978 words), cut at topic boundaries. Part files sent to the owner; recordings awaited.
+
+## Memory Book: notebook layout, All view and chapter-wise views
+- `memory-book.html` rebuilt on the same card logic (parser, rules, pointers, KaTeX, "Got it" ticks key `uvea-exceptions`, Recall mode, "Only not learnt") with a new notebook look: two-page spread, printed text, key words handwritten on a yellow marker, ruled paper, red margin line. Opening animation and animated Uvea logo kept.
+- New **All** view (every chapter in order, colour banner per chapter, "(continued)" banners) plus coloured chapter tabs on the page edge with card counts. Works for all four tabs.
+- Figures are open by default; every card has a "read it here" fold-out with the full original note.
+- Phone: one page at a time, tabs scroll sideways, chapter tabs sit in a row under the book.
+- Repo clean-up: removed 17 stray `amnX-Y.webm` files and an older `manifest.json` that had been uploaded to the repo root by mistake (byte-identical copies already live in `audio/amn/`; `audio/manifest.json` is the real manifest).
+- `docs/ARCHITECTURE.md`: added Memory Book rows and section.
+
