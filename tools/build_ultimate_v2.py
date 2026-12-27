@@ -55,8 +55,17 @@ for ch in CH:
         if g.get("pyq"): c["pyq"] = g["pyq"]
         if g.get("beyond"): c["beyond"] = g["beyond"]
         out.append(c)
-        kw = " ".join(plain(p["t"]) for i in g["sections"] for p in ch["secs"][i]["p"])[:400]
-        search.append({"c": ch["id"], "i": c["id"], "t": c["title"], "n": ch["name"], "k": kw})
+        kw = " ".join(plain(p["t"]) for i in g["sections"] for p in ch["secs"][i]["p"])[:600]
+        terms = []
+        for i in g["sections"]:
+            for p in ch["secs"][i]["p"]:
+                if DROP.search(p["t"]): continue
+                for m in re.finditer(r'<(?:mark|b)[^>]*class="[^"]*(?:m1|m2|nm|hn)[^"]*"[^>]*>(.*?)</(?:mark|b)>|<span class="hn">(.*?)</span>', p["h"], re.S):
+                    t = plain(m.group(1) or m.group(2))
+                    if 2 < len(t) < 60 and t not in terms: terms.append(t)
+        pq = g.get("pyq") or {}
+        qs = " ".join(plain(q["q"]) for q in pq.get("main", []) + pq.get("adv", []))
+        search.append({"c": ch["id"], "i": c["id"], "t": c["title"], "n": ch["name"], "k": kw, "x": " ".join(terms)[:900], "z": qs[:900], "q": len(pq.get("main", [])) + len(pq.get("adv", []))})
     br = BRANCH.get(ch["id"]) or ch.get("branch") or "organic"
     npyq = sum(len((c.get("pyq") or {}).get("main", [])) + len((c.get("pyq") or {}).get("adv", [])) for c in out)
     nav[br].append({"id": ch["id"], "name": plain(ch["name"]), "cls": CLS.get(ch["id"], ch.get("cls") or ""), "concepts": len(out), "pyq": npyq, "curated": curated})

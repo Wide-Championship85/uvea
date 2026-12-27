@@ -193,6 +193,7 @@ b.nm{color:var(--navy)}.hi{color:#166534;font-weight:700;background:#dcfce7;bord
  <button class="rnd" id="rnd" type="button">Random concept</button>
 </header>
 <main id="app"><p class="msg">Opening UVEA Ultimate…</p></main>
+<script src="../scripts/uv-book.js"></script>
 <script>
 const $=id=>document.getElementById(id),app=$('app');
 const BR={physical:{n:'Physical Chemistry',s:'Energy, rates, equilibria and solutions.'},organic:{n:'Organic Chemistry',s:'Structure, mechanisms and reactions.'},inorganic:{n:'Inorganic Chemistry',s:'Periodicity, bonding, the p, d and f blocks.'}};
@@ -220,7 +221,8 @@ $('brand').onclick=()=>go({});
 async function route(){
  const p=new URLSearchParams(location.search);window.scrollTo({top:0});
  try{NAV=NAV||await J(D+'v2/nav.json');
-  if(p.get('ch')&&p.get('c'))return await concept(p.get('ch'),p.get('c'),p.get('t')||'theory');
+  if(p.get('ch')&&p.get('book'))return await chapterBook(p.get('ch'));
+  if(p.get('ch')&&p.get('c'))return await concept(p.get('ch'),p.get('c'));
   if(p.get('ch'))return await chapter(p.get('ch'));
   if(p.get('b')&&NAV[p.get('b')])return branch(p.get('b'));
   home()}catch(e){console.error(e);app.innerHTML='<div class="msg">This page could not load. Check your connection.<br><br><button class="go" onclick="route()">Try again</button></div>'}
@@ -240,56 +242,44 @@ function branch(b){document.title=BR[b].n+' | UVEA Ultimate';
 async function chapter(id){const ci=findChapter(id);if(!ci){go({},true);return}
  const d=await J(D+'v2/'+id+'.json');document.title=ci.name+' | UVEA Ultimate';const done=prog();
  J(D+'chapters/'+id+'.json').catch(()=>{});J(D+'images.json').catch(()=>{});
- view(`<div class="crumbs"><button data-home>UVEA Ultimate</button>/ <button data-b="${ci.branch}">${BR[ci.branch].n}</button>/ <span>${esc(ci.name)}</span></div><h1 class="vh">${esc(ci.name)}</h1><p class="vs">${d.concepts.length} concepts. Open one for its theory points, exam questions and beyond-NCERT notes.</p>
+ view(`<div class="crumbs"><button data-home>UVEA Ultimate</button>/ <button data-b="${ci.branch}">${BR[ci.branch].n}</button>/ <span>${esc(ci.name)}</span></div><h1 class="vh">${esc(ci.name)}</h1><p class="vs">${d.concepts.length} concepts. Open one as a book, or read the whole chapter as one book.</p><p style="margin:-10px 0 22px"><button class="go" data-ch="${id}" data-book="1">Read the whole chapter as one book</button></p>
  <div class="list" style="--c:var(--${ci.branch});--h:var(--${ci.branch}-h)">${d.concepts.map((c,i)=>{const nq=((c.pyq||{}).main||[]).length+((c.pyq||{}).adv||[]).length;return `<button class="cc ${done[id+':'+c.id]?'done':''}" data-ch="${id}" data-c="${c.id}" style="animation-delay:${Math.min(i,12)*35}ms"><span class="no">${done[id+':'+c.id]?'✓':i+1}</span><span><b>${esc(clean(c.title))}</b>${c.hook?`<em>${esc(c.hook)}</em>`:''}</span><span class="badges"><i>${c.points} ${c.points===1?'point':'points'}</i>${nq?`<i class="q">${nq} questions</i>`:''}${c.beyond?'<i class="b">Beyond NCERT</i>':''}</span></button>`}).join('')}</div>`);
 }
 const LEG=/<p class="hl-leg">[\s\S]*?<\/p>/g;
-async function concept(chid,cid,tab){const ci=findChapter(chid);if(!ci){go({},true);return}
- const [dc,full,imgs]=await Promise.all([J(D+'v2/'+chid+'.json'),J(D+'chapters/'+chid+'.json'),J(D+'images.json').catch(()=>({}))]);
- const idx=dc.concepts.findIndex(c=>c.id===cid);if(idx<0){go({ch:chid},true);return}const c=dc.concepts[idx];
- document.title=clean(c.title)+' | UVEA Ultimate';
+function conceptItems(c,full,imgs){
  const pts=c.sections.flatMap(i=>full.secs[i].p).filter(p=>!/assertion/i.test(p.t));
- const nq=((c.pyq||{}).main||[]).length+((c.pyq||{}).adv||[]).length;
- const th=pts.map((p,i)=>{const k=Array.isArray(p.img)?p.img[0]:p.img,im=k&&imgs[k];
-  const fig=im&&p.imgKind!=='extra'?`<figure><a href="${esc(im.src)}" target="_blank" rel="noopener" aria-label="Open figure full size"><img src="${esc(im.src)}" ${im.width?`width="${im.width}" height="${im.height}"`:''} data-fb="${esc(im.fallback||'')}" alt="${esc(clean(p.t))}" loading="lazy" decoding="async"></a></figure>`:'';
-  return `<article class="pt" style="animation-delay:${Math.min(i,8)*40}ms"><h3>${esc(clean(p.t))}</h3><div class="body">${(p.h||'').replace(LEG,'')}${fig}</div></article>`}).join('');
+ const items=pts.map(p=>{const k=Array.isArray(p.img)?p.img[0]:p.img,im=k&&imgs[k];
+  const fig=im&&p.imgKind!=='extra'?`<figure><a href="${esc(im.src)}" target="_blank" rel="noopener" aria-label="Open figure full size"><img src="${esc(im.src)}" ${im.width?`width="${im.width}" height="${im.height}"`:''} data-fb="${esc(im.fallback||'')}" alt="${esc(clean(p.t))}" decoding="async"></a></figure>`:'';
+  return{label:clean(p.t),html:`<div class="uvb-i"><h3>${esc(clean(p.t))}</h3><div class="body">${(p.h||'').replace(LEG,'')}${fig}</div></div>`}});
+ const b=c.beyond;
+ items.push({label:'Beyond NCERT',html:`<div class="uvb-i"><h3>Beyond NCERT</h3>${b?`<div class="uvb-bey">${b.html}<p class="cred">Summarised from ${esc(b.credit.book)}. <a href="${esc(b.credit.url)}" target="_blank" rel="noopener">Source</a> · Licence: ${esc(b.credit.licence)}</p></div>`:'<div class="uvb-emp">No beyond-NCERT note has been added to this concept yet.</div>'}</div>`});
+ const qs=[...((c.pyq||{}).main||[]),...((c.pyq||{}).adv||[])];
+ items.push({label:`Previous-year questions (${qs.length})`,html:`<div class="uvb-i"><h3>Previous-year questions</h3>${qs.length?'<p class="uvb-sub">Real JEE Main and JEE Advanced questions. Pick an option to see the answer.</p>':'<div class="uvb-emp">No previous-year question is linked to this concept yet.</div>'}</div>`});
+ qs.forEach((q,i)=>items.push({q,qi:i}));
+ return{id:c.id,title:clean(c.title),items,qs}}
+const bookOpts=(ci,cons,extra)=>Object.assign({color:`var(--${ci.branch})`,concepts:cons},extra);
+async function loadBook(chid){const [dc,full,imgs]=await Promise.all([J(D+'v2/'+chid+'.json'),J(D+'chapters/'+chid+'.json'),J(D+'images.json').catch(()=>({}))]);return{dc,cons:dc.concepts.map(c=>conceptItems(c,full,imgs))}}
+async function concept(chid,cid){const ci=findChapter(chid);if(!ci){go({},true);return}
+ const {dc,cons}=await loadBook(chid);
+ const idx=dc.concepts.findIndex(c=>c.id===cid);if(idx<0){go({ch:chid},true);return}const c=dc.concepts[idx],bk=cons[idx];
+ document.title=clean(c.title)+' | UVEA Ultimate';
  const isDone=!!prog()[chid+':'+cid];const prev=dc.concepts[idx-1],next=dc.concepts[idx+1];
  view(`<div class="crumbs"><button data-home>UVEA Ultimate</button>/ <button data-b="${ci.branch}">${BR[ci.branch].n}</button>/ <button data-ch="${chid}">${esc(ci.name)}</button></div>
- <div style="--c:var(--${ci.branch});--h:var(--${ci.branch}-h)"><h1 class="vh">${esc(clean(c.title))}</h1><p class="vs">Concept ${idx+1} of ${dc.concepts.length} · ${pts.length} points</p>
- <div class="tabs" role="tablist"><button role="tab" data-t="theory" aria-selected="${tab==='theory'}">Theory<small>${pts.length}</small></button><button role="tab" data-t="exam" aria-selected="${tab==='exam'}">Exam questions<small>${nq}</small></button><button role="tab" data-t="beyond" aria-selected="${tab==='beyond'}">Beyond NCERT</button></div>
- <div class="pane" id="pane"></div>
- <div class="done-row"><button class="go ${isDone?'ok':'ghost'}" id="done">${isDone?'✓ Revised':'Mark as revised'}</button><span style="display:flex;gap:8px"><button class="go ghost" ${prev?`data-ch="${chid}" data-c="${prev.id}"`:'disabled'}>&larr; Previous</button><button class="go" ${next?`data-ch="${chid}" data-c="${next.id}"`:'disabled'}>Next concept &rarr;</button></span></div></div>`);
- const pane=$('pane');
- if(tab==='theory')pane.innerHTML='<div class="pts">'+th+'</div>';
- else if(tab==='beyond'){const b=c.beyond;pane.innerHTML=b?`<div class="bey">${b.html}<p class="cred">Summarised from ${esc(b.credit.book)}. <a href="${esc(b.credit.url)}" target="_blank" rel="noopener">Source</a> · Licence: ${esc(b.credit.licence)}</p></div>`:'<div class="empty">No beyond-NCERT note has been added to this concept yet.</div>'}
- else exam(pane,c);
+ <div style="--c:var(--${ci.branch});--h:var(--${ci.branch}-h)"><div id="book"></div>
+ <div class="done-row" style="max-width:none;justify-content:center"><button class="go ${isDone?'ok':'ghost'}" id="done">${isDone?'✓ Revised':'Mark as revised'}</button><button class="go ghost" data-ch="${chid}" data-book="1">Read the whole chapter as one book</button><button class="go ghost" ${prev?`data-ch="${chid}" data-c="${prev.id}"`:'disabled'}>&larr; Previous concept</button><button class="go" ${next?`data-ch="${chid}" data-c="${next.id}"`:'disabled'}>Next concept &rarr;</button></div></div>`);
+ UVBook.open($('book'),bookOpts(ci,[bk],{mode:'concept',title:clean(c.title),sub:`${ci.name} · ${bk.items.length-2} points · ${bk.qs.length} questions`}));
  $('done').onclick=e=>{const v=!prog()[chid+':'+cid];setDone(chid+':'+cid,v);e.target.textContent=v?'✓ Revised':'Mark as revised';e.target.className='go '+(v?'ok':'ghost')};
- document.querySelectorAll('.tabs [data-t]').forEach(b=>b.onclick=()=>go({ch:chid,c:cid,t:b.dataset.t},true));
- app.querySelectorAll('img[data-fb]').forEach(im=>im.addEventListener('error',()=>{if(im.dataset.fb&&!im.dataset.used){im.dataset.used=1;im.src=im.dataset.fb}}));
 }
-function exam(pane,c){const P=c.pyq||{};const items=[...(P.main||[]).map((q,i)=>({q,lab:'JEE Main',n:'M'+(i+1)})),...(P.adv||[]).map((q,i)=>({q,lab:'JEE Advanced style',n:'A'+(i+1),prac:true}))];
- if(!items.length){pane.innerHTML='<div class="empty">No exam questions have been added to this concept yet.</div>';return}
- const st={i:0,done:items.map(()=>null)},L='ABCD';
- const draw=()=>{const it=items[st.i],q=it.q,d=st.done[st.i]||{sel:[],checked:false};
-  let h='<div class="qn">'+items.map((x,k)=>`<button data-k="${k}" ${k===st.i?'aria-current="true"':''} class="${st.done[k]&&st.done[k].checked?(st.done[k].right?'ok':'no'):''}" aria-label="Question ${x.n}">${x.n}</button>`).join('')+'</div>';
-  h+=`<div class="q"><span class="lab ${it.prac?'p':''}">${esc(q.t)}</span>${q.hint?`<p class="hint">${q.hint}</p>`:''}<p class="stem">${q.q}</p>`;
-  if(q.type==='int')h+=`<input class="int" id="iv" type="number" min="0" max="9" inputmode="numeric" aria-label="Your answer" value="${d.val??''}" ${d.checked?'disabled':''}><button class="go" id="chk" ${d.checked?'disabled':''}>Check</button>`;
-  else{h+='<div class="opts">'+q.o.map((o,j)=>{let cl='opt';if(d.checked){const ok=q.a.includes(j),s=d.sel.includes(j);cl+=ok&&s?' ok':s?' no':ok?' miss':''}else if(d.sel.includes(j))cl+=' sel';return `<button class="${cl}" data-j="${j}" aria-pressed="${d.sel.includes(j)}" ${d.checked?'disabled':''}><b>${L[j]}</b><span>${o}</span></button>`}).join('')+'</div>';
-   if(q.type==='multi'&&!d.checked)h+='<p style="margin:12px 0 0"><button class="go" id="chk">Check my answer</button> <span class="hint">More than one option can be right.</span></p>'}
-  if(d.checked){const a=q.type==='int'?q.a:q.a.map(j=>L[j]).join(', ');h+=`<p class="res ${d.right?'g':'r'}">${d.right?'Correct ✓':'Not quite ✗'} · Answer: ${a}</p><div class="sol">${q.s}</div>`}
-  if(q.src)h+=`<p class="src">Source: <a href="${esc(q.src[1])}" target="_blank" rel="noopener">${esc(q.src[0])}</a></p>`;
-  h+=`</div><div class="qnav"><button class="go ghost" id="qp" ${st.i?'':'disabled'}>&larr; Previous</button><button class="go ghost" id="qx" ${st.i<items.length-1?'':'disabled'}>Next &rarr;</button></div>`;
-  pane.innerHTML=h};
- const fin=(right,x)=>{st.done[st.i]=Object.assign({checked:true,right},x);draw()};
- pane.onclick=e=>{const q=items[st.i].q,b=e.target.closest('.qn button');if(b){st.i=+b.dataset.k;draw();return}
-  const o=e.target.closest('.opt');if(o&&!o.disabled){const j=+o.dataset.j;if(q.type==='single'){fin(q.a[0]===j,{sel:[j]});return}const d=st.done[st.i]||(st.done[st.i]={sel:[],checked:false});d.sel=d.sel.includes(j)?d.sel.filter(z=>z!==j):d.sel.concat(j);draw();return}
-  if(e.target.id==='chk'){if(q.type==='int'){const v=$('iv').value;if(v==='')return;fin(+v===q.a,{sel:[],val:v});return}const d=st.done[st.i];if(!d||!d.sel.length)return;fin(d.sel.length===q.a.length&&d.sel.every(z=>q.a.includes(z)),{sel:d.sel});return}
-  if(e.target.id==='qp'){st.i--;draw()}if(e.target.id==='qx'){st.i++;draw()}};
- draw()}
+async function chapterBook(chid){const ci=findChapter(chid);if(!ci){go({},true);return}
+ const {dc,cons}=await loadBook(chid);document.title=ci.name+' (book) | UVEA Ultimate';
+ view(`<div class="crumbs"><button data-home>UVEA Ultimate</button>/ <button data-b="${ci.branch}">${BR[ci.branch].n}</button>/ <button data-ch="${chid}">${esc(ci.name)}</button></div><div style="--c:var(--${ci.branch})"><div id="book"></div></div>`);
+ UVBook.open($('book'),bookOpts(ci,cons,{mode:'chapter',title:ci.name,sub:`${cons.length} concepts · whole chapter`}));
+}
 
 /* ---------- global clicks ---------- */
 app.addEventListener('click',e=>{const t=e.target.closest('[data-b],[data-ch],[data-home]');if(!t||t.disabled)return;
  if(t.dataset.home!==undefined)return go({});
+ if(t.dataset.book)return go({ch:t.dataset.ch,book:1});
  if(t.dataset.c)return go({ch:t.dataset.ch,c:t.dataset.c});
  if(t.dataset.ch)return go({ch:t.dataset.ch});
  if(t.dataset.b)return go({b:t.dataset.b})});

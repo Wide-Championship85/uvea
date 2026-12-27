@@ -40,3 +40,9 @@ UVEA Ultimate is now: **Physical / Organic / Inorganic tiles -> chapters -> conc
 * Check: `python3 tools/check_ultimate_v2.py` must print `RESULT: PASS`.
 * Status: Amines is curated (16 concepts, 7 questions, 1 Beyond NCERT note). All other chapters are automatic.
 * Collecting problems: many SATHEE questions keep their options or structures in images; skip those (or crop the image) rather than guess. Verify each answer against chemistry.
+
+
+## Book reader (current)
+- Concept page = `UVBook.open` in `site/scripts/uv-book.js`; items per concept: theory points, Beyond NCERT, Previous-year questions heading, then one item per question. Pages are paginated by DOM measurement (images preloaded first). Edit the look in that file's CSS string.
+- Questions must be real JEE Main / JEE Advanced PYQs with a source link (checker enforces the link). Never draft questions.
+- `?ch=<id>&book=1` is the whole-chapter book.

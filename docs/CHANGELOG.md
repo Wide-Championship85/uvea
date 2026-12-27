@@ -413,3 +413,8 @@
 - Practice questions on UVEA Ultimate must be real JEE Main / JEE Advanced previous-year questions with a source link. Nothing is drafted by us.
 - Removed the four "UVEA practice" Advanced-style problems from Amines. Concepts with no real linked question show an honest empty state.
 - `tools/check_ultimate_v2.py` now fails any question without an https source link.
+
+## Ultimate: concept book reader + deeper search
+- New `site/scripts/uv-book.js`. Opening a concept shows a closed navy book cover that swings open to a notebook two-page spread: contents, theory points (figures taped in), Beyond NCERT, and real previous-year questions (click an option, answer and solution appear). Pages are split by measuring the real content, so nothing is cut. Page-turn animation, arrow keys, Previous/Next buttons. On phones the pages stack as sheets.
+- `?ch=<id>&book=1` opens the whole chapter as one book (contents with page numbers, one divider page per concept). Button on every chapter page and on every concept book.
+- `v2/search.json` now also holds key terms from the theory (`x`) and question text (`z`) and the question count (`q`), so a search for a term like "oxidation number" finds concepts by their theory terms, not only their titles.
