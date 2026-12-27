@@ -421,3 +421,4 @@
 - Book page change is now a clean fade (no overlapping 3D leaf), so two pages are never on screen on top of each other.
 - Book page change is a real 3D page flip again: one opaque leaf rotates about the gutter (leaf is a child of the perspective stage, so the 3D works; the old overlapping look came from a CSS filter flattening it).
 - Book view: left Topics panel lists every topic (whole chapter book: every concept with its topics) with page numbers; clicking one flips the book to that page and the current topic is highlighted. Shown on screens wider than 1000 px.
+- Faster Ultimate animations: opening treasure-chest intro now runs about 2.4 s (was 4.8 s); the book cover opens after 0.4 s and the page flip takes 0.45 s.
