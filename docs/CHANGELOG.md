@@ -422,3 +422,4 @@
 - Book page change is a real 3D page flip again: one opaque leaf rotates about the gutter (leaf is a child of the perspective stage, so the 3D works; the old overlapping look came from a CSS filter flattening it).
 - Book view: left Topics panel lists every topic (whole chapter book: every concept with its topics) with page numbers; clicking one flips the book to that page and the current topic is highlighted. Shown on screens wider than 1000 px.
 - Faster Ultimate animations: opening treasure-chest intro now runs about 2.4 s (was 4.8 s); the book cover opens after 0.4 s and the page flip takes 0.45 s.
+- Book polish: leather-look navy cover with double gold-foil border, gold gem, shimmering serif title; page-stack edges, red ribbon bookmark, warmer paper; classier Topics panel (serif, gold rule, gold marker on the current topic).
