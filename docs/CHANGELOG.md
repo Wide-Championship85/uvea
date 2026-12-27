@@ -386,3 +386,9 @@
 - Data: `site/data/ultimate/index.json` and `amn-basicity.json`. Validator `tools/check_ultimate.py` (RESULT: PASS). Procedure: `docs/sop/09-ultimate-concept-books.md`.
 - Home page: simple "UVEA Ultimate" section with a link, placed before Concept Search.
 - Tested in Chromium at 1366 and 390 px: no page errors, no horizontal overflow.
+
+## UVEA Ultimate v2: branch tiles, chapters, clean concept cards
+- Rebuilt `site/pages/ultimate.html`: Physical / Organic / Inorganic tiles (same colours as Highlighted NCERT), a chapter grid per branch, a clean concept list per chapter, and a concept card with three tabs (Theory, Exam questions, Beyond NCERT). Search is a compact top-bar dropdown with typo tolerance plus a Random concept button. Animated diamond mark, staged entrances, quiet hover motion.
+- Replaced the 818 note-title "concepts" with grouped concepts. Amines is curated (16 JEE-style concepts); other chapters use automatic grouping. Assertion-Reason practice is no longer shown as concept cards.
+- Exam questions: 7 verified problems in Amines (6 JEE Main with source links plus the JEE Main 2019 Gabriel question) and 4 labelled UVEA practice problems; one Beyond NCERT note with credit and licence.
+- New `tools/build_ultimate_v2.py`, `tools/check_ultimate_v2.py`, `tools/ultimate/curated/amn.json`; docs updated (SOP 09, ARCHITECTURE). Tested in Chromium at 1366 and 390 px; no page errors, no horizontal overflow.

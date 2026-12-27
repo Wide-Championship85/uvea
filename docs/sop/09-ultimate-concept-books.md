@@ -31,3 +31,12 @@ Use the repo's local static server and Chromium. Check 1366, 390, 412 and 768 px
 ## Release
 
 Append `docs/CHANGELOG.md`, update `docs/ARCHITECTURE.md` when behavior or data flow changes, and keep this procedure current. Commit locally only. Never push unless the owner explicitly asks in a later instruction.
+
+## Current design (v2, replaces the notebook-spread reader and the 818 auto concepts)
+UVEA Ultimate is now: **Physical / Organic / Inorganic tiles -> chapters -> concept cards**. A concept card has three tabs: Theory (NCERT points with highlights and figures), Exam questions (clickable previous-year problems) and Beyond NCERT. Search sits in the top bar (a dropdown, not a big search page) and there is a Random concept button.
+* Page: `site/pages/ultimate.html`. Data: `site/data/ultimate/v2/` (`nav.json`, `search.json`, `<chapter>.json`), built by `python3 tools/build_ultimate_v2.py` from `site/data/seed-chapters.json` and the curated files. Theory text is read live from `site/data/ultimate/chapters/<chapter>.json` and figures from `images.json`. The older files in `site/data/ultimate/` (`concepts.json`, `index.json`, `amn-basicity.json`, `chapters/` is still used) belong to the earlier design and are no longer read by the page.
+* **Curating a chapter:** copy `tools/ultimate/curated/amn.json`. A concept is `{id, title, sections:[indices of the chapter's sections], pyq:{main:[...],adv:[...]}, beyond:{html,credit:{book,url,licence}}}`. Every section index of the chapter must appear once. Group by what JEE asks as one idea (for example "Basic strength of amines"), not by NCERT headings. Chapters without a curated file use automatic grouping (merges Table/Example/Intext/Exercise sections into the previous concept and drops Assertion-Reason practice) until someone curates them.
+* Assertion-Reason cards are not shown as theory. Exam questions are only real, labelled problems or items labelled `UVEA practice, Advanced style`.
+* Check: `python3 tools/check_ultimate_v2.py` must print `RESULT: PASS`.
+* Status: Amines is curated (16 concepts, 7 questions, 1 Beyond NCERT note). All other chapters are automatic.
+* Collecting problems: many SATHEE questions keep their options or structures in images; skip those (or crop the image) rather than guess. Verify each answer against chemistry.
