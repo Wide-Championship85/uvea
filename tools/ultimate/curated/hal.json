@@ -1,0 +1,213 @@
+{
+ "concepts": [
+  {
+   "id": "classify-name",
+   "title": "Classification and nomenclature of haloalkanes and haloarenes",
+   "sections": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "cx-bond",
+   "title": "Nature of the C–X bond: length, enthalpy, dipole moment",
+   "sections": [
+    13,
+    14
+   ]
+  },
+  {
+   "id": "prep-alcohols",
+   "title": "Preparation of haloalkanes from alcohols",
+   "sections": [
+    15,
+    16
+   ]
+  },
+  {
+   "id": "prep-alkane-alkene",
+   "title": "Preparation from alkanes and alkenes",
+   "sections": [
+    17,
+    18,
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "id": "halogen-exchange",
+   "title": "Halogen exchange: Finkelstein and Swarts reactions",
+   "sections": [
+    22
+   ]
+  },
+  {
+   "id": "prep-haloarenes",
+   "title": "Preparation of haloarenes: electrophilic substitution and Sandmeyer",
+   "sections": [
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "physical",
+   "title": "Physical properties: boiling point, density, solubility",
+   "sections": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "nuc-sub-intro",
+   "title": "Nucleophilic substitution: overview and ambident nucleophiles",
+   "sections": [
+    33,
+    34,
+    35,
+    36
+   ],
+   "pyq": {
+    "main": [
+     {
+      "t": "JEE Main 2024 (January), Shift 2",
+      "hint": "Ambident cyanide: bonds through C or through N.",
+      "type": "single",
+      "q": "Which reagent converts an alkyl halide into an alkyl isocyanide (R–NC)?",
+      "o": [
+       "NaCN",
+       "NH<sub>4</sub>CN",
+       "KCN",
+       "AgCN"
+      ],
+      "a": [
+       3
+      ],
+      "s": "NaCN, KCN and NH<sub>4</sub>CN are ionic, so the free CN<sup>–</sup> attacks through carbon (the more nucleophilic end) and gives <b class=\"nm\">alkyl cyanides</b> (R–CN). AgCN is largely covalent, so only the lone pair on nitrogen is available and the product is the <b class=\"nm\">isocyanide</b> (R–NC). Same logic: KNO<sub>2</sub> gives R–ONO, AgNO<sub>2</sub> gives R–NO<sub>2</sub>.<br><span style=\"font-size:13px\">The source page shows no answer key; this answer is worked out by UVEA from the standard rule.</span>",
+      "src": [
+       "Competishun (JEE Main haloalkanes PYQs)",
+       "https://competishun.com/jee-main-haloalkanes-pyq-2024-2025-2026/"
+      ]
+     }
+    ],
+    "adv": []
+   }
+  },
+  {
+   "id": "sn2",
+   "title": "SN2 mechanism: kinetics, steric effects and inversion",
+   "sections": [
+    37,
+    38,
+    39,
+    50
+   ]
+  },
+  {
+   "id": "sn1",
+   "title": "SN1 mechanism: carbocation, racemisation",
+   "sections": [
+    40,
+    51
+   ]
+  },
+  {
+   "id": "sn1-vs-sn2",
+   "title": "SN1 versus SN2: order of reactivity",
+   "sections": [
+    41,
+    42,
+    43
+   ]
+  },
+  {
+   "id": "chirality",
+   "title": "Optical activity, chirality and enantiomers",
+   "sections": [
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ]
+  },
+  {
+   "id": "elimination",
+   "title": "Elimination: Zaitsev rule and elimination versus substitution",
+   "sections": [
+    52,
+    53,
+    54
+   ]
+  },
+  {
+   "id": "metals",
+   "title": "Reactions with metals: Grignard, Wurtz, Wurtz–Fittig and Fittig",
+   "sections": [
+    55,
+    56,
+    65,
+    66
+   ]
+  },
+  {
+   "id": "haloarene-nuc",
+   "title": "Haloarenes: why nucleophilic substitution is hard, and the effect of nitro groups",
+   "sections": [
+    57,
+    58,
+    59,
+    60
+   ]
+  },
+  {
+   "id": "haloarene-eas",
+   "title": "Electrophilic substitution in haloarenes: ortho, para-directing yet deactivating",
+   "sections": [
+    61,
+    62,
+    63,
+    64
+   ]
+  },
+  {
+   "id": "polyhalogen",
+   "title": "Polyhalogen compounds: chloroform, iodoform, CCl4, freons, DDT",
+   "sections": [
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74
+   ]
+  },
+  {
+   "id": "hal-summary",
+   "title": "Summary wrap-up",
+   "sections": [
+    75
+   ]
+  }
+ ]
+}

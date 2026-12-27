@@ -392,3 +392,7 @@
 - Replaced the 818 note-title "concepts" with grouped concepts. Amines is curated (16 JEE-style concepts); other chapters use automatic grouping. Assertion-Reason practice is no longer shown as concept cards.
 - Exam questions: 7 verified problems in Amines (6 JEE Main with source links plus the JEE Main 2019 Gabriel question) and 4 labelled UVEA practice problems; one Beyond NCERT note with credit and licence.
 - New `tools/build_ultimate_v2.py`, `tools/check_ultimate_v2.py`, `tools/ultimate/curated/amn.json`; docs updated (SOP 09, ARCHITECTURE). Tested in Chromium at 1366 and 390 px; no page errors, no horizontal overflow.
+
+## UVEA Ultimate: Haloalkanes and Haloarenes curated
+- `tools/ultimate/curated/hal.json`: 18 JEE-style concepts (classification, C–X bond, preparations, physical properties, SN2, SN1, SN1 vs SN2, chirality, elimination, metals, haloarenes, polyhalogen compounds). One real JEE Main 2024 problem (alkyl isocyanide reagent; the answer is worked out by UVEA because the source shows no key).
+- Rejected as unreliable: a SATHEE compilation page with generic questions and wrong keys (for example EtMgBr + H2O given as ethanol), and several aggregator pages. A Competishun page lists 34 readable JEE Main 2024 to 2026 haloalkane questions but shows no answer keys, so they are not used until the answers are verified.
