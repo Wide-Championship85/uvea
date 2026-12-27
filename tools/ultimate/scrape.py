@@ -169,17 +169,21 @@ def register(host, publish_ok):
 
 
 _last = {}
+class Skip(Exception):
+    pass
+
+
 def polite_get(url):
     u = urllib.parse.urlparse(url)
-    if u.scheme != "https": raise SystemExit("only https URLs")
+    if u.scheme != "https": raise Skip("only https URLs")
     rp = urllib.robotparser.RobotFileParser()
     try:
         rp.parse(urllib.request.urlopen(urllib.request.Request(f"https://{u.netloc}/robots.txt", headers={"User-Agent": UA}), timeout=20).read().decode("utf-8", "replace").splitlines())
     except urllib.error.HTTPError as e:
-        if e.code in (401, 403): raise SystemExit(f"robots.txt refused ({e.code}); not collecting from {u.netloc}")
+        if e.code in (401, 403): raise Skip(f"robots.txt refused ({e.code}); not collecting from {u.netloc}")
         rp.parse([])
-    except Exception as e: raise SystemExit(f"cannot check robots.txt for {u.netloc}: {e}")
-    if not rp.can_fetch(UA, url): raise SystemExit(f"robots.txt disallows {url}")
+    except Exception as e: raise Skip(f"cannot check robots.txt for {u.netloc}: {e}")
+    if not rp.can_fetch(UA, url): raise Skip(f"robots.txt disallows {url}")
     wait = max(1.0, rp.crawl_delay(UA) or rp.crawl_delay("*") or 1.0) - (time.time() - _last.get(u.netloc, 0))
     if wait > 0: time.sleep(wait)
     for pause in (0, 2, 4, 8):
@@ -188,9 +192,9 @@ def polite_get(url):
             data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml"}), timeout=30).read()
             _last[u.netloc] = time.time(); return data
         except urllib.error.HTTPError as e:
-            if e.code in (401, 403, 429): raise SystemExit(f"{u.netloc} answered {e.code}; stopping (no workarounds).")
-            if e.code < 500: raise SystemExit(f"{url}: HTTP {e.code}")
-    raise SystemExit(f"{u.netloc} stayed unavailable")
+            if e.code in (401, 403, 429): raise Skip(f"{u.netloc} answered {e.code}; stopping (no workarounds).")
+            if e.code < 500: raise Skip(f"{url}: HTTP {e.code}")
+    raise Skip(f"{u.netloc} stayed unavailable")
 
 
 def run(args):
@@ -207,31 +211,37 @@ def run(args):
     if args.exam:
         e = exam_label(args.exam) or ("JEE Advanced" if re.search("adv", args.exam, re.I) else "JEE Main", (YEAR.search(args.exam) or [None, ""])[1], "")
         default_exam = (e[0], e[1], re.sub(r"JEE\s*\(?(Main|Advanced)\)?|(19|20)\d\d", "", args.exam, flags=re.I).strip(" ,-()"))
-    found, skipped_all, pages = [], [], 0
+    found, skipped_all, pages, blocked = [], [], 0, set()
     for kind, ref in jobs:
-        if kind == "url":
-            url = ref; data = polite_get(url); text = data.decode("utf-8", "replace")
-            raw = HERE / "raw" / urllib.parse.urlparse(url).netloc; raw.mkdir(parents=True, exist_ok=True)
-            (raw / (hashlib.sha1(url.encode()).hexdigest()[:12] + (".pdf.bin" if data[:4] == b"%PDF" else ".html"))).write_bytes(data)
-            if data[:4] == b"%PDF":
-                pf = raw / (hashlib.sha1(url.encode()).hexdigest()[:12] + ".pdf"); pf.write_bytes(data)
-                txt = pdf_text(pf)
+        if kind == "url" and urllib.parse.urlparse(ref).netloc in blocked: print(f"{ref}: skipped (host blocked earlier in this run)"); continue
+        try:
+            if kind == "url":
+                url = ref; data = polite_get(url); text = data.decode("utf-8", "replace")
+                raw = HERE / "raw" / urllib.parse.urlparse(url).netloc; raw.mkdir(parents=True, exist_ok=True)
+                (raw / (hashlib.sha1(url.encode()).hexdigest()[:12] + (".pdf.bin" if data[:4] == b"%PDF" else ".html"))).write_bytes(data)
+                if data[:4] == b"%PDF":
+                    pf = raw / (hashlib.sha1(url.encode()).hexdigest()[:12] + ".pdf"); pf.write_bytes(data)
+                    txt = pdf_text(pf)
+                    lines = [re.sub(r"\s+", " ", x).strip() for x in txt.splitlines() if x.strip()]
+                else: lines = page_lines(text)
+            elif kind == "html":
+                url = args.source_url or ""; lines = page_lines(pathlib.Path(ref).read_text(encoding="utf-8", errors="replace"))
+            else:
+                url = args.source_url or ""
+                txt = pdf_text(ref)
                 lines = [re.sub(r"\s+", " ", x).strip() for x in txt.splitlines() if x.strip()]
-            else: lines = page_lines(text)
-        elif kind == "html":
-            url = args.source_url or ""; lines = page_lines(pathlib.Path(ref).read_text(encoding="utf-8", errors="replace"))
-        else:
-            url = args.source_url or ""
-            txt = pdf_text(ref)
-            lines = [re.sub(r"\s+", " ", x).strip() for x in txt.splitlines() if x.strip()]
-        if not url.startswith("https://"): raise SystemExit("give --source-url https://... so every question carries its source link")
-        host = urllib.parse.urlparse(url).netloc
-        src = register(host, args.publish_ok)
-        items, skipped = extract(lines, default_exam)
-        found += [finish(r, src["name"], url, src["id"]) for r in items]
-        skipped_all += [{"url": url, "q": r["q"][:120]} for r in skipped]
-        pages += 1
-        print(f"{url or ref}: {len(items)} candidates, {len(skipped)} skipped (pictures)")
+            if not url.startswith("https://"): raise SystemExit("give --source-url https://... so every question carries its source link")
+            host = urllib.parse.urlparse(url).netloc
+            src = register(host, args.publish_ok)
+            items, skipped = extract(lines, default_exam)
+            found += [finish(r, src["name"], url, src["id"]) for r in items]
+            skipped_all += [{"url": url, "q": r["q"][:120]} for r in skipped]
+            pages += 1
+            print(f"{url or ref}: {len(items)} candidates, {len(skipped)} skipped (pictures)")
+        except Skip as e:
+            print(f"{ref}: skipped - {e}")
+            if re.search(r"\b(401|403|429)\b", str(e)) and kind == "url": blocked.add(urllib.parse.urlparse(ref).netloc)
+
     seen, uniq = set(), []
     for r in found:
         if r["id"] not in seen: seen.add(r["id"]); uniq.append(r)

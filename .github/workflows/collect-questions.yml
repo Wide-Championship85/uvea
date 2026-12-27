@@ -1,0 +1,55 @@
+# Collects real JEE Main / Advanced questions on GitHub's computers, so nothing has to run on your PC.
+# Run it by hand: GitHub > Actions > "Collect questions" > Run workflow (it also runs by itself every Monday).
+# It reads the web links in tools/ultimate/seeds.txt, links each question to a concept, and saves the result on the
+# branch "collected-questions" (never on main). Nothing reaches the website until a question is verified and merged.
+# No secrets needed. Be polite to the sites: 1 request per second, robots.txt respected, stops on 403/429.
+name: Collect questions
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Optional: one extra https page or PDF link to collect (leave empty to use seeds.txt only)"
+        default: ""
+  schedule:
+    - cron: "30 3 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-questions
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pypdf
+      - name: Collect from seeds.txt
+        run: python tools/ultimate/scrape.py --seeds tools/ultimate/seeds.txt --tag seeds
+      - name: Collect the extra link
+        if: ${{ inputs.url != '' }}
+        env:
+          EXTRA: ${{ inputs.url }}
+        run: python tools/ultimate/scrape.py --url "$EXTRA" --tag extra
+      - name: Link to concepts
+        run: |
+          python -I tools/build_ultimate_v2.py
+          python tools/ultimate/link.py
+      - name: Save on the branch collected-questions
+        run: |
+          git config user.name "uvea-collector"
+          git config user.email "uvea-collector@users.noreply.github.com"
+          git checkout -- site/data
+          git checkout -B collected-questions
+          git add tools/ultimate/inbox tools/ultimate/bank tools/ultimate/sources.json
+          if git diff --cached --quiet; then echo "Nothing new was collected."; exit 0; fi
+          git commit -m "Collected question candidates (unverified)"
+          git push --force origin collected-questions
+          echo "Saved. Tell Claude: 'check the collected-questions branch'."
