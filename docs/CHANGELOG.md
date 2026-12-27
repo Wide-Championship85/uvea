@@ -424,3 +424,4 @@
 - Faster Ultimate animations: opening treasure-chest intro now runs about 2.4 s (was 4.8 s); the book cover opens after 0.4 s and the page flip takes 0.45 s.
 - Book polish: leather-look navy cover with double gold-foil border, gold gem, shimmering serif title; page-stack edges, red ribbon bookmark, warmer paper; classier Topics panel (serif, gold rule, gold marker on the current topic).
 - Ultimate badge restyled: gem in a gold-ringed round medallion, gold-foil wordmark, fine gold border, soft halo pulse every few seconds and an occasional sparkle; phone shows the medallion only.
+- Book figures: when a figure is shown smaller than its real size, a small 'Click to zoom' pill with a moving arrow sits on it ('Tap to zoom' on touch screens). Clicking opens the zoom viewer (new `site/scripts/uv-zoom.js`, same behaviour as the chapter pages: click toggles 150%, wheel/pinch/+/- zoom up to 8x, drag, Reset, Esc closes).

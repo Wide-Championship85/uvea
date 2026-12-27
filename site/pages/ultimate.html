@@ -193,6 +193,7 @@ b.nm{color:var(--navy)}.hi{color:#166534;font-weight:700;background:#dcfce7;bord
  <button class="rnd" id="rnd" type="button">Random concept</button>
 </header>
 <main id="app"><p class="msg">Opening UVEA Ultimate…</p></main>
+<script src="../scripts/uv-zoom.js"></script>
 <script src="../scripts/uv-book.js"></script>
 <script>
 const $=id=>document.getElementById(id),app=$('app');
@@ -249,7 +250,7 @@ const LEG=/<p class="hl-leg">[\s\S]*?<\/p>/g;
 function conceptItems(c,full,imgs){
  const pts=c.sections.flatMap(i=>full.secs[i].p).filter(p=>!/assertion/i.test(p.t));
  const items=pts.map(p=>{const k=Array.isArray(p.img)?p.img[0]:p.img,im=k&&imgs[k];
-  const fig=im&&p.imgKind!=='extra'?`<figure><a href="${esc(im.src)}" target="_blank" rel="noopener" aria-label="Open figure full size"><img src="${esc(im.src)}" ${im.width?`width="${im.width}" height="${im.height}"`:''} data-fb="${esc(im.fallback||'')}" alt="${esc(clean(p.t))}" decoding="async"></a></figure>`:'';
+  const fig=im&&p.imgKind!=='extra'?`<figure><a href="${esc(im.src)}" target="_blank" rel="noopener" aria-label="Zoom figure"><img src="${esc(im.src)}" ${im.width?`width="${im.width}" height="${im.height}"`:''} data-fb="${esc(im.fallback||'')}" alt="${esc(clean(p.t))}" decoding="async"><span class="uvb-zh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>Click to zoom</span></a></figure>`:'';
   return{label:clean(p.t),html:`<div class="uvb-i"><h3>${esc(clean(p.t))}</h3><div class="body">${(p.h||'').replace(LEG,'')}${fig}</div></div>`}});
  const b=c.beyond;
  items.push({label:'Beyond NCERT',html:`<div class="uvb-i"><h3>Beyond NCERT</h3>${b?`<div class="uvb-bey">${b.html}<p class="cred">Summarised from ${esc(b.credit.book)}. <a href="${esc(b.credit.url)}" target="_blank" rel="noopener">Source</a> · Licence: ${esc(b.credit.licence)}</p></div>`:'<div class="uvb-emp">No beyond-NCERT note has been added to this concept yet.</div>'}</div>`});

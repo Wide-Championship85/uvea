@@ -45,6 +45,12 @@ var CSS='\
 .uvb-i figure{margin:6px 0 4px;text-align:center}.uvb-i figure a{display:inline-block;position:relative;padding:6px;background:#fff;border:1px solid #e1d8bd;box-shadow:0 4px 10px -6px #0006;transform:rotate(-.6deg)}\
 .uvb-i figure a:before{content:"";position:absolute;top:-9px;left:50%;width:62px;height:17px;margin-left:-31px;background:#ffe14d99;transform:rotate(-2deg)}\
 .uvb-i figure img{display:block;max-width:100%;max-height:230px;width:auto;height:auto;object-fit:contain}\
+.uvb-i figure a{cursor:zoom-in}\
+.uvb-zh{display:none;position:absolute;right:8px;bottom:8px;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:999px;background:#16144aee;color:#ffe9a3;font:600 12px Inter,sans-serif;box-shadow:0 6px 14px -6px #000a;pointer-events:none}\
+.uvb-i figure.zm .uvb-zh{display:inline-flex}\
+.uvb-zh svg{width:16px;height:16px;animation:uvbnudge 1.1s ease-in-out infinite}\
+@keyframes uvbnudge{0%,100%{transform:translate(-3px,3px)}50%{transform:translate(2px,-2px)}}\
+.uvb-i figure.zm a:hover .uvb-zh{background:#1b1894}\
 .uvb-hd{font:800 34px/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:var(--bc);margin:6px 0 8px}\
 .uvb-sub{font:500 14px Inter,sans-serif;color:#6c6850;margin:0 0 14px}\
 .uvb-toc{list-style:none;margin:0;padding:0}\
@@ -204,7 +210,8 @@ function open(root,o){
   if(!S.sideBuilt||S.sideBuilt!==rows.length){S.sideBuilt=rows.length;
    sd.innerHTML='<h4>Topics</h4>'+rows.map(function(r,k){return'<button data-go="'+r.i+'" data-r="'+k+'" class="'+(r.t.lvl===0&&o.mode==='chapter'?'cc':r.t.lvl?'sub':'')+'"><b style="font-weight:inherit">'+esc(r.t.label)+'</b><span>'+((r.pg||0)+1)+'</span></button>'}).join('')}
   sd.querySelectorAll('button').forEach(function(b){var on=+b.dataset.r===act;if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');if(on&&S.sideAct!==act){var t=b.offsetTop-sd.clientHeight/3;sd.scrollTo({top:Math.max(0,t),behavior:S.sideAct==null?'auto':'smooth'})}});S.sideAct=act}
- function bindImg(){el.querySelectorAll('img[data-fb]').forEach(function(im){if(im._b)return;im._b=1;im.addEventListener('error',function(){if(im.dataset.fb&&!im.dataset.used){im.dataset.used=1;im.src=im.dataset.fb}})})}
+ function markZoom(im){var f=im.closest('figure');if(!f||!im.naturalWidth)return;var big=im.naturalWidth>im.clientWidth*1.12||im.naturalHeight>im.clientHeight*1.12;f.classList.toggle('zm',big);var h=f.querySelector('.uvb-zh');if(h&&h.lastChild&&matchMedia('(hover:none)').matches)h.lastChild.textContent='Tap to zoom'}
+ function bindImg(){el.querySelectorAll('figure img').forEach(function(im){if(im.complete)markZoom(im);if(im._b)return;im._b=1;im.addEventListener('load',function(){markZoom(im)});im.addEventListener('error',function(){if(im.dataset.fb&&!im.dataset.used){im.dataset.used=1;im.src=im.dataset.fb}})})}
  function currentConcept(){var p=S.all[S.spread*2+1]||S.all[S.spread*2];if(p&&p.items&&p.items.length)return ITEMS[p.items[0]].cid;return S.cur}
  function shelf(){var sh=$('uvbSh');if(o.mode!=='chapter'){sh.innerHTML='';return}
   sh.innerHTML=o.concepts.map(function(c,i){return'<button data-cp="'+c.id+'" '+(c.id===S.cur?'aria-current="true"':'')+'>'+(i+1)+'. '+esc(c.title.length>26?c.title.slice(0,25)+'…':c.title)+'</button>'}).join('')}
@@ -230,6 +237,7 @@ function open(root,o){
  /* ---- events ---- */
  el.addEventListener('click',function(e){
   var t;
+  if(t=e.target.closest('figure a')){e.preventDefault();var gi=t.querySelector('img');if(gi&&window.UVZoom)UVZoom.open(gi.currentSrc||gi.src,gi.alt);return}
   if(t=e.target.closest('[data-go]')){if(!S.coverShown){openCover();setTimeout(function(){gotoItem(+t.dataset.go)},600)}else gotoItem(+t.dataset.go);return}
   if(t=e.target.closest('[data-cp]')){var c=t.dataset.cp;var pg=S.conceptPage[c];if(pg!=null)turnTo(Math.floor(pg/2));return}
   var qb=e.target.closest('.uvb-q');
