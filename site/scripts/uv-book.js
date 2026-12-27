@@ -6,11 +6,21 @@
 (function(){
 'use strict';
 var CSS='\
-.uvb{--pw:min(500px,46vw);--ph:min(640px,calc(100vh - 190px));position:relative;margin:0 auto;max-width:1060px;user-select:text}\
+.uvb{--pw:min(500px,calc((min(100vw,1180px) - 330px)/2));--ph:min(640px,calc(100vh - 190px));position:relative;margin:0 auto;max-width:1400px;user-select:text}\
+.uvb-wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px;align-items:start}\
+.uvb-side{height:var(--ph);overflow:auto;background:#fff;border:1px solid #e3e6f3;border-top:5px solid var(--bc);border-radius:14px;padding:12px 8px 12px 12px;box-shadow:0 12px 28px -22px #121443}\
+.uvb-side h4{margin:2px 6px 8px 4px;font:700 13px Inter,sans-serif;color:#565a7c}\
+.uvb-side button{display:flex;gap:8px;align-items:baseline;justify-content:space-between;width:100%;min-height:36px;padding:5px 8px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer;font:500 13.5px/1.3 Inter,sans-serif;color:#16144a}\
+.uvb-side button span{flex:none;font:600 11.5px Inter,sans-serif;color:#8a8ea8}\
+.uvb-side button:hover{background:#f0f1fb}\
+.uvb-side button.cc{margin-top:8px;font-weight:700}\
+.uvb-side button.sub{padding-left:20px;color:#3b3f66}\
+.uvb-side button[aria-current=true]{background:var(--bc);color:#fff}.uvb-side button[aria-current=true] span{color:#ffffffcc}\
+@media (max-width:1000px){.uvb{--pw:min(500px,calc((100vw - 40px)/2))}.uvb-wrap{display:block}.uvb-side{display:none}}\
 .uvb *{box-sizing:border-box}\
 .uvb-stage{position:relative;width:calc(var(--pw)*2);height:var(--ph);margin:0 auto;perspective:2400px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}\
 .uvb-stage.closed{transform:translateX(calc(var(--pw)*-.5))}.uvb-stage .uvb-pg.l{transition:opacity .5s .5s}.uvb-stage.closed .uvb-pg.l{opacity:0;transition:none}.uvb-stage.closed .uvb-pg.r{opacity:0}\
-.uvb-book{position:absolute;inset:0;display:flex}.uvb-stage:after{content:"";position:absolute;left:3%;right:3%;bottom:-6px;height:22px;border-radius:50%;background:#16144a33;filter:blur(14px);z-index:-1}\
+.uvb-book{position:absolute;inset:0;display:flex}.uvb-stage.closed:after{display:none}.uvb-stage:after{content:"";position:absolute;left:3%;right:3%;bottom:-6px;height:22px;border-radius:50%;background:#16144a33;filter:blur(14px);z-index:-1}\
 .uvb-pg{position:relative;width:var(--pw);height:var(--ph);overflow:hidden;background:#fbf6e6;color:#2a2a3c;font:400 17px/1.55 "Crimson Text","Source Serif 4",Georgia,serif}\
 .uvb-pg.l{border-radius:10px 0 0 10px;box-shadow:inset -22px 0 26px -20px #0003,inset 0 0 0 1px #e6dcc0}\
 .uvb-pg.r{border-radius:0 10px 10px 0;box-shadow:inset 22px 0 26px -20px #0003,inset 0 0 0 1px #e6dcc0}\
@@ -91,7 +101,7 @@ var CSS='\
 .uvb.phone .uvb-pg:before{left:26px;right:auto}\
 .uvb.phone .uvb-in,.uvb.phone .uvb-pg.r .uvb-in{position:static;overflow:visible}\
 .uvb.phone .uvb-no{position:absolute;right:14px;left:auto!important}\
-.uvb.phone .uvb-cover,.uvb.phone .uvb-bar .pg{display:none}\
+.uvb.phone .uvb-cover,.uvb.phone .uvb-bar .pg,.uvb.phone .uvb-side{display:none}.uvb.phone .uvb-wrap{display:block}\
 .uvb.phone .uvb-bar button.nv{display:none}\
 .uvb.phone .uvb-phonehead{display:block}\
 .uvb-phonehead{display:none;margin:0 0 14px;padding:22px 20px;border-radius:12px;background:linear-gradient(135deg,#242099,#16144a);color:#ffe9a3}\
@@ -130,9 +140,9 @@ function open(root,o){
  /* ---- DOM ---- */
  root.innerHTML='';root.style.setProperty('--bc',o.color||'#1d2a8a');
  var el=document.createElement('div');el.className='uvb';el.style.setProperty('--bc',o.color||'#1d2a8a');
- el.innerHTML='<div class="uvb-phonehead"><h2>'+esc(o.title)+'</h2><p>'+esc(o.sub||'')+'</p></div><div class="uvb-stage closed" id="uvbS"><div class="uvb-book"><div class="uvb-pg l" id="uvbL"></div><div class="uvb-pg r" id="uvbR"></div></div>'+
+ el.innerHTML='<div class="uvb-phonehead"><h2>'+esc(o.title)+'</h2><p>'+esc(o.sub||'')+'</p></div><div class="uvb-wrap"><nav class="uvb-side" id="uvbSide" aria-label="Topics"></nav><div class="uvb-main"><div class="uvb-stage closed" id="uvbS"><div class="uvb-book"><div class="uvb-pg l" id="uvbL"></div><div class="uvb-pg r" id="uvbR"></div></div>'+
  '<div class="uvb-cover" id="uvbC" role="button" tabindex="0" aria-label="Open the book"><div class="f">'+GEM+'<h2>'+esc(o.title)+'</h2><p>'+esc(o.sub||'')+'</p><em>Click to open</em></div><div class="b"></div></div></div>'+
- '<div class="uvb-bar"><button class="nv" id="uvbP">&larr; Previous page</button><span class="pg" id="uvbN"></span><button class="p nv" id="uvbX">Next page &rarr;</button></div><div class="uvb-shelf" id="uvbSh"></div><div class="uvb-meas" id="uvbM"></div>';
+ '<div class="uvb-bar"><button class="nv" id="uvbP">&larr; Previous page</button><span class="pg" id="uvbN"></span><button class="p nv" id="uvbX">Next page &rarr;</button></div><div class="uvb-shelf" id="uvbSh"></div></div></div><div class="uvb-meas" id="uvbM"></div>';
  root.appendChild(el);
  var $=function(id){return el.querySelector('#'+id)};
  var stage=$('uvbS'),PL=$('uvbL'),PR=$('uvbR'),M=$('uvbM'),cover=$('uvbC');
@@ -161,7 +171,7 @@ function open(root,o){
   S.toc=tocPages;
   var all=tocPages.map(function(t,k){return{toc:t,first:k===0}}).concat(S.pages);
   /* keep pages in pairs: page 0 is the left page of spread 0 */
-  S.all=all;
+  S.all=all;S.sideBuilt=null;
   S.itemPage={};all.forEach(function(p,pi){(p.items||[]).forEach(function(ii){if(S.itemPage[ii]==null)S.itemPage[ii]=pi})});
   S.conceptPage={};ITEMS.forEach(function(it,i){if(S.conceptPage[it.cid]==null)S.conceptPage[it.cid]=S.itemPage[i]})}
 
@@ -180,7 +190,13 @@ function open(root,o){
   setPage(PL,S.spread*2);setPage(PR,S.spread*2+1);bindImg();
   var tot=Math.ceil(S.all.length/2);$('uvbN').textContent='Pages '+(S.spread*2+1)+'–'+Math.min(S.spread*2+2,S.all.length)+' of '+S.all.length;
   $('uvbP').disabled=S.spread<=0;$('uvbX').disabled=S.spread>=tot-1;
-  S.cur=currentConcept();shelf()}
+  S.cur=currentConcept();shelf();side()}
+ function side(){var sd=$('uvbSide');if(!sd)return;var cur=S.spread*2+1,act=-1;
+  var rows=[];ITEMS.forEach(function(it,i){if(it.toc)rows.push({i:i,t:it.toc,pg:S.itemPage[i]})});
+  rows.forEach(function(r,k){if(r.pg!=null&&r.pg<=cur)act=k});
+  if(!S.sideBuilt||S.sideBuilt!==rows.length){S.sideBuilt=rows.length;
+   sd.innerHTML='<h4>Topics</h4>'+rows.map(function(r,k){return'<button data-go="'+r.i+'" data-r="'+k+'" class="'+(r.t.lvl===0&&o.mode==='chapter'?'cc':r.t.lvl?'sub':'')+'"><b style="font-weight:inherit">'+esc(r.t.label)+'</b><span>'+((r.pg||0)+1)+'</span></button>'}).join('')}
+  sd.querySelectorAll('button').forEach(function(b){var on=+b.dataset.r===act;if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');if(on&&S.sideAct!==act){var t=b.offsetTop-sd.clientHeight/3;sd.scrollTo({top:Math.max(0,t),behavior:S.sideAct==null?'auto':'smooth'})}});S.sideAct=act}
  function bindImg(){el.querySelectorAll('img[data-fb]').forEach(function(im){if(im._b)return;im._b=1;im.addEventListener('error',function(){if(im.dataset.fb&&!im.dataset.used){im.dataset.used=1;im.src=im.dataset.fb}})})}
  function currentConcept(){var p=S.all[S.spread*2+1]||S.all[S.spread*2];if(p&&p.items&&p.items.length)return ITEMS[p.items[0]].cid;return S.cur}
  function shelf(){var sh=$('uvbSh');if(o.mode!=='chapter'){sh.innerHTML='';return}
@@ -207,7 +223,7 @@ function open(root,o){
  /* ---- events ---- */
  el.addEventListener('click',function(e){
   var t;
-  if(t=e.target.closest('[data-go]')){gotoItem(+t.dataset.go);return}
+  if(t=e.target.closest('[data-go]')){if(!S.coverShown){openCover();setTimeout(function(){gotoItem(+t.dataset.go)},900)}else gotoItem(+t.dataset.go);return}
   if(t=e.target.closest('[data-cp]')){var c=t.dataset.cp;var pg=S.conceptPage[c];if(pg!=null)turnTo(Math.floor(pg/2));return}
   var qb=e.target.closest('.uvb-q');
   if(qb){var k=qb.dataset.k,q=byKey[k].q,d=S.ans[k]||(S.ans[k]={sel:[],checked:false});if(d.checked)return;
