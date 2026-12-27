@@ -408,3 +408,8 @@
 
 ## UVEA Ultimate badge on every top bar
 - `site/scripts/ultimate-badge.js`: a navy and gold pill badge (gem with the liquid U, shimmer sweep every 5 s) in the top bar of the home, notes, Concept Search, Memory Book, Contact and Privacy pages. On click the badge grows to fill the screen, then Ultimate opens and replays its treasure-chest opening. Phone widths show the gem only; home top bar and contact/privacy bars tightened so nothing overflows (tested at 1366 and 390 px, no page errors).
+
+## Ultimate: real JEE PYQs only
+- Practice questions on UVEA Ultimate must be real JEE Main / JEE Advanced previous-year questions with a source link. Nothing is drafted by us.
+- Removed the four "UVEA practice" Advanced-style problems from Amines. Concepts with no real linked question show an honest empty state.
+- `tools/check_ultimate_v2.py` now fails any question without an https source link.

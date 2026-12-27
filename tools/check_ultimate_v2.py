@@ -25,7 +25,7 @@ for c in chs:
                 if q.get("type") in ("single", "multi"):
                     if any(not 0 <= x < len(q.get("o", [])) for x in q.get("a", [])): bad.append(f"{w}: answer outside options")
                 if kind == "main" and not (q.get("src") and q["src"][1].startswith("https://")): bad.append(f"{w}: real question needs a source link")
-                if kind == "adv" and "UVEA practice" not in q.get("t", "") and not q.get("src"): bad.append(f"{w}: Advanced needs a source or the label 'UVEA practice'")
+                if not (q.get("src") and q["src"][1].startswith("https://")): bad.append(f"{w}: every question needs a source link (real JEE PYQs only)")
         b = k.get("beyond")
         if b and not (b.get("credit") and b["credit"].get("licence") and b["credit"].get("url")): bad.append(f"{c['id']}/{k['id']}: Beyond NCERT needs a credit with licence and url")
 for m in bad: print("FAIL:", m)

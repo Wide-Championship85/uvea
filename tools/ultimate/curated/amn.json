@@ -221,67 +221,7 @@
       ]
      }
     ],
-    "adv": [
-     {
-      "t": "UVEA practice, Advanced style",
-      "hint": "Several statements, any number can be right. Gas phase vs water.",
-      "type": "multi",
-      "q": "The correct statement(s) about basicity is/are:",
-      "o": [
-       "In the gas phase, 3&deg; &gt; 2&deg; &gt; 1&deg; &gt; NH<sub>3</sub>",
-       "In water, (CH<sub>3</sub>)<sub>3</sub>N is a weaker base than CH<sub>3</sub>NH<sub>2</sub>",
-       "Aniline is a weaker base than C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>",
-       "In water, (C<sub>2</sub>H<sub>5</sub>)<sub>3</sub>N is a stronger base than (C<sub>2</sub>H<sub>5</sub>)<sub>2</sub>NH"
-      ],
-      "a": [
-       0,
-       1,
-       2
-      ],
-      "s": "A: only +I acts, true. B: 4.22 vs 3.38, true. C: 9.38 vs 3.29, true. D: 3.25 vs 3.00, false."
-     },
-     {
-      "t": "UVEA practice, Advanced style",
-      "hint": "Integer type, answer 0 to 9. Count against ammonia.",
-      "type": "int",
-      "q": "How many of CH<sub>3</sub>NH<sub>2</sub>, (CH<sub>3</sub>)<sub>3</sub>N, C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>, (C<sub>2</sub>H<sub>5</sub>)<sub>2</sub>NH and CH<sub>3</sub>CONH<sub>2</sub> are stronger bases than NH<sub>3</sub> in water?",
-      "a": 3,
-      "s": "pK<sub>b</sub> below 4.75: CH<sub>3</sub>NH<sub>2</sub>, (CH<sub>3</sub>)<sub>3</sub>N, (C<sub>2</sub>H<sub>5</sub>)<sub>2</sub>NH. Aniline is weaker, and the amide is almost neutral."
-     },
-     {
-      "t": "UVEA practice, Advanced style",
-      "hint": "Steric inhibition of resonance. A favourite twist.",
-      "type": "multi",
-      "q": "N,N-dimethyl-<i>o</i>-toluidine is compared with N,N-dimethylaniline. The correct statement(s):",
-      "o": [
-       "N,N-dimethyl-<i>o</i>-toluidine is the stronger base",
-       "The <i>ortho</i> methyl group twists the NMe<sub>2</sub> group out of the ring plane",
-       "The <i>ortho</i> methyl group makes the lone pair more delocalised into the ring",
-       "N,N-dimethylaniline is the stronger base"
-      ],
-      "a": [
-       0,
-       1
-      ],
-      "s": "B twists the group, so the lone pair cannot enter the ring (inhibited resonance). It stays on N, so the amine is more basic, so A is true. C and D are false."
-     },
-     {
-      "t": "UVEA practice, Advanced style",
-      "hint": "Which N is protonated, and why so basic.",
-      "type": "single",
-      "q": "Guanidine, HN=C(NH<sub>2</sub>)<sub>2</sub>, is a very strong organic base (pK<sub>a</sub> of its conjugate acid about 13.6). Protonation occurs on:",
-      "o": [
-       "the =NH nitrogen, because the ion has three equivalent resonance forms",
-       "an NH<sub>2</sub> nitrogen, because it is sp<sup>3</sup>",
-       "the =NH nitrogen, because it is sp<sup>2</sup> and holds its lone pair tightly",
-       "any nitrogen equally, with no resonance"
-      ],
-      "a": [
-       0
-      ],
-      "s": "Protonating the =NH nitrogen gives guanidinium, where the charge is shared over three nitrogens through three equivalent resonance forms. That stability makes the base strong."
-     }
-    ]
+    "adv": []
    },
    "beyond": {
     "html": "<p>In the gas phase, more and bigger alkyl groups on N make the amine a stronger base: <mark class=\"m2\">(CH<sub>3</sub>)<sub>3</sub>N &gt; (CH<sub>3</sub>)<sub>2</sub>NH &gt; CH<sub>3</sub>NH<sub>2</sub> &gt; NH<sub>3</sub></mark>. In water this trend <b class=\"nm\">does not appear</b>: the ions are stabilised by the solvent, so the differences shrink to about tenfold steps.</p><p>Aniline is roughly <mark class=\"ex\">a million times weaker</mark> than cyclohexylamine, because its lone pair is delocalised into the ring.</p>",
