@@ -48,7 +48,7 @@ jobs:
           git config user.email "uvea-collector@users.noreply.github.com"
           git checkout -- site/data
           git checkout -B collected-questions
-          git add tools/ultimate/inbox tools/ultimate/bank tools/ultimate/sources.json
+          git add tools/ultimate/inbox tools/ultimate/bank tools/ultimate/rawtext tools/ultimate/sources.json
           if git diff --cached --quiet; then echo "Nothing new was collected."; exit 0; fi
           git commit -m "Collected question candidates (unverified)"
           git push --force origin collected-questions

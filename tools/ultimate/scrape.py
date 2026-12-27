@@ -233,6 +233,8 @@ def run(args):
             if not url.startswith("https://"): raise SystemExit("give --source-url https://... so every question carries its source link")
             host = urllib.parse.urlparse(url).netloc
             src = register(host, args.publish_ok)
+            tdir = HERE / "rawtext"; tdir.mkdir(exist_ok=True)
+            (tdir / (hashlib.sha1((url or ref).encode()).hexdigest()[:12] + ".txt")).write_text(f"# {url or ref}\n" + "\n".join(lines) + "\n", encoding="utf-8")
             items, skipped = extract(lines, default_exam)
             found += [finish(r, src["name"], url, src["id"]) for r in items]
             skipped_all += [{"url": url, "q": r["q"][:120]} for r in skipped]
