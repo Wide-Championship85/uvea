@@ -423,3 +423,4 @@
 - Book view: left Topics panel lists every topic (whole chapter book: every concept with its topics) with page numbers; clicking one flips the book to that page and the current topic is highlighted. Shown on screens wider than 1000 px.
 - Faster Ultimate animations: opening treasure-chest intro now runs about 2.4 s (was 4.8 s); the book cover opens after 0.4 s and the page flip takes 0.45 s.
 - Book polish: leather-look navy cover with double gold-foil border, gold gem, shimmering serif title; page-stack edges, red ribbon bookmark, warmer paper; classier Topics panel (serif, gold rule, gold marker on the current topic).
+- Ultimate badge restyled: gem in a gold-ringed round medallion, gold-foil wordmark, fine gold border, soft halo pulse every few seconds and an occasional sparkle; phone shows the medallion only.

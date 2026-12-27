@@ -2,13 +2,15 @@
    Click: the badge grows to fill the screen, then UVEA Ultimate opens and plays its opening animation. */
 (function () {
   if (/ultimate\.html/.test(location.pathname) || document.getElementById('uvUltBadge')) return;
-  var css = '.uvub{--g:#ffd45a;position:relative;display:inline-flex;align-items:center;gap:8px;flex:none;min-height:40px;padding:0 14px 0 8px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;color:#fff6d6;font:800 14px/1 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.01em;background:linear-gradient(#1a1860,#16144a) padding-box,linear-gradient(120deg,#b8730a,#ffd45a 30%,#fff6b8 50%,#ffc02e 70%,#b8730a) border-box;border:2px solid transparent;box-shadow:0 8px 20px -10px #16144a,0 0 0 0 #ffd45a55;overflow:hidden;isolation:isolate;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;white-space:nowrap;vertical-align:middle}'
+  var css = '.uvub{--g:#ffd45a;position:relative;display:inline-flex;align-items:center;gap:10px;flex:none;min-height:44px;padding:0 20px 0 5px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;color:#fff6d6;font:700 15.5px/1 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:.03em;background:linear-gradient(180deg,#232091,#12104a) padding-box,linear-gradient(120deg,#9a6410,#ffd45a 25%,#fff6b8 50%,#e2a92b 75%,#9a6410) border-box;border:1.5px solid transparent;box-shadow:0 10px 22px -12px #16144a,0 0 0 0 #ffd45a55,inset 0 1px 0 #ffffff26;overflow:visible;isolation:isolate;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;white-space:nowrap;vertical-align:middle;animation:uvubh 6s ease-in-out infinite}'
+    + '@keyframes uvubh{0%,70%,100%{box-shadow:0 10px 22px -12px #16144a,0 0 0 0 #ffd45a00,inset 0 1px 0 #ffffff26}85%{box-shadow:0 10px 22px -12px #16144a,0 0 0 7px #ffd45a30,inset 0 1px 0 #ffffff26}}'
     + '.uvub:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px #16144a,0 0 0 4px #ffd45a44}.uvub:focus-visible{outline:3px solid #ffd45a;outline-offset:3px}.uvub:active{transform:scale(.96)}'
-    + '.uvub svg{width:26px;height:26px;flex:none;filter:drop-shadow(0 2px 3px #0006)}.uvub .t{background:linear-gradient(100deg,#ffd45a,#fff6b8,#ffc02e);-webkit-background-clip:text;background-clip:text;color:transparent}'
-    + '.uvub:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);animation:uvubs 5s ease-in-out infinite;pointer-events:none;z-index:-1}'
+    + '.uvub svg{width:34px;height:34px;padding:5px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#3a36c9,#0f0e3d 75%);box-shadow:0 0 0 1.5px #e2b93b,0 3px 6px #0007}.uvub .t{background:linear-gradient(100deg,#e2a92b,#fff6b8 45%,#ffd45a 60%,#e2a92b);-webkit-background-clip:text;background-clip:text;color:transparent}'
+    + '.uvub:after{content:"";position:absolute;top:2px;bottom:2px;left:-40%;width:26%;border-radius:999px;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:uvubs 5s ease-in-out infinite;pointer-events:none;z-index:-1}'
+    + '.uvub .sp{position:absolute;top:-7px;right:10px;width:13px;height:13px;color:#ffe9a3;animation:uvubt 3.2s ease-in-out infinite;pointer-events:none}@keyframes uvubt{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}'
     + '@keyframes uvubs{0%,55%{left:-40%}85%,100%{left:130%}}'
     + '.uvub .lq{stroke-dasharray:100 101;animation:uvubl 5s ease-in-out infinite}@keyframes uvubl{0%{stroke-dashoffset:100}40%,58%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}'
-    + '@media(max-width:560px){.uvub{padding:0 7px;gap:0}.uvub .t{display:none}}'
+    + '@media(max-width:560px){.uvub{padding:0 4px;gap:0;min-height:40px}.uvub svg{width:30px;height:30px}.uvub .t{display:none}.uvub .sp{display:none}}'
     + '@media(max-width:560px){.hbar{gap:6px!important;padding-inline:12px!important}.header-actions{gap:5px!important}.header-actions .abtn{padding:8px 8px!important;font-size:13px!important;gap:4px!important}.header-actions .abtn svg{display:none}.site-nav{flex-wrap:wrap;row-gap:6px}.site-nav .uvub{margin-left:auto}}'
     + '#uvubGrow{position:fixed;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,#2a2780 0,#16144a 45%,#0a0925 100%);overflow:hidden;pointer-events:all}'
     + '#uvubGrow svg{width:min(34vmin,220px);height:auto;opacity:0}#uvubGrow .lq{stroke-dasharray:100 101;animation:uvubl 5s ease-in-out infinite}';
@@ -18,7 +20,7 @@
   var b = document.createElement('a');
   b.id = 'uvUltBadge'; b.className = 'uvub'; b.href = 'ultimate.html?intro=1';
   b.setAttribute('aria-label', 'Open UVEA Ultimate'); b.title = 'UVEA Ultimate';
-  b.innerHTML = gem + '<span class="t">Ultimate</span>';
+  b.innerHTML = gem + '<span class="t">Ultimate</span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px;padding:0;background:none;box-shadow:none;border-radius:0"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>';
 
   var P = {
     'index': ['.header-actions', 'prepend'],
