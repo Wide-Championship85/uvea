@@ -396,3 +396,6 @@
 ## UVEA Ultimate: Haloalkanes and Haloarenes curated
 - `tools/ultimate/curated/hal.json`: 18 JEE-style concepts (classification, C–X bond, preparations, physical properties, SN2, SN1, SN1 vs SN2, chirality, elimination, metals, haloarenes, polyhalogen compounds). One real JEE Main 2024 problem (alkyl isocyanide reagent; the answer is worked out by UVEA because the source shows no key).
 - Rejected as unreliable: a SATHEE compilation page with generic questions and wrong keys (for example EtMgBr + H2O given as ethanol), and several aggregator pages. A Competishun page lists 34 readable JEE Main 2024 to 2026 haloalkane questions but shows no answer keys, so they are not used until the answers are verified.
+
+## UVEA Ultimate: new logo
+- Replaced the generic diamond with a faceted hexagon gem carrying a yellow marker "U", with an electron dot orbiting it (hero) and a matching small icon in the top bar. Shine sweep and sparkles kept. Tested at 1366 and 390 px, no errors.
