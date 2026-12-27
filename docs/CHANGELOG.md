@@ -418,3 +418,4 @@
 - New `site/scripts/uv-book.js`. Opening a concept shows a closed navy book cover that swings open to a notebook two-page spread: contents, theory points (figures taped in), Beyond NCERT, and real previous-year questions (click an option, answer and solution appear). Pages are split by measuring the real content, so nothing is cut. Page-turn animation, arrow keys, Previous/Next buttons. On phones the pages stack as sheets.
 - `?ch=<id>&book=1` opens the whole chapter as one book (contents with page numbers, one divider page per concept). Button on every chapter page and on every concept book.
 - `v2/search.json` now also holds key terms from the theory (`x`) and question text (`z`) and the question count (`q`), so a search for a term like "oxidation number" finds concepts by their theory terms, not only their titles.
+- Book page change is now a clean fade (no overlapping 3D leaf), so two pages are never on screen on top of each other.
