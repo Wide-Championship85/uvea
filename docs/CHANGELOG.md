@@ -3,6 +3,9 @@
 
 # Changelog (features and logic, newest first)
 
+## 2026-12-26 (Homepage Ultimate gem transition)
+* Reused the animated green-flow gem from the UVEA Ultimate badge in the homepage Ultimate card. Clicking the card or its CTA now grows the gem to fullscreen, opens Ultimate with the treasure-chest intro, and shows the Ultimate title animation.
+
 ## 2026-12-26 (UVEA Ultimate concept library)
 * Reworked Ultimate into a static live concept search and paginated library generated from NCERT cards: 818 section-level concepts across 26 chapters, with rich NCERT linkage in Amines, Haloalkanes, Alcohols/Phenols/Ethers, Aldehydes/Ketones, Solutions and Equilibrium. The remaining chapters are deliberately documented as thin section coverage. Exam weight is a note-count review-priority heuristic, not a measured exam statistic.
 * Added an 83,175-byte gzipped search index, lazy chapter payloads, filters, progress states, NCERT image-map reuse and an accessible figure lightbox. Improved the home Ultimate preview. Chromium checks caught and fixed missing note IDs and a missing lazy image-map load before completion.
