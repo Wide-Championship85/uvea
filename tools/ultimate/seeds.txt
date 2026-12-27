@@ -7,3 +7,10 @@ https://competishun.com/jee-main-haloalkanes-pyq-2024-2025-2026/
 https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_1_1855dbf5403697f694c7c1e64b281477.pdf
 https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_2_c95a9003ce1ca80c4d4b4a3adc2b2252.pdf
 https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_3_0e5c3bc21471cbf8f12fa51363cf9585.pdf
+
+# Last 10 years of official papers. Only the Chemistry questions are kept (Physics/Maths are dropped by the parser).
+# JEE Advanced official archive (English papers, 2016-2025; answers are NOT in the papers, they are checked later).
+crawl https://jeeadv.ac.in/archive.html past_qps/(201[6-9]|202[0-5])_[12]_English\.pdf
+# JEE Main official question papers (NTA) - one page per year.
+crawl https://jeemain.nta.nic.in/question-papers-2025/
+crawl2 https://jeemain.nta.nic.in/sitemap/ question-papers-20(19|2[0-4])

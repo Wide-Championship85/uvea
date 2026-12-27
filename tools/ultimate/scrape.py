@@ -4,6 +4,7 @@
   python3 tools/ultimate/scrape.py --url https://example.org/page      one page
   python3 tools/ultimate/scrape.py --seeds tools/ultimate/seeds.txt    many pages (one URL per line, # = comment)
   python3 tools/ultimate/scrape.py --pdf paper.pdf --exam "JEE Main 2024 (27 Jan, Shift 1)" --source-url https://...
+  In seeds.txt `crawl2 <index url> <regex>` opens every listing page whose link matches, then takes their PDFs. A line `crawl <listing url> [regex]` follows every PDF link on that page (the questions record the listing site as their source).
   python3 tools/ultimate/scrape.py --html saved.html --source-url https://...   (a page you saved from your browser)
 
 What it does: downloads a page politely (robots.txt, 1 request per second per host, stops on 403/429, no login/captcha
@@ -78,10 +79,14 @@ def split_inline(line):
 def extract(lines, default_exam=None):
     """Find option blocks, then read the stem above them and the answer / solution below them."""
     items, skipped = [], []
+    subj = None
     i, n, last_end, cur_exam = 0, len(lines), 0, default_exam
     while i < n:
         ex = exam_label(lines[i])
         if ex and len(lines[i]) < 140: cur_exam = ex
+        if len(lines[i]) < 60:
+            sm0 = re.search(r"\b(physics|chemistry|mathematics|maths)\b", lines[i], re.I)
+            if sm0: subj = "chemistry" if sm0.group(1).lower() == "chemistry" else "other"
         opts, stem_tail, j = None, "", i
         sp = split_inline(lines[i])
         if sp: stem_tail, opts, j = sp[0], sp[1], i + 1
@@ -101,7 +106,7 @@ def extract(lines, default_exam=None):
         stem_lines = []
         k = i - 1
         while k >= last_end and len(stem_lines) < 14:
-            if ANS.search(lines[k]) or SOL.match(lines[k]) or (exam_label(lines[k]) and len(lines[k]) < 140 and stem_lines): break
+            if (len(lines[k]) < 60 and re.search(r"\b(physics|chemistry|mathematics|maths)\b", lines[k], re.I)) or ANS.search(lines[k]) or SOL.match(lines[k]) or (exam_label(lines[k]) and len(lines[k]) < 140 and stem_lines): break
             stem_lines.insert(0, lines[k]); k -= 1
         stem = re.sub(r"^(?:Q\.?\s*\d+[.):]?|Question\s*\d*[:.)]?|\d{1,3}[.)])\s*", "", " ".join(stem_lines + ([stem_tail] if stem_tail else [])).strip())
         ans, sol, m2 = None, [], j
@@ -121,6 +126,7 @@ def extract(lines, default_exam=None):
         last_end = max(j, m2 if (ans is not None or sol) else j)
         rec = {"q": stem, "o": opts, "answer_raw": ans, "s": " ".join(sol)}
         if cur_exam: rec["exam_kind"], rec["year"], rec["shift"] = cur_exam
+        if subj == "other": i = max(j, i + 1); continue
         if "[IMG]" in stem or any("[IMG]" in o for o in opts): skipped.append(rec); i = max(j, i + 1); continue
         if len(stem) < 25: i = max(j, i + 1); continue
         items.append(rec); i = max(j, i + 1)
@@ -197,22 +203,59 @@ def polite_get(url):
     raise Skip(f"{u.netloc} stayed unavailable")
 
 
+class Hrefs(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.h = []
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            d = dict(attrs)
+            if d.get("href"): self.h.append(d["href"])
+
+
+def crawl_links(url, match, limit):
+    """Open a listing page and return the PDF (or matching) links on it. Official sites often list papers this way."""
+    page = polite_get(url).decode("utf-8", "replace")
+    p = Hrefs(); p.feed(page)
+    out, seen = [], set()
+    rx = re.compile(match, re.I) if match else None
+    for h in p.h:
+        u = urllib.parse.urljoin(url, h.split("#")[0])
+        if not u.startswith("https://") or u in seen: continue
+        if (rx.search(u) if rx else u.lower().split("?")[0].endswith(".pdf")): seen.add(u); out.append(u)
+    print(f"{url}: {len(out)} links found" + (f", using the first {limit}" if limit and len(out) > limit else ""))
+    return out[:limit] if limit else out
+
+
 def run(args):
     jobs = []
-    if args.url: jobs.append(("url", args.url))
+    if args.url: jobs.append(("url", args.url, None))
     if args.seeds:
         for ln in pathlib.Path(args.seeds).read_text(encoding="utf-8").splitlines():
             ln = ln.split("#", 1)[0].strip()
-            if ln: jobs.append(("url", ln))
-    if args.html: jobs.append(("html", args.html))
-    if args.pdf: jobs.append(("pdf", args.pdf))
+            if not ln: continue
+            if ln.startswith("crawl2 "):  # crawl2 <index url> <regex for listing pages>: open each listing page, take its PDFs
+                parts = ln.split()[1:]
+                try:
+                    for lp in crawl_links(parts[0], parts[1], 40):
+                        try:
+                            for u in crawl_links(lp, "", args.max): jobs.append(("url", u, lp))
+                        except Skip as e: print(f"{lp}: skipped - {e}")
+                except Skip as e: print(f"{parts[0]}: skipped - {e}")
+            elif ln.startswith("crawl "):
+                parts = ln.split()[1:]
+                try:
+                    for u in crawl_links(parts[0], parts[1] if len(parts) > 1 else "", args.max): jobs.append(("url", u, parts[0]))
+                except Skip as e: print(f"{parts[0]}: skipped - {e}")
+            else: jobs.append(("url", ln, None))
+    if args.html: jobs.append(("html", args.html, None))
+    if args.pdf: jobs.append(("pdf", args.pdf, None))
     if not jobs: raise SystemExit(__doc__)
     default_exam = None
     if args.exam:
         e = exam_label(args.exam) or ("JEE Advanced" if re.search("adv", args.exam, re.I) else "JEE Main", (YEAR.search(args.exam) or [None, ""])[1], "")
         default_exam = (e[0], e[1], re.sub(r"JEE\s*\(?(Main|Advanced)\)?|(19|20)\d\d", "", args.exam, flags=re.I).strip(" ,-()"))
     found, skipped_all, pages, blocked = [], [], 0, set()
-    for kind, ref in jobs:
+    for kind, ref, via in jobs:
         if kind == "url" and urllib.parse.urlparse(ref).netloc in blocked: print(f"{ref}: skipped (host blocked earlier in this run)"); continue
         try:
             if kind == "url":
@@ -231,7 +274,7 @@ def run(args):
                 txt = pdf_text(ref)
                 lines = [re.sub(r"\s+", " ", x).strip() for x in txt.splitlines() if x.strip()]
             if not url.startswith("https://"): raise SystemExit("give --source-url https://... so every question carries its source link")
-            host = urllib.parse.urlparse(url).netloc
+            host = urllib.parse.urlparse(via or url).netloc
             src = register(host, args.publish_ok)
             tdir = HERE / "rawtext"; tdir.mkdir(exist_ok=True)
             (tdir / (hashlib.sha1((url or ref).encode()).hexdigest()[:12] + ".txt")).write_text(f"# {url or ref}\n" + "\n".join(lines) + "\n", encoding="utf-8")
@@ -261,4 +304,5 @@ if __name__ == "__main__":
     ap.add_argument("--exam", help='default exam label for PDFs, e.g. "JEE Main 2024 (27 Jan, Shift 1)"')
     ap.add_argument("--publish-ok", action="store_true", help="when registering a NEW host, allow its questions to be published")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--max", type=int, default=60, help="most links to follow from each crawl line")
     run(ap.parse_args())
