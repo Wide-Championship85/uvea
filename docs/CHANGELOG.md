@@ -399,3 +399,4 @@
 
 ## UVEA Ultimate: new logo
 - Replaced the generic diamond with a faceted hexagon gem carrying a yellow marker "U", with an electron dot orbiting it (hero) and a matching small icon in the top bar. Shine sweep and sparkles kept. Tested at 1366 and 390 px, no errors.
+- Ultimate logo: the "U" is now a glass tube. A teal test liquid flows in through the left arm, fills the U, holds, then drains out of the right arm (6 s loop) with two small bubbles riding the fill. CSS dashoffset and SVG motion only; no layout cost.
