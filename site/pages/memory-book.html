@@ -273,4 +273,4 @@ function populate(data, images){
     if(window.__PUB_READY)window.__PUB_READY.then(pub=>{if(pub?.chapters)populate(pub.chapters,pub.images||{})}).catch(()=>{});
   }catch(e){console.error(e);$('book').innerHTML='<p class="pg empty">The notes did not load. Check your internet connection, then refresh.</p>'}
 })();
-</script></body></html>
+</script><script src="../scripts/ultimate-badge.js" defer></script></body></html>

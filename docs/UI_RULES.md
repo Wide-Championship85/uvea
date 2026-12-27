@@ -58,3 +58,8 @@
 - Ultimate uses the shared dotted-paper and notebook palette; its library cards assemble with transform/opacity transitions and only decorative loops calm under reduced motion.
 - On phone widths, keep search sticky and figures within the card width. Figures are taped-paper cutouts with explicit dimensions, meaningful alt text and a keyboard-accessible lightbox.
 - Show progress as text labels and guard every localStorage read/write so blocked storage never prevents search or reading.
+
+## UVEA Ultimate badge (every page's top bar)
+* `site/scripts/ultimate-badge.js` adds a navy and gold pill badge with the gem logo and the word "Ultimate" to the top bar of every page except Ultimate itself (home, Highlighted NCERT, Concept Search, Memory Book, Contact, Privacy). New pages with a top bar must load this script after `</body>` content and add their top bar selector to the `P` map in the script. On phones (up to 560 px) only the gem shows.
+* Clicking it: the badge grows into a full-screen navy stage with the gem, then `ultimate.html?intro=1` opens and plays the opening animation. Ctrl or Cmd-click opens normally.
+* Never call it "new" or "launch". Do not change the badge colours per page.
