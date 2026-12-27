@@ -10,7 +10,7 @@ var CSS='\
 .uvb *{box-sizing:border-box}\
 .uvb-stage{position:relative;width:calc(var(--pw)*2);height:var(--ph);margin:0 auto;perspective:2400px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}\
 .uvb-stage.closed{transform:translateX(calc(var(--pw)*-.5))}.uvb-stage .uvb-pg.l{transition:opacity .5s .5s}.uvb-stage.closed .uvb-pg.l{opacity:0;transition:none}.uvb-stage.closed .uvb-pg.r{opacity:0}\
-.uvb-book{position:absolute;inset:0;display:flex;filter:drop-shadow(0 26px 30px #16144a40)}\
+.uvb-book{position:absolute;inset:0;display:flex}.uvb-stage:after{content:"";position:absolute;left:3%;right:3%;bottom:-6px;height:22px;border-radius:50%;background:#16144a33;filter:blur(14px);z-index:-1}\
 .uvb-pg{position:relative;width:var(--pw);height:var(--ph);overflow:hidden;background:#fbf6e6;color:#2a2a3c;font:400 17px/1.55 "Crimson Text","Source Serif 4",Georgia,serif}\
 .uvb-pg.l{border-radius:10px 0 0 10px;box-shadow:inset -22px 0 26px -20px #0003,inset 0 0 0 1px #e6dcc0}\
 .uvb-pg.r{border-radius:0 10px 10px 0;box-shadow:inset 22px 0 26px -20px #0003,inset 0 0 0 1px #e6dcc0}\
@@ -190,12 +190,18 @@ function open(root,o){
  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
  function turnTo(ns){var tot=Math.ceil(S.all.length/2);ns=Math.max(0,Math.min(tot-1,ns));if(ns===S.spread||S.busy)return;
   if(phone||reduce){S.spread=ns;paint();return}
-  /* clean page change: old pages fade out, new pages fade in. No overlapping leaves on screen. */
-  var dir=ns>S.spread?1:-1,book=stage.querySelector('.uvb-book');S.busy=true;
-  var out=book.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX('+(-14*dir)+'px)'}],{duration:140,easing:'ease-in',fill:'forwards'});
-  out.onfinish=function(){S.spread=ns;paint();out.cancel();
-   var inn=book.animate([{opacity:0,transform:'translateX('+(14*dir)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:200,easing:'ease-out'});
-   inn.onfinish=function(){S.busy=false}}}
+  /* real page flip: one opaque leaf rotates about the gutter. The leaf is a child of the perspective stage. */
+  var next=ns>S.spread;S.busy=true;
+  var leaf=document.createElement('div');leaf.className='uvb-leaf '+(next?'n':'p');
+  var f=document.createElement('div'),b=document.createElement('div');
+  f.className='uvb-pg '+(next?'r':'l')+' f';b.className='uvb-pg '+(next?'l':'r')+' b';
+  f.style.cssText=b.style.cssText='width:100%;height:100%;position:absolute;inset:0';
+  setPage(f,next?S.spread*2+1:S.spread*2);setPage(b,next?ns*2:ns*2+1);
+  leaf.appendChild(f);leaf.appendChild(b);
+  if(next)setPage(PR,ns*2+1);else setPage(PL,ns*2);
+  stage.appendChild(leaf);
+  var a=leaf.animate([{transform:'rotateY(0deg)',boxShadow:'0 0 0 #0000'},{transform:'rotateY('+(next?-90:90)+'deg)',boxShadow:'0 0 40px #16144a66',offset:.5},{transform:'rotateY('+(next?-180:180)+'deg)',boxShadow:'0 0 0 #0000'}],{duration:700,easing:'cubic-bezier(.45,.05,.25,1)',fill:'forwards'});
+  a.onfinish=function(){S.spread=ns;paint();leaf.remove();S.busy=false}}
  function gotoItem(i){var pi=S.itemPage[i];if(pi==null)return;if(phone){var t=el.querySelector('[data-p="'+pi+'"]');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}turnTo(Math.floor(pi/2))}
 
  /* ---- events ---- */

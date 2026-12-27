@@ -419,3 +419,4 @@
 - `?ch=<id>&book=1` opens the whole chapter as one book (contents with page numbers, one divider page per concept). Button on every chapter page and on every concept book.
 - `v2/search.json` now also holds key terms from the theory (`x`) and question text (`z`) and the question count (`q`), so a search for a term like "oxidation number" finds concepts by their theory terms, not only their titles.
 - Book page change is now a clean fade (no overlapping 3D leaf), so two pages are never on screen on top of each other.
+- Book page change is a real 3D page flip again: one opaque leaf rotates about the gutter (leaf is a child of the perspective stage, so the 3D works; the old overlapping look came from a CSS filter flattening it).
