@@ -1,5 +1,5 @@
 # One https URL per line. HTML pages and PDF links both work. Lines starting with # are ignored.
-# Run: python3 tools/ultimate/scrape.py --seeds tools/ultimate/seeds.txt
+# Run: python tools/ultimate/scrape.py --seeds tools/ultimate/seeds.txt
 # Then: python3 tools/ultimate/link.py   and   python3 tools/ultimate/verify.py list
 #
 # Known real-PYQ pages (found earlier). Some show no answer key; those stay unverified until checked.

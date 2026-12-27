@@ -11,7 +11,7 @@ bypass), turns the page text into question candidates (stem, options, answer, so
 tools/ultimate/inbox/<stamp>-<host>.json with status "unverified". Next steps: link.py (match to concepts), then check
 each answer against chemistry and set status "verified" (see docs/sop/09-ultimate-concept-books.md).
 Questions whose stem or options are pictures are listed under "skipped_images" (they need a manual crop).
-Standard library only; PDFs need the `pdftotext` program (poppler)."""
+Standard library only; PDFs need `pypdf` (pip install pypdf) or the `pdftotext` program."""
 import argparse, hashlib, html, json, pathlib, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
 from html.parser import HTMLParser
 
@@ -127,6 +127,16 @@ def extract(lines, default_exam=None):
     return items, skipped
 
 
+def pdf_text(path):
+    """pdftotext (poppler) if present, otherwise the pypdf package (pip install pypdf)."""
+    try: return subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True, check=True).stdout
+    except (FileNotFoundError, subprocess.CalledProcessError): pass
+    try:
+        from pypdf import PdfReader
+        return "\n".join((pg.extract_text() or "") for pg in PdfReader(str(path)).pages)
+    except ImportError: raise SystemExit("To read PDFs install one of: pypdf (run: pip install pypdf) or poppler's pdftotext")
+
+
 def finish(rec, src_name, url, source_id):
     raw = rec.pop("answer_raw")
     letters = [LET[x.lower()] for x in re.findall(r"[A-Da-d1-4]", raw)] if raw and re.fullmatch(r"[A-Da-d1-4](?:\s*(?:,|&|and)\s*[A-Da-d1-4])*", raw.strip(), re.I) else None
@@ -205,16 +215,14 @@ def run(args):
             (raw / (hashlib.sha1(url.encode()).hexdigest()[:12] + (".pdf.bin" if data[:4] == b"%PDF" else ".html"))).write_bytes(data)
             if data[:4] == b"%PDF":
                 pf = raw / (hashlib.sha1(url.encode()).hexdigest()[:12] + ".pdf"); pf.write_bytes(data)
-                try: txt = subprocess.run(["pdftotext", "-layout", str(pf), "-"], capture_output=True, text=True, check=True).stdout
-                except (FileNotFoundError, subprocess.CalledProcessError): raise SystemExit("pdftotext is needed for PDFs (install poppler)")
+                txt = pdf_text(pf)
                 lines = [re.sub(r"\s+", " ", x).strip() for x in txt.splitlines() if x.strip()]
             else: lines = page_lines(text)
         elif kind == "html":
             url = args.source_url or ""; lines = page_lines(pathlib.Path(ref).read_text(encoding="utf-8", errors="replace"))
         else:
             url = args.source_url or ""
-            try: txt = subprocess.run(["pdftotext", "-layout", ref, "-"], capture_output=True, text=True, check=True).stdout
-            except (FileNotFoundError, subprocess.CalledProcessError): raise SystemExit("pdftotext is needed for PDFs (install poppler)")
+            txt = pdf_text(ref)
             lines = [re.sub(r"\s+", " ", x).strip() for x in txt.splitlines() if x.strip()]
         if not url.startswith("https://"): raise SystemExit("give --source-url https://... so every question carries its source link")
         host = urllib.parse.urlparse(url).netloc
