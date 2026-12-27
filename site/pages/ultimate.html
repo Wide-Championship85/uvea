@@ -239,6 +239,7 @@ function branch(b){document.title=BR[b].n+' | UVEA Ultimate';
 }
 async function chapter(id){const ci=findChapter(id);if(!ci){go({},true);return}
  const d=await J(D+'v2/'+id+'.json');document.title=ci.name+' | UVEA Ultimate';const done=prog();
+ J(D+'chapters/'+id+'.json').catch(()=>{});J(D+'images.json').catch(()=>{});
  view(`<div class="crumbs"><button data-home>UVEA Ultimate</button>/ <button data-b="${ci.branch}">${BR[ci.branch].n}</button>/ <span>${esc(ci.name)}</span></div><h1 class="vh">${esc(ci.name)}</h1><p class="vs">${d.concepts.length} concepts. Open one for its theory points, exam questions and beyond-NCERT notes.</p>
  <div class="list" style="--c:var(--${ci.branch});--h:var(--${ci.branch}-h)">${d.concepts.map((c,i)=>{const nq=((c.pyq||{}).main||[]).length+((c.pyq||{}).adv||[]).length;return `<button class="cc ${done[id+':'+c.id]?'done':''}" data-ch="${id}" data-c="${c.id}" style="animation-delay:${Math.min(i,12)*35}ms"><span class="no">${done[id+':'+c.id]?'✓':i+1}</span><span><b>${esc(clean(c.title))}</b>${c.hook?`<em>${esc(c.hook)}</em>`:''}</span><span class="badges"><i>${c.points} ${c.points===1?'point':'points'}</i>${nq?`<i class="q">${nq} questions</i>`:''}${c.beyond?'<i class="b">Beyond NCERT</i>':''}</span></button>`}).join('')}</div>`);
 }
