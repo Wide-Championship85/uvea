@@ -43,6 +43,8 @@ def auto_groups(ch):
         else: merged.append(g)
     for k, g in enumerate(merged): g["id"] = f"c{k+1}"
     return merged
+BANK = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in (R / "tools/ultimate/bank").glob("*.json") if f.stem != "review"} if (R / "tools/ultimate/bank").exists() else {}
+PUB = {x["id"]: x.get("publish_ok", False) for x in json.loads((R / "tools/ultimate/sources.json").read_text(encoding="utf-8"))["sources"]}
 nav = {"physical": [], "organic": [], "inorganic": []}; search = []
 for ch in CH:
     cur = R / f"tools/ultimate/curated/{ch['id']}.json"
@@ -52,7 +54,12 @@ for ch in CH:
     for g in groups:
         pts = [p["id"] for i in g["sections"] for p in ch["secs"][i]["p"] if not DROP.search(p["t"])]
         c = {"id": g["id"], "title": g["title"], "sections": g["sections"], "points": len(pts), "hook": hook(g["sections"], ch)}
-        if g.get("pyq"): c["pyq"] = g["pyq"]
+        pq0 = {"main": list((g.get("pyq") or {}).get("main", [])), "adv": list((g.get("pyq") or {}).get("adv", []))}
+        for b in BANK.get(ch["id"], []):
+            if b.get("concept") != g["id"] or b.get("status") != "verified" or not PUB.get(b.get("source_id"), False): continue
+            if any(re.sub(r"\W+", "", plain(x["q"]).lower()) == re.sub(r"\W+", "", plain(b["q"]).lower()) for x in pq0["main"] + pq0["adv"]): continue
+            pq0["adv" if b.get("exam") == "JEE Advanced" else "main"].append({"t": b.get("t") or b.get("exam", ""), "hint": b.get("hint", ""), "type": b["type"], "q": b["q"], "o": b["o"], "a": b["a"], "s": b.get("s") or "Answer checked: " + b.get("answer_verified_by", ""), "src": b["src"]})
+        if pq0["main"] or pq0["adv"]: c["pyq"] = pq0; g = dict(g, pyq=pq0)
         if g.get("beyond"): c["beyond"] = g["beyond"]
         out.append(c)
         kw = " ".join(plain(p["t"]) for i in g["sections"] for p in ch["secs"][i]["p"])[:600]

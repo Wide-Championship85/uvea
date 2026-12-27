@@ -1,0 +1,9 @@
+# One https URL per line. HTML pages and PDF links both work. Lines starting with # are ignored.
+# Run: python3 tools/ultimate/scrape.py --seeds tools/ultimate/seeds.txt
+# Then: python3 tools/ultimate/link.py   and   python3 tools/ultimate/verify.py list
+#
+# Known real-PYQ pages (found earlier). Some show no answer key; those stay unverified until checked.
+https://competishun.com/jee-main-haloalkanes-pyq-2024-2025-2026/
+https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_1_1855dbf5403697f694c7c1e64b281477.pdf
+https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_2_c95a9003ce1ca80c4d4b4a3adc2b2252.pdf
+https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_3_0e5c3bc21471cbf8f12fa51363cf9585.pdf

@@ -46,3 +46,13 @@ UVEA Ultimate is now: **Physical / Organic / Inorganic tiles -> chapters -> conc
 - Concept page = `UVBook.open` in `site/scripts/uv-book.js`; items per concept: theory points, Beyond NCERT, Previous-year questions heading, then one item per question. Pages are paginated by DOM measurement (images preloaded first). Edit the look in that file's CSS string.
 - Questions must be real JEE Main / JEE Advanced PYQs with a source link (checker enforces the link). Never draft questions.
 - `?ch=<id>&book=1` is the whole-chapter book.
+
+
+## Collecting real previous-year questions (scrape -> link -> verify -> build)
+Only real JEE Main / JEE Advanced questions with a source link are ever published. Nothing is drafted by us.
+Run these on a computer with internet (the cloud sandbox cannot reach most question sites):
+1. `python3 tools/ultimate/scrape.py --seeds tools/ultimate/seeds.txt` (or `--url`, `--pdf paper.pdf --exam "JEE Main 2024 (27 Jan, Shift 1)" --source-url https://...`, or `--html saved_page.html --source-url https://...`). Polite: robots.txt, 1 request/second/host, stops on 403/429, no login or captcha bypass. Output: `tools/ultimate/inbox/*.json` (status `unverified`; picture-only questions are listed as skipped).
+2. Run `python3 -I tools/build_ultimate_v2.py` once so the concept list is current, then `python3 tools/ultimate/link.py`. Confident matches (TF-IDF cosine) go to `tools/ultimate/bank/<chapter>.json`; unsure ones go to `bank/review.json` (link by hand with `verify.py move`).
+3. `python3 tools/ultimate/verify.py list`, check each answer against chemistry or a second source, then `verify.py ok <id> --by "how it was checked"` (`--answer B` to correct the letter). No answer in the source = it stays unverified.
+4. `python3 -I tools/build_ultimate_v2.py && python3 -I tools/check_ultimate_v2.py`. The build ships a bank question only if status is `verified` AND its source has `publish_ok: true` in `tools/ultimate/sources.json` (new hosts are registered automatically with `publish_ok: false`, or true with `--publish-ok`).
+Test of the parser: `python3 -I tools/ultimate/test_scrape.py`. The older Codex files (`collect.py`, `parse_sathee.py`, `ingest.py`, `publish_staged.py`) write to the old data layout and are not used by the current pages.
