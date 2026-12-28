@@ -1,0 +1,32 @@
+[
+ {
+  "q": "11/13 Q.14 List-I shows four configurations, each consisting of a pair of ideal electric dipoles. Each dipole has a dipole moment of magnitude 𝑝, oriented as marked by arrows in the figures. In all the configurations the dipoles are fixed such that they are at a distance 2𝑟 apart along the 𝑥 direction. The midpoint of the line joining the two dipoles is 𝑋. The possible resultant electric fields 𝐸⃗ at 𝑋 are given in List-II. Choose the option that describes the correct match between the entries in List-I to those in List-II. List-I List-II (P) (1) 𝐸⃗ = 0 (Q) (2) 𝐸⃗ = − 𝑝 2𝜋𝜖0𝑟3 𝑗̂ (R) (3) 𝐸⃗ = − 𝑝 4𝜋𝜖0𝑟3 (𝑖̂ − 𝑗̂) (S) (4) 𝐸⃗ = 𝑝 4𝜋𝜖0𝑟3 (2𝑖̂ − 𝑗̂) (5) 𝐸⃗ = 𝑝 𝜋𝜖0𝑟3 𝑖̂",
+  "o": [
+   "P→3, Q→1, R→2, S→4",
+   "P→4, Q→5, R→3, S→1",
+   "P→2, Q→1, R→4, S→5",
+   "P→2, Q→1, R→3, S→5"
+  ],
+  "s": "",
+  "year": "2025",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2025 (Paper 1)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2025_1_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "86924ef71f93",
+  "hint": "",
+  "score": 0.217,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "cb",
+  "concept": "c12",
+  "concept_title": "Polarity of Bonds and Dipole Moment",
+  "auto": true
+ }
+]

@@ -39,6 +39,36 @@
       "publish_ok": false,
       "recorded_date": "2026-12-26",
       "terms_checked_date": null
+    },
+    {
+      "id": "competishun-com",
+      "name": "competishun.com",
+      "base_url": "https://competishun.com/",
+      "terms_url": "",
+      "terms_note": "added by scrape.py; page terms not recorded yet",
+      "publish_ok": false,
+      "recorded_date": "2026-12-28",
+      "terms_checked_date": null
+    },
+    {
+      "id": "image-static-collegedunia-com",
+      "name": "image-static.collegedunia.com",
+      "base_url": "https://image-static.collegedunia.com/",
+      "terms_url": "",
+      "terms_note": "added by scrape.py; page terms not recorded yet",
+      "publish_ok": false,
+      "recorded_date": "2026-12-28",
+      "terms_checked_date": null
+    },
+    {
+      "id": "jeeadv-ac-in",
+      "name": "jeeadv.ac.in",
+      "base_url": "https://jeeadv.ac.in/",
+      "terms_url": "",
+      "terms_note": "added by scrape.py; page terms not recorded yet",
+      "publish_ok": false,
+      "recorded_date": "2026-12-28",
+      "terms_checked_date": null
     }
   ]
 }

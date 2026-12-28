@@ -1,0 +1,62 @@
+[
+ {
+  "q": "Consider the given reaction, percentage yield of : a. b. c. d. (+4, -1) 13. An organic compound \"A\" on treatment with benzene sulphonyl chloride gives compound B. B is soluble in dil. NaOH solution. Compound A is :",
+  "o": [
+   "C₆H₅ - CH₂ - NH - CH₃",
+   "C₆H₅ - N(CH₃)₂",
+   "C₆H₅ - NH - CH₂ - CH₃",
+   "C₆H₅ - CH₂ - NH₂"
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_1_1855dbf5403697f694c7c1e64b281477.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "26f7a4cbdb53",
+  "hint": "",
+  "score": 0.222,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "sol",
+  "concept": "c3",
+  "concept_title": "Mass Percentage, Volume Percentage & ppm",
+  "auto": true
+ },
+ {
+  "q": "(+4, -1) 30. The total number of compounds from below when treated with hot KMnO4 giving benzoic acid is: (+4, -1) > > > > > > NaNO 2 CHCl 3 KOH",
+  "o": [
+   "6",
+   "3",
+   "5",
+   "4"
+  ],
+  "s": "",
+  "a": [
+   1
+  ],
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_1_1855dbf5403697f694c7c1e64b281477.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "source",
+  "id": "60ae5e34015d",
+  "hint": "",
+  "score": 0.152,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "sol",
+  "concept": "c10",
+  "concept_title": "Conclusions from Total Vapour Pressure Equation & Fig. 2.3",
+  "auto": true
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "q": "The cubic unit cell structure of a compound containing cation M and anion X is shown below. When compared to the anion, the cation has smaller ionic radius. Choose the correct statement(s).",
+  "o": [
+   "The empirical formula of the compound is MX.",
+   "The cation M and anion X have different coordination geometries.",
+   "The ratio of M-X bond length to the cubic unit cell edge length is 0.866.",
+   "The ratio of the ionic radii of cation M to anion X is 0.414."
+  ],
+  "s": "",
+  "year": "2020",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2020 (Paper 1)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2020_1_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "1110e8b0cb37",
+  "hint": "",
+  "score": 0.281,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "cp",
+  "concept": "c7",
+  "concept_title": "Ionic radius and isoelectronic species",
+  "auto": true
+ }
+]

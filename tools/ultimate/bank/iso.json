@@ -1,0 +1,62 @@
+[
+ {
+  "q": "1/12 SECTION 1 (Maximum Marks: 12) • This section contains FOUR (04) questions. • Each question has FOUR options",
+  "o": [
+   "",
+   "",
+   "and",
+   ". ONLY ONE of these four options is the correct"
+  ],
+  "s": "",
+  "year": "2024",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2024 (Paper 1)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2024_1_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "3d1a1eeadc95",
+  "hint": "",
+  "score": 0.134,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "iso",
+  "concept": "c2",
+  "concept_title": "Isomerism & 12.6.1 Structural Isomerism",
+  "auto": true
+ },
+ {
+  "q": "1/6 SECTION 1 (Maximum Marks: 12)  This section contains FOUR (04) questions.  Each question has FOUR options",
+  "o": [
+   "",
+   "",
+   "and",
+   ". ONLY ONE of these four options is the correct"
+  ],
+  "s": "",
+  "year": "2025",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2025 (Paper 2)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2025_2_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "feeaf92b61f3",
+  "hint": "",
+  "score": 0.141,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "iso",
+  "concept": "c2",
+  "concept_title": "Isomerism & 12.6.1 Structural Isomerism",
+  "auto": true
+ }
+]

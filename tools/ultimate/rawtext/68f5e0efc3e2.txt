@@ -1,0 +1,423 @@
+# https://competishun.com/jee-main-haloalkanes-pyq-2024-2025-2026/
+Haloalkanes PYQs 2024, 2025, 2026 with Solutions Skip to content
+Study Material
+JEE Main Haloalkanes PYQs 2024, 2025 and 2026: All Questions with Solutions
+By Competishun Nov 21, 2026 31 min read
+JEE Main Haloalkanes PYQs 2024, 2025 and 2026: All Questions with Solutions
+Verified JEE Main Haloalkanes questions from 2024, 2025 and 2026, shift by shift. The 2024, 2025 and 2026 sets are interactive now: pick an option or enter a number and check instantly. Attempt timed, check the method only after answering, and log every miss by pattern.
+Score: 0 correct out of 0 attempted ( interactive questions)Reset
+2024 Questions 2025 Questions 2026 Questions
+How to use this quiz
+1. Attempt one year timed, without looking at the method.
+2. Click an option, or type a number and press Check, for instant right or wrong feedback.
+3. Read the short method only after answering, then log the miss by pattern.
+4. Rework your weak patterns the same day, then reattempt the year.
+2024 Questions (19)
+Q127 Jan 2024, Shift 1
+The correct statement regarding nucleophilic substitution reaction in a chiral alkyl halide is ;
+A Retention occurs in S_N1 reaction and inversion occurs in S_N2 reaction.B Racemisation occurs in S_N1 reaction and retention occurs in S_N2 reaction.C Racemisation occurs in both S_N1 and S_N2 reactions.D Racemisation occurs in S_N1 reaction and inversion occurs in S_N2 reaction
+Correct option: D. Method: In a chiral alkyl halide, SN_1 gives racemisation (attack from both faces of the planar carbocation) and SN_2 gives inversion of configuration (back-side attack). Racemisation occurs in SN_1 and inversion occurs in SN_2.
+Q227 Jan 2024, Shift 2
+Identify B formed in the reaction. Cl-(CH_2)_4-Cl excess NH_3 → A NaOH → B+H_2O+NaCl The four options are: (1) pyrrolidine, (2) H_2N-(CH_2)_4-NH_2, (3) ClH_3N-(CH_2)_4-NH_3Cl (the dihydrochloride), (4) two pyrrolidine rings joined by an N-N bond.
+[IMG]
+ABCD
+Correct option: B. Method: Excess ammonia converts 1,4-dichlorobutane to the diammonium salt Cl^− +H_3N-(CH_2)_4-NH_3^+ Cl^− (A). NaOH liberates the free diamine H_2N-(CH_2)_4-NH_2 (B).
+Q327 Jan 2024, Shift 2
+Which among the following halide/s will not show S_N 1 reaction: Four halides: (A) allyl chloride, (B) 1-chloroprop-1-ene, (C) benzyl chloride, (D) isopropyl chloride.
+[IMG]
+A (A), (B) and (D) onlyB (A) and (B) onlyC (B) and (C) onlyD (B) only
+Correct option: D. Method: SN_1 needs a stable carbocation. The vinylic cation CH_3-CH=CH^+ is very unstable, so 1-chloroprop-1-ene (B) cannot undergo SN_1. Allyl chloride, benzyl chloride and isopropyl chloride all form stable carbocations. Only (B) will not show SN_1.
+Q429 Jan 2024, Shift 2
+Alkyl halide is converted into alkyl isocyanide by reaction with
+A NaCNB NH_4CNC KCND AgCN
+Correct option: D. Method: AgCN is covalent, so the cyanide ion bonds through nitrogen and the alkyl halide is converted to the alkyl isocyanide. NaCN and KCN are ionic and give the nitrile.
+Q530 Jan 2024, Shift 1
+Compound A formed in the following reaction reacts with B gives the product C. Find out A and B. CH_3-C≡CH + Na gives A; A with B gives CH_3-C≡C-CH_2-CH_2-CH_3 (C).
+[IMG]
+A A = CH_3-C≡C⁻ Na⁺, B = CH_3-CH_2-CH_2-BrB A=CH_3-CH=CH_2, B=CH_3-CH_2-CH_2-BrC A=CH_3-CH_2-CH_3, B=CH_3-C ≡ CHD A = CH_3-C≡C⁻ Na⁺, B = CH_3-CH_2-CH_3
+Correct option: A. Method: Propyne reacts with Na to give sodium propynide, CH_3-C≡C^− Na^+ (A). It displaces bromide from n-propyl bromide (B) by SN_2 to give pent-2-yne, CH_3-C≡C-CH_2-CH_2-CH_3 (C).
+Q630 Jan 2024, Shift 1
+Given below are two statement one is labeled as Assertion (A) and the other is labeled as Reason (R). Assertion (A): CH_2=CH-CH_2-Cl is an example of allyl halide Reason (R): Allyl halides are the compounds in which the halogen atom is attached to sp^2 hybridised carbon atom. In the light of the two above statements, choose the most appropriate answer from the options given below:
+A (A) is true but (R) is falseB Both (A) and (R) are true but (R) is not the correct explanation of (A)C (A) is false but (R) is trueD Both (A) and (R) are true and (R) is the correct explanation of (A)
+Correct option: A. Method: Assertion (A) is true: CH_2=CH-CH_2-Cl is an allyl halide. Reason (R) is false: in an allyl halide the halogen is attached to an sp3 hybridised carbon atom next to the double bond, not to an sp2 carbon. (A) is true but (R) is false.
+Q730 Jan 2024, Shift 1
+Example of vinylic halide is Four structures numbered (1) to (4), matching options a to d: (1) X on the exocyclic double-bond carbon of methylenecyclohexane; (2) CH_2X on a cyclohexene ring; (3) X on a benzene ring; (4) X on a cyclohexene ring carbon.
+[IMG]
+A aB bC cD d
+Correct option: A. Method: A vinylic halide has the halogen attached directly to an sp2 hybridised carbon of a carbon-carbon double bond. Structure (1), with X on the exocyclic double-bond carbon, is the vinylic halide. Structures (2) and (4) are allyl halides and (3) is an aryl halide.
+Q830 Jan 2024, Shift 2
+Given below are two statements: Statement-I: High concentration of strong nucleophilic reagent with secondary alkyl halides which do not have bulky substituents will follow S_N 2 mechanism. Statement - II: A secondary alkyl halide when treated with a large excess of ethanol follows S_N 1 mechanism. In the light of the above statements, choose the most appropriate from the questions given below:
+A Statement I is true but Statement II is false.B Statement I is false but Statement II is true.C Both statement I and Statement II are false.D Both statement I and Statement II are true.
+Correct option: D. Method: Statement I is true: the rate of SN_2 is proportional to [R-X][Nu^−], so a high concentration of a strong nucleophile favours SN_2 with a secondary alkyl halide that has no bulky substituents. Statement II is true: solvolysis of a secondary alkyl halide in a large excess of ethanol follows the SN_1 path. Both statements are true.
+Q931 Jan 2024, Shift 1
+The total number of hydrogen atoms in product A and product B is ________ . CH_3CH_2Br + NaOH gives product A with C_2H_5OH and product B with H_2O.
+[IMG]
+Check
+Answer: 10. Method: With ethanol, NaOH gives ethene (A) by elimination; with water, NaOH gives ethanol (B) by substitution. Ethene has 4 hydrogen atoms and ethanol has 6, so the total is 4 + 6 = 10.
+Q1031 Jan 2024, Shift 1
+The product (C) in the below mentioned reaction is: CH_3-CH_2-CH_2-Br is treated with alc. KOH with heat to give A; A is treated with HBr to give B; B is treated with aq. KOH with heat to give C.
+[IMG]
+A Propan-1-olB PropeneC PropyneD Propan-2-ol
+Correct option: D. Method: n-Propyl bromide with alcoholic KOH gives propene (A); HBr adds by Markovnikov addition to give 2-bromopropane (B); aqueous KOH gives propan-2-ol (C).
+Q1131 Jan 2024, Shift 2
+Identify A and B in the following reaction sequence. Bromobenzene is treated with conc. HNO_3 to give A; A is treated with (i) NaOH and (ii) HCl to give B. The four options give pairs (A, B) numbered (1) to (4).
+[IMG]
+[IMG]
+ABCD
+Correct option: A. Method: Bromobenzene with concentrated HNO_3 gives 2,4,6-trinitrobromobenzene (A). A with NaOH followed by HCl gives picric acid, 2,4,6-trinitrophenol (B). A is 2,4,6-trinitrobromobenzene and B is 2,4,6-trinitrophenol, option (1).
+Q121 Feb 2024, Shift 2
+Match List - I with List - II. Choose the correct answer from the options given below : List-I: (A) Carbon tetrachloride, (B) Methylene chloride, (C) DDT, (D) Freons. List-II: (I) Paint remover, (II) Refrigerators and air conditioners, (III) Fire extinguisher, (IV) Non-biodegradable insecticide.
+[IMG]
+A (A)-(I), (B), (II), (C)-(III), (D)-(IV)B (A)-(III), (B)-(I), (C)-(IV), (D)-( II)C (A)-(IV), (B)-(III), (C)-(II), (D)-(I)D (A)-( II), (B)-(III), (C)-(I), (D)-(IV)
+Correct option: B. Method: CCl_4 is used as a fire extinguisher, so A-III. CH_2Cl_2 is used as a paint remover, so B-I. DDT is a non-biodegradable insecticide, so C-IV. Freons are used in refrigerators and air conditioners, so D-II. (A)-(III), (B)-(I), (C)-(IV), (D)-(II).
+Q134 Apr 2024, Shift 1
+Given below are two statements one is labelled as Assertion (A) and the other is labelled as Reason (R): Assertion (A) - S_N 2 reaction of C_6H_5CH_2Br occurs more readily than the S_N 2 reaction of CH_3CH_2Br Reason (R): The partially bonded unhybridized p-orbital that develops in the trigonal bipyramidal transition state is stabilized by conjugation with the phenyl ring. In the light of the above statements, choose the most appropriate answer from the options given below:
+A (A) is not correct but (R) is correctB Both (A) and (R) are correct but (R) is not the correct explanation of (A)C Both (A) and (R) are correct and (R) is the correct explanation of (A)D (A) is correct but (R) is not correct
+Correct option: C. Method: The benzyl group stabilises the partially bonded unhybridised p-orbital in the trigonal bipyramidal SN_2 transition state by conjugation with the phenyl ring, so benzyl bromide reacts faster than ethyl bromide. Both (A) and (R) are correct and (R) is the correct explanation of (A).
+Q146 Apr 2024, Shift 1
+The major products from the following reaction sequence are product A and product B. The total sum of π electrons in product A and product B are________(nearest integer) Cyclohexene is treated with (i) Br_2 and (ii) alc. KOH (3 eq.) to give B, and with (i) Br_2 and (ii) prop-2-yn-1-ol sodium salt (1.0 eq.) to give A.
+[IMG]
+Check
+Answer: 8. Method: Cyclohexene adds Br_2 to give trans-1,2-dibromocyclohexane. With the propargyl alkoxide (1.0 eq.) one bromine is displaced by SN_2 to give A, 2-bromo-1-(prop-2-yn-1-yloxy)cyclohexane, which has 4 π electrons (the triple bond). With alcoholic KOH (3 eq.) both HBr molecules are eliminated to give B, cyclohexa-1,3-diene, which has 4 π electrons. The total sum is 4 + 4 = 8.
+Q156 Apr 2024, Shift 1
+Match List I with List II : Choose the correct answer from the options given below : List-I: (A) Iodoform, (B) Carbon tetrachloride, (C) CFC, (D) DDT. List-II: (I) Fire extinguisher, (II) Insecticide, (III) Antiseptic, (IV) Refrigerants.
+[IMG]
+A A-I, B-II, C-III, D-IVB A-III, B-II, C-IV, D-IC A-III, B-I, C-IV, D-IID A-II, B-IV, C-I, D-III
+Correct option: C. Method: Iodoform is used as an antiseptic, so A-III. Carbon tetrachloride is used as a fire extinguisher, so B-I. CFCs are used as refrigerants, so C-IV. DDT is used as an insecticide, so D-II. A-III, B-I, C-IV, D-II.
+Q168 Apr 2024, Shift 1
+Major product B of the following reaction has ____ π-bonds. Ethylbenzene is oxidised with KMnO_4-KOH with heat to give (A); (A) is nitrated with HNO_3/H_2SO_4 to give (B).
+[IMG]
+Check
+Answer: 5. Method: Hot alkaline KMnO_4 oxidises the ethyl side chain of ethylbenzene to a carboxyl group, so A is benzoic acid (as the potassium salt). The COOH group is meta-directing, so nitration gives B, 3-nitrobenzoic acid. The π bonds in B are 3 in the benzene ring, 1 in the C=O bond and 1 in the N=O bond of the nitro group, a total of 5.
+Q178 Apr 2024, Shift 1
+Which among the following compounds will undergo fastest S_N 2 reaction. Four bromides numbered (1) to (4): (1) 2-bromo-2-cyclobutylpropane, (2) 1-bromo-1-methylcyclobutane, (3) (bromomethyl)cyclobutane, (4) 1-bromo-1-cyclobutylethane.
+[IMG]
+ABCD
+Correct option: C. Method: The rate of SN_2 is Me-X > 1°-X > 2°-X > 3°-X. The fastest is the primary bromide (bromomethyl)cyclobutane, option (3).
+Q189 Apr 2024, Shift 1
+In the following sequence of reaction, the major products B and C respectively are : 1-Bromo-3-chlorocyclobutane is treated with Na/Et_2O to give A; A is treated with (i) Mg/Et_2O and (ii) D_2O to give B, and with CoF_2 to give C. The four options give pairs (B, C) numbered (1) to (4): (1) 3,3'-dideuterio-1,1'-bi(cyclobutyl) and 3,3'-difluoro-1,1'-bi(cyclobutyl); (2) 1,3-dideuterio-bicyclo[1.1.0]butane and 3,3'-difluoro-1,1'-bi(cyclobutyl); (3) 1,3-dideuterocyclobutane and 1,3-difluorocyclobutane; (4) bicyclo[1.1.0]butane and 1,3-difluorocyclobutane.
+[IMG]
+[IMG]
+ABCD
+Correct option: A. Method: Sodium attacks the more reactive C-Br bond, and intermolecular Wurtz coupling of two 3-chlorocyclobutyl units gives A, 3,3'-dichloro-1,1'-bi(cyclobutyl). Mg in dry ether converts both C-Cl bonds to Grignard reagents and D_2O replaces each by D, so B is 3,3'-dideuterio-1,1'-bi(cyclobutyl). CoF_2 exchanges both chlorines for fluorine (Swarts reaction), so C is 3,3'-difluoro-1,1'-bi(cyclobutyl).
+Q199 Apr 2024, Shift 1
+Identify (B) and (C) and how are (A) and (C) related (B) and (C) ? 1-Bromo-2-(4-bromophenyl)ethane is treated with alc. NaOH to give (B); (B) is treated with HBr/ether to give (C). The four options give pairs (B, C) with a relation label: (1) B is 4-hydroxyphenyl-CH_2CH_2Br and C is 4-hydroxyphenyl-CH_2CH_2OH, functional group isomers; (2) B is 4-hydroxyphenyl-CH_2CH_2Br and C is 1-(4-hydroxyphenyl)-1-bromoethane, Derivative; (3) B is 4-bromostyrene and C is 1-bromo-1-(4-bromophenyl)ethane, position isomers; (4) B is 4-bromostyrene and C is 1-bromo-2-(4-bromophenyl)ethane, chain isomers.
+[IMG]
+[IMG]
+ABCD
+Correct option: C. Method: Alcoholic NaOH eliminates HBr from 1-bromo-2-(4-bromophenyl)ethane to give (B), 4-bromostyrene. HBr in ether adds to the alkene by Markovnikov addition to give (C), 1-bromo-1-(4-bromophenyl)ethane. (A) and (C) are position isomers (the bromine has moved from the terminal carbon to the benzylic carbon).
+MOST POPULARJEE MAIN 2027
+UPO
+Unique PYQs Only. Solve only what is new.
+✓4,348 unique PYQs
+✓Repeated questions grouped in clusters
+Explore UPO
+VIDEO + TEXTJEE MAIN 2027
+PYQ Express
+Every JEE Main PYQ in one place.
+✓10,000+ PCM PYQs
+✓Physics, Chemistry, Maths
+Explore PYQs
+2025 Questions (15)
+Q122 Jan 2025, Shift 1
+Given below are two statements : Statement I: CH_3-O-CH_2-Cl undergoes SN_1 reaction though it is a primary halide. Statement II: (CH_3)_3C-CH_2-Cl (neopentyl chloride) will not undergo SN_2 reaction very easily though it is a primary halide.
+[IMG]
+A Statement I is correct but Statement II is incorrectB Both Statement I and Statement II are correctC Statement I is incorrect but Statement II is correctD Both Statement I and Statement II are incorrect
+Correct option: B. Method: Statement I is true: CH_3-O-CH_2-Cl undergoes SN_1 readily because the CH_3-O-CH_2^+ carbocation is highly stabilised by resonance with the oxygen lone pair, even though it is a primary halide. Statement II is true: neopentyl chloride is a primary halide but undergoes SN_2 very slowly because it is sterically crowded. Both statements are correct.
+Q222 Jan 2025, Shift 2
+The maximum number of RBr producing 2-methylbutane by above sequence of reactions is _______ . (Consider the structural isomers only) RBr is treated with (i) Mg, dry ether and (ii) H_2O to give 2-methylbutane.
+[IMG]
+A 5B 3C 1D 4
+Correct option: D. Method: RBr gives 2-methylbutane on treatment with Mg/dry ether followed by H_2O, so R is a butyl group of the 2-methylbutane skeleton. Four structural isomers of RBr are possible: 1-bromo-2-methylbutane, 2-bromo-2-methylbutane, 2-bromo-3-methylbutane and 1-bromo-3-methylbutane. The maximum number is 4.
+Q323 Jan 2025, Shift 2
+The ascending order of relative rate of solvolysis of following compounds is : Four bromides: (A) a tetramethyl-substituted bromocyclohexane, (B) 1-bromo-4-methyl-1,2,3,4-tetrahydronaphthalene, (C) benzhydryl bromide, (D) 2-bromo-3-methylpentane.
+[IMG]
+A (C) < (D) < (B) < (A)B (C) < (B) < (A) < (D)C (D) < (A) < (B) < (C)D (D) < (B) < (A) < (C)
+Correct option: C. Method: Solvolysis (SN_1) follows carbocation stability: the benzhydryl cation (C) is most stable, then the benzylic tetralin cation (B), then the tertiary cyclohexyl cation (A), then the secondary cation (D). The ascending order is (D) < (A) < (B) < (C).
+Q423 Jan 2025, Shift 2
+Identify the products [A] and [B], respectively in the following reaction: Chlorobenzene is treated with (i) NaOH, 623 K, 300 atm and (ii) H^+ to give [A]; [A] is treated with Na_2Cr_2O_7/H_2SO_4 to give [B]. The four options give pairs ([A], [B]) numbered (1) to (4).
+[IMG]
+[IMG]
+ABCD
+Correct option: C. Method: Chlorobenzene with NaOH at 623 K and 300 atm followed by H^+ (Dow process) gives phenol (A). Phenol on oxidation with Na_2Cr_2O_7/H_2SO_4 gives p-benzoquinone (B). A is phenol and B is p-benzoquinone.
+Q524 Jan 2025, Shift 2
+The structure of the major product formed in the following reaction is: 3-Bromo-5-iodobenzyl chloride is treated with AgCN to give the major product. The four options are structures numbered (1) to (4): (1) 3-cyano-5-iodobenzyl chloride, (2) 3-bromo-5-iodobenzyl isocyanide, (3) 3-bromo-5-cyanobenzyl chloride, (4) 3-bromo-5-iodobenzyl cyanide.
+[IMG]
+[IMG]
+ABCD
+Correct option: B. Method: AgCN is covalent, so the cyanide ion attacks through nitrogen to give the isocyanide. The major product is 3-bromo-5-iodobenzyl isocyanide (CH_2NC with I and Br retained on the ring), option (2).
+Q628 Jan 2025, Shift 1
+The products A and B in the following reactions, respectively are n-Propyl bromide is treated with AgNO_2 to give A and with AgCN to give B.
+[IMG]
+A CH_3 - CH_2 - CH_2 - NO_2,CH_3 - CH_2 - CH_2 - NCB CH_3 - CH_2 - CH_2 - NO_2,CH_3 - CH_2 - CH_2 - CNC CH_3 - CH_2 - CH_2 - ONO,CH_3 - CH_2 - CH_2 - NCD CH_3 - CH_2 - CH_2 - ONO,CH_3 - CH_2 - CH_2 - CN
+Correct option: A. Method: AgNO_2 is covalent, so the nitrite ion attacks through nitrogen to give the nitroalkane CH_3CH_2CH_2NO_2 (A). AgCN is covalent, so the cyanide ion attacks through nitrogen to give the isocyanide CH_3CH_2CH_2NC (B).
+Q728 Jan 2025, Shift 1
+Given below are two statements: Statement I: Et_2N-CH_2CH_2Cl undergoes alkaline hydrolysis at a faster rate than Et_2CH-CH_2CH_2Cl. Statement II: In Et_2N-CH_2CH_2Cl, intramolecular substitution takes place first by involving the lone pair of electrons on nitrogen.
+[IMG]
+A Both Statement I and Statement II are correctB Statement I is correct but Statement II is incorrectC Statement I is incorrect but Statement II is correctD Both Statement I and Statement II are incorrect
+Correct option: A. Method: Statement I is true: the nitrogen lone pair displaces chloride intramolecularly, so Et_2N-CH_2CH_2Cl hydrolyses faster than Et_2CH-CH_2CH_2Cl. Statement II is true: the faster hydrolysis is due to intramolecular substitution (neighbouring group participation) by the nitrogen lone pair. Both statements are correct.
+Q828 Jan 2025, Shift 2
+The major product of the following reaction is : A dibromide (Ph-CH(CH_3)-CHBr-CHBr-CH_2CH_3) is treated with excess KOH/EtOH with heat to give the major product.
+[IMG]
+A 2-Phenylhepta-2,4-dieneB 6-Phenylhepta-2,4-dieneC 6-Phenylhepta-3,5-dieneD 2-Phenylhepta-2,5-diene
+Correct option: A. Method: Excess KOH/EtOH with heat removes both HBr molecules from the dibromide to give the conjugated diene 2-phenylhepta-2,4-diene.
+Q929 Jan 2025, Shift 2
+Which among the following halides will generate the most stable carbocation in the nucleophilic substitution reaction? Four bromides: (1) triphenylmethyl bromide, (2) benzyl bromide, (3) but-3-enyl bromide, (4) cyclohex-2-enylmethyl bromide.
+[IMG]
+ABCD
+Correct option: A. Method: Carbocation stability follows Ph_3C^+ > PhCH_2^+ > cyclohex-2-enyl-CH_2^+ > allyl+. The triphenylmethyl cation (option 1) is the most stable, so triphenylmethyl bromide generates the most stable carbocation.
+Q103 Apr 2025, Shift 2
+In the following series of reactions identify the major products A & B respectively Bromobenzene is sulfonated with SO_3/H_2SO_4 to give A; A is brominated with Br_2/Fe to give B. The four options give pairs of structures (A, B) numbered (1) to (4).
+[IMG]
+[IMG]
+ABCD
+Correct option: B. Method: Sulfonation of bromobenzene gives 4-bromobenzenesulfonic acid (A) as the major product (the para position is favoured). Bromination of A with Br_2/Fe puts the second bromine ortho to the sulfonic acid group to give 3,4-dibromobenzenesulfonic acid (B). Both steps are electrophilic substitution.
+Q114 Apr 2025, Shift 1
+Predict the major product of the following reaction sequence:- Methylcyclohexane is treated with (1) Br_2/hv, (2) alcoholic KOH with heat, (3) HBr/R-O-O-R. The four options are: (A) 2-bromo-1-methylcyclohexane, (B) 1-bromo-1-methylcyclohexane, (C) bromocycloheptane, (D) (bromomethyl)cyclohexane.
+[IMG]
+[IMG]
+ABCD
+Correct option: A. Method: Br_2/hv brominates methylcyclohexane at the tertiary position to give 1-bromo-1-methylcyclohexane; alcoholic KOH eliminates HBr to give 1-methylcyclohex-1-ene; HBr with peroxide adds by anti-Markovnikov addition (peroxide effect) to give 2-bromo-1-methylcyclohexane, option (A).
+Q124 Apr 2025, Shift 2
+Given below are two statements : Statement (I) : Alcohols are formed when alkyl chlorides are treated with aqueous potassium hydroxide by elimination reaction. Statement (II) : In alcoholic potassium hydroxide, alkyl chlorides form alkenes by abstracting the hydrogen from the β-carbon. In the light of the above statements, choose the most appropriate answer from the options given below :
+A Both Statement I and Statement II are incorrectB Statement I is incorrect but Statement II is correctC Both Statement I and Statement II are correctD Statement I is correct but Statement II is incorrect
+Correct option: B. Method: Statement I is incorrect: aqueous KOH converts alkyl chlorides to alcohols by substitution (SN), not elimination. Statement II is correct: alcoholic KOH abstracts a beta-hydrogen to give an alkene by elimination. Statement I is incorrect but Statement II is correct.
+Q137 Apr 2025, Shift 1
+The reactions which cannot be applied to prepare an alkene by elimination, are. Choose the correct answer from the options given below: Five reactions: (A) 2-bromo-1-methylcyclohexane with NaOEt; (B) 2-bromobutane with aqueous KOH; (C) tert-butyl bromide with NaOMe; (D) phenol with Na_2Cr_2O_7/H_2SO_4; (E) tert-butyl alcohol with Cu at 573 K.
+[IMG]
+A A, C & D OnlyB B & E OnlyC B & D OnlyD B, C & D Only
+Correct option: C. Method: A gives an alkene by E_2 with NaOEt. B gives an alcohol by SN_2 with aqueous KOH, not an alkene. C gives an alkene by E_2 with NaOMe. D gives p-benzoquinone on oxidation with Na_2Cr_2O_7/H_2SO_4, not an alkene. E gives an alkene (isobutene) by dehydration with Cu at 573 K. The reactions that cannot give an alkene are B and D only.
+Q148 Apr 2025, Shift 2
+Which one of the following reactions will not lead to the desired ether formation in major proportion? (iso- Bu ⇒ isobutyl, sec -Bu ⇒ sec-butyl, nPr ⇒ n- propyl, ^tBu ⇒ tert-butyl, Et ⇒ ethyl Four Williamson ether syntheses: (1) t-BuO^− Na^+ + EtBr gives t-Bu-O-Et; (2) PhO^− Na^+ + n-PrBr gives n-Pr-O-Ph; (3) cyclohexyl-O^− Na^+ + CH_3Br gives cyclohexyl-O-CH_3; (4) iso-BuO^− Na^+ + sec-BuBr gives sec-Bu-O-iso-Bu.
+[IMG]
+ABCD
+Correct option: D. Method: Williamson ether synthesis needs an SN_2 displacement. In option (4), isobutyl oxide ion with sec-butyl bromide gives elimination (but-2-ene) as the major product instead of the ether, so it will not lead to the desired ether. Options (1), (2) and (3) all give the ether by SN_2.
+Q158 Apr 2025, Shift 2
+Choose the correct set of reagents for the following conversion. Ethylbenzene is converted to p-bromostyrene (4-bromophenyl-CH=CH_2).
+[IMG]
+A Cl_2 / Fe ; Br_2 / anhy. AlCl_3 ; aq. KOHB Cl_2 / anhy. AlCl_3 ; Br_2 / Fe; alc. KOHC Br_2 / Fe ; Cl_2, Δ; alc. KOHD Br_2 / anhy. AlCl_3 ; Cl_2, Δ; aq. KOH
+Correct option: C. Method: Br_2/Fe brominates ethylbenzene at the para position; Cl_2 with heat chlorinates the benzylic position; alcoholic KOH eliminates HCl to give p-bromostyrene. The reagents are Br_2/Fe, Cl_2, heat and alc. KOH.
+BESTJEE MAIN 2027
+JEE Mates
+Online Mock Test Series.
+✓50 online mock tests
+✓Video solutions + analysis
+Join Now
+JEE MAIN 2027
+UTS
+Ultimate Test Series.
+✓20 full mocks + 6 special tests
+✓Projected percentile after every test
+Join Now
+2026 Questions (18)
+Q121 Jan 2026, Shift 2
+The correct order of the rate of the reaction for the following reaction with respect to nucleophiles is : CH_3Br+Nu^− → CH_3Nu+Br^−
+A PhO^−>^− OH>CH_3COO^−>ClO_4^−B ClO_4^−>CH_3COO^−> ^− OH>PhO^−C CH_3COO^−>PhO^−> ^− OH>ClO_4^−D ^− OH>PhO^−>CH_3COO^−>ClO_4^−
+Correct option: D. Method: Nucleophilicity is the reverse of anion stability: the more stable the anion, the weaker its nucleophilicity. Anion stability is ClO_4^− > CH_3COO^− > PhO^− > OH^−, so the nucleophilicity order is OH^− > PhO^− > CH_3COO^− > ClO_4^−.
+Q221 Jan 2026, Shift 2
+The correct order of reactivity of the following benzyl halides towards reaction with KCN is : Four benzyl bromides: (a) p-hydroxybenzyl bromide, (b) p-aminobenzyl bromide, (c) p-nitrobenzyl bromide, (d) m-nitrobenzyl bromide.
+[IMG]
+A a > b > c > dB b > a > d > cC b > a > c > dD a > b > d > c
+Correct option: B. Method: This is an SN_1 reaction, so the rate follows carbocation stability. The p-amino group (b) stabilises the benzyl cation most, then p-hydroxy (a); the nitro groups destabilise it, with the meta isomer (d) less destabilising than the para isomer (c). The order is b > a > d > c.
+Q322 Jan 2026, Shift 1
+As compared with chlorocyclohexane, which of the following statements correctly apply to chlorobenzene? A. The magnitude of negative charge is more on chlorine atom. B. The C-Cl bond has partial double bond character. C. C-Cl bond is less polar. D. C-Cl bond is longer due to repulsion between delocalised electrons of the aromatic ring and lone pairs of electrons of chlorine. E . The C-Cl bond is formed using sp^2 hybridised orbital of carbon. Choose the correct answer from the options given below:
+A A, C and E OnlyB B, C and D OnlyC A, D and E OnlyD B, C and E Only
+Correct option: D. Method: Chlorobenzene is less polar than chlorocyclohexane (C is correct) and its C-Cl bond has partial double bond character (B is correct); the bond is formed using an sp2 hybridised orbital of carbon (E is correct). A is incorrect (the negative charge is not greater on the chlorine of chlorobenzene) and D is incorrect (the C-Cl bond in chlorobenzene is shorter, not longer). B, C and E only.
+Q422 Jan 2026, Shift 1
+The correct order of the rate of reaction of the following reactants with nucleophile by S_N 1 mechanism is : (Given : Structures I and II are rigid) Four bromides: (I) and (II) are bridged bicyclic tertiary bromides, (III) is tert-butyl bromide and (IV) is triphenylmethyl bromide.
+[IMG]
+A IV < III < II < IB III < I < II < IVC II < I < III < IVD I < II < III < IV
+Correct option: C. Method: The rate of SN_1 follows carbocation stability. (I) and (II) are bridgehead bromides whose carbocations are unstable by Bredt's rule, with (I) more stable than (II) because of a greater +I effect. (III) is tert-butyl bromide and (IV) is triphenylmethyl bromide, whose carbocation is the most stable. The order is (II) < (I) < (III) < (IV).
+Q522 Jan 2026, Shift 1
+The correct order of reactivity of CH_3Br in methanol with the following nucleophiles is F^−, I^−, C_2H_5O^−and C_6H_5O^−
+A I^−>C_6H_5O^−>F^−>C_2H_5O^−B I^−>C_2H_5O^−>C_6H_5O^−>F^−C I^−>C_2H_5O^−>F^−>C_6H_5O^−D I^−>F^−>C_6H_5O^−>C_2H_5O^−
+Correct option: B. Method: In methanol (a polar protic solvent), nucleophilicity follows I^− > C_2H_5O^− > C_6H_5O^− > F^−.
+Q622 Jan 2026, Shift 2
+Consider the following reaction : The product Y formed is : 1,2-Dibromopentane is treated with 2NaNH_2 to give X; X is then treated with (i) NaNH_2 and (ii) isopropyl bromide to give Y.
+[IMG]
+A 5-methylhex-2-yneB 2-methylhex-3-yneC Isopropylbut-1-yneD 2-methylhex-2-yne
+Correct option: B. Method: 1,2-Dibromopentane with 2NaNH_2 undergoes double dehydrohalogenation to give pent-1-yne (X). NaNH_2 converts the terminal alkyne to its sodium salt, which displaces bromide from isopropyl bromide by SN_2 to give 2-methylhex-3-yne (Y).
+Q723 Jan 2026, Shift 1
+Consider all the structural isomers with molecular formula C_5H_11Br are separately treated with KOH(aq) to give respective substitution products, without any rearrangement. The number of products which can exhibit optical isomerism from these is ____ .
+Check
+Answer: 3. Method: The eight structural isomers of C_5H_11Br give eight alcohols with aqueous KOH. Three of these alcohols are chiral and can exhibit optical isomerism: pentan-2-ol, 2-methylbutan-1-ol and 3-methylbutan-2-ol. The number is 3.
+Q823 Jan 2026, Shift 1
+The correct sequence of reagents for the above conversion of X to Y is : X is 1-bromo-1-phenylethane (Ph-CHBr-CH_3); it is converted to Y, phenylacetic acid (Ph-CH_2-COOH).
+[IMG]
+A (i) NaOH(aq) (ii) Jones reagent (iii) H_3O^+B B_2H_6 / H_2O_2 (ii) NaOEt (iii) Jones reagentC (i) Jones reagent (ii) NaOEt (iii) Hot KMnO_4 / KOHD (i) NaOEt (ii) B_2H_6 / H_2O_2 (iii) Jones reagent
+Correct option: D. Method: (i) NaOEt eliminates HBr from 1-bromo-1-phenylethane to give styrene. (ii) B_2H_6/H_2O_2 (hydroboration-oxidation) converts styrene to 2-phenylethanol. (iii) Jones reagent oxidises the primary alcohol to phenylacetic acid (Y).
+Q923 Jan 2026, Shift 2
+A cyclopentane ring bearing two Br atoms on adjacent carbons, an ethyl group and a methyl group, is treated with (i) Zn, heat and then (ii) HBr to give major product (P). Identify (P). The four options are cyclopentane structures numbered (1) to (4).
+[IMG]
+[IMG]
+ABCD
+Correct option: B. Method: Zn with heat removes both bromine atoms from the vicinal dibromide to give the alkene. HBr adds to the alkene by Markovnikov addition to give a secondary carbocation, which undergoes a 1,2-hydride shift to the more stable tertiary carbocation; attack by Br^− gives the tertiary bromide, option (2).
+Q1024 Jan 2026, Shift 1
+Given below are two statements: Statement I: ' C-Cl^′ bond is stronger in CH_2=CH-Cl than CH_3-CH_2-Cl Statement II: The given optically active molecule, hydrolysis gives a solution that can rotate the plane polarized light. In the light of the above statements, choose the correct answer from the options given below Statement II refers to the optically active molecule shown: a carbon bonded to Ph, Cl, a methyl group (hashed wedge) and an ethyl group (solid wedge).
+[IMG]
+A Statement I is false but Statement II is trueB Both Statement I and Statement II are trueC Both Statement I and Statement II are falseD Statement I is true but Statement II is false
+Correct option: D. Method: Statement I is true: the C-Cl bond in vinyl chloride (CH_2=CH-Cl) is stronger than in ethyl chloride because of partial double bond character from resonance. Statement II is false: the optically active chloride hydrolyses by SN_1 to a racemic mixture, which is optically inactive and cannot rotate plane polarised light. Statement I is true but Statement II is false.
+Q112 Apr 2026, Shift 1
+Given below are two statements: Statement (I) : Benzyl chloride reacts faster in S_N 1 mechanism than ethyl chloride. Statement (II) : Ethyl carbocation intermediate is less stabilized by hyperconjugation than benzyl carbocation by resonance. In the light of the above statements, choose the correct answer from the options given below :
+A Both Statement I and Statement II are trueB Both Statement I and Statement II are falseC Statement I is true but Statement II is falseD Statement I is false but Statement II is true
+Correct option: A. Method: The rate of SN_1 depends on carbocation stability. The benzyl carbocation is stabilised by resonance, while the ethyl carbocation is stabilised only by hyperconjugation, so benzyl chloride reacts faster and the ethyl carbocation is less stabilised than the benzyl carbocation. Both statements are true.
+Q122 Apr 2026, Shift 2
+Correct statements regarding alkyl halides (R-X) among the following are : A. Alcohol being less polar solvent as compared to water, alcoholic KOH favours elimination reaction with R-X. B. Order of reactivity towards S_N ^1 mechanism is C_6H_5-CH_2-Cl>C_6H_5-CHCl-C_6H_5. C. Non substituted aryl halides exhibit properties similar to alkyl halides. D. Vinyl chloride is an example of haloalkene and allyl chloride is an example of haloalkyne. E. R-Cl can be prepared by reacting R-OH with SOCl_2 but Ar-Cl cannot be prepared by reacting Ar-OH with SOCl_2. Choose the correct answer from the options given below :
+A A, B and C OnlyB B and D OnlyC A and E OnlyD D and E Only
+Correct option: C. Method: A is correct: alcohol is less polar than water, so alcoholic KOH favours elimination with R-X. B is incorrect: benzhydryl chloride is more reactive than benzyl chloride towards SN_1. C is incorrect: aryl halides do not behave like alkyl halides. D is incorrect: both vinyl chloride and allyl chloride are haloalkenes. E is correct: R-OH gives R-Cl with SOCl_2, but phenol does not give Ph-Cl with SOCl_2. A and E only.
+Q134 Apr 2026, Shift 1
+Match the LIST-I with LIST-II Choose the correct answer from the options given below: List-I: (A) Finkelstein reaction, (B) Swarts reaction, (C) Sandmeyer's reaction, (D) Fittig reaction. List-II: (I) SbF_3, (II) Na, dry ether, (III) NaI, (IV) Cu_2Cl_2.
+[IMG]
+[IMG]
+A A-I, B-IV, C-III, D-IIB A-III, B-I, C-IV, D-IIC A-IV, B-II, C-I, D-IIID A-I, B-III, C-II, D-IV
+Correct option: B. Method: Finkelstein reaction uses NaI in acetone, so A-III. Swarts reaction uses SbF_3, so B-I. Sandmeyer reaction uses Cu_2Cl_2 (CuX), so C-IV. Fittig reaction uses Na in dry ether, so D-II. A-III, B-I, C-IV, D-II.
+Q144 Apr 2026, Shift 2
+Compound (X) is subjected to the sequence of reactions as shown above. Molar mass of the major product (Y) formed is ____ gmol^−1. (Given molar mass in gmol^−1 C: 12, H: 1, O: 16 ) Styrene (X) is treated with (i) Br_2/CHCl_3, (ii) NaNH_2 excess, (iii) CH_3I and (iv) H_2/Na/NH_3(l) to give major product (Y).
+[IMG]
+A 90B 118C 160D 125
+Correct option: B. Method: Styrene (X) adds Br_2 to give 1,2-dibromo-1-phenylethane; excess NaNH_2 eliminates both HBr to give phenylacetylene, which is methylated with CH_3I to Ph-C≡C-CH_3; reduction with H_2/Na/NH_3(l) gives the cis-alkene Ph-CH=CH-CH_3 (Y), C_9H_10, whose molar mass is 118 g mol-1.
+Q154 Apr 2026, Shift 2
+Match the LIST-I with LIST-II Choose the correct answer from the options given below: List-I: (A) Williamson Synthesis, (B) Friedel Craft Reaction, (C) Bromination of vinyl benzene, (D) Chlorination of toluene in light. List-II: (I) Electrophilic addition on alkene, (II) Free radical substitution on alkane, (III) Nucleophilic substitution (SN_2), (IV) Aromatic Electrophilic substitution.
+[IMG]
+A A-III, B-I, C-II, D-IVB A-III, B-IV, C-II, D-IC A-III, B-IV, C-I, D-IID A-I, B-III, C-IV, D-II
+Correct option: C. Method: Williamson synthesis is nucleophilic substitution (SN_2), so A-III. Friedel-Crafts reaction is aromatic electrophilic substitution, so B-IV. Bromination of vinyl benzene is electrophilic addition on the alkene, so C-I. Chlorination of toluene in light is free radical substitution on the alkane side chain, so D-II. A-III, B-IV, C-I, D-II.
+Q166 Apr 2026, Shift 1
+Given below are two statements: Statement I: 3-phenylpropene reacts with HBr and gives secondary alkyl bromide having a chiral carbon atom as the major product. Statement II: Aryl chlorides and aryl cyanides can be prepared by Sandmeyer reaction as well as Gattermann reaction. In the light of the above statements, choose the correct answer from the options given below
+A Both Statement I and Statement II are trueB Both Statement I and Statement II are falseC Statement I is true but Statement II is falseD Statement I is false but Statement II is true
+Correct option: C. Method: Statement I is true: 3-phenylpropene reacts with HBr by Markovnikov addition with a hydride shift to give Ph-CHBr-CH_2-CH_3, a secondary alkyl bromide with a chiral carbon. Statement II is false: aryl cyanides cannot be prepared by the Gattermann reaction (it gives aryl chlorides and bromides; aryl cyanides are made by the Sandmeyer reaction with CuCN). Statement I is true but Statement II is false.
+Q178 Apr 2026, Shift 2
+Given below are two statements: Statement I: Due to increase in van der Waals forces, the order of boiling points is CH_3CH_2CH_2I > CH_3CH_2I > CH_3I. Statement II: As p-dichlorobenzene is more symmetric, its melting point is higher than o-dichlorobenzene; however its boiling point is lower than o-dichlorobenzene.
+[IMG]
+A Both Statement I and Statement II are trueB Both Statement I and Statement II are falseC Statement I is true but Statement II is falseD Statement I is false but Statement II is true
+Correct option: A. Method: Statement I is true: the boiling point rises with molecular weight because van der Waals forces increase, so CH_3CH_2CH_2I > CH_3CH_2I > CH_3I. Statement II is true: p-dichlorobenzene is more symmetric, so its melting point is higher than that of o-dichlorobenzene, but its boiling point is lower because o-dichlorobenzene has a dipole moment while p-dichlorobenzene has zero dipole moment. Both statements are true.
+Q188 Apr 2026, Shift 2
+n -Butane on monochlorination under photochemical condition gives an optically active compound "P". "P" on further chlorination gives dichloro compounds. The number of dichloro compounds obtained (ignore stereoisomers) is :
+A 3B 4C 5D 6
+Correct option: B. Method: Monochlorination of n-butane under photochemical conditions gives 2-chlorobutane (P), the optically active product. Further chlorination of P gives four dichloro compounds, ignoring stereoisomers: 1,2-, 1,3-, 2,2- and 2,3-dichlorobutane.
+JEE MAIN 2027
+Chemistry PYQ Book
+JEE Main 5 Years Chemistry PYQ Book 2022-2026.
+✓Chapter-wise solved papers
+✓Detailed solutions
+Buy Now
+JEE ADV 2027
+JEE Advanced Online
+Online Mock Test Series.
+✓10 online mock tests
+✓Video solutions + analysis
+Join Now
+Frequently Asked Questions
+How does the answer checking work in this quiz?
+Pick an option for a multiple choice question, or type your answer for a numerical question and press Check. A correct choice turns green, a wrong choice turns red and the correct option turns green, and the short method appears below. Once answered, a card locks until you press Reset.
+How many Haloalkanes questions are in this quiz, and from which years?
+52 verified JEE Main Haloalkanes questions: 19 from 2024, 15 from 2025 and 18 from 2026, covering both the January and April sessions, each in shift order.
+How should I use this quiz for revision?
+Attempt one year timed, without looking at the method. After checking, note every miss by pattern, such as nucleophilic substitution, elimination, or named reactions, and rework that pattern the same day.
+Do the questions cover both the January and April sessions?
+Yes. The 2026 set covers both the January and April sessions, and the 2024 and 2025 sets cover their January and April sessions too.
+Are these real JEE Main questions?
+Yes. Every question here is a verified JEE Main Haloalkanes question from 2024, 2025 or 2026, shown with its shift.
+Tags
+JEE Main 2027Haloalkanes PYQJEE Main ChemistryPYQ AnalysisRepeat FrequencyUPO Unique PYQsHaloalkanesHaloarenesNucleophilic SubstitutionJEE Main Preparation
+Related Articles
+Study Material
+Astronomy Olympiad INAO and NSEA Previous Year Papers with Solutions Free PDF
+Study Material
+Physics Olympiad INPhO Previous Year Papers with Solutions Free PDF
+Study Material
+Mathematics Olympiad INMO Previous Year Papers with Solutions Free PDF
+Study Material
+Chemistry Olympiad INChO Previous Year Papers with Solutions Free PDF
+Study Material
+Biology Olympiad NSEB Previous Year Papers with Solutions Free PDF
+Study Material
+NCERT Solutions Class 12 Computer Science Chapter 7 Understanding Data: All Exercise Solutions Free PDF
+Study Material
+NCERT Solutions Class 12 Biology Chapter 7 Human Health and Disease: All Exercise Answers Free PDF
+Study Material
+NCERT Solutions Class 12 Maths Chapter 7 Integrals: All Exercise Solutions Free PDF
+Study Material
+NCERT Solutions Class 12 Chemistry Chapter 7 Alcohols, Phenols and Ethers: All Exercise Solutions Free PDF
+Study Material
+NCERT Solutions Class 12 Physics Chapter 7 Alternating Current: All Exercise Solutions Free PDF
+YouTube
+Subscribe to Mohit Tyagi Channel
+Get the best JEE guidance, strategy videos, and free quality PCM lectures — all in one place.
+Subscribe Now
+Explore Our Courses
+All Programmes
+Explore our courses
+Filter by your goal, then swipe or use the arrows to browse.
+All courses Class 11 Class 12 Droppers JEE Main Short Term Test Series DLP NEET
+[elementor-template id="116517"]
+×
+Enrolment
+Join Course
+Fill your details - our team will connect with you and guide you to enrolment.
+By submitting, you agree to be contacted by the Competishun team about our programmes.
+Our Test Series
+Offline · CBT at Centre · Every Sunday
+Offline CBT Test Series — JEE Main & Advanced 2027
+Real computer-based tests at Competishun centres across India. JEE MATES online tests included.
+Explore Offline CBT Series →
+Competishun
+CBT Test Series
+All Full Year · AITS JEE Main JEE Advanced BITSAT WBJEE / MHT-CET
+More From Our Blog
+All Posts JEE Preparation Exam News Exam Analysis Colleges & Counselling Study Material Student Guidance
+[IMG] Study Material
+28 Dec 2026
+Astronomy Olympiad INAO and NSEA Previous Year Papers with Solutions Free PDF
+Read Now
+[IMG] Study Material
+28 Dec 2026
+Physics Olympiad INPhO Previous Year Papers with Solutions Free PDF
+Read Now
+[IMG] Study Material
+28 Dec 2026
+Mathematics Olympiad INMO Previous Year Papers with Solutions Free PDF
+Read Now
+[IMG] Study Material
+28 Dec 2026
+Chemistry Olympiad INChO Previous Year Papers with Solutions Free PDF
+Read Now
+[IMG] Study Material
+28 Dec 2026
+Biology Olympiad NSEB Previous Year Papers with Solutions Free PDF
+Read Now
+[IMG] Study Material
+26 Dec 2026
+NCERT Solutions Class 12 Computer Science Chapter 7 Understanding Data: All Exercise Solutions Free PDF
+Read Now
+[IMG] Study Material
+26 Dec 2026
+NCERT Solutions Class 12 Biology Chapter 7 Human Health and Disease: All Exercise Answers Free PDF
+Read Now
+[IMG] Study Material
+26 Dec 2026
+NCERT Solutions Class 12 Maths Chapter 7 Integrals: All Exercise Solutions Free PDF
+Read Now
+[IMG] Study Material
+26 Dec 2026
+NCERT Solutions Class 12 Chemistry Chapter 7 Alcohols, Phenols and Ethers: All Exercise Solutions Free PDF
+Read Now
+[IMG] Study Material
+26 Dec 2026
+NCERT Solutions Class 12 Physics Chapter 7 Alternating Current: All Exercise Solutions Free PDF
+Read Now
+[IMG] Study Material
+26 Dec 2026
+NCERT Solutions Class 12 English Vistas Chapter 6 Memories of Childhood: All Exercise Answers Free PDF
+Read Now
+[IMG] Study Material
+26 Dec 2026
+NCERT Solutions Class 12 English Flamingo Chapter 6 Poets and Pancakes: All Exercise Answers Free PDF
+Read Now
+No posts in this category. Try another filter.
+Load More Blogs Loading...
+Showing 12 of 647 blogs
+Scan the code
+Hello 👋 Welcome to Competishun – India’s most trusted platform for JEE & NEET preparation.
+Need help with JEE / NEET courses, fees, batches, test series or free study material? Chat with us now 👇
+Open Chat
+Powered by Joinchat

@@ -1,0 +1,60 @@
+[
+ {
+  "q": "1.86 g of aniline completely reacts to form acetanilide. 10% of the product is lost during purification. Amount of acetanilide obtained after purification (in g) is (+4, -1) (E) _________ × 10−2. 6. The total number of amines among the following which can be synthesized by Gabriel synthesis is _________. (A) ethylamine, (B) n-propylamine, (C) benzylamine, (D) aniline (+4, -1) 7. The diazonium salt of which of the following compounds will form a coloured dye on reaction with β-Naphthol in NaOH ? (+4, -1)",
+  "o": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_1_1855dbf5403697f694c7c1e64b281477.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "11104d86b68a",
+  "hint": "",
+  "score": 0.248,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "pur",
+  "concept": "c1",
+  "concept_title": "Methods of Purification",
+  "auto": true
+ },
+ {
+  "q": "(+4, -1) 2. The purification method based on the following physical transformation is:",
+  "o": [
+   "Distillation",
+   "Sublimation",
+   "Crystallization",
+   "Extraction"
+  ],
+  "s": "id Heat Vapour Cool id A(g) +B(g) →C(g) +D(g) 3 1 volume, the reaction rate will become times of the original reaction rate. The value of is: a. b. 9 c. 3 d.",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_2_c95a9003ce1ca80c4d4b4a3adc2b2252.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "f1581986f3ed",
+  "hint": "",
+  "score": 0.513,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "pur",
+  "concept": "c1",
+  "concept_title": "Methods of Purification",
+  "auto": true
+ }
+]

@@ -1,0 +1,92 @@
+[
+ {
+  "q": "𝑉c(𝑟) = 𝑚𝛼/𝑟3, where 𝛼 is a positive constant of suitable dimensions and 𝑟 is the distance from the center of the orbit. If the particle moves in the same circular orbit of radius 𝑟0 in the combined gravitational potential due to 𝑀 and 𝑉c(𝑟), but with a new time period 𝑇1, then (𝑇1 2 − 𝑇0 2)/𝑇1 2 is given by [𝐺 is the gravitational constant.] (A) 3𝛼 𝐺𝑀𝑟0 2 (B) 𝛼 2𝐺𝑀𝑟0 2 (C) 𝛼 𝐺𝑀𝑟0 2 (D) 2𝛼 𝐺𝑀𝑟0 2 Q.3 A metal target with atomic number 𝑍 = 46 is bombarded with a high energy electron beam. The emission of X-rays from the target is analyzed. The ratio 𝑟 of the wavelengths of the 𝐾𝛼-line and the cut-off is found to be 𝑟 = 2. If the same electron beam bombards another metal target with 𝑍 = 41, the value of 𝑟 will be",
+  "o": [
+   "2.53",
+   "1.27",
+   "2.24",
+   "1.58"
+  ],
+  "s": "",
+  "year": "2024",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2024 (Paper 2)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2024_2_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "0d5d591e2901",
+  "hint": "",
+  "score": 0.213,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "soa",
+  "concept": "c3",
+  "concept_title": "Charge to Mass Ratio of the Electron",
+  "auto": true
+ },
+ {
+  "q": "3/10 SECTION 2 (Maximum Marks: 12)  This section contains THREE (03) questions.  Each question has FOUR options",
+  "o": [
+   "",
+   "",
+   "and",
+   ". ONE OR MORE THAN ONE of these four"
+  ],
+  "s": "",
+  "year": "2024",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2024 (Paper 2)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2024_2_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "2fd36b36333d",
+  "hint": "",
+  "score": 0.135,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "soa",
+  "concept": "c21",
+  "concept_title": "Problems 2.12 to 2.14: de Broglie Wavelength",
+  "auto": true
+ },
+ {
+  "q": "(A) The dipole will undergo small oscillations at any finite value of r. (B) The dipole will undergo small oscillations at any finite value of r > R. (C) The dipole will undergo small oscillations with an angular frequency of √ 2𝜎𝑝0 𝜖0𝐼 at r = 2𝑅. (D) The dipole will undergo small oscillations with an angular frequency of √ 𝜎𝑝0 100𝜖0𝐼 at r = 10R. Q.6 A table tennis ball has radius (3/2) × 10−2 m and mass (22/7) × 10−3 kg. It is slowly pushed down into a swimming pool to a depth of 𝑑 = 0.7 m below the water surface and then released from rest. It emerges from the water surface at speed 𝑣, without getting wet, and rises up to a height 𝐻. Which of the following option(s) is(are) correct? [Given: 𝜋 = 22/7, 𝑔 = 10 m s−2, density of water = 1 × 103 kg m−3, viscosity of water = 1 × 10−3 Pa-s.]",
+  "o": [
+   "The work done in pushing the ball to the depth 𝑑 is 0.077 J.",
+   "If we neglect the viscous force in water, then the speed 𝑣 = 7 m/s.",
+   "If we neglect the viscous force in water, then the height 𝐻 = 1.4 m.",
+   "The ratio of the magnitudes of the net force excluding the viscous force to the maximum"
+  ],
+  "s": "",
+  "year": "2024",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2024 (Paper 2)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2024_2_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "c559d8ff3b17",
+  "hint": "",
+  "score": 0.198,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "soa",
+  "concept": "c21",
+  "concept_title": "Problems 2.12 to 2.14: de Broglie Wavelength",
+  "auto": true
+ }
+]

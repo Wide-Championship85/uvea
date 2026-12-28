@@ -1,0 +1,92 @@
+[
+ {
+  "q": "6/8 Q.10 Choose the correct statement(s) among the following:",
+  "o": [
+   "[FeCl4]− has tetrahedral geometry.",
+   "[Co(en)(NH3)2Cl2]+ has 2 geometrical isomers.",
+   "[FeCl4]− has higher spin-only magnetic moment than [Co(en)(NH3)2Cl2]+.",
+   "The cobalt ion in [Co(en)(NH3)2Cl2]+ has s𝑝3𝑑2 hybridization."
+  ],
+  "s": "",
+  "year": "2020",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2020 (Paper 1)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2020_1_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "fc098ce40bd0",
+  "hint": "",
+  "score": 0.249,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "cc",
+  "concept": "c13",
+  "concept_title": "Valence Bond Theory: Hybridisation and Geometry",
+  "auto": true
+ },
+ {
+  "q": "Me Br (C) Me 1. i. BH3 ii. H2O2, NaOH 2. PBr3 3. Zn, dil. HCl (D) 1. O3, Zn/H2O 2. N2H4, KOH, heat SECTION 1  This section contains SIX (06) questions.  Each question has FOUR options",
+  "o": [
+   "",
+   "",
+   "and",
+   ". ONE OR MORE THAN ONE of these four option(s)"
+  ],
+  "s": "",
+  "year": "2021",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2021 (Paper 2)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2021_2_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "b4c1af43de9a",
+  "hint": "",
+  "score": 0.142,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "cc",
+  "concept": "c7",
+  "concept_title": "Worked Naming Examples",
+  "auto": true
+ },
+ {
+  "q": "choosing ONLY (B) and (D) will get +2 marks; choosing ONLY (A) will get +1 mark; choosing ONLY (B) will get +1 mark; choosing ONLY (D) will get +1 mark; choosing no option (i.e. the question is unanswered) will get 0 marks; and choosing any other combination of options will get −2 marks. Q.5 A positive point charge of 10ି଼ C is kept at a distance of 20 cm from the center of a neutral conducting sphere of radius 10 cm. The sphere is then grounded and the charge on the sphere is measured. The grounding is then removed and subsequently the point charge is moved by a distance of 10 cm further away from the center of the sphere along the radial direction. Taking ଵ ସగఢబ = 9 × 10ଽ Nmଶ/Cଶ (where 𝜖଴ is the permittivity of free space), which of the following statements is/are correct:",
+  "o": [
+   "Before the grounding, the electrostatic potential of the sphere is 450 V.",
+   "Charge flowing from the sphere to the ground because of grounding is 5 × 10ିଽ C.",
+   "After the grounding is removed, the charge on the sphere is −5 × 10ିଽ C.",
+   "The final electrostatic potential of the sphere is 300 V."
+  ],
+  "s": "",
+  "year": "2025",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2025 (Paper 2)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2025_2_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "c6663932fce7",
+  "hint": "",
+  "score": 0.156,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "cc",
+  "concept": "c5",
+  "concept_title": "Definitions: Coordination Number, Sphere and Polyhedron",
+  "auto": true
+ }
+]

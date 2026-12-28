@@ -1,0 +1,61 @@
+[
+ {
+  "q": "b. c. d. 27. Among the following structures, which will show the most stable enamine formation? (Where Me is –CH3) a. (+4, -1) b. c. d. 28. Fig With respect to the following reaction, consider the given statements:",
+  "o": [
+   "o-Nitroaniline and p-nitroaniline are the predominant products.",
+   "p-Nitroaniline and m-nitroaniline are the predominant products.",
+   "HNO3 acts as an acid.",
+   "H2SO4 acts as an acid."
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_2_c95a9003ce1ca80c4d4b4a3adc2b2252.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "3c5f5d4be081",
+  "hint": "",
+  "score": 0.145,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "df",
+  "concept": "c23",
+  "concept_title": "Oxidation States of the Lanthanoids",
+  "auto": true
+ },
+ {
+  "q": "Choose the correct statement(s) among the following.",
+  "o": [
+   "SnCl22H2O is a reducing agent.",
+   "SnO2 reacts with KOH to form K2[Sn(OH)6].",
+   "A solution of PbCl2 in HCl contains Pb2+and Cl−ions.",
+   "The reaction of Pb3O4 with hot dilute nitric acid to give PbO2 is a redox reaction."
+  ],
+  "s": "",
+  "year": "2020",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2020 (Paper 2)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2020_2_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "abe65c40d3f6",
+  "hint": "",
+  "score": 0.202,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "df",
+  "concept": "c9",
+  "concept_title": "Standard Electrode Potentials of M²⁺/M: Thermochemical Data",
+  "auto": true
+ }
+]

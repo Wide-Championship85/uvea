@@ -1,0 +1,92 @@
+[
+ {
+  "q": "4/8 Q.7 In thermodynamics, the 𝑃 − 𝑉 work done is given by 𝑤 = − ∫ 𝑑𝑉 𝑃ext . For a system undergoing a particular process, the work done is, 𝑤 = − ∫ 𝑑𝑉 ( 𝑅𝑇 𝑉 − 𝑏 − 𝑎 𝑉2) . This equation is applicable to a",
+  "o": [
+   "system that satisfies the van der Waals equation of state.",
+   "process that is reversible and isothermal.",
+   "process that is reversible and adiabatic.",
+   "process that is irreversible and at constant pressure."
+  ],
+  "s": "",
+  "year": "2020",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2020 (Paper 1)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2020_1_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "36dc07892938",
+  "hint": "",
+  "score": 0.295,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "th",
+  "concept": "c2",
+  "concept_title": "Internal Energy, Heat and the First Law",
+  "auto": true
+ },
+ {
+  "q": "(Q) Change in the internal energy of the gas in the process JK (2) 0 (R) Heat given to the gas in the process KL (3) 3ℛ𝑇0 (S) Change in the internal energy of the gas in the process MJ (4) −2ℛ𝑇0 ln 2 (5) −3ℛ𝑇0 ln 2 (A) P → 1; Q → 3; R → 5; S → 4 (B) P → 4; Q → 3; R → 5; S → 2 (C) P → 4; Q → 1; R → 2; S → 2 (D) P → 2; Q → 5; R → 3; S → 4 SECTION 4 (Maximum Marks: 12) • This section contains FOUR (04) Matching List Sets. • Each set has ONE Multiple Choice Question. • Each set has TWO lists: List-I and List-II. • List-I has Four entries (P), (Q), (R) and (S) and List-II has Five entries",
+  "o": [
+   "",
+   "",
+   "",
+   "and (5)."
+  ],
+  "s": "",
+  "year": "2024",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2024 (Paper 1)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2024_1_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "649b4de9f0cb",
+  "hint": "",
+  "score": 0.271,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "th",
+  "concept": "c2",
+  "concept_title": "Internal Energy, Heat and the First Law",
+  "auto": true
+ },
+ {
+  "q": "6/9 Q.8 The efficiency of a Carnot engine operating with a hot reservoir kept at a temperature of 1000 K is 0.4. It extracts 150 J of heat per cycle from the hot reservoir. The work extracted from this engine is being fully used to run a heat pump which has a coefficient of performance 10. The hot reservoir of the heat pump is at a temperature of 300 K. Which of the following statements is/are correct:",
+  "o": [
+   "Work extracted from the Carnot engine in one cycle is 60 J.",
+   "Temperature of the cold reservoir of the Carnot engine is 600 K.",
+   "Temperature of the cold reservoir of the heat pump is 270 K.",
+   "Heat supplied to the hot reservoir of the heat pump in one cycle is 540 J."
+  ],
+  "s": "",
+  "year": "2025",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2025 (Paper 2)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2025_2_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "11520d53e457",
+  "hint": "",
+  "score": 0.261,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "th",
+  "concept": "c2",
+  "concept_title": "Internal Energy, Heat and the First Law",
+  "auto": true
+ }
+]

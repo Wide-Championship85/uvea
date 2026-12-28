@@ -1,0 +1,148 @@
+[
+ {
+  "q": "(+4, -1) 14. In the reaction of hypobromite with amide, the carbonyl carbon is lost as : (+4, -1) A >C >B C >A >B B >C >A C >B >A",
+  "o": [
+   "CO",
+   "CO₂",
+   "CO₃²\u0000",
+   "HCO₃\u0000"
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_1_1855dbf5403697f694c7c1e64b281477.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "1aac39972b70",
+  "hint": "",
+  "score": 0.271,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "ald",
+  "concept": "c15",
+  "concept_title": "Preparation of Carboxylic Acids: From Nitriles, Amides and Grignard Reagents",
+  "auto": true
+ },
+ {
+  "q": "N 2 C H NH (C H ) NH (C H ) N6 5 2 6 5 2 6 5 3 x 108 g mol−1 192 g mol−1 x H SO 2 4 'Lassaigne's test'. Statement II: In Friedel-Craft's alkylation and acylation reactions, aniline forms salt with the catalyst. Due to this, nitrogen of aniline acquires a positive charge and acts as a deactivating group. In the light of the above statements, choose the correct answer from the options given below:",
+  "o": [
+   "Statement I is false but Statement II is true",
+   "Both Statement I and Statement II are false",
+   "Statement I is true but Statement II is false",
+   "Both Statement I and Statement II are true"
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_2_c95a9003ce1ca80c4d4b4a3adc2b2252.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "0f48fe3fbc63",
+  "hint": "",
+  "score": 0.284,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "ald",
+  "concept": "c5",
+  "concept_title": "Preparation of Ketones: Friedel–Crafts Acylation",
+  "auto": true
+ },
+ {
+  "q": "Compound ‘B’ is a. b. (+4, -1) c. d. 19. Statement-I : Aniline on reaction with concentrated at 475 K gives p- amino benzene sulphonic acid. This gives blood red colour with Lassaigne’s test. Statement-II : Aniline forms a salt with anhydrus in Friedel Craft’s reaction.",
+  "o": [
+   "Both Statement-I and Statement-II are correct.",
+   "Both Statement-I and Statement-II are incorrect.",
+   "Statement-I is correct and Statement-II incorrect.",
+   "Statement-I is incorrect and Statement-II correct."
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_2_c95a9003ce1ca80c4d4b4a3adc2b2252.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "5d2cdc143d81",
+  "hint": "",
+  "score": 0.212,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "ald",
+  "concept": "c5",
+  "concept_title": "Preparation of Ketones: Friedel–Crafts Acylation",
+  "auto": true
+ },
+ {
+  "q": "2 3 d. B2O3 15. Match the following with the correct name of reaction Reaction Name of reaction (I) (P) Gattermann Koch reaction (II) (Q) Hell Volhard Zelinsky (III) (R) Iodoform reaction",
+  "o": [
+   "(I) (Q), (II) (R), (III) (P)",
+   "(I) (R), (II) (Q), (III) (P)",
+   "(I) (Q), (II) (P), (III) (R)",
+   "(I) (P), (II) (Q), (III) (R)"
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_3_0e5c3bc21471cbf8f12fa51363cf9585.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "c624542e6c18",
+  "hint": "",
+  "score": 0.243,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "ald",
+  "concept": "c23",
+  "concept_title": "Substitution Reactions in the Hydrocarbon Part",
+  "auto": true
+ },
+ {
+  "q": "With respect to the compounds I-V, choose the correct statement(s).",
+  "o": [
+   "The acidity of compound I is due to delocalization in the conjugate base.",
+   "The conjugate base of compound IV is aromatic.",
+   "Compound II becomes more acidic, when it has a -NO2 substituent.",
+   "The acidity of compounds follows the order I > IV > V > II > III."
+  ],
+  "s": "",
+  "year": "2020",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2020 (Paper 1)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2020_1_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "c480e5041ac2",
+  "hint": "",
+  "score": 0.322,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "ald",
+  "concept": "c19",
+  "concept_title": "Effect of Substituents on Acidity",
+  "auto": true
+ }
+]

@@ -1,0 +1,61 @@
+[
+ {
+  "q": "'A' and 'B' in the following reactions ( ) are : (+4, -1)C H NH 6 5 2 CHCl /KOH3 A H O/H2 + B",
+  "o": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_1_1855dbf5403697f694c7c1e64b281477.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "4614e8cec53a",
+  "hint": "",
+  "score": 0.201,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "alc",
+  "concept": "c17",
+  "concept_title": "Halogenation of Phenol",
+  "auto": true
+ },
+ {
+  "q": "5/8 Q.9 In the reaction scheme shown below, Q, R, and S are the major products. The correct structure of",
+  "o": [
+   "S is",
+   "Q is",
+   "R is",
+   "S is"
+  ],
+  "s": "",
+  "year": "2020",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2020 (Paper 1)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2020_1_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "959b08127069",
+  "hint": "",
+  "score": 0.155,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "alc",
+  "concept": "c18",
+  "concept_title": "Reaction of Phenol with Zinc Dust; Oxidation of Phenol",
+  "auto": true
+ }
+]

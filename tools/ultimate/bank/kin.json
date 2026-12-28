@@ -1,0 +1,62 @@
+[
+ {
+  "q": "1/8 Q.1 If the distribution of molecular speeds of a gas is as per the figure shown below, then the ratio of the most probable, the average, and the root mean square speeds, respectively, is (A) 1 : 1 : 1 (B) 1 : 1 : 1.224 (C) 1 : 1.128 : 1.224 (D) 1 : 1.128 : 1 Q.2 Which of the following liberates O2 upon hydrolysis?",
+  "o": [
+   "Pb3O4",
+   "KO2",
+   "Na2O2",
+   "Li2O2"
+  ],
+  "s": "uble in hot water to give a residue P and a solution Q. The residue P was soluble in aq. NH3 and also in excess sodium thiosulfate. The hot solution Q gave a yellow precipitate with KI. The metals X and Y, respectively, are",
+  "year": "2020",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2020 (Paper 1)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2020_1_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "72f601c03c82",
+  "hint": "",
+  "score": 0.246,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "kin",
+  "concept": "c11",
+  "concept_title": "Distribution of Molecular Energies (Fig. 3.8 and 3.9)",
+  "auto": true
+ },
+ {
+  "q": "is: (A) 2 (B) √2 (C) √5 2 (D) √2 5 Q.4 Consider a star of mass 𝑚2 kg revolving in a circular orbit around another star of mass 𝑚1 kg with 𝑚1 ≫ 𝑚2. The heavier star slowly acquires mass from the lighter star at a constant rate of 𝛾 kg/s. In this transfer process, there is no other loss of mass. If the separation between the centers of the stars is 𝑟, then its relative rate of change 1 𝑟 𝑑𝑟 𝑑𝑡 (in s−1) is given by:",
+  "o": [
+   "− 3𝛾 2𝑚2",
+   "− 2𝛾 𝑚2",
+   "− 2𝛾 𝑚1",
+   "− 3𝛾 2𝑚1"
+  ],
+  "s": "",
+  "year": "2025",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2025 (Paper 2)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2025_2_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "517adb93292a",
+  "hint": "",
+  "score": 0.219,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "kin",
+  "concept": "c4",
+  "concept_title": "Rate Expression and Rate Constant (Eq. 3.4, Table 3.2)",
+  "auto": true
+ }
+]

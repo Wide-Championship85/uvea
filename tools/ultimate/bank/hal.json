@@ -1,0 +1,178 @@
+[
+ {
+  "q": "2024 Questions (19) Q127 Jan 2024, Shift 1 The correct statement regarding nucleophilic substitution reaction in a chiral alkyl halide is ; A Retention occurs in S_N1 reaction and inversion occurs in S_N2 reaction.B Racemisation occurs in S_N1 reaction and retention occurs in S_N2 reaction.C Racemisation occurs in both S_N1 and S_N2 reactions.D Racemisation occurs in S_N1 reaction and inversion occurs in S_N2 reaction Correct option: D. Method: In a chiral alkyl halide, SN_1 gives racemisation (attack from both faces of the planar carbocation) and SN_2 gives inversion of configuration (back-side attack). Racemisation occurs in SN_1 and inversion occurs in SN_2. Q227 Jan 2024, Shift 2 Identify B formed in the reaction. Cl-(CH_2)_4-Cl excess NH_3 → A NaOH → B+H_2O+NaCl The four options are:",
+  "o": [
+   "pyrrolidine",
+   "H_2N-(CH_2)_4-NH_2",
+   "ClH_3N-(CH_2)_4-NH_3Cl (the dihydrochloride)",
+   "two pyrrolidine rings joined by an N-N bond."
+  ],
+  "s": "",
+  "year": "2024",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Main",
+  "t": "JEE Main 2024 (Haloalkanes PYQs , and : All Questions with Solu)",
+  "src": [
+   "competishun.com",
+   "https://competishun.com/jee-main-haloalkanes-pyq-2024-2025-2026/"
+  ],
+  "source_id": "competishun-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "2b3b2f725dc3",
+  "hint": "",
+  "score": 0.284,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "hal",
+  "concept": "sn1",
+  "concept_title": "SN1 mechanism: carbocation, racemisation",
+  "auto": true
+ },
+ {
+  "q": "Correct option: B. Method: CCl_4 is used as a fire extinguisher, so A-III. CH_2Cl_2 is used as a paint remover, so B-I. DDT is a non-biodegradable insecticide, so C-IV. Freons are used in refrigerators and air conditioners, so D-II.",
+  "o": [
+   "-(III)",
+   "-(I)",
+   "-(IV)",
+   "-(II)."
+  ],
+  "s": "",
+  "year": "2024",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Main",
+  "t": "JEE Main 2024 (Haloalkanes PYQs , and : All Questions with Solu)",
+  "src": [
+   "competishun.com",
+   "https://competishun.com/jee-main-haloalkanes-pyq-2024-2025-2026/"
+  ],
+  "source_id": "competishun-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "5d03a2168ca3",
+  "hint": "",
+  "score": 0.231,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "hal",
+  "concept": "polyhalogen",
+  "concept_title": "Polyhalogen compounds: chloroform, iodoform, CCl4, freons, DDT",
+  "auto": true
+ },
+ {
+  "q": "In the following reaction the reason why meta-nitro product also formed is :",
+  "o": [
+   "group is highly meta-directive",
+   "substitution always takes place at meta-position",
+   "Formation of anilinium ion",
+   "low temperature"
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_1_1855dbf5403697f694c7c1e64b281477.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "4d347f94de9e",
+  "hint": "",
+  "score": 0.325,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "hal",
+  "concept": "haloarene-nuc",
+  "concept_title": "Haloarenes: why nucleophilic substitution is hard, and the effect of nitro groups",
+  "auto": true
+ },
+ {
+  "q": "(+4, -1) 19. Correct statement about the given chemical reaction is :",
+  "o": [
+   "-NH group is ortho and para directive, so product (B) is not possible.",
+   "Reaction is possible and compound (B) will be the major product.",
+   "The reaction will form sulphonated product instead of nitration.",
+   "Reaction is possible and compound (A) will be the major product."
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_1_1855dbf5403697f694c7c1e64b281477.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "3d4342602395",
+  "hint": "",
+  "score": 0.248,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "hal",
+  "concept": "haloarene-eas",
+  "concept_title": "Electrophilic substitution in haloarenes: ortho, para-directing yet deactivating",
+  "auto": true
+ },
+ {
+  "q": "Choose the correct option. a. (A) and (C) are correct statements. b. (A) and (D) are correct statements. c. (B) and (D) are correct statements. (+4, -1) d. (B) and (C) are correct statements. 29. Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R Assertion A : Aniline on nitration yields ortho, meta & para nitro derivatives of aniline. Reason R : Nitrating mixture is a strong acidic mixture. In the light of the above statements, choose the correct answer from the options given below.",
+  "o": [
+   "Both A and R are true and R is the correct explanation of A",
+   "Both A and R are true but R is NOT the correct explanation of A",
+   "A is true but R is false",
+   "A is false but R is true"
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_2_c95a9003ce1ca80c4d4b4a3adc2b2252.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "b1386b67e992",
+  "hint": "",
+  "score": 0.261,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "hal",
+  "concept": "haloarene-nuc",
+  "concept_title": "Haloarenes: why nucleophilic substitution is hard, and the effect of nitro groups",
+  "auto": true
+ },
+ {
+  "q": "(+4, -1) 2. Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A): Experimental reaction of with aniline and anhydrous does not give o and p-methylaniline. Reason (R): The group of aniline becomes deactivating because of salt formation with anhydrous and hence yields m-methyl aniline as the product. In the light of the above statements, choose the most appropriate answer from the options given below :",
+  "o": [
+   "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+   "Both (A) and (R) are true but (R) is not the correct explanation of (A).",
+   "(A) is true, but (R) is false.",
+   "(A) is false, but (R) is true."
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_3_0e5c3bc21471cbf8f12fa51363cf9585.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "17b1bf2f1608",
+  "hint": "",
+  "score": 0.148,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "hal",
+  "concept": "haloarene-eas",
+  "concept_title": "Electrophilic substitution in haloarenes: ortho, para-directing yet deactivating",
+  "auto": true
+ }
+]

@@ -1,0 +1,759 @@
+# https://jeeadv.ac.in/past_qps/2021_2_English.pdf
+JEE (Advanced) 2021 Paper 2
+1/9
+SECTION 1
+ This section contains SIX (06) questions.
+ Each question has FOUR options (A), (B), (C) and (D). ONE OR MORE THAN ONE of these four option(s)
+is (are) correct answer(s).
+ For each question, choose the option(s) corresponding to (all) the correct answer(s).
+ Answer to each question will be evaluated according to the following marking scheme:
+Full Marks : +4 If only (all) the correct option(s) is(are) chosen;
+Partial Marks : +3 If all the four options are correct but ONLY three options are chosen;
+Partial Marks : +2 If three or more options are correct but ONLY two options are chosen, both of
+which are correct;
+Partial Marks : +1 If two or more options are correct but ONLY one option is chosen and it is a
+correct option;
+Zero Marks : 0 If unanswered;
+Negative Marks : −2 In all other cases.
+ For example, in a question, if (A), (B) and (D) are the ONLY three options corresponding to correct
+answers, then
+choosing ONLY (A), (B) and (D) will get +4 marks;
+choosing ONLY (A) and (B) will get +2 marks;
+choosing ONLY (A) and (D) will get +2marks;
+choosing ONLY (B) and (D) will get +2 marks;
+choosing ONLY (A) will get +1 mark;
+choosing ONLY (B) will get +1 mark;
+choosing ONLY (D) will get +1 mark;
+choosing no option(s) (i.e. the question is unanswered) will get 0 marks and
+choosing any other option(s) will get −2 marks.
+JEE (Advanced) 2021 Paper 2
+2/9
+Q.1 One end of a horizontal uniform beam of weight 𝑊 and length 𝐿 is hinged on a
+vertical wall at point O and its other end is supported by a light inextensible rope.
+The other end of the rope is fixed at point Q, at a height 𝐿 above the hinge at point
+O. A block of weight 𝛼𝑊 is attached at the point P of the beam, as shown in the
+figure (not to scale). The rope can sustain a maximum tension of (2√2)𝑊. Which
+of the following statement(s) is(are) correct?
+(A) The vertical component of reaction force at O does not depend on 𝛼
+(B) The horizontal component of reaction force at O is equal to 𝑊 for 𝛼 = 0.5
+(C) The tension in the rope is 2𝑊 for 𝛼 = 0.5
+(D) The rope breaks if 𝛼 > 1.5
+Q.2 A source, approaching with speed 𝑢 towards the open end of a stationary pipe of
+length 𝐿, is emitting a sound of frequency 𝑓𝑠. The farther end of the pipe is closed.
+The speed of sound in air is 𝑣 and 𝑓0 is the fundamental frequency of the pipe. For
+which of the following combination(s) of 𝑢 and 𝑓𝑠, will the sound reaching the pipe
+lead to a resonance?
+(A) 𝑢 = 0.8𝑣 and 𝑓𝑠 = 𝑓0
+(B) 𝑢 = 0.8𝑣 and 𝑓𝑠 = 2𝑓0
+(C) 𝑢 = 0.8𝑣 and 𝑓𝑠 = 0.5𝑓0
+(D) 𝑢 = 0.5𝑣 and 𝑓𝑠 = 1.5𝑓0
+JEE (Advanced) 2021 Paper 2
+3/9
+Q.3 For a prism of prism angle 𝜃 = 60°, the refractive indices of the left half and the
+right half are, respectively, 𝑛1 and 𝑛2 (𝑛2 ≥ 𝑛1) as shown in the figure. The angle
+of incidence 𝑖 is chosen such that the incident light rays will have minimum
+deviation if 𝑛1 = 𝑛2 = 𝑛 = 1.5. For the case of unequal refractive indices, 𝑛1 = 𝑛
+and 𝑛2 = 𝑛 + ∆𝑛 (where ∆𝑛 ≪ 𝑛), the angle of emergence 𝑒 = 𝑖 + ∆𝑒. Which of
+the following statement(s) is(are) correct?
+(A) The value of ∆𝑒 (in radians) is greater than that of ∆𝑛
+(B) ∆𝑒 is proportional to Δ𝑛
+(C) Δ𝑒 lies between 2.0 and 3.0 milliradians, if ∆𝑛 = 2.8 × 10−3
+(D) Δ𝑒 lies between 1.0 and 1.6 milliradians, if ∆𝑛 = 2.8 × 10−3
+Q.4 A physical quantity 𝑆⃗ is defined as 𝑆⃗ = (𝐸⃗⃗ × 𝐵⃗⃗)/𝜇0, where 𝐸⃗⃗ is electric field, 𝐵⃗⃗ is
+magnetic field and 𝜇0 is the permeability of free space. The dimensions of 𝑆⃗ are the
+same as the dimensions of which of the following quantity(ies) ?
+(A)
+𝐸𝑛𝑒𝑟𝑔𝑦
+𝐶ℎ𝑎𝑟𝑔𝑒 × 𝐶𝑢𝑟𝑟𝑒𝑛𝑡 (B)
+𝐹𝑜𝑟𝑐𝑒
+𝐿𝑒𝑛𝑔𝑡ℎ × 𝑇𝑖𝑚𝑒
+(C)
+𝐸𝑛𝑒𝑟𝑔𝑦
+𝑉𝑜𝑙𝑢𝑚𝑒 (D)
+𝑃𝑜𝑤𝑒𝑟
+𝐴𝑟𝑒𝑎
+Q.5 A heavy nucleus 𝑁, at rest, undergoes fission 𝑁 → 𝑃 + 𝑄, where 𝑃 and 𝑄 are two
+lighter nuclei. Let 𝛿 = 𝑀𝑁 − 𝑀𝑃 − 𝑀𝑄, where 𝑀𝑃, 𝑀𝑄 and 𝑀𝑁 are the masses of 𝑃,
+𝑄 and 𝑁, respectively. 𝐸𝑃 and 𝐸𝑄 are the kinetic energies of 𝑃 and 𝑄, respectively.
+The speeds of 𝑃 and 𝑄 are 𝑣𝑃 and 𝑣𝑄, respectively. If 𝑐 is the speed of light, which
+of the following statement(s) is(are) correct?
+JEE (Advanced) 2021 Paper 2
+4/9
+(A) 𝐸𝑃 + 𝐸𝑄 = 𝑐2𝛿
+(B) 𝐸𝑃 = (
+𝑀𝑃
+𝑀𝑃+𝑀𝑄
+) 𝑐2𝛿
+(C)
+𝑣𝑃
+𝑣𝑄
+=
+𝑀𝑄
+𝑀𝑃
+(D) The magnitude of momentum for 𝑃 as well as 𝑄 is 𝑐√2𝜇𝛿, where 𝜇 =
+𝑀𝑃𝑀𝑄
+(𝑀𝑃+𝑀𝑄)
+Q.6 Two concentric circular loops, one of radius 𝑅 and the other of radius 2𝑅, lie in the
+xy-plane with the origin as their common center, as shown in the figure. The smaller
+loop carries current 𝐼1 in the anti-clockwise direction and the larger loop carries
+current 𝐼2 in the clockwise direction, with 𝐼2 > 2𝐼1. 𝐵⃗⃗(𝑥, 𝑦) denotes the magnetic
+field at a point (𝑥, 𝑦) in the xy-plane. Which of the following statement(s) is(are)
+correct?
+(A) 𝐵⃗⃗(𝑥, 𝑦) is perpendicular to the xy-plane at any point in the plane
+(B) |𝐵⃗⃗(𝑥, 𝑦)| depends on x and y only through the radial distance 𝑟 = √𝑥2 + 𝑦2
+(C) |𝐵⃗⃗ (𝑥, 𝑦)| is non-zero at all points for 𝑟 < 𝑅
+(D) 𝐵⃗⃗ (𝑥, 𝑦) points normally outward from the xy-plane for all the points between
+the two loops
+JEE (Advanced) 2021 Paper 2
+5/9
+Question Stem for Question Nos. 7 and 8
+Question Stem
+A soft plastic bottle, filled with water of density 1 gm/cc, carries an inverted glass
+test-tube with some air (ideal gas) trapped as shown in the figure. The test-tube has
+a mass of 5 gm, and it is made of a thick glass of density 2.5 gm/cc. Initially the
+bottle is sealed at atmospheric pressure 𝑝0 = 105 Pa so that the volume of the
+trapped air is 𝑣0 = 3.3 cc. When the bottle is squeezed from outside at constant
+temperature, the pressure inside rises and the volume of the trapped air reduces. It
+is found that the test tube begins to sink at pressure 𝑝0 + Δ𝑝 without changing its
+orientation. At this pressure, the volume of the trapped air is 𝑣0 − Δ𝑣.
+Let Δ𝑣 = 𝑋 cc and Δ𝑝 = 𝑌 × 103 Pa.
+SECTION 2
+ This section contains THREE (03) question stems.
+ There are TWO (02) questions corresponding to each question stem.
+ The answer to each question is a NUMERICAL VALUE.
+ For each question, enter the correct numerical value corresponding to the answer in the designated place
+using the mouse and the on-screen virtual numeric keypad.
+ If the numerical value has more than two decimal places, truncate/round-off the value to TWO decimal
+places.
+ Answer to each question will be evaluated according to the following marking scheme:
+Full Marks : +2 If ONLY the correct numerical value is entered at the designated place;
+Zero Marks : 0 In all other cases.
+JEE (Advanced) 2021 Paper 2
+6/9
+Q.7 The value of 𝑋 is ___ .
+Q.8 The value of 𝑌 is ___.
+Question Stem for Question Nos. 9 and 10
+Question Stem
+A pendulum consists of a bob of mass 𝑚 = 0.1 kg and a massless inextensible string
+of length 𝐿 = 1.0 m. It is suspended from a fixed point at height 𝐻 = 0.9 m above
+a frictionless horizontal floor. Initially, the bob of the pendulum is lying on the floor
+at rest vertically below the point of suspension. A horizontal impulse
+𝑃 = 0.2 kg-m/s is imparted to the bob at some instant. After the bob slides for some
+distance, the string becomes taut and the bob lifts off the floor. The magnitude of
+the angular momentum of the pendulum about the point of suspension just before
+the bob lifts off is 𝐽 kg-m2/s. The kinetic energy of the pendulum just after the lift-
+off is 𝐾 Joules.
+Q.9 The value of 𝐽 is ___ .
+Q.10 The value of 𝐾 is ___.
+Question Stem for Question Nos. 11 and 12
+Question Stem
+In a circuit, a metal filament lamp is connected in series with a capacitor of
+capacitance C 𝜇𝐹 across a 200 V, 50 Hz supply. The power consumed by the lamp
+is 500 W while the voltage drop across it is 100 V. Assume that there is no inductive
+load in the circuit. Take rms values of the voltages. The magnitude of the phase-
+angle (in degrees) between the current and the supply voltage is 𝜑.
+Assume, 𝜋√3 ≈ 5.
+Q.11 The value of C is ___.
+Q.12 The value of 𝜑 is ___.
+JEE (Advanced) 2021 Paper 2
+7/9
+SECTION 3
+ This section contains TWO (02) paragraphs. Based on each paragraph, there are TWO (02)
+questions.
+ Each question has FOUR options (A), (B), (C) and (D). ONLY ONE of these four options is the
+correct answer.
+ For each question, choose the option corresponding to the correct answer.
+ Answer to each question will be evaluated according to the following marking scheme:
+Full Marks : +3 If ONLY the correct option is chosen;
+Zero Marks : 0 If none of the options is chosen (i.e. the question is unanswered);
+Negative Marks : −1 In all other cases.
+Paragraph
+A special metal 𝑆 conducts electricity without any resistance. A closed wire loop,
+made of 𝑆, does not allow any change in flux through itself by inducing a suitable
+current to generate a compensating flux. The induced current in the loop cannot
+decay due to its zero resistance. This current gives rise to a magnetic moment
+which in turn repels the source of magnetic field or flux. Consider such a loop, of
+radius 𝑎, with its center at the origin. A magnetic dipole of moment 𝑚 is brought
+along the axis of this loop from infinity to a point at distance 𝑟 (≫ 𝑎) from the
+center of the loop with its north pole always facing the loop, as shown in the figure
+below.
+The magnitude of magnetic field of a dipole 𝑚, at a point on its axis at distance 𝑟,
+is
+𝜇0
+2𝜋
+𝑚
+𝑟3 , where 𝜇0 is the permeability of free space. The magnitude of the force
+between two magnetic dipoles with moments, 𝑚1 and 𝑚2, separated by a distance
+𝑟 on the common axis, with their north poles facing each other, is
+𝑘 𝑚1𝑚2
+𝑟4 , where
+𝑘 is a constant of appropriate dimensions. The direction of this force is along the
+line joining the two dipoles.
+Q.13 When the dipole 𝑚 is placed at a distance 𝑟 from the center of the loop (as shown
+in the figure), the current induced in the loop will be proportional to
+(A) 𝑚/𝑟3 (B) 𝑚2/𝑟2 (C) 𝑚/𝑟2 (D) 𝑚2/𝑟
+JEE (Advanced) 2021 Paper 2
+8/9
+Q.14 The work done in bringing the dipole from infinity to a distance 𝑟 from the center
+of the loop by the given process is proportional to
+(A) 𝑚/𝑟5 (B) 𝑚2/𝑟5 (C) 𝑚2/𝑟6 (D) 𝑚2/𝑟7
+Paragraph
+A thermally insulating cylinder has a thermally insulating and frictionless
+movable partition in the middle, as shown in the figure below. On each side of the
+partition, there is one mole of an ideal gas, with specific heat at constant volume,
+𝐶𝑉 = 2𝑅. Here, 𝑅 is the gas constant. Initially, each side has a volume 𝑉0 and
+temperature 𝑇0. The left side has an electric heater, which is turned on at very low
+power to transfer heat 𝑄 to the gas on the left side. As a result the partition moves
+slowly towards the right reducing the right side volume to 𝑉0/2. Consequently,
+the gas temperatures on the left and the right sides become 𝑇𝐿 and 𝑇𝑅, respectively.
+Ignore the changes in the temperatures of the cylinder, heater and the partition.
+Q.15 The value of 𝑇𝑅
+𝑇0
+is
+(A) √2 (B) √3 (C) 2 (D) 3
+Q.16 The value of 𝑄 𝑅𝑇0 is
+(A) 4(2√2 + 1) (B) 4(2√2 − 1) (C) (5√2 + 1) (D) (5√2 − 1)
+JEE (Advanced) 2021 Paper 2
+9/9
+SECTION 4
+ This section contains THREE (03) questions.
+ The answer to each question is a NON-NEGATIVE INTEGER.
+ For each question, enter the correct integer corresponding to the answer using the mouse and the
+on-screen virtual numeric keypad in the place designated to enter the answer.
+ Answer to each question will be evaluated according to the following marking scheme:
+Full Marks : +4 If ONLY the correct integer is entered;
+Zero Marks : 0 In all other cases.
+Q.17 In order to measure the internal resistance 𝑟1 of a cell of emf 𝐸, a meter bridge of
+wire resistance 𝑅0 = 50 Ω, a resistance 𝑅0/2, another cell of emf 𝐸/2 (internal
+resistance 𝑟) and a galvanometer G are used in a circuit, as shown in the figure. If
+the null point is found at 𝑙 =72 cm, then the value of 𝑟1 = ___ Ω.
+Q.18 The distance between two stars of masses 3𝑀𝑆 and 6𝑀𝑆 is 9𝑅. Here 𝑅 is the mean
+distance between the centers of the Earth and the Sun, and 𝑀𝑆 is the mass of the
+Sun. The two stars orbit around their common center of mass in circular orbits with
+period 𝑛𝑇, where 𝑇 is the period of Earth’s revolution around the Sun.
+The value of n is ___.
+Q.19 In a photoemission experiment, the maximum kinetic energies of photoelectrons
+from metals 𝑃, 𝑄 and 𝑅 are 𝐸𝑃, 𝐸𝑄 and 𝐸𝑅, respectively, and they are related by
+𝐸𝑃 = 2𝐸𝑄 = 2𝐸𝑅. In this experiment, the same source of monochromatic light is
+used for metals 𝑃 and 𝑄 while a different source of monochromatic light is used for
+the metal 𝑅. The work functions for metals 𝑃, 𝑄 and 𝑅 are 4.0 eV, 4.5 eV and
+5.5 eV, respectively. The energy of the incident photon used for metal 𝑅, in eV,
+is ___.
+END OF THE QUESTION PAPER
+JEE (Advanced) 2021 Paper 2
+1/10
+Q.1 The reaction sequence(s) that would lead to o-xylene as the major product is(are)
+(A)
+1. NaNO2/HCl
+273 K
+2. CuCN
+3. DIBAL-H
+then H3O+
+4. N2H4, KOH
+heat
+Me
+NH2
+(B)
+1. Mg, CO2, H3O+
+2. SOCl2
+3. H2, Pd-BaSO4
+4. Zn-Hg, HCl
+Me
+Br
+(C)
+Me
+1. i. BH3
+ii. H2O2, NaOH
+2. PBr3
+3. Zn, dil. HCl
+(D)
+1. O3, Zn/H2O
+2. N2H4, KOH, heat
+SECTION 1
+ This section contains SIX (06) questions.
+ Each question has FOUR options (A), (B), (C) and (D). ONE OR MORE THAN ONE of these four option(s)
+is (are) correct answer(s).
+ For each question, choose the option(s) corresponding to (all) the correct answer(s).
+ Answer to each question will be evaluated according to the following marking scheme:
+Full Marks : +4 If only (all) the correct option(s) is(are) chosen;
+Partial Marks : +3 If all the four options are correct but ONLY three options are chosen;
+Partial Marks : +2 If three or more options are correct but ONLY two options are chosen, both of
+which are correct;
+Partial Marks : +1 If two or more options are correct but ONLY one option is chosen and it is a
+correct option;
+Zero Marks : 0 If unanswered;
+Negative Marks : −2 In all other cases.
+ For example, in a question, if (A), (B) and (D) are the ONLY three options corresponding to correct
+answers, then
+choosing ONLY (A), (B) and (D) will get +4 marks;
+choosing ONLY (A) and (B) will get +2 marks;
+choosing ONLY (A) and (D) will get +2marks;
+choosing ONLY (B) and (D) will get +2 marks;
+choosing ONLY (A) will get +1 mark;
+choosing ONLY (B) will get +1 mark;
+choosing ONLY (D) will get +1 mark;
+choosing no option(s) (i.e. the question is unanswered) will get 0 marks and
+choosing any other option(s) will get −2 marks.
+JEE (Advanced) 2021 Paper 2
+2/10
+Q.2 Correct option(s) for the following sequence of reactions is(are)
+Br2 P 1. Q 2. H2, Pd/C R CHCl3 KOH S foul smelling
+V
+T
+1. NH3
+2. heat U
+W
+i. KMnO4
+KOH, heat
+ii. H3O+
+PhCH3
+light
+(A) Q = KNO2, W = LiAlH4 (B) R = benzenamine, V = KCN
+(C) Q = AgNO2, R = phenylmethanamine (D) W = LiAlH4, V = AgCN
+Q.3 For the following reaction
+2𝐗 + 𝐘
+𝑘
+→ 𝐏
+the rate of reaction is
+𝑑[𝐏]
+𝑑𝑡 = 𝑘[𝐗]. Two moles of X are mixed with one mole of Y to
+make 1.0 L of solution. At 50 s, 0.5 mole of Y is left in the reaction mixture. The
+correct statement(s) about the reaction is(are)
+(Use: ln 2 = 0.693)
+(A) The rate constant, k, of the reaction is 13.86 × 10−4 s–1.
+(B) Half-life of X is 50 s.
+(C) At 50 s, −
+𝑑[𝐗]
+𝑑𝑡 = 13.86 × 10−3 mol L–1 s–1.
+(D) At 100 s, −
+𝑑[𝐘]
+𝑑𝑡 = 3.46 × 10−3 mol L–1 s–1.
+JEE (Advanced) 2021 Paper 2
+3/10
+Q.4 Some standard electrode potentials at 298 K are given below:
+Pb2+/Pb 0.13 V
+Ni2+/Ni 0.24 V
+Cd2+/Cd 0.40 V
+Fe2+/Fe 0.44 V
+To a solution containing 0.001 M of X2+ and 0.1 M of Y2+, the metal rods X and Y
+are inserted (at 298 K) and connected by a conducting wire. This resulted in
+dissolution of X. The correct combination(s) of X and Y, respectively, is(are)
+(Given: Gas constant, R = 8.314 J K–1 mol–1,
+Faraday constant, F = 96500 C mol–1)
+(A) Cd and Ni
+(B) Cd and Fe
+(C) Ni and Pb
+(D) Ni and Fe
+Q.5 The pair(s) of complexes wherein both exhibit tetrahedral geometry is(are)
+(Note: py = pyridine
+Given: Atomic numbers of Fe, Co, Ni and Cu are 26, 27, 28 and 29, respectively)
+(A) [FeCl4]– and [Fe(CO)4]2– (B) [Co(CO)4]– and [CoCl4]2–
+(C) [Ni(CO)4] and [Ni(CN)4]2– (D) [Cu(py)4]+ and [Cu(CN)4]3–
+Q.6 The correct statement(s) related to oxoacids of phosphorous is(are)
+JEE (Advanced) 2021 Paper 2
+4/10
+(A) Upon heating, H3PO3 undergoes disproportionation reaction to produce H3PO4
+and PH3.
+(B) While H3PO3 can act as reducing agent, H3PO4 cannot.
+(C) H3PO3 is a monobasic acid.
+(D) The H atom of P–H bond in H3PO3 is not ionizable in water.
+JEE (Advanced) 2021 Paper 2
+5/10
+Question Stem for Question Nos. 7 and 8
+Question Stem
+At 298 K, the limiting molar conductivity of a weak monobasic acid is
+4 × 102 S cm2 mol1. At 298 K, for an aqueous solution of the acid the degree of
+dissociation is  and the molar conductivity is 𝐲 × 102 S cm2 mol1. At 298 K, upon
+20 times dilution with water, the molar conductivity of the solution becomes
+3𝐲 × 102 S cm2 mol1.
+Q.7 The value of  is ___.
+Q.8 The value of y is ___.
+Question Stem for Question Nos. 9 and 10
+Question Stem
+Reaction of x g of Sn with HCl quantitatively produced a salt. Entire amount of the
+salt reacted with y g of nitrobenzene in the presence of required amount of HCl to
+produce 1.29 g of an organic salt (quantitatively).
+(Use Molar masses (in g mol–1) of H, C, N, O, Cl and Sn as 1, 12, 14, 16, 35 and
+119, respectively).
+SECTION 2
+ This section contains THREE (03) question stems.
+ There are TWO (02) questions corresponding to each question stem.
+ The answer to each question is a NUMERICAL VALUE.
+ For each question, enter the correct numerical value corresponding to the answer in the designated place
+using the mouse and the on-screen virtual numeric keypad.
+ If the numerical value has more than two decimal places, truncate/round-off the value to TWO decimal
+places.
+ Answer to each question will be evaluated according to the following marking scheme:
+Full Marks : +2 If ONLY the correct numerical value is entered at the designated place;
+Zero Marks : 0 In all other cases.
+JEE (Advanced) 2021 Paper 2
+6/10
+Q.9 The value of x is ___.
+Q.10 The value of y is ___.
+Question Stem for Question Nos. 11 and 12
+Question Stem
+A sample (5.6 g) containing iron is completely dissolved in cold dilute HCl to
+prepare a 250 mL of solution. Titration of 25.0 mL of this solution requires 12.5 mL
+of 0.03 M KMnO4 solution to reach the end point. Number of moles of Fe2+ present
+in 250 mL solution is x × 10−2 (consider complete dissolution of FeCl2). The amount
+of iron present in the sample is y% by weight.
+(Assume: KMnO4 reacts only with Fe2+ in the solution
+Use: Molar mass of iron as 56 g mol−1)
+Q.11 The value of x is ___.
+Q.12 The value of y is ___.
+JEE (Advanced) 2021 Paper 2
+7/10
+SECTION 3
+ This section contains TWO (02) paragraphs. Based on each paragraph, there are TWO (02)
+questions.
+ Each question has FOUR options (A), (B), (C) and (D). ONLY ONE of these four options is the
+correct answer.
+ For each question, choose the option corresponding to the correct answer.
+ Answer to each question will be evaluated according to the following marking scheme:
+Full Marks : +3 If ONLY the correct option is chosen;
+Zero Marks : 0 If none of the options is chosen (i.e. the question is unanswered);
+Negative Marks : −1 In all other cases.
+Paragraph
+The amount of energy required to break a bond is same as the amount of energy
+released when the same bond is formed. In gaseous state, the energy required for
+homolytic cleavage of a bond is called Bond Dissociation Energy (BDE) or Bond
+Strength. BDE is affected by s-character of the bond and the stability of the
+radicals formed. Shorter bonds are typically stronger bonds. BDEs for some bonds
+are given below:
+H3C H H3C + H H= 105 kcal mol-1
+Cl Cl Cl + Cl H= 58 kcal mol-1
+H3C Cl + Cl H= 85 kcal mol-1
+H Cl H + Cl H= 103 kcal mol-1
+H3C
+(g) (g) (g)
+(g) (g) (g)
+(g)(g)(g)
+(g) (g) (g)
+JEE (Advanced) 2021 Paper 2
+8/10
+Q.13 Correct match of the C–H bonds (shown in bold) in Column J with their BDE in
+Column K is
+Column J
+Molecule
+Column K
+BDE (kcal mol–1)
+(P) H–CH(CH3)2 (i) 132
+(Q) H–CH2Ph (ii) 110
+(R) H–CH=CH2 (iii) 95
+(S) H–C≡CH (iv) 88
+(A) P – iii, Q – iv, R – ii, S – i (B) P – i, Q – ii, R – iii, S – iv
+(C) P – iii, Q – ii, R – i, S – iv (D) P – ii, Q – i, R – iv, S – iii
+Q.14 For the following reaction
+CH4 + Cl2 + HClCH3Cl
+light
+(g) (g) (g) (g)
+the correct statement is
+(A) Initiation step is exothermic with H = –58 kcal mol–1.
+(B) Propagation step involving ∙CH3 formation is exothermic with
+H = –2 kcal mol–1.
+(C) Propagation step involving CH3Cl formation is endothermic with
+H = +27 kcal mol–1.
+(D) The reaction is exothermic with H = –25 kcal mol–1.
+Paragraph
+The reaction of K3[Fe(CN)6] with freshly prepared FeSO4 solution produces a dark
+blue precipitate called Turnbull’s blue. Reaction of K4[Fe(CN)6] with the FeSO4
+solution in complete absence of air produces a white precipitate X, which turns
+blue in air. Mixing the FeSO4 solution with NaNO3, followed by a slow addition
+of concentrated H2SO4 through the side of the test tube produces a brown ring.
+JEE (Advanced) 2021 Paper 2
+9/10
+Q.15 Precipitate X is
+(A) Fe4[Fe(CN)6]3 (B) Fe[Fe(CN)6]
+(C) K2Fe[Fe(CN)6] (D) KFe[Fe(CN)6]
+Q.16 Among the following, the brown ring is due to the formation of
+(A) [Fe(NO)2(SO4)2]2– (B) [Fe(NO)2(H2O)4]3+
+(C) [Fe(NO)4(SO4)2] (D) [Fe(NO)(H2O)5]2+
+SECTION 4
+ This section contains THREE (03) questions.
+ The answer to each question is a NON-NEGATIVE INTEGER.
+ For each question, enter the correct integer corresponding to the answer using the mouse and the
+on-screen virtual numeric keypad in the place designated to enter the answer.
+ Answer to each question will be evaluated according to the following marking scheme:
+Full Marks : +4 If ONLY the correct integer is entered;
+Zero Marks : 0 In all other cases.
+JEE (Advanced) 2021 Paper 2
+10/10
+Q.17 One mole of an ideal gas at 900 K, undergoes two reversible processes, I followed
+by II, as shown below. If the work done by the gas in the two processes are same,
+the value of ln
+𝑉3
+𝑉2
+is ___.
+(U: internal energy, S: entropy, p: pressure, V: volume, R: gas constant)
+(Given: molar heat capacity at constant volume, 𝐶𝑉,𝑚 of the gas is
+5
+2 𝑅)
+Q.18 Consider a helium (He) atom that absorbs a photon of wavelength 330 nm. The
+change in the velocity (in cm s–1) of He atom after the photon absorption is ___.
+(Assume: Momentum is conserved when photon is absorbed.
+Use: Planck constant = 6.6 ×10–34 J s, Avogadro number = 6 ×1023 mol–1, Molar
+mass of He = 4 g mol–1)
+Q.19 Ozonolysis of ClO2 produces an oxide of chlorine. The average oxidation state of
+chlorine in this oxide is ___.
+END OF THE QUESTION PAPER
+JEE (Advanced) 2021 Paper 2
+1/10
+Q.1 Let
+𝑆1 = {(𝑖, 𝑗, 𝑘) ∶ 𝑖, 𝑗, 𝑘 ∈ {1,2, … ,10}},
+𝑆2 = {(𝑖, 𝑗) ∶ 1 ≤ 𝑖 < 𝑗 + 2 ≤ 10, 𝑖, 𝑗 ∈ {1,2, … , 10}},
+𝑆3 = {(𝑖, 𝑗, 𝑘, 𝑙) ∶ 1 ≤ 𝑖 < 𝑗 < 𝑘 < 𝑙, 𝑖, 𝑗, 𝑘, 𝑙 ∈ {1,2, … ,10}}
+and
+𝑆4 = {(𝑖, 𝑗, 𝑘, 𝑙) ∶ 𝑖, 𝑗, 𝑘 and 𝑙 are distinct elements in {1,2, … ,10}}.
+If the total number of elements in the set 𝑆𝑟 is 𝑛𝑟, 𝑟 = 1,2,3,4, then which of the
+following statements is (are) TRUE ?
+(A) 𝑛1 = 1000 (B) 𝑛2 = 44 (C) 𝑛3 = 220 (D) 𝑛4 12 = 420
+SECTION 1
+ This section contains SIX (06) questions.
+ Each question has FOUR options (A), (B), (C) and (D). ONE OR MORE THAN ONE of these four option(s)
+is (are) correct answer(s).
+ For each question, choose the option(s) corresponding to (all) the correct answer(s).
+ Answer to each question will be evaluated according to the following marking scheme:
+Full Marks : +4 If only (all) the correct option(s) is(are) chosen;
+Partial Marks : +3 If all the four options are correct but ONLY three options are chosen;
+Partial Marks : +2 If three or more options are correct but ONLY two options are chosen, both of
+which are correct;
+Partial Marks : +1 If two or more options are correct but ONLY one option is chosen and it is a
+correct option;
+Zero Marks : 0 If unanswered;
+Negative Marks : −2 In all other cases.
+ For example, in a question, if (A), (B) and (D) are the ONLY three options corresponding to correct
+answers, then
+choosing ONLY (A), (B) and (D) will get +4 marks;
+choosing ONLY (A) and (B) will get +2 marks;
+choosing ONLY (A) and (D) will get +2marks;
+choosing ONLY (B) and (D) will get +2 marks;
+choosing ONLY (A) will get +1 mark;
+choosing ONLY (B) will get +1 mark;
+choosing ONLY (D) will get +1 mark;
+choosing no option(s) (i.e. the question is unanswered) will get 0 marks and
+choosing any other option(s) will get −2 marks.
+JEE (Advanced) 2021 Paper 2
+2/10
+Q.2 Consider a triangle 𝑃𝑄𝑅 having sides of lengths 𝑝, 𝑞 and 𝑟 opposite to the angles
+𝑃, 𝑄 and 𝑅, respectively. Then which of the following statements is (are) TRUE ?
+(A) cos 𝑃 ≥ 1 −
+𝑝2
+2𝑞𝑟
+(B) cos 𝑅 ≥ (
+𝑞−𝑟
+𝑝+𝑞) cos 𝑃 + (
+𝑝−𝑟
+𝑝+𝑞) cos 𝑄
+(C)
+𝑞+𝑟
+𝑝 < 2
+√sin 𝑄 sin 𝑅
+sin 𝑃
+(D) If 𝑝 < 𝑞 and 𝑝 < 𝑟, then cos 𝑄 >
+𝑝
+𝑟 and cos 𝑅 >
+𝑝
+𝑞
+Q.3 Let 𝑓: [− 𝜋 2 , 𝜋 2] → ℝ be a continuous function such that
+𝑓(0) = 1 and ∫ 𝑓(𝑡)𝑑𝑡 = 0
+𝜋
+3
+0
+Then which of the following statements is (are) TRUE ?
+(A) The equation 𝑓(𝑥) − 3 cos 3𝑥 = 0 has at least one solution in (0, 𝜋 3)
+(B) The equation 𝑓(𝑥) − 3 sin 3𝑥 = − 6 𝜋 has at least one solution in (0, 𝜋 3)
+(C) lim
+𝑥→0
+𝑥 ∫ 𝑓(𝑡)𝑑𝑡𝑥 0
+1−𝑒𝑥2 = −1
+(D) lim
+𝑥→0
+sin 𝑥 ∫ 𝑓(𝑡)𝑑𝑡𝑥 0
+𝑥2 = −1
+JEE (Advanced) 2021 Paper 2
+3/10
+Q.4 For any real numbers 𝛼 and 𝛽, let 𝑦𝛼,𝛽(𝑥), 𝑥 ∈ ℝ, be the solution of the differential
+equation
+𝑑𝑦
+𝑑𝑥 + 𝛼𝑦 = 𝑥𝑒𝛽𝑥, 𝑦(1) = 1.
+Let 𝑆 = {𝑦𝛼,𝛽 (𝑥) ∶ 𝛼, 𝛽 ∈ ℝ}. Then which of the following functions belong(s)
+to the set 𝑆 ?
+(A) 𝑓(𝑥) = 𝑥2
+2 𝑒−𝑥 + (𝑒 − 1 2) 𝑒−𝑥
+(B) 𝑓(𝑥) = − 𝑥2
+2 𝑒−𝑥 + (𝑒 + 1 2) 𝑒−𝑥
+(C) 𝑓(𝑥) = 𝑒𝑥
+2 (𝑥 −
+1
+2) + (𝑒 −
+𝑒2
+4 ) 𝑒−𝑥
+(D) 𝑓(𝑥) = 𝑒𝑥
+2 (
+1
+2 − 𝑥) + (𝑒 +
+𝑒2
+4 ) 𝑒−𝑥
+Q.5 Let 𝑂 be the origin and 𝑂𝐴⃗⃗⃗⃗⃗ = 2î + 2 ĵ + k̂, 𝑂𝐵⃗⃗⃗⃗⃗ = î − 2 ĵ + 2k̂ and
+𝑂𝐶⃗⃗⃗⃗⃗ = 1 2 (𝑂𝐵⃗⃗⃗⃗⃗ −𝜆 𝑂𝐴⃗⃗⃗⃗⃗ ) for some 𝜆 > 0. If |𝑂𝐵⃗⃗⃗⃗⃗ × 𝑂𝐶⃗⃗⃗⃗⃗ | = 9 2 , then which of the
+following statements is (are) TRUE ?
+(A) Projection of 𝑂𝐶⃗⃗⃗⃗⃗ on 𝑂𝐴⃗⃗⃗⃗⃗ is − 3 2
+(B) Area of the triangle 𝑂𝐴𝐵 is
+9
+2
+(C) Area of the triangle 𝐴𝐵𝐶 is
+9
+2
+(D) The acute angle between the diagonals of the parallelogram with adjacent sides
+𝑂𝐴⃗⃗⃗⃗⃗ and 𝑂𝐶⃗⃗⃗⃗⃗ is 𝜋 3
+JEE (Advanced) 2021 Paper 2
+4/10
+Q.6 Let 𝐸 denote the parabola 𝑦2 = 8𝑥. Let 𝑃 = (−2, 4), and let 𝑄 and 𝑄′ be two distinct
+points on 𝐸 such that the lines 𝑃𝑄 and 𝑃𝑄′ are tangents to 𝐸. Let 𝐹 be the focus of
+𝐸. Then which of the following statements is (are) TRUE ?
+(A) The triangle 𝑃𝐹𝑄 is a right-angled triangle
+(B) The triangle 𝑄𝑃𝑄′ is a right-angled triangle
+(C) The distance between 𝑃 and 𝐹 is 5√2
+(D) 𝐹 lies on the line joining 𝑄 and 𝑄′
+JEE (Advanced) 2021 Paper 2
+5/10
+Question Stem for Question Nos. 7 and 8
+Question Stem
+Consider the region 𝑅 = {(𝑥, 𝑦) ∈ ℝ × ℝ ∶ 𝑥 ≥ 0 and 𝑦2 ≤ 4 − 𝑥}. Let ℱ be the
+family of all circles that are contained in 𝑅 and have centers on the 𝑥-axis. Let 𝐶 be
+the circle that has largest radius among the circles in ℱ. Let (𝛼, 𝛽) be a point where
+the circle 𝐶 meets the curve 𝑦2 = 4 − 𝑥.
+Q.7 The radius of the circle 𝐶 is ___ .
+Q.8 The value of 𝛼 is ___ .
+SECTION 2
+ This section contains THREE (03) question stems.
+ There are TWO (02) questions corresponding to each question stem.
+ The answer to each question is a NUMERICAL VALUE.
+ For each question, enter the correct numerical value corresponding to the answer in the designated
+place using the mouse and the on-screen virtual numeric keypad.
+ If the numerical value has more than two decimal places, truncate/round-off the value to TWO
+decimal places.
+ Answer to each question will be evaluated according to the following marking scheme:
+Full Marks : +2 If ONLY the correct numerical value is entered at the designated place;
+Zero Marks : 0 In all other cases.
+JEE (Advanced) 2021 Paper 2
+6/10
+Question Stem for Question Nos. 9 and 10
+Question Stem
+Let 𝑓1: (0, ∞) → ℝ and 𝑓2: (0, ∞) → ℝ be defined by
+𝑓1(𝑥) = ∫ ∏(𝑡 − 𝑗)𝑗 𝑑𝑡, 𝑥 > 0
+21
+𝑗=1
+𝑥
+0
+and
+𝑓2(𝑥) = 98(𝑥 − 1)50 − 600(𝑥 − 1)49 + 2450, 𝑥 > 0,
+where, for any positive integer 𝑛 and real numbers 𝑎1, 𝑎2, … , 𝑎𝑛, ∏ 𝑎𝑖 𝑛 𝑖=1 denotes the
+product of 𝑎1, 𝑎2, … , 𝑎𝑛. Let 𝑚𝑖 and 𝑛𝑖, respectively, denote the number of points of
+local minima and the number of points of local maxima of function 𝑓𝑖, 𝑖 = 1, 2, in
+the interval (0, ∞).
+Q.9 The value of 2𝑚1 + 3𝑛1 + 𝑚1𝑛1 is ___ .
+Q.10 The value of 6𝑚2 + 4𝑛2 + 8𝑚2𝑛2 is ___.
+Question Stem for Question Nos. 11 and 12
+Question Stem
+Let 𝑔𝑖: [
+𝜋
+8 ,
+3𝜋
+8 ] → ℝ, 𝑖 = 1, 2, and 𝑓: [
+𝜋
+8 ,
+3𝜋
+8 ] → ℝ be functions such that
+𝑔1(𝑥) = 1, 𝑔2(𝑥) = |4𝑥 − 𝜋| and 𝑓(𝑥) = sin2 𝑥, for all 𝑥 ∈ [ 𝜋 8 , 3𝜋 8 ]
+Define
+𝑆𝑖 = ∫ 𝑓(𝑥) ⋅ 𝑔𝑖(𝑥) 𝑑𝑥, 𝑖 = 1, 2
+3𝜋
+8
+𝜋
+8
+Q.11 The value of 16𝑆1
+𝜋 is ___ .
+Q.12 The value of 48𝑆2
+𝜋2 is ___.
+JEE (Advanced) 2021 Paper 2
+7/10
+JEE (Advanced) 2021 Paper 2
+8/10
+SECTION 3
+ This section contains TWO (02) paragraphs. Based on each paragraph, there are TWO (02)
+questions.
+ Each question has FOUR options (A), (B), (C) and (D). ONLY ONE of these four options is the
+correct answer.
+ For each question, choose the option corresponding to the correct answer.
+ Answer to each question will be evaluated according to the following marking scheme:
+Full Marks : +3 If ONLY the correct option is chosen;
+Zero Marks : 0 If none of the options is chosen (i.e. the question is unanswered);
+Negative Marks : −1 In all other cases.
+Paragraph
+Let
+𝑀 = {(𝑥, 𝑦) ∈ ℝ × ℝ ∶ 𝑥2 + 𝑦2 ≤ 𝑟2},
+where 𝑟 > 0. Consider the geometric progression 𝑎𝑛 =
+1
+2𝑛−1 , 𝑛 = 1, 2, 3, … . Let
+𝑆0 = 0 and, for 𝑛 ≥ 1, let 𝑆𝑛 denote the sum of the first 𝑛 terms of this
+progression. For 𝑛 ≥ 1, let 𝐶𝑛 denote the circle with center (𝑆𝑛−1, 0) and radius
+𝑎𝑛, and 𝐷𝑛 denote the circle with center (𝑆𝑛−1, 𝑆𝑛−1) and radius 𝑎𝑛.
+Q.13 Consider 𝑀 with 𝑟 = 1025 513 . Let 𝑘 be the number of all those circles 𝐶𝑛 that are inside
+𝑀. Let 𝑙 be the maximum possible number of circles among these 𝑘 circles such that
+no two circles intersect. Then
+(A) 𝑘 + 2𝑙 = 22 (B) 2𝑘 + 𝑙 = 26 (C) 2𝑘 + 3𝑙 = 34 (D) 3𝑘 + 2𝑙 = 40
+Q.14 Consider 𝑀 with 𝑟 = (2199−1)√2 2198 . The number of all those circles 𝐷𝑛 that are inside 𝑀
+is
+(A) 198 (B) 199 (C) 200 (D) 201
+JEE (Advanced) 2021 Paper 2
+9/10
+Paragraph
+Let 𝜓1: [0, ∞) → ℝ, 𝜓2: [0, ∞) → ℝ, 𝑓: [0, ∞) → ℝ and 𝑔: [0, ∞) → ℝ be
+functions such that 𝑓(0) = 𝑔(0) = 0,
+𝜓1(𝑥) = 𝑒−𝑥 + 𝑥, 𝑥 ≥ 0,
+𝜓2(𝑥) = 𝑥2 − 2𝑥 − 2𝑒−𝑥 + 2, 𝑥 ≥ 0,
+𝑓(𝑥) = ∫ (|𝑡| − 𝑡2)𝑒−𝑡2 𝑑𝑡 𝑥 −𝑥 , 𝑥 > 0
+and
+𝑔(𝑥) = ∫ √𝑡 𝑒−𝑡 𝑑𝑡 𝑥2 0 , 𝑥 > 0.
+Q.15 Which of the following statements is TRUE ?
+(A) 𝑓(√ln 3) + 𝑔(√ln 3) =
+1
+3
+(B) For every 𝑥 > 1, there exists an 𝛼 ∈ (1, 𝑥) such that 𝜓1(𝑥) = 1 + 𝛼𝑥
+(C) For every 𝑥 > 0, there exists a 𝛽 ∈ (0, 𝑥) such that 𝜓2(𝑥) = 2𝑥(𝜓1(𝛽) − 1)
+(D) 𝑓 is an increasing function on the interval [0,
+3
+2]
+Q.16 Which of the following statements is TRUE ?
+(A) 𝜓1(𝑥) ≤ 1, for all 𝑥 > 0
+(B) 𝜓2(𝑥) ≤ 0, for all 𝑥 > 0
+(C) 𝑓(𝑥) ≥ 1 − 𝑒−𝑥2 − 2 3 𝑥3 + 2 5 𝑥5, for all 𝑥 ∈ (0, 1 2)
+(D) 𝑔(𝑥) ≤ 2 3 𝑥3 − 2 5 𝑥5 + 1 7 𝑥7, for all 𝑥 ∈ (0, 1 2)
+JEE (Advanced) 2021 Paper 2
+10/10
+SECTION 4
+ This section contains THREE (03) questions.
+ The answer to each question is a NON-NEGATIVE INTEGER.
+ For each question, enter the correct integer corresponding to the answer using the mouse and the
+on-screen virtual numeric keypad in the place designated to enter the answer.
+ Answer to each question will be evaluated according to the following marking scheme:
+Full Marks : +4 If ONLY the correct integer is entered;
+Zero Marks : 0 In all other cases.
+Q.17 A number is chosen at random from the set {1, 2, 3, … , 2000}. Let 𝑝 be the
+probability that the chosen number is a multiple of 3 or a multiple of 7. Then the
+value of 500𝑝 is ___ .
+Q.18 Let E be the ellipse 𝑥2
+16 +
+𝑦2
+9 = 1. For any three distinct points 𝑃, 𝑄 and 𝑄′ on E, let
+𝑀(𝑃, 𝑄) be the mid-point of the line segment joining P and 𝑄, and 𝑀(𝑃, 𝑄′) be the
+mid-point of the line segment joining P and 𝑄′. Then the maximum possible value
+of the distance between 𝑀(𝑃, 𝑄) and 𝑀(𝑃, 𝑄′), as 𝑃, 𝑄 and 𝑄′ vary on 𝐸, is ___ .
+Q.19 For any real number 𝑥, let [𝑥] denote the largest integer less than or equal to 𝑥. If
+𝐼 = ∫ [√ 10𝑥 𝑥 + 1 ] 𝑑𝑥
+10
+0
+,
+then the value of 9𝐼 is ___ .
+END OF THE QUESTION PAPER

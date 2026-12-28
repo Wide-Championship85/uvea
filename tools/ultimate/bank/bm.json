@@ -1,0 +1,89 @@
+[
+ {
+  "q": "Match the terms in Column-I with their description in Column-II and choose the correct option: Amino Acid Letter Code",
+  "o": [
+   ". Alanine (P). N",
+   ". Asparagine (Q). A",
+   ". Aspartic acid (R). R",
+   ". Arginine (S). D"
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_3_0e5c3bc21471cbf8f12fa51363cf9585.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "d1e4768b0d67",
+  "hint": "",
+  "score": 0.27,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "bm",
+  "concept": "c6",
+  "concept_title": "Amino Acids · Table, Charge & Properties",
+  "auto": true
+ },
+ {
+  "q": "(+4, -1) 25. The functional group, which is found in an amino acid is:",
+  "o": [
+   "(A) -COOH group",
+   "(B) NH2 group",
+   "(C) −CH3 group",
+   "(D) both COOH and NH2"
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_3_0e5c3bc21471cbf8f12fa51363cf9585.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "770cd1f90b96",
+  "hint": "",
+  "score": 0.309,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "bm",
+  "concept": "c6",
+  "concept_title": "Amino Acids · Table, Charge & Properties",
+  "auto": true
+ },
+ {
+  "q": "(+4, -1) 26. Which of the following is a set of essential amino acids?",
+  "o": [
+   "Glycine, Alanine, Tyrosine, Glutamic acid",
+   "Glycine, Alanine, Threonine, Lysine",
+   "Tyrosine, Glutamic acid, Valine, Leucine",
+   "Leucine, Threonine, Alanine, Tyrosine"
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_3_0e5c3bc21471cbf8f12fa51363cf9585.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "56fd45009b9b",
+  "hint": "",
+  "score": 0.514,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "bm",
+  "concept": "c6",
+  "concept_title": "Amino Acids · Table, Charge & Properties",
+  "auto": true
+ }
+]

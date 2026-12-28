@@ -1,0 +1,61 @@
+[
+ {
+  "q": "-1) Me N >3 Me NH >2 MeNH >2 NH 3 NH >3 Me N >3 MeNH >2 Me NH2 Me NH >2 Me N >3 MeNH >2 NH 3 Me NH >2 MeNH >2 Me N >3 NH 3 Me N >3 Me NH >2 MeNH >2 NH 3 23. Resistance of a conductivity cell filled with 0.1 mol L−1 KCl solution is 100Ω. If the resistance of the same cell when filled with 0.02 mol L−1 KCl solution is 520Ω, calculate the conductivity and molar conductivity of 0.02 mol L−1 KCl solution. The conductivity of 0.1 mol L−1 KCl solution is 1.29 S / m. (Answer ______ × 10−4 Sm2 mol−1 ) (+4, -1) 24. Select the IUPAC name for Fe(\u0000 − C5 H5 ) 2 :",
+  "o": [
+   "(A) bis (\u00006 -cyclopentadienyl) iron(II)",
+   "(B) bis (\u00005 -cyclopentadienyl) ferrate(II)",
+   "(C) bis (\u00005 -cyclopentadienyl) iron(0)",
+   "(D) bis (\u00005 -cyclopentadienyl) iron(II)"
+  ],
+  "s": "",
+  "a": null,
+  "type": "single",
+  "exam": "",
+  "t": "",
+  "src": [
+   "image-static.collegedunia.com",
+   "https://image-static.collegedunia.com/public/image/Amines_JEE_Main_PYQ_3_0e5c3bc21471cbf8f12fa51363cf9585.pdf"
+  ],
+  "source_id": "image-static-collegedunia-com",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "b26c0358e974",
+  "hint": "",
+  "score": 0.333,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "ec",
+  "concept": "c10",
+  "concept_title": "Measurement of Conductivity: Cell Constant & Molar Conductivity",
+  "auto": true
+ },
+ {
+  "q": "A conducting square loop initially lies in the 𝑋𝑍 plane with its lower edge hinged along the 𝑋-axis. Only in the region 𝑦 ≥ 0, there is a time dependent magnetic field pointing along the 𝑍-direction, 𝐵⃗ (𝑡) = 𝐵0(cos 𝜔𝑡)𝑘̂, where 𝐵0 is a constant. The magnetic field is zero everywhere else. At time 𝑡 = 0, the loop starts rotating with constant angular speed 𝜔 about the 𝑋 axis in the clockwise direction as viewed from the +𝑋 axis (as shown in the figure). Ignoring self-inductance of the loop and gravity, which of the following plots correctly represents the induced e.m.f. (𝑉) in the loop as a function of time: (A) (B) (C) (D) Q.4 Figure 1 shows the configuration of main scale and Vernier scale before measurement. Fig. 2 shows the configuration corresponding to the measurement of diameter 𝐷 of a tube. The measured value of 𝐷 is:",
+  "o": [
+   "0.12 cm",
+   "0.11 cm",
+   "0.13 cm",
+   "0.14 cm"
+  ],
+  "s": "",
+  "year": "2025",
+  "a": null,
+  "type": "single",
+  "exam": "JEE Advanced",
+  "t": "JEE Advanced 2025 (Paper 1)",
+  "src": [
+   "jeeadv.ac.in",
+   "https://jeeadv.ac.in/past_qps/2025_1_English.pdf"
+  ],
+  "source_id": "jeeadv-ac-in",
+  "status": "unverified",
+  "answer_from": "missing",
+  "id": "c8f217ad1b09",
+  "hint": "",
+  "score": 0.159,
+  "file": "20261228-120519-seeds.json",
+  "chapter": "ec",
+  "concept": "c10",
+  "concept_title": "Measurement of Conductivity: Cell Constant & Molar Conductivity",
+  "auto": true
+ }
+]
