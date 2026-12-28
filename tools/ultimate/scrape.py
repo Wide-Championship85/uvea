@@ -39,10 +39,20 @@ class Lines(HTMLParser):
         if not self.skip: self.out[-1] += d
 
 
+def tidy(lines):
+    """Drop page numbers like '4/11' and strip them from the start of a line."""
+    out = []
+    for x in lines:
+        x = re.sub(r"^\d{1,3}\s*/\s*\d{1,3}\s+(?=\S)", "", x)
+        if re.fullmatch(r"\d{1,3}\s*/\s*\d{1,3}", x): continue
+        out.append(x)
+    return out
+
+
 def page_lines(src):
     p = Lines(); p.feed(src)
     lines = [re.sub(r"\s+", " ", x).strip() for x in p.out]
-    return [x for x in lines if x]
+    return tidy([x for x in lines if x])
 
 
 OPT = re.compile(r"^\(?\s*([A-Da-d1-4])\s*[\)\.\]:]\s*(.+)$")
@@ -108,7 +118,9 @@ def extract(lines, default_exam=None):
         while k >= last_end and len(stem_lines) < 14:
             if (len(lines[k]) < 60 and re.search(r"\b(physics|chemistry|mathematics|maths)\b", lines[k], re.I)) or ANS.search(lines[k]) or SOL.match(lines[k]) or (exam_label(lines[k]) and len(lines[k]) < 140 and stem_lines): break
             stem_lines.insert(0, lines[k]); k -= 1
-        stem = re.sub(r"^(?:Q\.?\s*\d+[.):]?|Question\s*\d*[:.)]?|\d{1,3}[.)])\s*", "", " ".join(stem_lines + ([stem_tail] if stem_tail else [])).strip())
+        full = " ".join(stem_lines + ([stem_tail] if stem_tail else [])).strip()
+        qn = re.match(r"^(?:Q\.?\s*|Question\s*)(\d{1,3})\b", full)
+        stem = re.sub(r"^(?:Q\.?\s*\d+[.):]?|Question\s*\d*[:.)]?|\d{1,3}[.)])\s*", "", full)
         ans, sol, m2 = None, [], j
         while m2 < n and m2 < j + 40:
             t = lines[m2]
@@ -125,6 +137,7 @@ def extract(lines, default_exam=None):
             m2 += 1
         last_end = max(j, m2 if (ans is not None or sol) else j)
         rec = {"q": stem, "o": opts, "answer_raw": ans, "s": " ".join(sol)}
+        rec["line"] = i
         if cur_exam: rec["exam_kind"], rec["year"], rec["shift"] = cur_exam
         if subj == "other": i = max(j, i + 1); continue
         if "[IMG]" in stem or any("[IMG]" in o for o in opts): skipped.append(rec); i = max(j, i + 1); continue
@@ -272,13 +285,32 @@ def run(args):
             else:
                 url = args.source_url or ""
                 txt = pdf_text(ref)
-                lines = [re.sub(r"\s+", " ", x).strip() for x in txt.splitlines() if x.strip()]
+                lines = tidy([re.sub(r"\s+", " ", x).strip() for x in txt.splitlines() if x.strip()])
             if not url.startswith("https://"): raise SystemExit("give --source-url https://... so every question carries its source link")
             host = urllib.parse.urlparse(via or url).netloc
             src = register(host, args.publish_ok)
             tdir = HERE / "rawtext"; tdir.mkdir(exist_ok=True)
             (tdir / (hashlib.sha1((url or ref).encode()).hexdigest()[:12] + ".txt")).write_text(f"# {url or ref}\n" + "\n".join(lines) + "\n", encoding="utf-8")
             items, skipped = extract(lines, default_exam)
+            marks = [(k, int(m.group(1))) for k, ln in enumerate(lines) for m in [re.match(r"^Q\.?\s*(\d{1,3})\b", ln)] if m]
+            runs, prev = [], 0   # question numbers restart for each subject: run 0 Physics, 1 Chemistry, 2 Maths
+            for k, n in marks:
+                if not runs or n <= prev: runs.append(len(runs))
+                prev = n
+            def run_of(r):
+                cur, prev2 = -1, 0
+                for k, n in marks:
+                    if k > r["line"]: break
+                    if cur < 0 or n <= prev2: cur += 1
+                    prev2 = n
+                return cur
+            if len(runs) == 3:  # a paper with the three subjects one after another (JEE Advanced): keep the middle one, Chemistry
+                items = [r for r in items if run_of(r) == 1]; skipped = [r for r in skipped if run_of(r) == 1]
+            elif len(runs) > 1 and not any(re.search(r"chemistry", ln, re.I) for ln in lines[:400]):
+                for r in items: r["subject_unsure"] = True
+            for r in items: r.pop("line", None)
+            for r in skipped: r.pop("line", None)
+            if not items and not skipped and url.lower().endswith(".pdf") and len(lines) < 5: print(f"{url}: no text in this PDF (probably a scan); it needs OCR")
             found += [finish(r, src["name"], url, src["id"]) for r in items]
             skipped_all += [{"url": url, "q": r["q"][:120]} for r in skipped]
             pages += 1
