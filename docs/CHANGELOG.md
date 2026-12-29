@@ -445,3 +445,6 @@
 - Applied with `tools/apply_chapter.py` to `seed-chapters.json`, `seed-images.json` and `highlights.html` together; `check_chapter.py` PASS for all three; render check: card count = point count, 0 tables in paragraphs, 0 page errors.
 - Old Unit 9 material in `iso` (conformations, cis-trans) was parked in the worker output only; bring it back with the Unit 9 (`hc`) rebuild. `site/assets/audio/iso/` recordings no longer match the text.
 - After publishing: owner must Publish gb, iso, pur through Studio.
+
+## 2026-12-29 - p-Block Class 12: missing highlight types added
+- Chapter `p12` had 286 yellow, 17 ★ must-know, 7 blue, 1 red and 1 green highlight across 307 cards. Added, by a rule-based pass, 16 blue special terms (named acids, processes), 10 red exceptions ("does not…", "anomalous…") and 9 green numbers (pm, K, °C, %) in 34 cards, at most one of each type per card and never inside tables or existing highlights. Highlighted words 16.6% -> 17.6%. Checker PASS. Edited in `seed-chapters.json` and the `p12` block of `highlights.html` together.
