@@ -451,3 +451,9 @@
 
 ## 2026-12-29 - p-Block Class 12: more ★ must-know
 - 68 headline cards (key trends, reactions, structures, selected answers and all eight Summary cards) now use ★ `m1` instead of `m2` for their main phrase: ★ cards 17 -> 85 of 307. Checker PASS. Edited in `seed-chapters.json` and `highlights.html` together.
+
+## 2026-12-29 - New chapter content wired into every feature
+- Rebuilt Ultimate v2 data (`tools/build_ultimate_v2.py`) so `gb`, `iso`, `pur` and `p12` use the new notes: GOC 30 concepts, Isomerism 4, Purification and Analysis 28, p-Block 41; search index refreshed; `check_ultimate_v2.py` PASS.
+- Removed the 32 `iso` entries from `site/assets/audio/manifest.json`: those recordings were made for the old text, so interactive mode now shows `iso` cards without voice until the new text is recorded. The old files in `site/assets/audio/iso/` are unused.
+- Concept Search and Memory Book read the chapter data directly, so they pick the new content up without a rebuild (Concept Search finds "Kjeldahl" from the new `pur`).
+- The old Ultimate v1 data (`site/data/ultimate/chapters/`, `tools/build_ultimate.py`, `check_ultimate.py`, `check_ultimate_images.py`) is no longer used by the site and was not regenerated; its checks fail for `pur`.
