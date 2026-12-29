@@ -96,7 +96,7 @@ h2{margin:0 0 6px;font:700 34px/44px var(--hand);color:var(--pen);display:inline
 <div class="kinds" id="kinds" role="tablist"></div>
 <div class="book"><div class="stage"><main class="spread" id="book" aria-live="polite"></main></div><nav class="edge" id="edge" aria-label="Chapters"></nav></div>
 <div class="foot"><button id="prev">‹ Previous</button><span id="count" aria-live="polite"></span><button id="next">Next ›</button></div>
-<script src="../scripts/supabase-config.js"></script><script src="../scripts/published-loader.js"></script><script src="../scripts/revision-pointers.js"></script>
+<script src="../scripts/supabase-config.js"></script><script src="../scripts/published-loader.js"></script><script src="../scripts/repository-p12.js"></script><script src="../scripts/revision-pointers.js"></script>
 <script>
 const $=id=>document.getElementById(id),wide=matchMedia('(min-width:901px)');
 const KIND={ex:['Exceptions','#1b1894'],order:['Orders and trends','#0b6a84'],name:['Names, laws, tests','#b45a1f'],num:['Figures and formulas','#2f6db0']};
@@ -269,8 +269,10 @@ function populate(data, images){
       fetch('../data/seed-chapters.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch('https://raw.githubusercontent.com/Wide-Championship85/uvea/main/site/data/seed-chapters.json').then(r=>r.json())),
       fetch('../data/seed-images.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
     ]);
-    populate(window.__PUB?.chapters||seed,window.__PUB?.images||seedImages);
-    if(window.__PUB_READY)window.__PUB_READY.then(pub=>{if(pub?.chapters)populate(pub.chapters,pub.images||{})}).catch(()=>{});
+    const display=pub=>window.UVEARepositoryP12.merge(pub,seed,seedImages);
+    const initial=window.__PUB?.chapters?display(window.__PUB):{chapters:seed,images:seedImages};
+    populate(initial.chapters,initial.images||{});
+    if(window.__PUB_READY)window.__PUB_READY.then(pub=>{if(pub?.chapters){const d=display(pub);populate(d.chapters,d.images||{})}}).catch(()=>{});
   }catch(e){console.error(e);$('book').innerHTML='<p class="pg empty">The notes did not load. Check your internet connection, then refresh.</p>'}
 })();
 </script><script src="../scripts/ultimate-badge.js" defer></script></body></html>

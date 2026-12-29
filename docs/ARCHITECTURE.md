@@ -96,3 +96,7 @@ The rebuilt p-Block cards use section-based IDs. Cards with a matching older ID
 include it in `legacyIds`. The Highlights page resolves those IDs before opening
 a card, so existing point links can still reach the corresponding explanation.
 Memory Book pointers are also registered under the new IDs.
+
+Public Highlights and Memory Book use the repository copy of p-Block (Class 12)
+and its image mappings. Other chapters continue to use published content when
+available. Studio keeps its existing draft and publishing behavior.

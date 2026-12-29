@@ -1,3 +1,7 @@
+## 2026-12-29 — Direct p-Block publishing
+
+* Public Highlights and Memory Book now use the repository’s p-Block chapter and images. Other chapters and Studio retain their existing publishing behavior.
+
 ## 2026-12-29 — p-Block Elements (Groups 15–18)
 * Rebuilt Class 12 Unit 7 from the supplied 2020–21 NCERT PDF, with 130 sections and 307 cards. Added 82 local crops, tables, worked examples, intext explanations, selected exercises and a summary. Preserved matched legacy links and Memory Book pointers. The atmospheric-content row is aligned with the corresponding gases. Intext 7.30 has a general safety note in place of the omitted material.
 * Verified with the chapter checker and a local Chromium render at desktop and phone widths. The published Supabase copy and live deployment remain unverified.
