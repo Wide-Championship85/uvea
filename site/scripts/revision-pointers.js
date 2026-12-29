@@ -99,3 +99,10 @@ for(const [id,[h,t]] of Object.entries({
 })){window.UVEA_HEADS[id]=h;window.UVEA_TIPS[id]=t}
 // The one extremely important word per card (shown in red).
 window.UVEA_IMP={"cp4-3":"Pd","cp4-6":"Hg","cp8-2":"opposite","p111-3":"does not exist","p113-1":"prefers +2","p11n-3-5":"cannot","cp9-0":"not","df52-0":"Pa","amn34-2":"No","amn46-0":"deactivates","amn35-0":"only primary","ec5-2":"cannot","cb51-1":"0","p124-1-fact-3":"only one","alc65-2":"no","cc9-0":"alphabetical","bm-focus-39":"only","sol38-8":"lower"};
+
+// Keep pointers available for both the published and rebuilt p-Block cards.
+for (const [oldId, newId] of Object.entries({"p120-1-fact-1": "p128-0", "p120-1-fact-3": "p128-1", "p121-2-fact-1": "p1215-2", "p121-6-fact-2": "p1225-3", "p122-3-fact-3": "p129-3", "p123-0-fact-2": "p128-0", "p123-1-fact-1": "p1253-2", "p123-2-fact-3": "p1252-1", "p123-5-fact-2": "p1265-0", "p124-1-fact-3": "p1289-3", "p124-5-fact-1": "p12104-1", "p124-7-fact-3": "p12120-0"})) {
+  if (typeof UVEA_TIPS !== "undefined" && UVEA_TIPS[oldId] !== undefined) UVEA_TIPS[newId] = UVEA_TIPS[oldId];
+  if (typeof UVEA_HEADS !== "undefined" && UVEA_HEADS[oldId] !== undefined) UVEA_HEADS[newId] = UVEA_HEADS[oldId];
+  if (typeof UVEA_IMP !== "undefined" && UVEA_IMP[oldId] !== undefined) UVEA_IMP[newId] = UVEA_IMP[oldId];
+}

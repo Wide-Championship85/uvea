@@ -90,3 +90,9 @@ before starting the editor.
 * Layout: `layout()` fills pages by an estimated weight per card (about 25 lines per page); only the visible spread is turned into DOM. Two pages side by side on wide screens, one page on phones (chapter tabs become a row under the book).
 * Every card: heading, one or two lines (key word handwritten on a yellow marker), figures open by default, a "read it here" fold-out with the full original note, and a "Got it" tick. Ticks are stored in `localStorage` key `uvea-exceptions` (per note id). **Recall mode** blurs the key words until a card is tapped; **Only not learnt** hides ticked cards.
 * Handwritten parts use the Caveat font (Google Fonts), formulas use KaTeX from jsDelivr. Offline both fall back (raw `$...$` formulas), as before.
+## p-Block chapter links
+
+The rebuilt p-Block cards use section-based IDs. Cards with a matching older ID
+include it in `legacyIds`. The Highlights page resolves those IDs before opening
+a card, so existing point links can still reach the corresponding explanation.
+Memory Book pointers are also registered under the new IDs.
