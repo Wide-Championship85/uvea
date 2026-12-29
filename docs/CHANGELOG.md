@@ -457,3 +457,8 @@
 - Removed the 32 `iso` entries from `site/assets/audio/manifest.json`: those recordings were made for the old text, so interactive mode now shows `iso` cards without voice until the new text is recorded. The old files in `site/assets/audio/iso/` are unused.
 - Concept Search and Memory Book read the chapter data directly, so they pick the new content up without a rebuild (Concept Search finds "Kjeldahl" from the new `pur`).
 - The old Ultimate v1 data (`site/data/ultimate/chapters/`, `tools/build_ultimate.py`, `check_ultimate.py`, `check_ultimate_images.py`) is no longer used by the site and was not regenerated; its checks fail for `pur`.
+
+## 2026-12-29 - Live mapping mechanism and SOP 10
+- `tools/sync_content.py` checks (and with `--fix` rebuilds) everything derived from the notes: seed vs `highlights.html` for all 26 chapters, image keys/files, voice entries vs card text (snapshot `site/data/audio-text-snapshot.json`), Ultimate v2 data, Ultimate checker.
+- `.github/workflows/sync-content.yml` runs it on every push to `main` that changes notes, images, curated Ultimate files or the question bank, commits the rebuilt data (`[skip ci]`) and fails visibly if something still disagrees.
+- New `docs/sop/10-content-mapping.md`, indexed in `docs/sop/README.md`; rule added to `CLAUDE.md`; `docs/ARCHITECTURE.md` file table updated.
