@@ -448,3 +448,6 @@
 
 ## 2026-12-29 - p-Block Class 12: missing highlight types added
 - Chapter `p12` had 286 yellow, 17 ★ must-know, 7 blue, 1 red and 1 green highlight across 307 cards. Added, by a rule-based pass, 16 blue special terms (named acids, processes), 10 red exceptions ("does not…", "anomalous…") and 9 green numbers (pm, K, °C, %) in 34 cards, at most one of each type per card and never inside tables or existing highlights. Highlighted words 16.6% -> 17.6%. Checker PASS. Edited in `seed-chapters.json` and the `p12` block of `highlights.html` together.
+
+## 2026-12-29 - p-Block Class 12: more ★ must-know
+- 68 headline cards (key trends, reactions, structures, selected answers and all eight Summary cards) now use ★ `m1` instead of `m2` for their main phrase: ★ cards 17 -> 85 of 307. Checker PASS. Edited in `seed-chapters.json` and `highlights.html` together.
