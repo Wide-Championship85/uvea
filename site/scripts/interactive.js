@@ -142,8 +142,34 @@
     if (!b) return;
     var i = pending; closeChooser();
     var go = window.openChapter ? window.openChapter(i) : null;
-    Promise.resolve(go).then(function () { if (b.dataset.iv === "play") start(0); });
+    Promise.resolve(go).then(function () { if (b.dataset.iv === "play") modeChoice(chapters()[i], function () { start(0); }); });
   });
+
+  /* ---------- Interactive: cards or video lecture (only for chapters that have video lectures) ---------- */
+  var lectures = null;
+  fetch("../data/lectures/manifest.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (m) { lectures = m; });
+  var vch = document.createElement("div");
+  vch.className = "ivc"; vch.style.backdropFilter = vch.style.webkitBackdropFilter = "blur(10px)"; vch.setAttribute("role", "dialog"); vch.setAttribute("aria-modal", "true"); vch.setAttribute("aria-label", "Choose the interactive format");
+  vch.innerHTML = '<div class="ivc-box"><h2 id="ivvT">Interactive</h2><p>Choose how you want to learn this chapter.</p>' +
+    '<div class="ivc-row"><button class="ivc-b" data-vf="cards"><b>Cards</b><span>A notebook page for each card. A voice explains it and the highlights appear as it speaks.</span></button>' +
+    '<button class="ivc-b pri" data-vf="video"><b>Video lectures</b><span>A teacher writes and draws on a whiteboard, topic by topic, straight from the NCERT.</span></button></div>' +
+    '<button class="ivc-x" data-vf="cancel">Cancel</button></div>';
+  document.body.appendChild(vch);
+  var vpend = null;
+  function modeChoice(c, cards) {
+    var m = c && lectures && lectures[c.id];
+    if (!m || !m.lectures || !m.lectures.length) { cards(); return; }
+    vpend = { c: c, cards: cards }; $("#ivvT", vch).textContent = c.name;
+    vch.classList.add("open"); var b = $('[data-vf="video"]', vch); b && b.focus();
+  }
+  vch.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-vf]");
+    if (e.target === vch || (b && b.dataset.vf === "cancel")) { vch.classList.remove("open"); return; }
+    if (!b || !vpend) return;
+    var p = vpend; vch.classList.remove("open");
+    if (b.dataset.vf === "video") location.href = "lecture.html?ch=" + encodeURIComponent(p.c.id); else p.cards();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && vch.classList.contains("open")) vch.classList.remove("open"); });
   // Intercept chapter clicks in the picker, only for supported chapters.
   document.addEventListener("click", function (e) {
     var cv = e.target.closest && e.target.closest(".cv");
@@ -175,7 +201,7 @@
     for (var k = 0; k < cards.length; k++) { var r = cards[k].getBoundingClientRect(); if (r.bottom > 80) { best = cards[k]; break; } }
     return best ? best.dataset.id : null;
   }
-  pill.addEventListener("click", function () { start(visibleCardId()); });
+  pill.addEventListener("click", function () { var id = visibleCardId(); modeChoice(currentChapter(), function () { start(id); }); });
 
   /* ---------- the notebook ---------- */
   var ov = document.createElement("div");

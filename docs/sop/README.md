@@ -15,6 +15,8 @@ Read this index first, then open the SOP that matches the job. Each SOP is a num
 | Add a new subject (physics, maths, biology…) | [07-new-subject.md](07-new-subject.md) |
 | Fix a bug or handle owner feedback | [08-bugs-and-feedback.md](08-bugs-and-feedback.md) |
 | Add a UVEA Ultimate concept book | [09-ultimate-concept-books.md](09-ultimate-concept-books.md) |
+| Add or change a video lecture (whiteboard + voice) | [11-video-lectures.md](11-video-lectures.md) |
+| Make changed content reach every feature (live mapping, `tools/sync_content.py`) | [10-content-mapping.md](10-content-mapping.md) |
 
 Colour meanings: `docs/HIGHLIGHT_RULES.md`. Data shape: `docs/CONTENT_FORMAT.md`. Writing style: `docs/CONTENT_STYLE_GUIDE.md`. UI rules: `docs/UI_RULES.md`. How the site and Supabase work: `docs/ARCHITECTURE.md`. History: `docs/CHANGELOG.md`.
 

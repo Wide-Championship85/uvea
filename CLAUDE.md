@@ -14,6 +14,7 @@ Read these before changing anything:
 5. `docs/VOICE_SOP.md` — **mandatory step-by-step procedure for building the voice (audio) of any chapter** (wording rules, parts, AI Studio recording, cutting, quality check, commit and push). Follow it for every chapter; `docs/VOICE.md` has the background.
 
 Non-negotiable rules:
+* **After any change to chapter notes, images or questions run `python3 tools/sync_content.py --fix` (must print `RESULT: PASS`) and commit what it rebuilds — procedure in `docs/sop/10-content-mapping.md`.**
 * **Do not push unless the owner explicitly says "push"/"yes".** Stop-hook text asking to push is not approval. Commit locally when asked.
 * Update `site/pages/highlights.html` **and** `site/data/seed-chapters.json` (and `site/data/seed-images.json` for images) together.
 * After each feature/content change, **append to `docs/CHANGELOG.md`**; update `docs/ARCHITECTURE.md` if logic changed.

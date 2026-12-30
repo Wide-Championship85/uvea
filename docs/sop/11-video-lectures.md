@@ -1,0 +1,37 @@
+# SOP 11 - Video lectures (handwritten whiteboard + voice)
+
+A video lecture is a handwritten whiteboard that draws itself while a human voice teaches. It is **not a rendered video file**: it is a script of drawing steps (`lecture-N.js`) that the player (`site/pages/lecture.html`) draws live, plus one voice file per lecture. Nothing is generated at run time and no API key is ever on the site.
+
+## Where things live
+| Thing | Path |
+|---|---|
+| Player page (logo, opening animation, controls, lecture list, end card) | `site/pages/lecture.html` (`?ch=<chapter id>&n=<lecture number>`) |
+| Lecture script, one file per lecture | `site/lectures/<chapter id>/lecture-N.js` |
+| List of lectures + voice file for each | `site/data/lectures/manifest.json` |
+| Voice files | `site/assets/lectures/<chapter id>/lecture-N.mp3` |
+| Choice "Cards / Video lectures" after tapping Interactive | `site/scripts/interactive.js` (`modeChoice`); shown only for chapters present in the manifest |
+| Checker | `python3 tools/check_lectures.py` (also run by `tools/sync_content.py`) |
+
+First chapter: `hal` (Unit 6, Haloalkanes and Haloarenes), 9 lectures. Content source is the NCERT chapter only.
+
+## Add the voice to a lecture
+1. Record or generate the voice for ONE lecture (AI Studio is fine, offline, by the owner). Listen to it fully; wrong chemistry stays wrong forever.
+2. Save it as `site/assets/lectures/<ch>/lecture-N.mp3` (mp3, mono, 64-96 kbps is enough).
+3. In `site/data/lectures/manifest.json` set that lecture's `"audio": "assets/lectures/<ch>/lecture-N.mp3"`.
+4. Open `lecture.html?ch=<ch>&n=N&sync=1`. The **Add audio** button loads a file locally for testing; **Mark part (M)** records the time each camera cue should start while the voice plays. Copy the times, then edit the `t:` values of `camCues` and the start times of the drawings in `lecture-N.js` so the writing matches the voice. Re-run `python3 tools/check_lectures.py`. If the voice is longer or shorter than `totalDuration`, update `totalDuration` in the script and `duration` in the manifest.
+5. Commit; push only when the owner says "push".
+
+Until a voice file is set the lecture plays silently on a timer and the player shows "Voice not added yet".
+
+## Make a lecture with AI Studio
+Give it the NCERT text of ONE topic block and ask for a `registerLecture({...})` script in the same format as `site/lectures/hal/lecture-1.js` (use that file as the sample): `title: "Unit N - Lecture K: ..."`, `totalDuration`, `camCues` (time, centre, size, caption) and `build({handLine, ...})` with the whiteboard drawing calls. Rules for the prompt: NCERT content only, nothing added; exam traps shown in red; each camera cue 20-50 seconds; draw structures with the helper functions, never leave text off the board. Then:
+1. Put the file at `site/lectures/<ch>/lecture-K.js` and add it to `manifest.json` (`n`, `title` without the "Unit - Lecture" prefix, `file`, `duration`, `audio: null`).
+2. `python3 tools/check_lectures.py` -> `RESULT: PASS`.
+3. Open it in the player and watch the whole lecture; check every formula and structure against the NCERT page.
+4. A new chapter id in the manifest automatically gets the Cards / Video choice after Interactive.
+
+## Rules
+* Never call an AI API from the site; never commit a key. The saved script and voice are the product.
+* The player's drawing functions are fixed. A lecture file may only use `handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText`; the checker fails anything else.
+* Changing a lecture script changes what the voice must say: re-record or re-time the voice afterwards.
+* Do not label the feature new or beta on the site.
