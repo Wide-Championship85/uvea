@@ -8,7 +8,7 @@
 | **Source of truth** | `site/data/seed-chapters.json`, `site/data/seed-images.json` | Edited only through `tools/apply_chapter.py` (or the Studio, then "Load latest files" in reverse is not allowed: the repo wins). |
 | Notes page, Overview, chapter picker | chapter blocks + `IMG` map inside `site/pages/highlights.html` | Written by `apply_chapter.py` together with the seed. `sync_content.py` fails if they differ. |
 | Concept Search, Memory Book | read the chapter data live (hidden frame of `highlights.html`, `seed-chapters.json`) | Nothing to rebuild. |
-| UVEA Ultimate (concept books, search, "read the whole chapter") | `site/data/ultimate/v2/*.json` | **Derived.** Rebuilt by `tools/build_ultimate_v2.py`; `sync_content.py --fix` runs it. |
+| UVEA Ultimate (concept pages, books, search, "read the whole chapter") | `site/data/ultimate/v2/*.json` (concept lists) **and** `site/data/ultimate/chapters/<id>.json` + `images.json` (the full notes a concept page reads) | **Derived.** Rebuilt by `tools/build_ultimate.py` and `tools/build_ultimate_v2.py`; `sync_content.py --fix` runs both. If only one of the two is stale, concept pages show "This page could not load". |
 | Interactive-mode voice | `site/assets/audio/manifest.json` | A recording belongs to the card text it was made for. When that text changes, `--fix` drops the entry so the card plays without voice instead of the wrong voice. Re-record with `docs/VOICE_SOP.md`. |
 | Live copy for visitors | Supabase (`published`) | Published from the Studio (`?studio` after signing in on `studio-x9k2.html`) - see SOP 06. Not reachable from the sandbox. |
 
@@ -32,5 +32,6 @@
 * Never edit `site/data/ultimate/v2/*` by hand; it is overwritten.
 * Never edit only `seed-chapters.json` or only `highlights.html`; `sync_content.py` will fail. Use `apply_chapter.py`.
 * Changing a card's text silently invalidates its recording; the voice list is cleaned by `--fix`, not by hand.
-* The old Ultimate v1 data (`site/data/ultimate/chapters/`, `build_ultimate.py`, `check_ultimate.py`, `check_ultimate_images.py`) is not used by the site and is not kept in step.
+* Never assume a data folder is unused: Ultimate concept pages still read `site/data/ultimate/chapters/` and `images.json`. Only `check_ultimate.py` / `check_ultimate_images.py` (old registry checks) are not kept in step.
+* After a rebuild, open one concept page and the whole-chapter book of every changed chapter (Playwright over a local `python3 -m http.server`; `file://` cannot fetch JSON).
 * Supabase and Google Fonts are unreachable from the sandbox; say so instead of claiming a live test.

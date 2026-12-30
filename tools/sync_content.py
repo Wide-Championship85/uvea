@@ -7,7 +7,7 @@ content shows up in EVERY UVEA feature. See docs/sop/10-content-mapping.md.
 
 Source of truth for notes: site/data/seed-chapters.json (+ seed-images.json). It must equal the chapter blocks inside
 site/pages/highlights.html (the page works offline from them). Everything else is derived or reads those files live:
-  Ultimate v2 (site/data/ultimate/v2/*)  -> rebuilt by tools/build_ultimate_v2.py
+  Ultimate (site/data/ultimate/chapters, images.json, v2/*) -> rebuilt by tools/build_ultimate.py + build_ultimate_v2.py
   Interactive-mode voice                  -> site/assets/audio/manifest.json; entries whose card text changed are dropped
   Concept Search, Memory Book, Overview   -> read the chapter data live (nothing to rebuild; checked for consistency)
 Standard library + node (for the JS chapter blocks)."""
@@ -89,6 +89,21 @@ SNAP = R + "site/data/audio-text-snapshot.json"
 def digest(h): return hashlib.sha1(h.encode("utf-8")).hexdigest()[:12]
 
 
+def check_ultimate_payload(seed):
+    """Concept pages and chapter books read data/ultimate/chapters/<id>.json and v2/<id>.json together."""
+    D = R + "site/data/ultimate/"
+    for c in seed:
+        f, g = D + "chapters/%s.json" % c["id"], D + "v2/%s.json" % c["id"]
+        if not os.path.exists(f) or not os.path.exists(g): problems.append(f"{c['id']}: Ultimate chapter data missing"); continue
+        a, v2 = load(f), load(g)
+        if a.get("secs") != c["secs"]: problems.append(f"{c['id']}: site/data/ultimate/chapters/{c['id']}.json differs from the notes - run with --fix")
+        for k in v2.get("concepts", []):
+            if any(i >= len(c["secs"]) for i in k.get("sections", [])): problems.append(f"{c['id']}: concept {k['id']} points at a section that no longer exists - run with --fix")
+    imgs, uimgs = load(IMGS), load(D + "images.json")
+    for k in {k for c in seed for sc in c["secs"] for p in sc["p"] for k in (p.get("img") or [])}:
+        if k not in uimgs: problems.append(f"image {k} is missing in site/data/ultimate/images.json - run with --fix")
+
+
 def audio_stale(seed):
     """A recording is stale when its card's text changed after the snapshot taken when the recording was accepted."""
     man = load(MAN); cards = man.get("cards", {}); cur = {p["id"]: p for c in seed for s in c["secs"] for p in s["p"]}
@@ -111,6 +126,7 @@ def main():
     fix = "--fix" in sys.argv
     seed = load(SEED)
     check_html_vs_seed(seed)
+    if not fix: check_ultimate_payload(seed)
     if fix:
         man, stale, snap, cur = audio_stale(seed)
         for k, _ in stale: del man["cards"][k]
@@ -118,8 +134,10 @@ def main():
             json.dump(man, open(MAN, "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True); open(MAN, "a").write("\n")
             notes.append(f"dropped {len(stale)} stale audio entries (cards play without voice until re-recorded): " + ", ".join(k for k, _ in stale[:8]) + (" ..." if len(stale) > 8 else ""))
         write_snapshot(man, cur, snap)
+        subprocess.run([sys.executable, R + "tools/build_ultimate.py"], check=True, stdout=subprocess.DEVNULL)
         subprocess.run([sys.executable, R + "tools/build_ultimate_v2.py"], check=True, stdout=subprocess.DEVNULL)
-        notes.append("rebuilt Ultimate v2 data")
+        notes.append("rebuilt Ultimate chapter payloads, images and v2 data")
+        check_ultimate_payload(seed)
     else:
         _, stale, _, _ = audio_stale(seed)
         for k, why in stale[:12]: problems.append(f"audio {k}: {why} - run with --fix (drops the entry) and re-record it")

@@ -462,3 +462,7 @@
 - `tools/sync_content.py` checks (and with `--fix` rebuilds) everything derived from the notes: seed vs `highlights.html` for all 26 chapters, image keys/files, voice entries vs card text (snapshot `site/data/audio-text-snapshot.json`), Ultimate v2 data, Ultimate checker.
 - `.github/workflows/sync-content.yml` runs it on every push to `main` that changes notes, images, curated Ultimate files or the question bank, commits the rebuilt data (`[skip ci]`) and fails visibly if something still disagrees.
 - New `docs/sop/10-content-mapping.md`, indexed in `docs/sop/README.md`; rule added to `CLAUDE.md`; `docs/ARCHITECTURE.md` file table updated.
+
+## 2026-12-30 - Fix: concept pages and chapter books failed for gb, iso, pur, p12
+- Cause: Ultimate concept pages read `site/data/ultimate/chapters/<id>.json` and `images.json`, which were not rebuilt after the chapters changed, so concept section numbers pointed at sections that no longer existed ("This page could not load"). Regenerated them with `tools/build_ultimate.py` (now also accepts `data:` image sources used by p12).
+- `tools/sync_content.py` now rebuilds and checks these files too (and the workflow commits `site/data/ultimate`). Smoke test: 26 chapters x 4 routes (chapter, whole-chapter book, first and last concept) = 104 pages, none failing. SOP 10 corrected.

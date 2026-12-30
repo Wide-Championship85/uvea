@@ -105,6 +105,8 @@ def build():
     # Numeric image keys also use the repo copy when it exists.
     legacy=load(ROOT/'site/data/seed-images.json'); manifest={x['filename']:x for x in load(ROOT/'site/data/ncert-images-manifest.json')}
     for key,url in legacy.items():
+        if str(url).startswith('data:'):
+            images[str(key)]={'src':url,'fallback':None,'width':920,'height':300,'bytes':None}; continue
         name=str(url).rsplit('/',1)[-1]; fp=ROOT/'site/assets/images/ncert-images'/name
         if fp.exists():
             w,h=image_size(fp); images[str(key)]={'src':'../assets/images/ncert-images/'+name,'fallback':url,'width':w,'height':h,'bytes':fp.stat().st_size}

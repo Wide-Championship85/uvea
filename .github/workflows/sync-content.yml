@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "uvea-sync"
           git config user.email "uvea-sync@users.noreply.github.com"
-          git add site/data/ultimate/v2 site/assets/audio/manifest.json site/data/audio-text-snapshot.json
+          git add site/data/ultimate site/assets/audio/manifest.json site/data/audio-text-snapshot.json
           if git diff --cached --quiet; then echo "nothing to rebuild"; exit 0; fi
           git commit -m "Sync derived data with the notes (Ultimate v2, voice list) [skip ci]"
           git pull --rebase origin main
