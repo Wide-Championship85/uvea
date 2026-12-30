@@ -1,3 +1,7 @@
+## 2026-12-30 — Organic tests in Highlighted NCERT
+
+* The public Highlighted NCERT reader now takes All Organic Tests at One Place and its image crops from the repository seed, even when the published copy is older. The chapter uses the existing cards, highlights and image format. Studio publishing behavior is unchanged.
+
 ## 2026-12-30 — NCERT laboratory supplements
 
 * Mapped the five supplied laboratory units to existing notes, added colloids and the organic tests collection, and linked the collection to the Ultimate chapter book.
