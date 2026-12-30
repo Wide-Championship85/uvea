@@ -1,3 +1,7 @@
+## 2026-12-30 — NCERT laboratory supplements
+
+* Mapped the five supplied laboratory units to existing notes, added colloids and the organic tests collection, and linked the collection to the Ultimate chapter book.
+
 ## 2026-12-29 — Direct p-Block publishing
 
 * Public Highlights and Memory Book now use the repository’s p-Block chapter and images. Other chapters and Studio retain their existing publishing behavior.
@@ -482,3 +486,4 @@
 - Added `site/lectures/bm/lecture-1.js` (AI Studio output, 20 cues, 915 s, whole chapter; narration is in the comment at the top of the file). The three attachments were joined into one file.
 - `bm` added to `site/data/lectures/manifest.json`; Biomolecules now shows the Cards / Video choice. Voice not recorded yet.
 - Checked: `check_lectures.py` PASS, `sync_content.py` PASS, no text outside any camera box, screenshots of cues 3 and 5.
+
