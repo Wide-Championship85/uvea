@@ -1,0 +1,72 @@
+{
+ "hal": {
+  "title": "Haloalkanes and Haloarenes",
+  "unit": "Unit 6",
+  "cls": 12,
+  "lectures": [
+   {
+    "n": 1,
+    "title": "Introduction & Classification",
+    "file": "../lectures/hal/lecture-1.js",
+    "duration": 245,
+    "audio": null
+   },
+   {
+    "n": 2,
+    "title": "Nomenclature (Common, IUPAC, gem/vic & Isomers)",
+    "file": "../lectures/hal/lecture-2.js",
+    "duration": 270,
+    "audio": null
+   },
+   {
+    "n": 3,
+    "title": "Nature of C–X Bond & Methods of Preparation",
+    "file": "../lectures/hal/lecture-3.js",
+    "duration": 300,
+    "audio": null
+   },
+   {
+    "n": 4,
+    "title": "Physical Properties (B.P., M.P., Density, Solubility)",
+    "file": "../lectures/hal/lecture-4.js",
+    "duration": 225,
+    "audio": null
+   },
+   {
+    "n": 5,
+    "title": "Nucleophilic Substitution (SN2 vs SN1)",
+    "file": "../lectures/hal/lecture-5.js",
+    "duration": 315,
+    "audio": null
+   },
+   {
+    "n": 6,
+    "title": "Stereochemical Aspects of SN1 & SN2",
+    "file": "../lectures/hal/lecture-6.js",
+    "duration": 280,
+    "audio": null
+   },
+   {
+    "n": 7,
+    "title": "Elimination, Zaitsev Rule, Grignard & Wurtz",
+    "file": "../lectures/hal/lecture-7.js",
+    "duration": 240,
+    "audio": null
+   },
+   {
+    "n": 8,
+    "title": "Reactions of Haloarenes (SN, Electrophilic & Metals)",
+    "file": "../lectures/hal/lecture-8.js",
+    "duration": 310,
+    "audio": null
+   },
+   {
+    "n": 9,
+    "title": "Polyhalogen Compounds & NCERT Exercise Traps",
+    "file": "../lectures/hal/lecture-9.js",
+    "duration": 300,
+    "audio": null
+   }
+  ]
+ }
+}

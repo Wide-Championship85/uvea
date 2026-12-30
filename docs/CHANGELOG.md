@@ -466,3 +466,9 @@
 ## 2026-12-30 - Fix: concept pages and chapter books failed for gb, iso, pur, p12
 - Cause: Ultimate concept pages read `site/data/ultimate/chapters/<id>.json` and `images.json`, which were not rebuilt after the chapters changed, so concept section numbers pointed at sections that no longer existed ("This page could not load"). Regenerated them with `tools/build_ultimate.py` (now also accepts `data:` image sources used by p12).
 - `tools/sync_content.py` now rebuilds and checks these files too (and the workflow commits `site/data/ultimate`). Smoke test: 26 chapters x 4 routes (chapter, whole-chapter book, first and last concept) = 104 pages, none failing. SOP 10 corrected.
+
+## 2026-12-30 - Video lectures (Unit 6, Haloalkanes and Haloarenes)
+- New player `site/pages/lecture.html`: UVEA logo that draws itself, handwritten whiteboard with a pen, camera that moves between topics, lecture list, play/seek/speed/script/full screen, end card with Next lecture, logo watermark on the board. Nine lectures (`site/lectures/hal/lecture-1.js` ... `lecture-9.js`), one file each so each can get its own voice. Voice is attached per lecture in `site/data/lectures/manifest.json`; until then the lecture plays silently ("Voice not added yet").
+- After Interactive (chooser or the floating pill), chapters that have lectures show a blurred "Cards / Video lectures" choice; other chapters go straight to Cards.
+- `tools/check_lectures.py` (run by `sync_content.py`) and `docs/sop/11-video-lectures.md`.
+- The lecture scripts are AI Studio output and have not been checked line by line against NCERT: check each lecture before adding its voice.

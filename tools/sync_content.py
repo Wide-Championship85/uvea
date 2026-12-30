@@ -146,6 +146,8 @@ def main():
         ch = subprocess.run(["git", "-C", R, "status", "--porcelain", "site/data/ultimate/v2"], capture_output=True, text=True).stdout.strip()
         if r.returncode != 0: problems.append("build_ultimate_v2.py failed: " + r.stderr[-300:])
         elif ch: problems.append("Ultimate v2 data is out of date with the notes (run with --fix and commit site/data/ultimate/v2)")
+    r = subprocess.run([sys.executable, R + "tools/check_lectures.py"], capture_output=True, text=True)
+    if "RESULT: PASS" not in r.stdout: problems.append("check_lectures.py fails: " + r.stdout[-300:].strip())
     r = subprocess.run([sys.executable, R + "tools/check_ultimate_v2.py"], capture_output=True, text=True)
     if "RESULT: PASS" not in r.stdout: problems.append("check_ultimate_v2.py fails: " + r.stdout[-300:].strip())
     for n in notes: print("note:", n)
