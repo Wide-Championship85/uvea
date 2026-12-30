@@ -63,3 +63,5 @@
 * `site/scripts/ultimate-badge.js` adds a navy and gold pill badge with the gem logo and the word "Ultimate" to the top bar of every page except Ultimate itself (home, Highlighted NCERT, Concept Search, Memory Book, Contact, Privacy). New pages with a top bar must load this script after `</body>` content and add their top bar selector to the `P` map in the script. On phones (up to 560 px) only the gem shows.
 * Clicking it: the badge grows into a full-screen navy stage with the gem, then `ultimate.html?intro=1` opens and plays the opening animation. Ctrl or Cmd-click opens normally.
 * Never call it "new" or "launch". Do not change the badge colours per page.
+
+* **Highlighted NCERT top bar**: the "HIGHLIGHTED NCERT" banner is centred in the bar only on screens 1500 px wide or more. Below that it sits on its own row under the buttons (as on phones), so it never overlaps Concept / Ultimate / About. Do not lower this threshold without re-checking 1100–1440 px.

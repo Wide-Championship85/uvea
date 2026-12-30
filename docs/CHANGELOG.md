@@ -506,3 +506,8 @@
 - 111 lab-manual cards that had only yellow terms now start with a ★ must-know highlight; 163 of the 190 added cards carry at least one ★ (the rest are link, table and one-line summary cards).
 - 39 vague point headings were renamed so each names one concept (for example "Observations and precautions" → "Precautions for paper chromatography", "Comparison of observations" → "Functional-group tests compared", "Source and reading route" → "Where to find the full test list"). Card text unchanged, ids unchanged.
 - seed, `highlights.html` and Ultimate data rebuilt; `sync_content.py` PASS; checker PASS for pur, kin, ogtest, colloid, sa.
+
+## Site polish: header overlap, Memory Book scroll, privacy notice
+- Highlighted NCERT: the centred banner overlapped the Concept button between 1100 and about 1450 px wide; it is now centred only from 1500 px and sits on its own row below that (checked at 1100, 1280, 1440, 1600).
+- Memory Book: the book's side tabs pushed the page 9 px wider than the screen on desktop (sideways scroll); fixed (checked at 1280, 1024).
+- Privacy policy: the local-storage paragraph listed only the sound preference; it now lists the real items (sound, Memory Book ticks, Concept Search tour flag, video-lecture progress, session-only intro flag). "Last updated" set to December 31, 2026.
