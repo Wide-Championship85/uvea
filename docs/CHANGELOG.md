@@ -496,3 +496,8 @@
 - `bm` added to `site/data/lectures/manifest.json`; Biomolecules now shows the Cards / Video choice. Voice not recorded yet.
 - Checked: `check_lectures.py` PASS, `sync_content.py` PASS, no text outside any camera box, screenshots of cues 3 and 5.
 
+
+## Lab-manual additions: bullets and highlights
+- The lab-manual cards added by `fd4ca69`/`685cab8`/`dd56207` (pur, kin, alc, ald, amn, hc, ar, sol, hal, sa, colloid, ogtest) were plain paragraphs with no highlights. 156 of them are now bullet lists (`<ul><li>`) and 44 got highlights (★ must-know, yellow terms, blue names/reagents, red exceptions/cautions, green numbers), with `tags: "k"` set where a mark exists. Wording is unchanged.
+- `seed-chapters.json` and `highlights.html` kept identical (a first pass over-matched identical text in 8 old pur cards; repaired). `sync_content.py --fix` rebuilt Ultimate data; sync PASS.
+- Checker: pur, kin, ogtest, colloid, sa PASS. Still failing and not touched: the structure rules on chapters whose lab section was added after the Summary ("last section must be Summary Wrap-Up Points") plus older word-count failures in amn, hc, ar, sol, hal, alc, ald.
