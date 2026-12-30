@@ -1,3 +1,25 @@
+## 2026-12-30 — Map laboratory supplements across public readers
+
+* Merge NCERT Lab Manual sections and image mappings into the 14 supplemented chapters in Highlights and Memory Book, while retaining other published notes. Colloids and All Organic Tests at One Place use the repository chapters. Concept Search follows Highlights; Ultimate uses the generated files.
+* Restore chapter icons and colours after the public data refresh. Added merge regression checks. No chapter content or unit labels changed.
+
+## 2026-12-30 — Organic tests in Highlighted NCERT
+
+* The public Highlighted NCERT reader now takes All Organic Tests at One Place and its image crops from the repository seed, even when the published copy is older. The chapter uses the existing cards, highlights and image format. Studio publishing behavior is unchanged.
+
+## 2026-12-30 — NCERT laboratory supplements
+
+* Mapped the five supplied laboratory units to existing notes, added colloids and the organic tests collection, and linked the collection to the Ultimate chapter book.
+
+## 2026-12-29 — Direct p-Block publishing
+
+* Public Highlights and Memory Book now use the repository’s p-Block chapter and images. Other chapters and Studio retain their existing publishing behavior.
+
+## 2026-12-29 — p-Block Elements (Groups 15–18)
+* Rebuilt Class 12 Unit 7 from the supplied 2020–21 NCERT PDF, with 130 sections and 307 cards. Added 82 local crops, tables, worked examples, intext explanations, selected exercises and a summary. Preserved matched legacy links and Memory Book pointers. The atmospheric-content row is aligned with the corresponding gases. Intext 7.30 has a general safety note in place of the omitted material.
+* Verified with the chapter checker and a local Chromium render at desktop and phone widths. The published Supabase copy and live deployment remain unverified.
+* Some reaction blocks are represented in text only. The source images and explanations cover the numbered figures, tables and worked examples. Intext 7.30 is the stated exception.
+
 ## 2026-12-15 (Redox Reactions rebuild)
 * Rebuilt **Redox Reactions** (`rx`) from NCERT Class 11 Unit 7 (2026–27 reprint): 19 focused sections and 85 cards. Added worked in-text answers, all four redox reaction types, both balancing methods, titration and electrode-process coverage, comparison tables, selected answers across Exercises 7.1–7.30, and Summary Wrap-Up Points. Added 24 local 240-dpi crops for all three figures, both data tables, worked Problems and exercise pages; reviewed all six crop contact sheets and corrected the source mappings. Updated all three chapter data files plus the image manifest. Fixed the checker for legacy `[URL, pages]` image-map records. Local Playwright preview rendered all 85 cards with all 24 images loaded, 0 page errors, and 0 tables inside paragraphs; screenshots of the first, table, image, formula, and last cards were reviewed. The published-data loader was disabled for this repo-backed check after the normal local page initially displayed the existing published chapter. Live deployment is not verified.
 
@@ -430,3 +452,47 @@
 - `tools/ultimate/scrape.py` collects real JEE Main / Advanced questions from public pages, PDFs or saved pages into `tools/ultimate/inbox/` (polite, robots.txt aware, stops on 403/429, skips picture-only questions). `link.py` matches each question to a concept by TF-IDF similarity (confident -> `bank/<chapter>.json`, unsure -> `bank/review.json`). `verify.py` marks a question verified after its answer is checked. `build_ultimate_v2.py` now merges verified bank questions (from sources with `publish_ok`) into the concepts. Starter URLs in `tools/ultimate/seeds.txt`. Parser test: `tools/ultimate/test_scrape.py`. Procedure in SOP 09.
 - Automatic collection: GitHub workflow `Collect questions` (Actions tab, also every Monday) runs scrape + link on GitHub's computers and saves unverified candidates on the branch `collected-questions`. Nothing reaches the site until verified and merged. scrape.py now skips a failing page and carries on (and stops using a host that answers 401/403/429).
 - scrape.py: JEE Advanced papers number questions again for each subject, so the Chemistry third is found by the numbering restart (needs exactly three runs); page numbers like '4/11' are stripped. First official run: JEE Advanced 2020-2025 read (2019 PDFs are scans and need OCR); the NTA JEE Main site refuses automated access (robots.txt 403), so nothing is collected from it.
+
+## 2026-12-29 - Rebuild Unit 8 chapters (gb, iso, pur) from the NCERT PDF
+- `gb` (8.1-8.5, 8.7): 46 sections, 177 points, 72 figure crops. `iso` (8.6 only): 12 sections, 28 points, 6 crops. `pur` (8.8-8.10): 36 sections, 128 points, 24 crops. All use 8.x numbering, tables, "Selected NCERT Exercises: Quick Answers" (non-NCERT answers labelled Added) and a final "Summary Wrap-Up Points" section.
+- Applied with `tools/apply_chapter.py` to `seed-chapters.json`, `seed-images.json` and `highlights.html` together; `check_chapter.py` PASS for all three; render check: card count = point count, 0 tables in paragraphs, 0 page errors.
+- Old Unit 9 material in `iso` (conformations, cis-trans) was parked in the worker output only; bring it back with the Unit 9 (`hc`) rebuild. `site/assets/audio/iso/` recordings no longer match the text.
+- After publishing: owner must Publish gb, iso, pur through Studio.
+
+## 2026-12-29 - p-Block Class 12: missing highlight types added
+- Chapter `p12` had 286 yellow, 17 ★ must-know, 7 blue, 1 red and 1 green highlight across 307 cards. Added, by a rule-based pass, 16 blue special terms (named acids, processes), 10 red exceptions ("does not…", "anomalous…") and 9 green numbers (pm, K, °C, %) in 34 cards, at most one of each type per card and never inside tables or existing highlights. Highlighted words 16.6% -> 17.6%. Checker PASS. Edited in `seed-chapters.json` and the `p12` block of `highlights.html` together.
+
+## 2026-12-29 - p-Block Class 12: more ★ must-know
+- 68 headline cards (key trends, reactions, structures, selected answers and all eight Summary cards) now use ★ `m1` instead of `m2` for their main phrase: ★ cards 17 -> 85 of 307. Checker PASS. Edited in `seed-chapters.json` and `highlights.html` together.
+
+## 2026-12-29 - New chapter content wired into every feature
+- Rebuilt Ultimate v2 data (`tools/build_ultimate_v2.py`) so `gb`, `iso`, `pur` and `p12` use the new notes: GOC 30 concepts, Isomerism 4, Purification and Analysis 28, p-Block 41; search index refreshed; `check_ultimate_v2.py` PASS.
+- Removed the 32 `iso` entries from `site/assets/audio/manifest.json`: those recordings were made for the old text, so interactive mode now shows `iso` cards without voice until the new text is recorded. The old files in `site/assets/audio/iso/` are unused.
+- Concept Search and Memory Book read the chapter data directly, so they pick the new content up without a rebuild (Concept Search finds "Kjeldahl" from the new `pur`).
+- The old Ultimate v1 data (`site/data/ultimate/chapters/`, `tools/build_ultimate.py`, `check_ultimate.py`, `check_ultimate_images.py`) is no longer used by the site and was not regenerated; its checks fail for `pur`.
+
+## 2026-12-29 - Live mapping mechanism and SOP 10
+- `tools/sync_content.py` checks (and with `--fix` rebuilds) everything derived from the notes: seed vs `highlights.html` for all 26 chapters, image keys/files, voice entries vs card text (snapshot `site/data/audio-text-snapshot.json`), Ultimate v2 data, Ultimate checker.
+- `.github/workflows/sync-content.yml` runs it on every push to `main` that changes notes, images, curated Ultimate files or the question bank, commits the rebuilt data (`[skip ci]`) and fails visibly if something still disagrees.
+- New `docs/sop/10-content-mapping.md`, indexed in `docs/sop/README.md`; rule added to `CLAUDE.md`; `docs/ARCHITECTURE.md` file table updated.
+
+## 2026-12-30 - Fix: concept pages and chapter books failed for gb, iso, pur, p12
+- Cause: Ultimate concept pages read `site/data/ultimate/chapters/<id>.json` and `images.json`, which were not rebuilt after the chapters changed, so concept section numbers pointed at sections that no longer existed ("This page could not load"). Regenerated them with `tools/build_ultimate.py` (now also accepts `data:` image sources used by p12).
+- `tools/sync_content.py` now rebuilds and checks these files too (and the workflow commits `site/data/ultimate`). Smoke test: 26 chapters x 4 routes (chapter, whole-chapter book, first and last concept) = 104 pages, none failing. SOP 10 corrected.
+
+## 2026-12-30 - Video lectures (Unit 6, Haloalkanes and Haloarenes)
+- New player `site/pages/lecture.html`: UVEA logo that draws itself, handwritten whiteboard with a pen, camera that moves between topics, lecture list, play/seek/speed/script/full screen, end card with Next lecture, logo watermark on the board. Nine lectures (`site/lectures/hal/lecture-1.js` ... `lecture-9.js`), one file each so each can get its own voice. Voice is attached per lecture in `site/data/lectures/manifest.json`; until then the lecture plays silently ("Voice not added yet").
+- After Interactive (chooser or the floating pill), chapters that have lectures show a blurred "Cards / Video lectures" choice; other chapters go straight to Cards.
+- `tools/check_lectures.py` (run by `sync_content.py`) and `docs/sop/11-video-lectures.md`.
+- The lecture scripts are AI Studio output and have not been checked line by line against NCERT: check each lecture before adding its voice.
+
+## Trial video lecture: Amines (Unit 9, Lecture 1)
+- `tools/lectures/gen.py` builds a lecture script AND its narration text from one spec, so the board writing and the voice are timed together. `tools/lectures/amn_1.py` is the spec for Amines Lecture 1 (structure, classification, nomenclature, intext 9.1/9.2).
+- Output: `site/lectures/amn/lecture-1.js` + `lecture-1.narration.md`; `amn` added to `site/data/lectures/manifest.json` (so Amines now shows the Cards / Video lectures choice). Voice not recorded yet.
+- Checked: `check_lectures.py` PASS, `sync_content.py` PASS, screenshots of every scene.
+
+## Video lecture: Biomolecules (Unit 10, Lecture 1)
+- Added `site/lectures/bm/lecture-1.js` (AI Studio output, 20 cues, 915 s, whole chapter; narration is in the comment at the top of the file). The three attachments were joined into one file.
+- `bm` added to `site/data/lectures/manifest.json`; Biomolecules now shows the Cards / Video choice. Voice not recorded yet.
+- Checked: `check_lectures.py` PASS, `sync_content.py` PASS, no text outside any camera box, screenshots of cues 3 and 5.
+

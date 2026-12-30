@@ -13,7 +13,7 @@ tools/ultimate/inbox/<stamp>-<host>.json with status "unverified". Next steps: l
 each answer against chemistry and set status "verified" (see docs/sop/09-ultimate-concept-books.md).
 Questions whose stem or options are pictures are listed under "skipped_images" (they need a manual crop).
 Standard library only; PDFs need `pypdf` (pip install pypdf) or the `pdftotext` program."""
-import argparse, hashlib, html, json, pathlib, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
+import argparse, hashlib, html, json, pathlib, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -40,12 +40,21 @@ class Lines(HTMLParser):
 
 
 def tidy(lines):
-    """Drop page numbers like '4/11' and strip them from the start of a line."""
+    """Remove page footers while retaining page boundaries for traceable candidates."""
     out = []
-    for x in lines:
-        x = re.sub(r"^\d{1,3}\s*/\s*\d{1,3}\s+(?=\S)", "", x)
-        if re.fullmatch(r"\d{1,3}\s*/\s*\d{1,3}", x): continue
-        out.append(x)
+    for raw in lines:
+        x = re.sub(r"\s+", " ", raw).strip()
+        if not x: continue
+        m = re.fullmatch(r"(\d{1,3})\s*/\s*\d{1,3}", x)
+        if m:
+            out.append(f"[[PAGE:{m.group(1)}]]")
+            continue
+        m = re.match(r"^(\d{1,3})\s*/\s*\d{1,3}\s+(?=\S)", x)
+        if m:
+            out.append(f"[[PAGE:{m.group(1)}]]")
+            x = x[m.end():].strip()
+        x = re.sub(r"\s+\d{1,3}\s*/\s*\d{1,3}\s*$", "", x).strip()
+        if x: out.append(x)
     return out
 
 
@@ -55,13 +64,16 @@ def page_lines(src):
     return tidy([x for x in lines if x])
 
 
-OPT = re.compile(r"^\(?\s*([A-Da-d1-4])\s*[\)\.\]:]\s*(.+)$")
+OPT = re.compile(r"^\s*\(?\s*([A-Da-d1-4])\s*[\)\.\]:]\s*(.*)$")
 INLINE = re.compile(r"\(\s*([A-Da-d1-4])\s*\)")
-ANS = re.compile(r"(?:correct\s+)?(?:answer|ans)\s*(?:is|:|-|=)?\s*[:\-]?\s*\(?\s*([A-Da-d1-4](?:\s*(?:,|&|and)\s*[A-Da-d1-4])*|\d{1,2}(?:\.\d+)?)\s*\)?\s*\.?$", re.I)
+ANS = re.compile(r"\b(?:correct\s+option(?:s)?|correct\s+answer|answer|ans)(?:\s+(?:to\s+)?q\.?\s*\d+)?\s*(?:is|:|-|=)\s*\(?\s*([A-Da-d](?:\s*(?:,|&|and)\s*[A-Da-d])*|\d{1,6}(?:\s*(?:,|&|and)\s*\d{1,6})*)\s*\)?\s*\.?", re.I)
 SOL = re.compile(r"^(solution|explanation|sol\.?)\s*[:\-]?\s*(.*)$", re.I)
 EXAM = re.compile(r"(JEE\s*(?:\(?Main\)?|\(?Advanced\)?)[^|]{0,60}?(?:19|20)\d\d[^|]{0,40})", re.I)
 YEAR = re.compile(r"((?:19|20)\d\d)")
 LET = {"a": 0, "b": 1, "c": 2, "d": 3, "1": 0, "2": 1, "3": 2, "4": 3}
+QSTART = re.compile(r"^\s*(?:Q(?:uestion)?\s*\.?\s*(\d{1,3})\b\s*[:.)-]?\s*|Question\s+(\d{1,3})\b\s*[:.)-]?\s*)(.*)$", re.I)
+NUMSTART = re.compile(r"^\s*(\d{1,2})[.)]\s+(\S.*)$")
+PAGE = re.compile(r"^\[\[PAGE:(\d+)(?:;img=(\d))?(?:;ocr=(\d))?\]\]$")
 
 
 def exam_label(text):
@@ -86,85 +98,258 @@ def split_inline(line):
     return stem, opts
 
 
+def guess_subject(text):
+    """Conservative subject hint for Advanced PDFs that omit discipline headings."""
+    words = set(re.findall(r"[a-z]+", text.lower()))
+    vocab = {
+        "chemistry": set("reaction product compound amine alkane carbon nitrogen oxygen acid base equilibrium solution solubility atom ion complex oxidation redox molar molecule valence coordination bond benzene reagent catalyst aqueous salt precipitate ligand organic inorganic stereochemistry alcohol ether aldehyde ketone ester amide polymer electrochemistry entropy enthalpy hybridisation".split()),
+        "physics": set("mass force velocity acceleration speed current voltage electric magnetic field wave light pressure circuit charge charged energy heat temperature motion friction pulley spring string lens ray sound photon gravitation frequency torque momentum resistor capacitor inductance dipole fluid density optics acceleration".split()),
+        "mathematics": set("function integral matrix determinant probability random polynomial root roots curve graph limit derivative triangle circle ellipse parabola vector geometry sequence series integer natural real calculus straight coordinate permutation combination binomial logarithm sine cosine cotangent equation trigonometry".split()),
+    }
+    score = {k: len(words & v) for k, v in vocab.items()}
+    order = sorted(score, key=score.get, reverse=True)
+    best, second = score[order[0]], score[order[1]]
+    return order[0] if best >= 3 and best >= second + 2 else None
+
+
 def extract(lines, default_exam=None):
-    """Find option blocks, then read the stem above them and the answer / solution below them."""
-    items, skipped = [], []
-    subj = None
-    i, n, last_end, cur_exam = 0, len(lines), 0, default_exam
-    while i < n:
-        ex = exam_label(lines[i])
-        if ex and len(lines[i]) < 140: cur_exam = ex
-        if len(lines[i]) < 60:
-            sm0 = re.search(r"\b(physics|chemistry|mathematics|maths)\b", lines[i], re.I)
-            if sm0: subj = "chemistry" if sm0.group(1).lower() == "chemistry" else "other"
-        opts, stem_tail, j = None, "", i
-        sp = split_inline(lines[i])
-        if sp: stem_tail, opts, j = sp[0], sp[1], i + 1
+    """Parse each question in its own bounded segment, so options never leak across questions."""
+    items, skipped, segments = [], [], []
+    cur_exam, subject, paper, page, page_img, page_ocr = default_exam, None, None, None, False, False
+    mode, in_answers, qid_mode, pending_qid = "single", False, False, None
+    for i, line in enumerate(lines):
+        pm = PAGE.match(line)
+        if pm:
+            page, page_img, page_ocr = int(pm.group(1)), pm.group(2) == "1", pm.group(3) == "1"
+            if segments and page_img: segments[-1]["page_img"] = True
+            if segments and page_ocr: segments[-1]["page_ocr"] = True
+            continue
+        ex = exam_label(line)
+        if ex: cur_exam = ex
+        pp = re.search(r"\bPaper\s*([12])\b", line, re.I)
+        if pp:
+            paper = int(pp.group(1))
+            if not re.search(r"\b(physics|chemistry|mathematics|maths)\b", line, re.I): subject = None
+        sm = re.search(r"\b(physics|chemistry|mathematics|maths)\b", line, re.I)
+        if sm:
+            subject = {"physics": "physics", "chemistry": "chemistry", "mathematics": "mathematics", "maths": "mathematics"}[sm.group(1).lower()]
+        if re.search(r"enter\s+the\s+correct(?:\s+non-negative)?\s+integer|integer\s+answer", line, re.I): mode = "int"
+        elif re.search(r"one\s+or\s+more|option\(s\)|select\s+all\s+that\s+apply", line, re.I): mode = "multi"
+        elif re.search(r"choose\s+the\s+option\s+corresponding\s+to\s+the\s+correct\s+answer|choose\s+one\s+correct", line, re.I): mode = "single"
+
+        if re.fullmatch(r"answers(?:\s+key)?\s*:?\s*", line, re.I):
+            in_answers = True
+            continue
+        if in_answers:
+            continue
+        if re.match(r"^\s*\d{1,3}[.)]?\s+(?:answer|correct\s+option)\s*:", line, re.I):
+            continue
+
+        qid_match = re.search(r"\bQuestion\s*ID\s*[:#]?\s*([A-Za-z0-9_-]{4,})\b", line, re.I)
+        if qid_match:
+            qid_mode, pending_qid = True, qid_match.group(1)
+            continue
+        qm = QSTART.match(line)
+        num = None
+        tail = ""
+        if qm:
+            num = int(qm.group(1) or qm.group(2)); tail = qm.group(3)
         else:
-            m = OPT.match(lines[i])
-            if m and m.group(1).lower() in ("a", "1"):
-                labs = [m.group(1).lower()]; vals = [m.group(2)]; k = i + 1
-                while k < n and len(vals) < 4:
-                    mm = OPT.match(lines[k])
-                    want = ("abcd" if labs[0] == "a" else "1234")[len(vals)]
-                    if mm and mm.group(1).lower() == want:
-                        vals.append(mm.group(2)); k += 1
-                    else: break
-                if len(vals) == 4: opts, j = vals, k
-        if not opts:
-            i += 1; continue
-        stem_lines = []
-        k = i - 1
-        while k >= last_end and len(stem_lines) < 14:
-            if (len(lines[k]) < 60 and re.search(r"\b(physics|chemistry|mathematics|maths)\b", lines[k], re.I)) or ANS.search(lines[k]) or SOL.match(lines[k]) or (exam_label(lines[k]) and len(lines[k]) < 140 and stem_lines): break
-            stem_lines.insert(0, lines[k]); k -= 1
-        full = " ".join(stem_lines + ([stem_tail] if stem_tail else [])).strip()
-        qn = re.match(r"^(?:Q\.?\s*|Question\s*)(\d{1,3})\b", full)
-        stem = re.sub(r"^(?:Q\.?\s*\d+[.):]?|Question\s*\d*[:.)]?|\d{1,3}[.)])\s*", "", full)
-        ans, sol, m2 = None, [], j
-        while m2 < n and m2 < j + 40:
-            t = lines[m2]
-            if OPT.match(t) and ans is not None and not sol: break
-            am = ANS.search(t)
-            if am and ans is None: ans = am.group(1); m2 += 1; continue
-            sm = SOL.match(t)
-            if sm: sol.append(sm.group(2)); m2 += 1; continue
-            if sol and not (split_inline(t) or (OPT.match(t) and OPT.match(t).group(1).lower() in ("a", "1"))) and not exam_label(t) and not re.match(r"^(?:Q\.?\s*)?\d{1,3}[.)]\s", t):
-                if len(" ".join(sol)) > 900: break
-                sol.append(t); m2 += 1; continue
-            if ans is not None or sol: break
-            if ans is None and m2 > j + 6: break
-            m2 += 1
-        last_end = max(j, m2 if (ans is not None or sol) else j)
-        rec = {"q": stem, "o": opts, "answer_raw": ans, "s": " ".join(sol)}
-        rec["line"] = i
-        if cur_exam: rec["exam_kind"], rec["year"], rec["shift"] = cur_exam
-        if subj == "other": i = max(j, i + 1); continue
-        if "[IMG]" in stem or any("[IMG]" in o for o in opts): skipped.append(rec); i = max(j, i + 1); continue
-        if len(stem) < 25: i = max(j, i + 1); continue
-        items.append(rec); i = max(j, i + 1)
+            nm = NUMSTART.match(line) if (not cur_exam or cur_exam[0] != "JEE Advanced") and not qid_mode else None
+            if nm and re.search(r"submit|comprises of multiple choice|clock in the top|deselect|marking scheme|navigation|remaining time", nm.group(2), re.I): nm = None
+            if nm:
+                num = int(nm.group(1)); tail = nm.group(2)
+        if num is not None:
+            segments.append({"qn": num, "tail": tail, "lines": [], "line": i, "page": page,
+                             "page_img": page_img, "page_ocr": page_ocr, "subject": subject,
+                             "paper": paper, "exam": cur_exam, "mode": mode, "question_id": pending_qid})
+            pending_qid = None
+        elif pending_qid and not re.match(r"^\s*(?:question\s+type|section|subject|options?)\s*[:#]", line, re.I):
+            # NTA printouts may have Question ID, metadata, then an unnumbered Question: stem.
+            tail = re.sub(r"^\s*Question\s*:\s*", "", line, flags=re.I)
+            segments.append({"qn": len(segments) + 1, "tail": tail, "lines": [], "line": i, "page": page,
+                             "page_img": page_img, "page_ocr": page_ocr, "subject": subject,
+                             "paper": paper, "exam": cur_exam, "mode": mode, "question_id": pending_qid})
+            pending_qid = None
+        elif segments:
+            seg = segments[-1]
+            seg["lines"].append(line)
+
+    # Some Advanced papers omit discipline headings. Use number restarts to bound blocks,
+    # then classify each whole block conservatively instead of assuming a fixed order.
+    if cur_exam and cur_exam[0] == "JEE Advanced":
+        run, prev = -1, 0
+        for seg in segments:
+            if run < 0 or seg["qn"] <= prev: run += 1
+            prev = seg["qn"]
+        run, prev = -1, 0
+        groups = {}
+        for seg in segments:
+            if run < 0 or seg["qn"] <= prev: run += 1
+            prev = seg["qn"]
+            groups.setdefault(run, []).append(seg)
+        for block in groups.values():
+            explicit = next((x["subject"] for x in block if x.get("subject")), None)
+            inferred = explicit or guess_subject(" ".join(y for x in block for y in ([x["tail"]] + x["lines"])))
+            if inferred:
+                for seg in block:
+                    if seg["subject"] is None: seg["subject"] = inferred
+
+    # Collegedunia's answer pages list numbered answers after the question pages.
+    key_answers = {}
+    in_key = False
+    for line in lines:
+        if re.fullmatch(r"answers(?:\s+key)?\s*:?", line, re.I): in_key = True; continue
+        if not in_key: continue
+        km = re.match(r"^\s*(\d{1,3})[.)]?\s+(?:answer|correct\s+option)\s*:?\s*(.*)$", line, re.I)
+        if km:
+            am = ANS.search("Answer: " + km.group(2))
+            if am: key_answers[int(km.group(1))] = am.group(1)
+
+    for seg in segments:
+        seg_lines = ([seg["tail"]] if seg["tail"] else []) + seg["lines"]
+        opt_start, options = None, None
+        for k, line in enumerate(seg_lines):
+            inline = split_inline(line)
+            if inline:
+                opt_start, options = k, inline[1]
+                if inline[0]: seg_lines[k] = inline[0]; opt_start = k + 1
+                else: seg_lines[k] = ""
+                break
+            m = OPT.match(line)
+            if not m or m.group(1).lower() not in ("a", "1"): continue
+            alpha = m.group(1).lower() == "a"
+            labels, vals = ("abcd" if alpha else "1234"), [m.group(2).strip()]
+            if not vals[0] and k + 1 < len(seg_lines): vals[0] = seg_lines[k + 1].strip(); consumed = 1
+            else: consumed = 0
+            j = k + 1 + consumed
+            while j < len(seg_lines) and len(vals) < 4:
+                mm = OPT.match(seg_lines[j])
+                want = labels[len(vals)]
+                if mm and mm.group(1).lower() == want:
+                    val = mm.group(2).strip()
+                    if not val and j + 1 < len(seg_lines): val = seg_lines[j + 1].strip(); j += 1
+                    vals.append(val); j += 1
+                elif vals and not mm and len(vals) < 4 and seg_lines[j].strip() and len(seg_lines[j]) < 180:
+                    vals[-1] += " " + seg_lines[j].strip(); j += 1
+                else: break
+            if len(vals) == 4 and all(vals): opt_start, options = k, vals; break
+
+        if opt_start is None:
+            answer_pos = next((k for k, x in enumerate(seg_lines) if ANS.search(x) or SOL.match(x)), None)
+            stem_lines = seg_lines[:answer_pos] if answer_pos is not None else seg_lines
+            after = seg_lines[answer_pos:] if answer_pos is not None else []
+        else:
+            stem_lines = seg_lines[:opt_start]
+            after = seg_lines[opt_start:]
+        stem = " ".join(x for x in stem_lines if x and not PAGE.match(x)).strip()
+        stem = re.sub(r"^\s*(?:(?:Q(?:uestion)?\s*\.?\s*)?\d{1,3}[.):]?|\d{1,2}[.)])\s*", "", stem, flags=re.I).strip()
+        if not options and seg["mode"] == "int":
+            # Numeric answers may be stated in the PDF or attached later from a final key.
+            options = []
+        image = seg["page_img"] or "[IMG]" in " ".join(seg_lines)
+        if options is None and seg["mode"] != "int": image = True  # no readable option block: retain for visual review, never publish blindly
+        if len(stem) < 24: continue
+        ans, sol = None, []
+        for line in after:
+            am = ANS.search(line)
+            if am and ans is None: ans = am.group(1); continue
+            sm = SOL.match(line)
+            if sm: sol.append(sm.group(2)); continue
+            if sol and len(" ".join(sol)) < 900 and not QSTART.match(line): sol.append(line)
+        if ans is None: ans = key_answers.get(seg["qn"])
+        multi = seg["mode"] == "multi" or bool(re.search(r"correct\s+statement\(s\)|one\s+or\s+more|option\(s\).*correct|is/are\s+correct|are\s+correct", stem, re.I))
+        if multi: seg["mode"] = "multi"
+        rec = {"q": stem, "o": options or [], "answer_raw": ans, "s": " ".join(sol), "question_number": seg["qn"], "page": seg["page"]}
+        if seg.get("question_id"): rec["question_id"] = seg["question_id"]
+        if seg["paper"]: rec["paper"] = seg["paper"]
+        if seg["subject"]: rec["subject"] = seg["subject"]
+        rec["question_mode"] = "int" if seg["mode"] == "int" else ("multi" if multi else "single")
+        if image: rec["needs_image"] = True
+        if seg["page_ocr"]: rec["ocr"] = True
+        if seg["exam"]: rec["exam_kind"], rec["year"], rec["shift"] = seg["exam"]
+        if options and len(options) != 4: continue
+        items.append(rec)
+        if image: skipped.append({"question_number": seg["qn"], "page": seg["page"], "q": stem[:160], "needs_image": True, "subject": seg["subject"]})
+    if cur_exam and cur_exam[0] == "JEE Advanced":
+        # Keep subject uncertainty explicit; the link stage must send it to review.
+        for r in items:
+            if r.get("subject") is None: r["subject_unsure"] = True
     return items, skipped
 
 
+def ocr_page(path, number, temp):
+    """OCR one scan page with the free Poppler + Tesseract tools, when installed."""
+    render, tess = shutil.which("pdftoppm"), shutil.which("tesseract")
+    if not render or not tess: return ""
+    prefix = pathlib.Path(temp) / f"page-{number}"
+    try:
+        subprocess.run([render, "-f", str(number), "-l", str(number), "-r", "260", "-png", "-singlefile", str(path), str(prefix)],
+                       capture_output=True, check=True, timeout=90)
+        image = pathlib.Path(str(prefix) + ".png")
+        if not image.exists(): return ""
+        return subprocess.run([tess, str(image), "stdout", "-l", "eng", "--psm", "6"],
+                              capture_output=True, text=True, check=True, timeout=90).stdout
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        return ""
+
+
 def pdf_text(path):
-    """pdftotext (poppler) if present, otherwise the pypdf package (pip install pypdf)."""
-    try: return subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True, check=True).stdout
-    except (FileNotFoundError, subprocess.CalledProcessError): pass
+    """Read PDFs page by page, flag image-bearing pages, and OCR scan pages if available."""
+    path = pathlib.Path(path)
     try:
         from pypdf import PdfReader
-        return "\n".join((pg.extract_text() or "") for pg in PdfReader(str(path)).pages)
-    except ImportError: raise SystemExit("To read PDFs install one of: pypdf (run: pip install pypdf) or poppler's pdftotext")
+        pages = PdfReader(str(path)).pages
+        result = []
+        with tempfile.TemporaryDirectory(prefix="uvea-pyq-ocr-") as temp:
+            for i, pg in enumerate(pages, 1):
+                text = pg.extract_text() or ""
+                try: has_image = bool(pg.images)
+                except Exception: has_image = False
+                was_ocr = False
+                if len(re.sub(r"\W", "", text)) < 35:
+                    scanned = ocr_page(path, i, temp)
+                    if scanned.strip(): text = scanned; was_ocr = True
+                result.append(f"[[PAGE:{i};img={int(has_image)};ocr={int(was_ocr)}]]")
+                result.extend(text.splitlines())
+        return "\n".join(result)
+    except ImportError:
+        try:
+            raw = subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True, check=True).stdout
+        except (FileNotFoundError, subprocess.CalledProcessError):
+            raise SystemExit("To read PDFs install pypdf or poppler's pdftotext")
+        pages = raw.split("\f")
+        result = []
+        with tempfile.TemporaryDirectory(prefix="uvea-pyq-ocr-") as temp:
+            for i, text in enumerate(pages, 1):
+                if i == len(pages) and not text.strip(): continue
+                was_ocr = False
+                if len(re.sub(r"\W", "", text)) < 35:
+                    scanned = ocr_page(path, i, temp)
+                    if scanned.strip(): text = scanned; was_ocr = True
+                result.append(f"[[PAGE:{i};ocr:{int(was_ocr)}]]")
+                result.extend(text.splitlines())
+        return "\n".join(result)
 
 
 def finish(rec, src_name, url, source_id):
-    raw = rec.pop("answer_raw")
-    letters = [LET[x.lower()] for x in re.findall(r"[A-Da-d1-4]", raw)] if raw and re.fullmatch(r"[A-Da-d1-4](?:\s*(?:,|&|and)\s*[A-Da-d1-4])*", raw.strip(), re.I) else None
-    rec["a"] = sorted(set(letters)) if letters else None
-    rec["type"] = "multi" if letters and len(set(letters)) > 1 else "single"
+    raw = rec.pop("answer_raw", None)
+    mode = rec.pop("question_mode", "single")
+    rec.pop("line", None)
+    if mode == "int":
+        numeric = re.fullmatch(r"\s*\+?(\d+)\s*", raw or "")
+        rec["a"] = int(numeric.group(1)) if numeric else None
+        rec["type"] = "int"
+    else:
+        letters = [LET[x.lower()] for x in re.findall(r"[A-Da-d]", raw)] if raw and re.fullmatch(r"[A-Da-d](?:\s*(?:,|&|and)\s*[A-Da-d])*", raw.strip(), re.I) else None
+        numbers = [int(x) - 1 for x in re.findall(r"\d+", raw)] if raw and re.fullmatch(r"\d+(?:\s*(?:,|&|and)\s*\d+)*", raw.strip()) else None
+        answer = letters if letters is not None else numbers
+        rec["a"] = sorted(set(answer)) if answer else None
+        rec["type"] = "multi" if mode == "multi" or (answer and len(set(answer)) > 1) else "single"
     kind = rec.pop("exam_kind", None); year = rec.get("year", ""); shift = rec.pop("shift", "")
     rec["exam"] = kind or ""; rec["t"] = " ".join(x for x in (kind, year, shift) if x)
     rec["src"] = [src_name, url]; rec["source_id"] = source_id
-    rec["status"] = "unverified"; rec["answer_from"] = "source" if letters else "missing"
+    rec["status"] = "unverified"; rec["answer_from"] = rec.get("answer_from") or ("source" if rec["a"] is not None else "missing")
     rec["id"] = hashlib.sha1(re.sub(r"[^a-z0-9]+", " ", (rec["q"] + " ".join(rec["o"])).lower()).encode()).hexdigest()[:12]
     rec["hint"] = ""
     return rec
@@ -172,6 +357,40 @@ def finish(rec, src_name, url, source_id):
 
 def sources():
     return json.loads((HERE / "sources.json").read_text(encoding="utf-8"))
+
+
+def attach_question_id_key(records, key_data, key_url):
+    """Attach a manually supplied official key whose visible answer is keyed by NTA Question ID."""
+    answers = key_data.get("answers", key_data)
+    attached = 0
+    for rec in records:
+        qid = rec.get("question_id")
+        if qid is None or str(qid) not in answers: continue
+        value = answers[str(qid)]
+        if isinstance(value, dict):
+            raw_int = value.get("integer")
+            raw_opt = value.get("options", value.get("option", value.get("answer")))
+        else:
+            raw_int, raw_opt = None, value
+        if rec.get("type") == "int":
+            try: rec["a"] = int(raw_int if raw_int is not None else raw_opt)
+            except (TypeError, ValueError): continue
+            if rec["a"] < 0: continue
+        else:
+            vals = raw_opt if isinstance(raw_opt, list) else [raw_opt]
+            indexes = []
+            for v in vals:
+                if isinstance(v, int) and 1 <= v <= 4: indexes.append(v - 1)
+                elif isinstance(v, str) and re.fullmatch(r"[A-Da-d]", v.strip()): indexes.append(LET[v.strip().lower()])
+                elif isinstance(v, str) and re.fullmatch(r"[1-4]", v.strip()): indexes.append(int(v.strip()) - 1)
+                else: indexes = []; break
+            if not indexes or any(x >= len(rec.get("o", [])) for x in indexes): continue
+            rec["a"] = sorted(set(indexes))
+            if len(rec["a"]) > 1: rec["type"] = "multi"
+        rec["answer_from"] = "official key"
+        rec["answer_key_url"] = key_url
+        attached += 1
+    return attached
 
 
 def register(host, publish_ok):
@@ -261,6 +480,7 @@ def run(args):
                 except Skip as e: print(f"{parts[0]}: skipped - {e}")
             else: jobs.append(("url", ln, None))
     if args.html: jobs.append(("html", args.html, None))
+    if args.text: jobs.append(("text", args.text, None))
     if args.pdf: jobs.append(("pdf", args.pdf, None))
     if not jobs: raise SystemExit(__doc__)
     default_exam = None
@@ -282,6 +502,11 @@ def run(args):
                 else: lines = page_lines(text)
             elif kind == "html":
                 url = args.source_url or ""; lines = page_lines(pathlib.Path(ref).read_text(encoding="utf-8", errors="replace"))
+            elif kind == "text":
+                body = pathlib.Path(ref).read_text(encoding="utf-8", errors="replace")
+                source_match = re.search(r"^#\s+(https://\S+)", body, re.M)
+                url = args.source_url or (source_match.group(1) if source_match else "")
+                lines = tidy(body.splitlines()[1:] if source_match else body.splitlines())
             else:
                 url = args.source_url or ""
                 txt = pdf_text(ref)
@@ -292,24 +517,9 @@ def run(args):
             tdir = HERE / "rawtext"; tdir.mkdir(exist_ok=True)
             (tdir / (hashlib.sha1((url or ref).encode()).hexdigest()[:12] + ".txt")).write_text(f"# {url or ref}\n" + "\n".join(lines) + "\n", encoding="utf-8")
             items, skipped = extract(lines, default_exam)
-            marks = [(k, int(m.group(1))) for k, ln in enumerate(lines) for m in [re.match(r"^Q\.?\s*(\d{1,3})\b", ln)] if m]
-            runs, prev = [], 0   # question numbers restart for each subject: run 0 Physics, 1 Chemistry, 2 Maths
-            for k, n in marks:
-                if not runs or n <= prev: runs.append(len(runs))
-                prev = n
-            def run_of(r):
-                cur, prev2 = -1, 0
-                for k, n in marks:
-                    if k > r["line"]: break
-                    if cur < 0 or n <= prev2: cur += 1
-                    prev2 = n
-                return cur
-            if len(runs) == 3:  # a paper with the three subjects one after another (JEE Advanced): keep the middle one, Chemistry
-                items = [r for r in items if run_of(r) == 1]; skipped = [r for r in skipped if run_of(r) == 1]
-            elif len(runs) > 1 and not any(re.search(r"chemistry", ln, re.I) for ln in lines[:400]):
-                for r in items: r["subject_unsure"] = True
-            for r in items: r.pop("line", None)
-            for r in skipped: r.pop("line", None)
+            if (default_exam and default_exam[0] == "JEE Advanced") or any(r.get("exam_kind") == "JEE Advanced" for r in items):
+                items = [r for r in items if r.get("subject") == "chemistry" or r.get("subject_unsure")]
+                skipped = [r for r in skipped if r.get("subject") in (None, "chemistry")]
             if not items and not skipped and url.lower().endswith(".pdf") and len(lines) < 5: print(f"{url}: no text in this PDF (probably a scan); it needs OCR")
             found += [finish(r, src["name"], url, src["id"]) for r in items]
             skipped_all += [{"url": url, "q": r["q"][:120]} for r in skipped]
@@ -331,7 +541,7 @@ def run(args):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Collect real JEE PYQs into tools/ultimate/inbox")
-    ap.add_argument("--url"); ap.add_argument("--seeds"); ap.add_argument("--html"); ap.add_argument("--pdf")
+    ap.add_argument("--url"); ap.add_argument("--seeds"); ap.add_argument("--html"); ap.add_argument("--text"); ap.add_argument("--pdf")
     ap.add_argument("--source-url", help="https link recorded as the question's source (needed for --html / --pdf)")
     ap.add_argument("--exam", help='default exam label for PDFs, e.g. "JEE Main 2024 (27 Jan, Shift 1)"')
     ap.add_argument("--publish-ok", action="store_true", help="when registering a NEW host, allow its questions to be published")

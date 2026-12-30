@@ -1,0 +1,31 @@
+JEE (Advanced) 2024 Paper 1
+1/10
+Q.1 A parser fixture asks about a made up chemical property.
+(A) alpha option
+(B) beta option
+(C) gamma option
+(D) delta option
+2/10
+Q.2 A different made up question checks that its options stay with its own stem.
+(A) own one
+(B) own two
+(C) own three
+(D) own four
+Q.3 Which statement(s) are correct for this made up test compound?
+(A) first statement
+(B) second statement
+(C) third statement
+(D) fourth statement
+Answer: A, C
+SECTION 4: Enter the correct non-negative integer in the answer box.
+3/10
+Q.4 A made up numeric question asks for the count of particles in this test.
+Answer: 7
+SECTION 5: Choose one correct option.
+4/10
+Q.5 A picture based made up test question has a required structure.
+[IMG]
+(A) one
+(B) two
+(C) three
+(D) four
