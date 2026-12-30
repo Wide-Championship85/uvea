@@ -501,3 +501,8 @@
 - The lab-manual cards added by `fd4ca69`/`685cab8`/`dd56207` (pur, kin, alc, ald, amn, hc, ar, sol, hal, sa, colloid, ogtest) were plain paragraphs with no highlights. 156 of them are now bullet lists (`<ul><li>`) and 44 got highlights (★ must-know, yellow terms, blue names/reagents, red exceptions/cautions, green numbers), with `tags: "k"` set where a mark exists. Wording is unchanged.
 - `seed-chapters.json` and `highlights.html` kept identical (a first pass over-matched identical text in 8 old pur cards; repaired). `sync_content.py --fix` rebuilt Ultimate data; sync PASS.
 - Checker: pur, kin, ogtest, colloid, sa PASS. Still failing and not touched: the structure rules on chapters whose lab section was added after the Summary ("last section must be Summary Wrap-Up Points") plus older word-count failures in amn, hc, ar, sol, hal, alc, ald.
+
+## Lab-manual cards: more ★ and one-concept headings
+- 111 lab-manual cards that had only yellow terms now start with a ★ must-know highlight; 163 of the 190 added cards carry at least one ★ (the rest are link, table and one-line summary cards).
+- 39 vague point headings were renamed so each names one concept (for example "Observations and precautions" → "Precautions for paper chromatography", "Comparison of observations" → "Functional-group tests compared", "Source and reading route" → "Where to find the full test list"). Card text unchanged, ids unchanged.
+- seed, `highlights.html` and Ultimate data rebuilt; `sync_content.py` PASS; checker PASS for pur, kin, ogtest, colloid, sa.
