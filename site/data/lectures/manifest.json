@@ -82,5 +82,19 @@
         "audio": null
       }
     ]
+  },
+  "bm": {
+    "title": "Biomolecules",
+    "unit": "Unit 10",
+    "cls": 12,
+    "lectures": [
+      {
+        "n": 1,
+        "title": "Biomolecules (Carbohydrates, Proteins, Vitamins, Nucleic Acids, Hormones)",
+        "file": "../lectures/bm/lecture-1.js",
+        "duration": 915,
+        "audio": null
+      }
+    ]
   }
 }

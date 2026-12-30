@@ -477,3 +477,8 @@
 - `tools/lectures/gen.py` builds a lecture script AND its narration text from one spec, so the board writing and the voice are timed together. `tools/lectures/amn_1.py` is the spec for Amines Lecture 1 (structure, classification, nomenclature, intext 9.1/9.2).
 - Output: `site/lectures/amn/lecture-1.js` + `lecture-1.narration.md`; `amn` added to `site/data/lectures/manifest.json` (so Amines now shows the Cards / Video lectures choice). Voice not recorded yet.
 - Checked: `check_lectures.py` PASS, `sync_content.py` PASS, screenshots of every scene.
+
+## Video lecture: Biomolecules (Unit 10, Lecture 1)
+- Added `site/lectures/bm/lecture-1.js` (AI Studio output, 20 cues, 915 s, whole chapter; narration is in the comment at the top of the file). The three attachments were joined into one file.
+- `bm` added to `site/data/lectures/manifest.json`; Biomolecules now shows the Cards / Video choice. Voice not recorded yet.
+- Checked: `check_lectures.py` PASS, `sync_content.py` PASS, no text outside any camera box, screenshots of cues 3 and 5.
