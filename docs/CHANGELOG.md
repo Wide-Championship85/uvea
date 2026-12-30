@@ -472,3 +472,8 @@
 - After Interactive (chooser or the floating pill), chapters that have lectures show a blurred "Cards / Video lectures" choice; other chapters go straight to Cards.
 - `tools/check_lectures.py` (run by `sync_content.py`) and `docs/sop/11-video-lectures.md`.
 - The lecture scripts are AI Studio output and have not been checked line by line against NCERT: check each lecture before adding its voice.
+
+## Trial video lecture: Amines (Unit 9, Lecture 1)
+- `tools/lectures/gen.py` builds a lecture script AND its narration text from one spec, so the board writing and the voice are timed together. `tools/lectures/amn_1.py` is the spec for Amines Lecture 1 (structure, classification, nomenclature, intext 9.1/9.2).
+- Output: `site/lectures/amn/lecture-1.js` + `lecture-1.narration.md`; `amn` added to `site/data/lectures/manifest.json` (so Amines now shows the Cards / Video lectures choice). Voice not recorded yet.
+- Checked: `check_lectures.py` PASS, `sync_content.py` PASS, screenshots of every scene.
