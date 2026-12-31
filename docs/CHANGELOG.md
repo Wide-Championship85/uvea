@@ -532,3 +532,7 @@
 
 ## Purification lecture 2 (from AI Studio)
 - `site/lectures/pur/lecture-2.js`: "Unit 8 — Lecture 2: Purification II" (268 s, 6 cues): fractional distillation, Figs. 8.6/8.7 set-up and columns, reduced pressure (Fig. 8.8), steam distillation (Fig. 8.9), differential extraction (Fig. 8.10), when-to-choose-which table. Manifest `pur` now lists two lectures. After on-screen review: moved the stopcock/capillary and steam-generator labels clear of the lines, moved the thermometer arrow, enlarged the continuous-extraction box. `check_lectures.py` and `sync_content.py` PASS.
+
+## Purification lectures 3 and 6 (from AI Studio)
+- `site/lectures/pur/lecture-3.js` "Chromatography" (266 s: principle, column Fig. 8.11, TLC Fig. 8.12 with Rf, paper Fig. 8.13, exercises, summary table) is added to the manifest. Labels in the column scene were moved clear of each other.
+- `site/lectures/pur/lecture-6.js` "Quantitative Analysis II" (344 s: Kjeldahl, Carius, sulphur, phosphorus, oxygen, CHN, Dumas vs Kjeldahl, unit summary; Problems 8.22–8.24) is in the repo but NOT yet in the manifest, because lectures 4 and 5 (their code was not received) must be added first (the manifest needs 1..N in order). Lectures 4 (Qualitative Analysis) and 5 (Quantitative Analysis I) have narration headers only.

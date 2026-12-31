@@ -150,6 +150,13 @@
         "file": "../lectures/pur/lecture-2.js",
         "duration": 268,
         "audio": null
+      },
+      {
+        "n": 3,
+        "title": "Chromatography",
+        "file": "../lectures/pur/lecture-3.js",
+        "duration": 266,
+        "audio": null
       }
     ]
   }
