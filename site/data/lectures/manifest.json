@@ -90,9 +90,44 @@
     "lectures": [
       {
         "n": 1,
-        "title": "Biomolecules (Carbohydrates, Proteins, Vitamins, Nucleic Acids, Hormones)",
+        "title": "Carbohydrates I — Classification, Glucose Structure & Proofs",
         "file": "../lectures/bm/lecture-1.js",
-        "duration": 915,
+        "duration": 187,
+        "audio": null
+      },
+      {
+        "n": 2,
+        "title": "Carbohydrates II — Cyclic Forms, Fructose, Disaccharides & Polysaccharides",
+        "file": "../lectures/bm/lecture-2.js",
+        "duration": 259,
+        "audio": null
+      },
+      {
+        "n": 3,
+        "title": "Proteins — Amino Acids, Peptide Bond & Protein Structure",
+        "file": "../lectures/bm/lecture-3.js",
+        "duration": 238,
+        "audio": null
+      },
+      {
+        "n": 4,
+        "title": "Denaturation, Enzymes & Vitamins",
+        "file": "../lectures/bm/lecture-4.js",
+        "duration": 139,
+        "audio": null
+      },
+      {
+        "n": 5,
+        "title": "Nucleic Acids — DNA, RNA & Their Functions",
+        "file": "../lectures/bm/lecture-5.js",
+        "duration": 175,
+        "audio": null
+      },
+      {
+        "n": 6,
+        "title": "Hormones & Exercise Highlights",
+        "file": "../lectures/bm/lecture-6.js",
+        "duration": 96,
         "audio": null
       }
     ]

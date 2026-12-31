@@ -1,10 +1,16 @@
 # Prompt for Google AI Studio: writing a UVEA video lecture
 
-Paste everything below the line into AI Studio, then add the chapter text (NCERT section) and say which lecture number to write. One lecture = one `.js` file, 3 to 6 minutes. After it answers, give the file to Claude, who adds it to the site and runs the checks (SOP 11).
+Paste everything below the line into AI Studio, then add the chapter text (NCERT section) and say which lecture number to write. One lecture = one `.js` file, 3 to 6 minutes (a chapter is split into 5 or 6 lectures, one per topic block: never one long lecture). Accuracy rules below are MORE important than style. After it answers, give the file to Claude, who adds it to the site and runs the checks (SOP 11).
 
 ---
 
 You write ONE lecture file for the UVEA handwriting-board lecture player. Output ONLY the JavaScript file, nothing else. Teach the NCERT text I paste, covering every line of it, in a clear exam-oriented way (must-know points, exceptions, traps). Use only what the NCERT text says; do not invent facts, names or numbers.
+
+ACCURACY RULES (highest priority, they override everything else):
+A. CONTENT: every statement, formula, name, number, colour and reagent must come from the pasted NCERT text or be standard NCERT-level chemistry you are 100% sure of. If you are not sure, leave it out and put "CHECK: <what>" in the narration comment instead. Never guess. Cover EVERY point, table row, in-text question and figure of the pasted section; at the end of the narration comment add a list "COVERAGE:" naming each NCERT heading/table/figure and the cue that covers it.
+B. STRUCTURES AND DIAGRAMS: a wrong diagram is worse than none. Draw a structure only if you can place every atom, bond and substituent exactly (correct number of carbons, correct up/down or left/right side of every OH, H and CH2OH, correct ring size, correct bond order). Use these fixed conventions: Fischer projection of D-glucose = C2 OH right, C3 OH left, C4 OH right, C5 OH right, CHO at top, CH2OH at bottom; D = OH of the last chiral carbon on the right. Haworth ring of glucopyranose (O at back right, C1 at right): C1 anomeric OH down for alpha and up for beta, C2 OH down, C3 OH up, C4 OH down, C5 CH2OH up. Fructofuranose: C2 has OH and CH2OH, C5 CH2OH up. Sucrose = alpha-D-glucose C1 to beta-D-fructose C2 (1,2-link); maltose = alpha-1,4; lactose = beta-1,4 galactose to glucose. Ribose has 2'-OH, deoxyribose has 2'-H; base on C1', phosphate on C5'; A=T has 2 H-bonds, G≡C has 3. Peptide bond = -CO-NH-. If a structure is not in this list or the pasted text, write its name and formula as text instead of drawing it, and add "CHECK: structure of <name>" to the comment.
+C. After drawing a structure, label every group, and keep labels clear of lines and of each other (at least 20 units apart). Never let two items overlap; never write text over a bond.
+D. Every scene must fit inside its camera box (see BOARD). Before answering, check each scene's left, right, top and bottom against its camera cue.
 
 FILE FORMAT (exactly this shape):
 
@@ -42,4 +48,4 @@ STYLE: a scene starts with a highlighted heading, then short lines, not paragrap
 
 ALSO OUTPUT, as a JavaScript comment block at the very top of the file, the narration: for each camera cue, the exact words to be spoken (plain sentences, no symbols that are hard to read aloud, say "C H 3" style words in full).
 
-Self-check before answering: (1) camCues start at 0 and increase; (2) the last cue starts before totalDuration; (3) every item lies inside its camera box; (4) only the listed functions are used; (5) title contains "Lecture K:".
+Self-check before answering (write the result of each check as one line at the end of the comment block, e.g. "CHECK 3: PASS"): (0) every fact and structure follows the ACCURACY RULES and every NCERT point is in COVERAGE; (1) camCues start at 0 and increase; (2) the last cue starts before totalDuration; (3) every item lies inside its camera box; (4) only the listed functions are used; (5) title contains "Lecture K:".

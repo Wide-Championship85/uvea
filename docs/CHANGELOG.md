@@ -520,3 +520,9 @@
   - New scenes for sucrose (α-1,2 link, fructose drawn rotated), maltose (α-1,4, free hemiacetal OH marked) and lactose (β-1,4, galactose C4 OH up), each with its text moved onto its own scene.
 - Camera boxes for the affected scenes were enlarged; the scene at 274 s was split into four. Narration timing is unchanged. `check_lectures.py` and `sync_content.py` PASS.
 - Still text only (no drawings): amino acids, zwitterion, peptide bond, nucleotides and base pairs.
+
+## Biomolecules lecture split into six lectures
+- `site/lectures/bm/lecture-1..6.js` (≈2:15–4:20 each) replace the single 15-minute lecture: Carbohydrates I; Carbohydrates II; Proteins; Denaturation, Enzymes & Vitamins; Nucleic Acids; Hormones & Exercise Highlights. Manifest `bm` now lists six lectures.
+- Gaps found by checking the chapter notes against the lecture were filled with new scenes: Table 10.2 (20 amino acids, symbols, side chains, essential ones), amino acid / zwitter ion and peptide bond (glycylalanine) drawings, ribose vs deoxyribose, nucleoside / nucleotide, phosphodiester link, A=T / G≡C, and Benedict's test.
+- `docs/AI_STUDIO_LECTURE_PROMPT.md` now has hard accuracy rules (fixed structure conventions, no guessing, coverage list, overlap and camera-box checks).
+- `check_lectures.py` (16 lectures) and `sync_content.py` PASS.
