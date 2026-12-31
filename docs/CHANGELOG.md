@@ -526,3 +526,6 @@
 - Gaps found by checking the chapter notes against the lecture were filled with new scenes: Table 10.2 (20 amino acids, symbols, side chains, essential ones), amino acid / zwitter ion and peptide bond (glycylalanine) drawings, ribose vs deoxyribose, nucleoside / nucleotide, phosphodiester link, A=T / G≡C, and Benedict's test.
 - `docs/AI_STUDIO_LECTURE_PROMPT.md` now has hard accuracy rules (fixed structure conventions, no guessing, coverage list, overlap and camera-box checks).
 - `check_lectures.py` (16 lectures) and `sync_content.py` PASS.
+
+## Purification lecture 1 (from AI Studio) + prompt
+- `site/lectures/pur/lecture-1.js`: "Unit 8 — Lecture 1: Purification I" (252 s, 6 camera cues: why purify and the five techniques, sublimation, crystallisation, its refinements, simple distillation, Fig. 8.5 apparatus). Written by Google AI Studio from `docs/AI_STUDIO_PUR_PROMPT.md` (six-lecture plan for the chapter); narration and coverage list kept in the file header. Added `pur` to `site/data/lectures/manifest.json`. Checked on screen; one box enlarged so the mother-liquor text no longer touches its border. `check_lectures.py` and `sync_content.py` PASS.
