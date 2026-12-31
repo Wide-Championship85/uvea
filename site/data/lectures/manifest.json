@@ -157,6 +157,27 @@
         "file": "../lectures/pur/lecture-3.js",
         "duration": 266,
         "audio": null
+      },
+      {
+        "n": 4,
+        "title": "Qualitative Analysis",
+        "file": "../lectures/pur/lecture-4.js",
+        "duration": 274,
+        "audio": null
+      },
+      {
+        "n": 5,
+        "title": "Quantitative Analysis I",
+        "file": "../lectures/pur/lecture-5.js",
+        "duration": 266,
+        "audio": null
+      },
+      {
+        "n": 6,
+        "title": "Quantitative Analysis II",
+        "file": "../lectures/pur/lecture-6.js",
+        "duration": 344,
+        "audio": null
       }
     ]
   }
