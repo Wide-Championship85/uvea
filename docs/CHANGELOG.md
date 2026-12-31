@@ -511,3 +511,12 @@
 - Highlighted NCERT: the centred banner overlapped the Concept button between 1100 and about 1450 px wide; it is now centred only from 1500 px and sits on its own row below that (checked at 1100, 1280, 1440, 1600).
 - Memory Book: the book's side tabs pushed the page 9 px wider than the screen on desktop (sideways scroll); fixed (checked at 1280, 1024).
 - Privacy policy: the local-storage paragraph listed only the sound preference; it now lists the real items (sound, Memory Book ticks, Concept Search tour flag, video-lecture progress, session-only intro flag). "Last updated" set to December 31, 2026.
+
+## Biomolecules lecture: structures redrawn
+- The three crude sketches in `site/lectures/bm/lecture-1.js` (a Fischer outline, two plain rings with a loose "O", a bare five-sided shape) are replaced with proper drawings, checked on screen scene by scene:
+  - D-glucose Fischer projection (C2 OH right, C3 left, C4 right, C5 right) beside D-glyceraldehyde with the C5 / C2 OH circled, plus the D/L rules.
+  - α- and β-D-glucopyranose Haworth rings with every substituent (C1 anomeric OH down / up, C2 down, C3 up, C4 down, CH₂OH up).
+  - D-fructose open chain (keto group at C2) and α- and β-D-fructofuranose.
+  - New scenes for sucrose (α-1,2 link, fructose drawn rotated), maltose (α-1,4, free hemiacetal OH marked) and lactose (β-1,4, galactose C4 OH up), each with its text moved onto its own scene.
+- Camera boxes for the affected scenes were enlarged; the scene at 274 s was split into four. Narration timing is unchanged. `check_lectures.py` and `sync_content.py` PASS.
+- Still text only (no drawings): amino acids, zwitterion, peptide bond, nucleotides and base pairs.

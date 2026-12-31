@@ -50,10 +50,13 @@ camCues: [
 { t: 0, cx: 800, cy: 400, w: 1120, h: 620, caption: "Biochemistry studies life's chemistry. 10.1 Carbohydrates: Cx(H₂O)y formula, acetic acid & rhamnose traps, optical polyhydroxy aldehydes/ketones." },
 { t: 44, cx: 2650, cy: 400, w: 1120, h: 620, caption: "10.1.1 Classification (Mono, Oligo, Poly), Reducing sugars trap (ALL monosaccharides reduce Fehling/Tollens), & Table 10.1." },
 { t: 90, cx: 4600, cy: 400, w: 1120, h: 620, caption: "10.1.2.1 Glucose (Dextrose): Prep from sucrose & starch (393 K, 2–3 atm) + Structural proofs 1–4 (HI → n-hexane, NH₂OH/HCN, Br₂ water → gluconic acid)." },
-{ t: 136, cx: 6550, cy: 400, w: 1120, h: 620, caption: "Glucose proofs 5–6 (Acetic anhydride → pentaacetate; HNO₃ → saccharic acid) + Fischer I/II/III + D/L configuration trap vs glyceraldehyde." },
-{ t: 184, cx: 8500, cy: 400, w: 1120, h: 620, caption: "Cyclic Glucose: 3 open-chain failures (Schiff/NaHSO₃, pentaacetate+NH₂OH, α 419K vs β 423K), C5–C1 hemiacetal, anomers & pyranose." },
-{ t: 232, cx: 800, cy: 1400, w: 1120, h: 620, caption: "10.1.2.2 Fructose: Ketohexose (C-2 keto), D-(−)-fructose (laevorotatory!), C5–C2 5-membered furanose ring (Haworth α & β)." },
-{ t: 274, cx: 2650, cy: 1400, w: 1120, h: 620, caption: "10.1.3 Disaccharides: Glycosidic linkage; Sucrose (C1–C2, non-reducing, Invert sugar); Maltose (C1–C4 α-Glc, reducing); Lactose (C1–C4 β-Gal/Glc, reducing)." },
+{ t: 136, cx: 6550, cy: 500, w: 1120, h: 780, caption: "Glucose proofs 5–6 (Acetic anhydride → pentaacetate; HNO₃ → saccharic acid) + Fischer I/II/III + D/L configuration trap vs glyceraldehyde." },
+{ t: 184, cx: 8500, cy: 510, w: 1120, h: 800, caption: "Cyclic Glucose: 3 open-chain failures (Schiff/NaHSO₃, pentaacetate+NH₂OH, α 419K vs β 423K), C5–C1 hemiacetal, anomers & pyranose." },
+{ t: 232, cx: 800, cy: 1500, w: 1120, h: 800, caption: "10.1.2.2 Fructose: Ketohexose (C-2 keto), D-(−)-fructose (laevorotatory!), C5–C2 5-membered furanose ring (Haworth α & β)." },
+{ t: 274, cx: 2650, cy: 1290, w: 1120, h: 440, caption: "10.1.3 Disaccharides: two monosaccharides joined by a glycosidic linkage (–O–) with loss of water." },
+{ t: 283, cx: 2650, cy: 4620, w: 1120, h: 700, caption: "Sucrose: α-D-glucose C1 joined to β-D-fructose C2 (α-1,2 link) → non-reducing; hydrolysis gives invert sugar." },
+{ t: 298, cx: 2650, cy: 5620, w: 1120, h: 700, caption: "Maltose: α-D-glucose C1 joined to C4 of a second glucose (α-1,4 link) → free hemiacetal OH → reducing." },
+{ t: 310, cx: 2650, cy: 6620, w: 1120, h: 700, caption: "Lactose: β-D-galactose C1 joined to C4 of β-D-glucose (β-1,4 link) → reducing." },
 { t: 322, cx: 4600, cy: 1400, w: 1120, h: 620, caption: "10.1.4 Polysaccharides: Starch (Amylose 15–20% C1–C4 vs Amylopectin 80–85% C1–C4 & C1–C6), Cellulose (β C1–C4), Glycogen (animal starch)." },
 { t: 370, cx: 6550, cy: 1400, w: 1120, h: 620, caption: "10.1.5 Importance of Carbohydrates (Honey/Vaids, wood/cotton, ribose/deoxyribose) + Intext Questions 10.1, 10.2, 10.3." },
 { t: 410, cx: 8500, cy: 1400, w: 1120, h: 620, caption: "10.2 Proteins & 10.2.1 Amino Acids: Acidic/Basic/Neutral, Glycine & Tyrosine origins, 10 Essential vs Non-essential, Proline." },
@@ -107,18 +110,44 @@ handHighlight(6150, 154, 800, 136.3, 0.8, "#fde047");
 handText(6550, 128, "Glucose Proofs (5–6), Fischer & D/L Trap", 136.2, 2.2, { size: 44, title: true, align: "center" });
 handText(6030, 198, "<b>Proof 5:</b> + Acetic anhydride → <b>Glucose pentaacetate</b> (stable → 5 –OH on 5 diff. C)", 139.0, 5.8, { size: 24 });
 handText(6030, 248, "<b>Proof 6:</b> Glucose or Gluconic acid + <b>HNO<sub>3</sub></b> → <b>Saccharic acid</b> (diacid → 1° –OH!)", 146.0, 5.8, { size: 24, color: "#1d6f42" });
-
-// Fischer mini sketch
-handLine(6210, 315, 6210, 515, 153.0, 1.0, { color: "#185a94", width: 2.5 });
-handLine(6165, 355, 6255, 355, 154.0, 0.4); handLine(6165, 395, 6255, 395, 154.4, 0.4);
-handLine(6165, 435, 6255, 435, 154.8, 0.4); handLine(6165, 475, 6255, 475, 155.2, 0.4);
-handText(6185, 290, "CHO", 155.6, 0.5, { size: 24, color: "#b8252a" });
-handText(6170, 518, "CH<sub>2</sub>OH", 156.2, 0.6, { size: 24, color: "#185a94" });
-handText(6265, 340, "C2: R-OH | C3: L-OH", 157.0, 2.2, { size: 24 });
-handText(6265, 388, "C4: R-OH | <b>C5: R-OH</b>", 159.5, 2.4, { size: 24, color: "#1d6f42" });
-
-handText(6265, 445, "<b>D-(+)-Glucose:</b> Compare lowest asymmetric C (C-5) to (+)-Glyceraldehyde", 163.5, 6.2, { size: 24, color: "#185a94" });
-handText(6030, 545, "<b>TRAP:</b> D / L = relative configuration ONLY! NO relation to (+) / (−) or d / l!", 172.0, 7.5, { size: 25, color: "#b8252a" });
+handText(6180, 307, "CHO", 153.0, 0.40, { size: 24, color: "#b8252a", weight: 700, align: "center" });
+handLine(6180, 336, 6180, 606, 153.2, 2.10, { color: "#185a94", width: 3 });
+handLine(6138, 386, 6222, 386, 155.1, 0.30, { color: "#1e2430", width: 2.6 });
+handText(6118, 372, "H", 155.3, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handText(6246, 372, "OH", 155.3, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(6138, 442, 6222, 442, 156.1, 0.30, { color: "#1e2430", width: 2.6 });
+handText(6118, 428, "HO", 156.3, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handText(6246, 428, "H", 156.3, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(6138, 498, 6222, 498, 157.1, 0.30, { color: "#1e2430", width: 2.6 });
+handText(6118, 484, "H", 157.3, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handText(6246, 484, "OH", 157.3, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(6138, 554, 6222, 554, 158.0, 0.30, { color: "#1e2430", width: 2.6 });
+handText(6118, 540, "H", 158.2, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handText(6246, 540, "OH", 158.2, 0.40, { size: 22, color: "#b8252a", weight: 600, align: "center" });
+handText(6180, 605, "CH<sub>2</sub>OH", 159.3, 0.40, { size: 24, color: "#185a94", weight: 700, align: "center" });
+handText(6070, 319, "C1", 153.3, 0.20, { size: 17, color: "#8a8f9c", weight: 500, align: "center" });
+handText(6070, 375, "C2", 153.8, 0.20, { size: 17, color: "#8a8f9c", weight: 500, align: "center" });
+handText(6070, 431, "C3", 154.3, 0.20, { size: 17, color: "#8a8f9c", weight: 500, align: "center" });
+handText(6070, 487, "C4", 154.8, 0.20, { size: 17, color: "#8a8f9c", weight: 500, align: "center" });
+handText(6070, 543, "C5", 155.3, 0.20, { size: 17, color: "#8a8f9c", weight: 500, align: "center" });
+handText(6070, 609, "C6", 155.8, 0.20, { size: 17, color: "#8a8f9c", weight: 500, align: "center" });
+handText(6500, 397, "CHO", 163.8, 0.40, { size: 24, color: "#b8252a", weight: 700, align: "center" });
+handLine(6500, 426, 6500, 528, 164.0, 1.05, { color: "#185a94", width: 3 });
+handLine(6458, 476, 6542, 476, 164.9, 0.30, { color: "#1e2430", width: 2.6 });
+handText(6438, 462, "H", 165.1, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handText(6566, 462, "OH", 165.1, 0.40, { size: 22, color: "#b8252a", weight: 600, align: "center" });
+handText(6500, 527, "CH<sub>2</sub>OH", 167.0, 0.40, { size: 24, color: "#185a94", weight: 700, align: "center" });
+handText(6500, 590, "D-(+)-glyceraldehyde", 166.5, 0.80, { size: 22, color: "#185a94", weight: 600, align: "center" });
+handText(6180, 650, "D-(+)-glucose", 160.5, 0.80, { size: 22, color: "#185a94", weight: 600, align: "center" });
+handCircle(6248, 554, 36, 22, 167.6, 0.7, { color: "#b8252a", width: 3 });
+handCircle(6568, 476, 36, 22, 168.4, 0.7, { color: "#b8252a", width: 3 });
+handText(6660, 330, "<b>Fischer rules</b>", 157.5, 1.2, { size: 24, color: "#185a94", weight: 400 });
+handText(6660, 372, "• CHO on top, CH<sub>2</sub>OH at bottom", 158.7, 2.4, { size: 22, color: "#1e2430", weight: 400 });
+handText(6660, 414, "• lowest chiral C = C5", 161.0, 1.8, { size: 22, color: "#1e2430", weight: 400 });
+handText(6660, 456, "• –OH on right → <b>D</b>", 163.0, 1.8, { size: 22, color: "#1d6f42", weight: 400 });
+handText(6660, 498, "• –OH on left → <b>L</b>", 164.8, 1.8, { size: 22, color: "#b8252a", weight: 400 });
+handText(6030, 700, "<b>D-(+)-Glucose:</b> Compare lowest asymmetric C (C-5) to (+)-Glyceraldehyde", 163.5, 6.2, { size: 24, color: "#185a94" });
+handText(6030, 750, "<b>TRAP:</b> D / L = relative configuration ONLY! NO relation to (+) / (−) or d / l!", 172.0, 7.5, { size: 25, color: "#b8252a" });
 
 // === CUE 5 (cx: 8500, cy: 400) ===
 handHighlight(8130, 154, 740, 184.3, 0.8, "#fde047");
@@ -128,14 +157,44 @@ handText(7980, 248, "(2) Glucose pentaacetate + NH<sub>2</sub>OH → NO reaction
 handText(7980, 298, "(3) Two forms: <b>α</b> (m.p. <b>419 K</b>, at 303 K)  &  <b>β</b> (m.p. <b>423 K</b>, hot aq. 371 K)", 200.0, 6.2, { size: 24, color: "#1d6f42" });
 handText(7980, 350, "<b>Cyclic Hemiacetal:</b> –OH at <b>C-5</b> adds to –CHO (C-1) → 6-membered <b>Pyranose</b> ring", 207.5, 6.0, { size: 24, color: "#185a94" });
 handText(7980, 405, "<b>Anomers:</b> α & β differ only at C-1 (<b>anomeric carbon</b>)  |  Pyran = 1 O + 5 C", 215.0, 5.8, { size: 24 });
-
-// Haworth alpha & beta sketches
-handCyclohexane(8250, 515, 48, 222.0, 2.0);
-handText(8250, 460, "O", 224.2, 0.4, { size: 24, color: "#185a94", align: "center" });
-handText(8315, 520, "C1: OH down (α)", 224.8, 1.5, { size: 24, color: "#1d6f42" });
-handCyclohexane(8690, 515, 48, 226.8, 2.0);
-handText(8690, 460, "O", 228.8, 0.4, { size: 24, color: "#185a94", align: "center" });
-handText(8755, 485, "C1: OH up (β)", 229.4, 1.5, { size: 24, color: "#b8252a" });
+handLine(8238, 622, 8322, 622, 221.5, 0.25, { color: "#185a94", width: 3 });
+handLine(8322, 622, 8375, 654, 221.7, 0.25, { color: "#185a94", width: 3 });
+handLine(8375, 654, 8348, 688, 221.9, 0.25, { color: "#185a94", width: 3 });
+handLine(8348, 688, 8212, 688, 222.1, 0.25, { color: "#185a94", width: 5.5 });
+handLine(8212, 688, 8185, 654, 222.3, 0.25, { color: "#185a94", width: 3 });
+handLine(8185, 654, 8238, 622, 222.6, 0.25, { color: "#185a94", width: 3 });
+handText(8322, 605, "O", 222.8, 0.40, { size: 24, color: "#185a94", weight: 700, align: "center" });
+handLine(8375, 654, 8375, 688, 223.5, 0.30, { color: "#1e2430", width: 2.6 });
+handText(8375, 689, "OH", 223.7, 0.40, { size: 22, color: "#1d6f42", weight: 600, align: "center" });
+handLine(8348, 688, 8348, 722, 223.8, 0.30, { color: "#1e2430", width: 2.6 });
+handText(8348, 723, "OH", 224.1, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(8212, 688, 8212, 618, 224.2, 0.30, { color: "#1e2430", width: 2.6 });
+handText(8212, 590, "OH", 224.5, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(8185, 654, 8185, 688, 224.6, 0.30, { color: "#1e2430", width: 2.6 });
+handText(8185, 689, "OH", 224.8, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(8238, 622, 8238, 576, 224.9, 0.30, { color: "#1e2430", width: 2.6 });
+handText(8238, 548, "CH<sub>2</sub>OH", 225.2, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handText(8530, 625, "⇌", 225.2, 0.50, { size: 40, color: "#1e2430", weight: 500, align: "center" });
+handLine(8738, 622, 8822, 622, 225.8, 0.25, { color: "#185a94", width: 3 });
+handLine(8822, 622, 8875, 654, 226.0, 0.25, { color: "#185a94", width: 3 });
+handLine(8875, 654, 8848, 688, 226.2, 0.25, { color: "#185a94", width: 3 });
+handLine(8848, 688, 8712, 688, 226.4, 0.25, { color: "#185a94", width: 5.5 });
+handLine(8712, 688, 8685, 654, 226.6, 0.25, { color: "#185a94", width: 3 });
+handLine(8685, 654, 8738, 622, 226.9, 0.25, { color: "#185a94", width: 3 });
+handText(8822, 605, "O", 227.1, 0.40, { size: 24, color: "#185a94", weight: 700, align: "center" });
+handLine(8875, 654, 8875, 620, 227.8, 0.30, { color: "#1e2430", width: 2.6 });
+handText(8875, 592, "OH", 228.0, 0.40, { size: 22, color: "#b8252a", weight: 600, align: "center" });
+handLine(8848, 688, 8848, 722, 228.1, 0.30, { color: "#1e2430", width: 2.6 });
+handText(8848, 723, "OH", 228.4, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(8712, 688, 8712, 618, 228.5, 0.30, { color: "#1e2430", width: 2.6 });
+handText(8712, 590, "OH", 228.8, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(8685, 654, 8685, 688, 228.9, 0.30, { color: "#1e2430", width: 2.6 });
+handText(8685, 689, "OH", 229.1, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(8738, 622, 8738, 576, 229.2, 0.30, { color: "#1e2430", width: 2.6 });
+handText(8738, 548, "CH<sub>2</sub>OH", 229.5, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handText(8280, 756, "α-D-(+)-glucopyranose", 224.8, 1.20, { size: 22, color: "#1d6f42", weight: 700, align: "center" });
+handText(8780, 756, "β-D-(+)-glucopyranose", 229.0, 1.20, { size: 22, color: "#b8252a", weight: 700, align: "center" });
+handText(8530, 788, "(six-membered ring: 5 C + 1 O; the two forms differ only at C1)", 229.8, 2.00, { size: 20, color: "#1e2430", weight: 500, align: "center" });
 
 // === CUE 6 (cx: 800, cy: 1400) ===
 handHighlight(430, 1154, 740, 232.3, 0.8, "#fde047");
@@ -145,24 +204,190 @@ handText(280, 1255, "Formula C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>, 6-C strai
 handText(280, 1310, "<b>TRAP: D-(−)-Fructose</b> belongs to D-series, yet is <b>laevorotatory (−)</b>!", 246.8, 5.5, { size: 26, color: "#b8252a" });
 handText(280, 1365, "Cyclic hemiketal: –OH at <b>C-5</b> adds to &gt;C=O at <b>C-2</b> → 5-membered <b>Furanose</b> ring", 253.5, 6.0, { size: 25, color: "#1d6f42" });
 handText(280, 1420, "Furan = 5-membered ring with <b>1 oxygen + 4 carbons</b>", 260.5, 4.2, { size: 24 });
-
-// 5-membered furanose sketch
-handLine(680, 1495, 760, 1495, 265.2, 0.6); handLine(760, 1495, 790, 1545, 265.8, 0.5);
-handLine(790, 1545, 720, 1585, 266.3, 0.5); handLine(720, 1585, 650, 1545, 266.8, 0.5);
-handLine(650, 1545, 680, 1495, 267.3, 0.5);
-handText(720, 1475, "O", 267.9, 0.4, { size: 24, color: "#185a94", align: "center" });
-handText(810, 1525, "α & β-D-(−)-Fructofuranose (Haworth)", 268.5, 3.0, { size: 24, color: "#185a94" });
+handText(380, 1463, "CH<sub>2</sub>OH", 246.0, 0.40, { size: 24, color: "#b8252a", weight: 700, align: "center" });
+handLine(380, 1492, 380, 1712, 246.2, 2.40, { color: "#185a94", width: 3 });
+handDoubleLine(380, 1532, 426, 1532, 248.4, 0.40, { color: "#1e2430", width: 2.4 });
+handText(446, 1517, "O", 248.6, 0.40, { size: 24, color: "#1e2430", weight: 700, align: "center" });
+handLine(338, 1578, 422, 1578, 249.5, 0.30, { color: "#1e2430", width: 2.6 });
+handText(318, 1564, "HO", 249.7, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handText(446, 1564, "H", 249.7, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(338, 1624, 422, 1624, 250.6, 0.30, { color: "#1e2430", width: 2.6 });
+handText(318, 1610, "H", 250.8, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handText(446, 1610, "OH", 250.8, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(338, 1670, 422, 1670, 251.8, 0.30, { color: "#1e2430", width: 2.6 });
+handText(318, 1656, "H", 252.0, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handText(446, 1656, "OH", 252.0, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handText(380, 1711, "CH<sub>2</sub>OH", 253.2, 0.40, { size: 24, color: "#185a94", weight: 700, align: "center" });
+handText(256, 1475, "C1", 246.2, 0.20, { size: 17, color: "#8a8f9c", weight: 500, align: "center" });
+handText(256, 1521, "C2", 246.6, 0.20, { size: 17, color: "#8a8f9c", weight: 500, align: "center" });
+handText(256, 1567, "C3", 247.0, 0.20, { size: 17, color: "#8a8f9c", weight: 500, align: "center" });
+handText(256, 1613, "C4", 247.4, 0.20, { size: 17, color: "#8a8f9c", weight: 500, align: "center" });
+handText(256, 1659, "C5", 247.8, 0.20, { size: 17, color: "#8a8f9c", weight: 500, align: "center" });
+handText(256, 1715, "C6", 248.2, 0.20, { size: 17, color: "#8a8f9c", weight: 500, align: "center" });
+handText(380, 1754, "D-(–)-fructose", 253.5, 0.80, { size: 22, color: "#185a94", weight: 600, align: "center" });
+handLine(820, 1606, 882, 1636, 262.0, 0.35, { color: "#185a94", width: 3 });
+handLine(882, 1636, 860, 1676, 262.3, 0.35, { color: "#185a94", width: 3 });
+handLine(860, 1676, 780, 1676, 262.6, 0.35, { color: "#185a94", width: 5.5 });
+handLine(780, 1676, 758, 1636, 262.9, 0.35, { color: "#185a94", width: 3 });
+handLine(758, 1636, 820, 1606, 263.2, 0.35, { color: "#185a94", width: 3 });
+handText(820, 1589, "O", 263.5, 0.40, { size: 24, color: "#185a94", weight: 700, align: "center" });
+handLine(882, 1636, 902, 1676, 264.2, 0.30, { color: "#1e2430", width: 2.6 });
+handText(902, 1677, "OH", 264.4, 0.40, { size: 22, color: "#1d6f42", weight: 600, align: "center" });
+handLine(882, 1636, 898, 1574, 264.5, 0.30, { color: "#1e2430", width: 2.6 });
+handText(898, 1546, "CH<sub>2</sub>OH", 264.7, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(860, 1676, 860, 1600, 264.8, 0.30, { color: "#1e2430", width: 2.6 });
+handText(860, 1572, "OH", 265.0, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(780, 1676, 780, 1710, 265.1, 0.30, { color: "#1e2430", width: 2.6 });
+handText(780, 1711, "OH", 265.3, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(758, 1636, 758, 1596, 265.4, 0.30, { color: "#1e2430", width: 2.6 });
+handText(758, 1568, "CH<sub>2</sub>OH", 265.6, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handText(820, 1758, "α-D-(–)-fructofuranose", 266.0, 1.00, { size: 22, color: "#1d6f42", weight: 700, align: "center" });
+handLine(1150, 1606, 1212, 1636, 267.4, 0.35, { color: "#185a94", width: 3 });
+handLine(1212, 1636, 1190, 1676, 267.7, 0.35, { color: "#185a94", width: 3 });
+handLine(1190, 1676, 1110, 1676, 268.0, 0.35, { color: "#185a94", width: 5.5 });
+handLine(1110, 1676, 1088, 1636, 268.3, 0.35, { color: "#185a94", width: 3 });
+handLine(1088, 1636, 1150, 1606, 268.6, 0.35, { color: "#185a94", width: 3 });
+handText(1150, 1589, "O", 268.9, 0.40, { size: 24, color: "#185a94", weight: 700, align: "center" });
+handLine(1212, 1636, 1224, 1602, 269.6, 0.30, { color: "#1e2430", width: 2.6 });
+handText(1232, 1574, "OH", 269.8, 0.40, { size: 22, color: "#b8252a", weight: 600, align: "center" });
+handLine(1212, 1636, 1232, 1692, 269.9, 0.30, { color: "#1e2430", width: 2.6 });
+handText(1232, 1693, "CH<sub>2</sub>OH", 270.1, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(1190, 1676, 1190, 1600, 270.2, 0.30, { color: "#1e2430", width: 2.6 });
+handText(1190, 1572, "OH", 270.4, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(1110, 1676, 1110, 1710, 270.5, 0.30, { color: "#1e2430", width: 2.6 });
+handText(1110, 1711, "OH", 270.7, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(1088, 1636, 1088, 1596, 270.8, 0.30, { color: "#1e2430", width: 2.6 });
+handText(1088, 1568, "CH<sub>2</sub>OH", 271.0, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handText(1150, 1758, "β-D-(–)-fructofuranose", 271.0, 1.00, { size: 22, color: "#b8252a", weight: 700, align: "center" });
 
 // === CUE 7 (cx: 2650, cy: 1400) ===
 handHighlight(2270, 1154, 760, 274.3, 0.8, "#fde047");
 handText(2650, 1128, "10.1.3 Disaccharides & Glycosidic Link", 274.2, 2.2, { size: 44, title: true, align: "center" });
 handText(2130, 1200, "<b>Glycosidic linkage:</b> Oxide (–O–) bond between 2 monosaccharides by loss of H<sub>2</sub>O", 277.2, 5.0, { size: 24, color: "#185a94" });
-handText(2130, 1255, "<b>(i) Sucrose:</b> C1 of <b>α-D-glucose</b> + C2 of <b>β-D-fructose</b> → <b>NON-REDUCING</b>!", 283.2, 6.2, { size: 25, color: "#b8252a" });
-handText(2130, 1308, "<b>Invert sugar:</b> Sucrose (+) → Glc (<b>+52.5°</b>) + Fru (<b>−92.4°</b>) → net (−)!", 290.5, 6.2, { size: 25, color: "#1d6f42" });
-handText(2130, 1365, "<b>(ii) Maltose:</b> C1 of <b>α-D-glucose (I)</b> + C4 of <b>α-D-glucose (II)</b> → <b>REDUCING</b>", 298.0, 6.0, { size: 25, color: "#185a94" });
-handText(2130, 1418, "(Free aldehyde group can form at C-1 of glucose II in solution)", 305.0, 4.2, { size: 24 });
-handText(2130, 1475, "<b>(iii) Lactose (milk sugar):</b> C1 of <b>β-D-galactose</b> + C4 of <b>β-D-glucose</b> → <b>REDUCING</b>", 310.2, 6.2, { size: 25, color: "#1d6f42" });
-handText(2130, 1530, "<b>TRAP:</b> Sucrose = non-reducing; Maltose & Lactose = reducing!", 317.2, 3.5, { size: 25, color: "#b8252a" });
+handText(2130, 1270, "Mono–OH  +  HO–Mono  →  Mono–<b>O</b>–Mono  +  H<sub>2</sub>O   (the –O– is the glycosidic link)", 279.5, 3.8, { size: 24, color: "#1d6f42" });
+
+// === CUE 7 panel (cx: 2650, cy: 4600) ===
+handText(2650, 4282, "Sucrose", 283.2, 1.6, { size: 36, color: "#185a94", weight: 700, align: "center" });
+handText(2130, 4338, "<b>C1 of α-D-glucose</b> + <b>C2 of β-D-fructose</b> → both reducing groups locked → <b>NON-REDUCING</b>!", 284.2, 6.0, { size: 24, color: "#b8252a" });
+handLine(2438, 4612, 2522, 4612, 286.0, 0.38, { color: "#185a94", width: 3 });
+handLine(2522, 4612, 2575, 4644, 286.3, 0.38, { color: "#185a94", width: 3 });
+handLine(2575, 4644, 2548, 4678, 286.6, 0.38, { color: "#185a94", width: 3 });
+handLine(2548, 4678, 2412, 4678, 287.0, 0.38, { color: "#185a94", width: 5.5 });
+handLine(2412, 4678, 2385, 4644, 287.3, 0.38, { color: "#185a94", width: 3 });
+handLine(2385, 4644, 2438, 4612, 287.6, 0.38, { color: "#185a94", width: 3 });
+handText(2522, 4595, "O", 288.0, 0.40, { size: 24, color: "#185a94", weight: 700, align: "center" });
+handLine(2548, 4678, 2548, 4712, 289.0, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2548, 4713, "OH", 289.3, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2412, 4678, 2412, 4608, 289.6, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2412, 4580, "OH", 289.8, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2385, 4644, 2385, 4678, 290.1, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2385, 4679, "OH", 290.4, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2438, 4612, 2438, 4566, 290.7, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2438, 4538, "CH<sub>2</sub>OH", 290.9, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2575, 4644, 2610, 4665, 288.5, 0.40, { color: "#1e2430", width: 2.8 });
+handLine(2610, 4665, 2645, 4644, 288.9, 0.40, { color: "#1e2430", width: 2.8 });
+handText(2610, 4667, "O", 289.3, 0.40, { size: 24, color: "#b8252a", weight: 700, align: "center" });
+handLine(2707, 4674, 2645, 4644, 289.6, 0.35, { color: "#185a94", width: 3 });
+handLine(2645, 4644, 2667, 4604, 289.9, 0.35, { color: "#185a94", width: 3 });
+handLine(2667, 4604, 2747, 4604, 290.2, 0.35, { color: "#185a94", width: 3 });
+handLine(2747, 4604, 2769, 4644, 290.5, 0.35, { color: "#185a94", width: 3 });
+handLine(2769, 4644, 2707, 4674, 290.8, 0.35, { color: "#185a94", width: 3 });
+handText(2707, 4657, "O", 291.1, 0.40, { size: 24, color: "#185a94", weight: 700, align: "center" });
+handLine(2645, 4644, 2631, 4590, 291.8, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2631, 4562, "CH<sub>2</sub>OH", 292.0, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2667, 4604, 2667, 4626, 292.1, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2681, 4622, "OH", 292.3, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2747, 4604, 2747, 4570, 292.4, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2747, 4542, "OH", 292.6, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2769, 4644, 2769, 4684, 292.7, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2769, 4685, "CH<sub>2</sub>OH", 292.9, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handText(2480, 4782, "α-D-glucopyranose", 291.0, 0.90, { size: 22, color: "#1d6f42", weight: 700, align: "center" });
+handText(2707, 4782, "β-D-fructofuranose", 292.0, 0.90, { size: 22, color: "#b8252a", weight: 700, align: "center" });
+handText(2594, 4814, "α-1,2-glycosidic link (C1 of glucose – O – C2 of fructose)", 293.0, 2.00, { size: 20, color: "#1e2430", weight: 500, align: "center" });
+handText(2130, 4854, "<b>Invert sugar:</b> sucrose (+) → Glc (<b>+52.5°</b>) + Fru (<b>−92.4°</b>) → net (−)!", 294.0, 4.5, { size: 24, color: "#1d6f42" });
+
+// === CUE 7 panel (cx: 2650, cy: 5600) ===
+handText(2650, 5282, "Maltose", 298.2, 1.6, { size: 36, color: "#185a94", weight: 700, align: "center" });
+handText(2130, 5338, "<b>C1 of α-D-glucose (I)</b> + <b>C4 of α-D-glucose (II)</b> → <b>REDUCING</b>", 299.0, 5.0, { size: 25, color: "#185a94" });
+handLine(2483, 5612, 2567, 5612, 301.0, 0.32, { color: "#185a94", width: 3 });
+handLine(2567, 5612, 2620, 5644, 301.3, 0.32, { color: "#185a94", width: 3 });
+handLine(2620, 5644, 2593, 5678, 301.5, 0.32, { color: "#185a94", width: 3 });
+handLine(2593, 5678, 2457, 5678, 301.8, 0.32, { color: "#185a94", width: 5.5 });
+handLine(2457, 5678, 2430, 5644, 302.1, 0.32, { color: "#185a94", width: 3 });
+handLine(2430, 5644, 2483, 5612, 302.3, 0.32, { color: "#185a94", width: 3 });
+handText(2567, 5595, "O", 302.6, 0.40, { size: 24, color: "#185a94", weight: 700, align: "center" });
+handLine(2593, 5678, 2593, 5712, 303.5, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2593, 5713, "OH", 303.7, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2457, 5678, 2457, 5608, 303.9, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2457, 5580, "OH", 304.2, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2430, 5644, 2430, 5678, 304.4, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2430, 5679, "OH", 304.6, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2483, 5612, 2483, 5566, 304.8, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2483, 5538, "CH<sub>2</sub>OH", 305.1, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2733, 5612, 2817, 5612, 303.0, 0.32, { color: "#185a94", width: 3 });
+handLine(2817, 5612, 2870, 5644, 303.3, 0.32, { color: "#185a94", width: 3 });
+handLine(2870, 5644, 2843, 5678, 303.5, 0.32, { color: "#185a94", width: 3 });
+handLine(2843, 5678, 2707, 5678, 303.8, 0.32, { color: "#185a94", width: 5.5 });
+handLine(2707, 5678, 2680, 5644, 304.1, 0.32, { color: "#185a94", width: 3 });
+handLine(2680, 5644, 2733, 5612, 304.3, 0.32, { color: "#185a94", width: 3 });
+handText(2817, 5595, "O", 304.6, 0.40, { size: 24, color: "#185a94", weight: 700, align: "center" });
+handLine(2870, 5644, 2870, 5678, 305.5, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2870, 5679, "OH", 305.7, 0.40, { size: 22, color: "#b8252a", weight: 600, align: "center" });
+handLine(2843, 5678, 2843, 5712, 305.9, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2843, 5713, "OH", 306.2, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2707, 5678, 2707, 5608, 306.4, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2707, 5580, "OH", 306.6, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2733, 5612, 2733, 5566, 306.8, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2733, 5538, "CH<sub>2</sub>OH", 307.1, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2620, 5644, 2650, 5657, 305.0, 0.35, { color: "#1e2430", width: 2.8 });
+handLine(2650, 5657, 2680, 5644, 305.3, 0.35, { color: "#1e2430", width: 2.8 });
+handText(2650, 5659, "O", 305.6, 0.40, { size: 24, color: "#b8252a", weight: 700, align: "center" });
+handText(2525, 5782, "α-D-glucose (I)", 306.0, 0.80, { size: 22, color: "#1d6f42", weight: 700, align: "center" });
+handText(2775, 5782, "α-D-glucose (II)", 306.6, 0.80, { size: 22, color: "#1d6f42", weight: 700, align: "center" });
+handText(2650, 5814, "α-1,4-glycosidic link", 307.2, 1.00, { size: 20, color: "#1e2430", weight: 500, align: "center" });
+handCircle(2870, 5693, 26, 20, 307.8, 0.7, { color: "#b8252a", width: 3 });
+handText(2130, 5850, "Free hemiacetal –OH at C1 of unit II → free aldehyde can form in solution", 307.4, 2.0, { size: 22, color: "#b8252a" });
+
+// === CUE 7 panel (cx: 2650, cy: 6600) ===
+handText(2650, 6282, "Lactose (milk sugar)", 310.2, 1.6, { size: 36, color: "#1d6f42", weight: 700, align: "center" });
+handText(2130, 6338, "<b>C1 of β-D-galactose</b> + <b>C4 of β-D-glucose</b> → <b>REDUCING</b>", 311.0, 5.0, { size: 25, color: "#1d6f42" });
+handLine(2483, 6612, 2567, 6612, 313.0, 0.28, { color: "#185a94", width: 3 });
+handLine(2567, 6612, 2620, 6644, 313.2, 0.28, { color: "#185a94", width: 3 });
+handLine(2620, 6644, 2593, 6678, 313.5, 0.28, { color: "#185a94", width: 3 });
+handLine(2593, 6678, 2457, 6678, 313.7, 0.28, { color: "#185a94", width: 5.5 });
+handLine(2457, 6678, 2430, 6644, 313.9, 0.28, { color: "#185a94", width: 3 });
+handLine(2430, 6644, 2483, 6612, 314.2, 0.28, { color: "#185a94", width: 3 });
+handText(2567, 6595, "O", 314.4, 0.40, { size: 24, color: "#185a94", weight: 700, align: "center" });
+handLine(2593, 6678, 2593, 6712, 315.2, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2593, 6713, "OH", 315.4, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2457, 6678, 2457, 6608, 315.6, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2457, 6580, "OH", 315.9, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2430, 6644, 2408, 6604, 316.0, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2408, 6576, "OH", 316.2, 0.40, { size: 22, color: "#b8252a", weight: 600, align: "center" });
+handLine(2483, 6612, 2493, 6566, 316.4, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2493, 6538, "CH<sub>2</sub>OH", 316.7, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2733, 6612, 2817, 6612, 314.6, 0.28, { color: "#185a94", width: 3 });
+handLine(2817, 6612, 2870, 6644, 314.8, 0.28, { color: "#185a94", width: 3 });
+handLine(2870, 6644, 2843, 6678, 315.1, 0.28, { color: "#185a94", width: 3 });
+handLine(2843, 6678, 2707, 6678, 315.3, 0.28, { color: "#185a94", width: 5.5 });
+handLine(2707, 6678, 2680, 6644, 315.5, 0.28, { color: "#185a94", width: 3 });
+handLine(2680, 6644, 2733, 6612, 315.8, 0.28, { color: "#185a94", width: 3 });
+handText(2817, 6595, "O", 316.0, 0.40, { size: 24, color: "#185a94", weight: 700, align: "center" });
+handLine(2870, 6644, 2870, 6610, 316.8, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2870, 6582, "OH", 317.1, 0.40, { size: 22, color: "#b8252a", weight: 600, align: "center" });
+handLine(2843, 6678, 2843, 6712, 317.2, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2843, 6713, "OH", 317.5, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2707, 6678, 2707, 6608, 317.6, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2707, 6580, "OH", 317.9, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2733, 6612, 2733, 6566, 318.0, 0.30, { color: "#1e2430", width: 2.6 });
+handText(2733, 6538, "CH<sub>2</sub>OH", 318.3, 0.40, { size: 22, color: "#1e2430", weight: 600, align: "center" });
+handLine(2620, 6644, 2650, 6631, 316.6, 0.35, { color: "#1e2430", width: 2.8 });
+handLine(2650, 6631, 2680, 6644, 316.9, 0.35, { color: "#1e2430", width: 2.8 });
+handText(2650, 6599, "O", 317.2, 0.40, { size: 24, color: "#b8252a", weight: 700, align: "center" });
+handText(2525, 6782, "β-D-galactose", 317.4, 0.80, { size: 22, color: "#1d6f42", weight: 700, align: "center" });
+handText(2775, 6782, "β-D-glucose", 317.9, 0.80, { size: 22, color: "#1d6f42", weight: 700, align: "center" });
+handText(2650, 6814, "β-1,4-glycosidic link (C4 –OH of galactose is up)", 318.3, 2.00, { size: 20, color: "#1e2430", weight: 500, align: "center" });
+handText(2130, 6852, "<b>TRAP:</b> Sucrose = non-reducing; Maltose &amp; Lactose = reducing!", 318.6, 2.8, { size: 25, color: "#b8252a" });
 
 // === CUE 8 (cx: 4600, cy: 1400) ===
 handHighlight(4220, 1154, 760, 322.3, 0.8, "#fde047");
