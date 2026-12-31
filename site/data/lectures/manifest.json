@@ -143,6 +143,13 @@
         "file": "../lectures/pur/lecture-1.js",
         "duration": 252,
         "audio": null
+      },
+      {
+        "n": 2,
+        "title": "Purification II",
+        "file": "../lectures/pur/lecture-2.js",
+        "duration": 268,
+        "audio": null
       }
     ]
   }

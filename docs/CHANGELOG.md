@@ -529,3 +529,6 @@
 
 ## Purification lecture 1 (from AI Studio) + prompt
 - `site/lectures/pur/lecture-1.js`: "Unit 8 — Lecture 1: Purification I" (252 s, 6 camera cues: why purify and the five techniques, sublimation, crystallisation, its refinements, simple distillation, Fig. 8.5 apparatus). Written by Google AI Studio from `docs/AI_STUDIO_PUR_PROMPT.md` (six-lecture plan for the chapter); narration and coverage list kept in the file header. Added `pur` to `site/data/lectures/manifest.json`. Checked on screen; one box enlarged so the mother-liquor text no longer touches its border. `check_lectures.py` and `sync_content.py` PASS.
+
+## Purification lecture 2 (from AI Studio)
+- `site/lectures/pur/lecture-2.js`: "Unit 8 — Lecture 2: Purification II" (268 s, 6 cues): fractional distillation, Figs. 8.6/8.7 set-up and columns, reduced pressure (Fig. 8.8), steam distillation (Fig. 8.9), differential extraction (Fig. 8.10), when-to-choose-which table. Manifest `pur` now lists two lectures. After on-screen review: moved the stopcock/capillary and steam-generator labels clear of the lines, moved the thermometer arrow, enlarged the continuous-extraction box. `check_lectures.py` and `sync_content.py` PASS.
