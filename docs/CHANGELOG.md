@@ -1,3 +1,7 @@
+## 2027-01-02 — Save generated lecture voices to GitHub
+
+* After cue-by-cue Kore TTS generation, upload the finished WAV to the p-Block lecture assets and map it in the manifest using a page-session GitHub token. Future loads use the committed audio.
+
 ## 2027-01-02 — Align temporary voice by cue
 
 * Generate Kore audio cue by cue and retime each board section to its matching Hinglish clip.

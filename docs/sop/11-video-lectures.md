@@ -24,7 +24,7 @@ First chapter: `hal` (Unit 6, Haloalkanes and Haloarenes), 9 lectures. Content s
 Until a voice file is set the lecture plays silently on a timer and the player shows "Voice not added yet".
 
 ## Temporary personal Kore Hinglish voice
-Open the player with `&live=1` to show **Kore Hinglish**. Enter a Gemini API key when prompted; it is used in memory for that request and is not saved to the site or browser storage. The player reads the current lecture's narration comment, asks Gemini to translate each cue into Roman-script Hinglish, generates a Kore clip per cue, and retimes each cue's board animation to its clip. The generated audio stays in the current page session and is not added to the manifest or repository. This is for personal playback; recorded audio remains the launch path.
+Open the player with `&live=1` to show **Kore Hinglish**. Enter a Gemini API key when prompted; it is used in memory for that request and is not saved to the site or browser storage. The player reads the current lecture's narration comment, asks Gemini to translate each cue into Roman-script Hinglish, generates a Kore clip per cue, and retimes each cue's board animation to its clip. After all cue clips finish, the player prompts for a fine-grained GitHub token, uploads `site/assets/lectures/p12/lecture-N.wav`, and updates that lecture's `audio` path in the manifest. Gemini and GitHub tokens are kept only in page memory. Once the repository deployment updates, later visits load the saved WAV and do not call Gemini for that lecture.
 
 ## Make a lecture with AI Studio
 Give it the NCERT text of ONE topic block and ask for a `registerLecture({...})` script in the same format as `site/lectures/hal/lecture-1.js` (use that file as the sample): `title: "Unit N - Lecture K: ..."`, `totalDuration`, `camCues` (time, centre, size, caption) and `build({handLine, ...})` with the whiteboard drawing calls. Rules for the prompt: NCERT content only, nothing added; exam traps shown in red; each camera cue 20-50 seconds; draw structures with the helper functions, never leave text off the board. Then:
@@ -34,7 +34,7 @@ Give it the NCERT text of ONE topic block and ask for a `registerLecture({...})`
 4. A new chapter id in the manifest automatically gets the Cards / Video choice after Interactive.
 
 ## Rules
-* Never commit an API key. The optional personal Kore Hinglish mode is only exposed with `&live=1`; its key is entered per request and kept in page memory. Do not save that key or generated voice in the repo. Recorded audio remains the published voice path.
+* Never commit an API key. The optional Kore Hinglish mode is only exposed with `&live=1`; never commit either API token. The generated WAV is intentionally committed to `site/assets/lectures/p12/` and linked in the manifest after the owner enters a repository-scoped GitHub token.
 * The player's drawing functions are fixed. A lecture file may only use `handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText`; the checker fails anything else.
 * Changing a lecture script changes what the voice must say: re-record or re-time the voice afterwards.
 * Do not label the feature new or beta on the site.
