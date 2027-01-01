@@ -1,6 +1,6 @@
 ## 2027-01-01 — p-Block lecture series
 
-* Added eight silent Class 12 Unit 7 whiteboard lecture scripts with 42 timed sections and narration text in comments. Added p-Block lecture links and section titles to the lecture manifest. Voice tracks are not recorded yet.
+* Added the eight supplied Class 12 Unit 7 whiteboard lecture scripts, with 48 timed sections. Updated p-Block lecture titles and section markers in the manifest. Voice tracks are not recorded yet.
 
 ## 2026-12-30 — Map laboratory supplements across public readers
 

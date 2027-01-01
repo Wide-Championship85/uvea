@@ -330,241 +330,265 @@
     "lectures": [
       {
         "n": 1,
-        "title": "Group 15 and Nitrogen",
+        "title": "Group 15 Elements — Occurrence, Atomic & Physical Trends",
         "file": "../lectures/p12/lecture-1.js",
         "duration": 260,
         "audio": null,
         "sections": [
           {
             "t": 0,
-            "title": "Group 15: Trends"
+            "title": "Group 15 Overview & Character"
           },
           {
-            "t": 42,
-            "title": "Nitrogen: Anomaly"
+            "t": 40,
+            "title": "Occurrence & Moscovium"
           },
           {
-            "t": 84,
-            "title": "Nitrogen Oxides"
+            "t": 85,
+            "title": "Electronic Configuration & Radii"
           },
           {
-            "t": 126,
-            "title": "Ammonia: Structure"
+            "t": 125,
+            "title": "Ionisation Enthalpy & Electronegativity"
           },
           {
-            "t": 168,
-            "title": "Haber Process"
+            "t": 170,
+            "title": "Physical Properties & Allotropy"
           },
           {
-            "t": 210,
-            "title": "Group 15 Hydrides"
+            "t": 215,
+            "title": "Table 7.1 Summary & Key Exam Traps"
           }
         ]
       },
       {
         "n": 2,
-        "title": "Nitric Acid",
+        "title": "Group 15 — Chemical Properties & Anomalous Nitrogen",
         "file": "../lectures/p12/lecture-2.js",
-        "duration": 260,
+        "duration": 245,
         "audio": null,
         "sections": [
           {
             "t": 0,
-            "title": "Nitric Acid: Preparation"
+            "title": "Oxidation States & Inert Pair Effect"
           },
           {
-            "t": 42,
-            "title": "Oxidising Acid"
+            "t": 40,
+            "title": "Anomalous Properties of Nitrogen"
           },
           {
-            "t": 84,
-            "title": "Non-metal Oxidation"
+            "t": 85,
+            "title": "Reactivity Towards Hydrogen & Table 7.2"
           },
           {
-            "t": 126,
-            "title": "Brown Ring Test"
+            "t": 130,
+            "title": "Reactivity Towards Oxygen"
           },
           {
-            "t": 168,
-            "title": "Nitric Acid: Recall"
+            "t": 165,
+            "title": "Reactivity Towards Halogens"
+          },
+          {
+            "t": 210,
+            "title": "Reactivity Towards Metals"
           }
         ]
       },
       {
         "n": 3,
-        "title": "Phosphorus and Its Compounds",
+        "title": "Dinitrogen and Ammonia",
         "file": "../lectures/p12/lecture-3.js",
-        "duration": 260,
+        "duration": 255,
         "audio": null,
         "sections": [
           {
             "t": 0,
-            "title": "Phosphorus Allotropes"
+            "title": "7.2 Dinitrogen — Preparation"
           },
           {
-            "t": 42,
-            "title": "Phosphine: PH₃"
+            "t": 40,
+            "title": "Dinitrogen — Properties & Uses"
           },
           {
-            "t": 84,
-            "title": "Phosphorus Halides"
+            "t": 85,
+            "title": "7.3 Ammonia — Prep & Haber's Process"
           },
           {
-            "t": 126,
-            "title": "Phosphorus Oxoacids"
+            "t": 125,
+            "title": "Ammonia — Structure & Physical Properties"
           },
           {
-            "t": 168,
-            "title": "PCl₅: Oxidation States"
+            "t": 165,
+            "title": "Ammonia — Salts & Hydroxide Precipitation"
+          },
+          {
+            "t": 210,
+            "title": "Ammonia — Lewis Base Complexes & Uses"
           }
         ]
       },
       {
         "n": 4,
-        "title": "Group 16: Oxygen and Sulphur",
+        "title": "Oxides of Nitrogen",
         "file": "../lectures/p12/lecture-4.js",
         "duration": 260,
         "audio": null,
         "sections": [
           {
             "t": 0,
-            "title": "Group 16: Trends"
+            "title": "Table 7.3: Lower Oxides (N2O, NO, N2O3)"
           },
           {
-            "t": 42,
-            "title": "Oxygen and Ozone"
+            "t": 45,
+            "title": "Table 7.3: Higher Oxides (NO2, N2O4, N2O5)"
           },
           {
-            "t": 84,
-            "title": "Sulphur Allotropy"
+            "t": 90,
+            "title": "Table 7.4: Structures of N2O & NO"
           },
           {
-            "t": 126,
-            "title": "Group 16 Hydrides"
+            "t": 135,
+            "title": "Table 7.4: Structure of N2O3"
           },
           {
-            "t": 168,
-            "title": "Sulphur Oxides"
+            "t": 175,
+            "title": "Table 7.4: Structures of NO2 & N2O4"
+          },
+          {
+            "t": 215,
+            "title": "Table 7.4: Structure of N2O5 & Covalence"
           }
         ]
       },
       {
         "n": 5,
-        "title": "Sulphuric Acid and Industrial Chemistry",
+        "title": "Nitric Acid",
         "file": "../lectures/p12/lecture-5.js",
-        "duration": 260,
+        "duration": 255,
         "audio": null,
         "sections": [
           {
             "t": 0,
-            "title": "Sulphuric Acid: Contact Process"
+            "title": "Lab & Ostwald's Process"
           },
           {
-            "t": 42,
-            "title": "Sulphuric Acid: Properties"
+            "t": 45,
+            "title": "Properties & Planar Structure of HNO3"
           },
           {
-            "t": 84,
-            "title": "Sulphur Oxoacids"
+            "t": 85,
+            "title": "Oxidising Action on Metals & Passivity"
           },
           {
-            "t": 126,
-            "title": "Sulphur Dioxide: Reactions"
+            "t": 130,
+            "title": "Oxidising Action on Non-Metals"
           },
           {
-            "t": 168,
-            "title": "Industrial Recall"
+            "t": 170,
+            "title": "Brown Ring Test for Nitrates"
+          },
+          {
+            "t": 215,
+            "title": "Uses of Nitric Acid & Exam Summary"
           }
         ]
       },
       {
         "n": 6,
-        "title": "Halogens and Hydrogen Halides",
+        "title": "Phosphorus — Allotropic Forms and Phosphine",
         "file": "../lectures/p12/lecture-6.js",
-        "duration": 260,
+        "duration": 255,
         "audio": null,
         "sections": [
           {
             "t": 0,
-            "title": "Group 17: Trends"
+            "title": "7.6 White Phosphorus & Fig. 7.2"
           },
           {
-            "t": 42,
-            "title": "Fluorine Anomaly"
+            "t": 45,
+            "title": "Red & Black Phosphorus (Fig. 7.3)"
           },
           {
-            "t": 84,
-            "title": "Hydrogen Halides"
+            "t": 85,
+            "title": "7.7 Phosphine — Preparation & Purification"
           },
           {
-            "t": 126,
-            "title": "Hydrogen Chloride"
+            "t": 130,
+            "title": "Phosphine — Properties & Metal Phosphides"
           },
           {
-            "t": 168,
-            "title": "Halogen Displacement"
+            "t": 170,
+            "title": "Phosphine — Basicity & Bond Angle"
+          },
+          {
+            "t": 215,
+            "title": "Uses of Phosphine & Allotrope Recap"
           }
         ]
       },
       {
         "n": 7,
-        "title": "Halogen Oxoacids and Interhalogens",
+        "title": "Phosphorus Halides and Oxoacids of Phosphorus",
         "file": "../lectures/p12/lecture-7.js",
-        "duration": 260,
+        "duration": 255,
         "audio": null,
         "sections": [
           {
             "t": 0,
-            "title": "Halogen Oxoacids"
+            "title": "7.8.1 Phosphorus Trichloride (PCl3)"
           },
           {
-            "t": 42,
-            "title": "Oxoacid Strength"
+            "t": 40,
+            "title": "7.8.2 PCl5 — Prep, Hydrolysis & Heating"
           },
           {
-            "t": 84,
-            "title": "Interhalogen Formulas"
+            "t": 85,
+            "title": "Structure of PCl5 (Example 7.8)"
           },
           {
-            "t": 126,
-            "title": "Interhalogen Shapes"
+            "t": 120,
+            "title": "7.9 Oxoacids of Phosphorus (Table 7.5)"
           },
           {
-            "t": 168,
-            "title": "Halogen Review"
+            "t": 165,
+            "title": "Fig. 7.4: Structures of Phosphorus Oxoacids"
+          },
+          {
+            "t": 210,
+            "title": "Disproportionation, Reducing Power & Basicity"
           }
         ]
       },
       {
         "n": 8,
-        "title": "Noble Gases and Xenon",
+        "title": "Group 16 Elements — Trends, Chemical Properties & Anomalous Oxygen",
         "file": "../lectures/p12/lecture-8.js",
-        "duration": 260,
+        "duration": 255,
         "audio": null,
         "sections": [
           {
             "t": 0,
-            "title": "Group 18: Trends"
+            "title": "7.10 Group 16 — Chalcogens & Occurrence"
           },
           {
-            "t": 42,
-            "title": "Xenon Forms Compounds"
+            "t": 45,
+            "title": "Table 7.6 & Periodic Trends (7.10.2–7.10.7)"
           },
           {
-            "t": 84,
-            "title": "Xenon Fluoride Shapes"
+            "t": 90,
+            "title": "Oxidation States & Anomalous Oxygen"
           },
           {
-            "t": 126,
-            "title": "Xenon Oxyfluorides"
+            "t": 130,
+            "title": "Hydrides H2E & Table 7.7"
           },
           {
-            "t": 168,
-            "title": "Xenon Oxygen Compounds"
+            "t": 175,
+            "title": "Reactivity with Oxygen & Halogens"
           },
           {
-            "t": 210,
-            "title": "Noble Gas Review"
+            "t": 215,
+            "title": "Shapes of SF6 & SF4 + Exam Traps Recap"
           }
         ]
       }
