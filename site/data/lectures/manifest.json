@@ -624,6 +624,204 @@
           }
         ],
         "audio": null
+      },
+      {
+        "sections": [
+          {
+            "title": "7.14 Sulphur — Rhombic (α) & Monoclinic (β)",
+            "t": 0
+          },
+          {
+            "title": "Fig. 7.5: S8 Crown, S6 Chair & S2 (Ex. 7.12)",
+            "t": 45
+          },
+          {
+            "title": "7.15 Sulphur Dioxide — Prep & Alkali Reactions",
+            "t": 85
+          },
+          {
+            "title": "SO2 — Reducing Action, Structure & Uses",
+            "t": 125
+          },
+          {
+            "title": "7.16 Oxoacids of Sulphur — H2SO3 & H2SO4",
+            "t": 170
+          },
+          {
+            "title": "Fig. 7.6: Peroxodisulphuric & Pyrosulphuric Acids",
+            "t": 215
+          }
+        ],
+        "file": "../lectures/p12/lecture-10.js",
+        "duration": 260,
+        "audio": null,
+        "n": 10,
+        "title": "Sulphur Allotropes, Sulphur Dioxide and Oxoacids of Sulphur"
+      },
+      {
+        "sections": [
+          {
+            "title": "7.17 Contact Process — Steps & Conditions",
+            "t": 0
+          },
+          {
+            "title": "Fig. 7.7: Manufacture of Sulphuric Acid",
+            "t": 45
+          },
+          {
+            "title": "Physical Properties & Ionisation (Intext 7.25)",
+            "t": 85
+          },
+          {
+            "title": "Low Volatility & Dehydrating Action (Ex. 7.13)",
+            "t": 130
+          },
+          {
+            "title": "Hot Conc. H2SO4 as Oxidising Agent",
+            "t": 170
+          },
+          {
+            "title": "Uses of Sulphuric Acid (Intext 7.23)",
+            "t": 210
+          }
+        ],
+        "file": "../lectures/p12/lecture-11.js",
+        "duration": 255,
+        "audio": null,
+        "n": 11,
+        "title": "Sulphuric Acid (Contact Process, Properties & Uses)"
+      },
+      {
+        "sections": [
+          {
+            "title": "7.18 Group 17 — Halogens, Occurrence & Ts",
+            "t": 0
+          },
+          {
+            "title": "Table 7.8 & Periodic Trends (7.18.2–7.18.7)",
+            "t": 45
+          },
+          {
+            "title": "Oxidising Power & Oxidation States (Ex. 7.15–7.16)",
+            "t": 90
+          },
+          {
+            "title": "Anomalous Fluorine & Hydrides (Table 7.9)",
+            "t": 135
+          },
+          {
+            "title": "7.18.8(ii) Reactivity Towards Oxygen",
+            "t": 180
+          },
+          {
+            "title": "Reactivity with Metals & Other Halogens",
+            "t": 225
+          }
+        ],
+        "file": "../lectures/p12/lecture-12.js",
+        "duration": 270,
+        "audio": null,
+        "n": 12,
+        "title": "Group 17 Elements — Trends, Reactivity & Anomalous Fluorine"
+      },
+      {
+        "sections": [
+          {
+            "title": "7.19 Chlorine — Discovery, Prep & Manufacture",
+            "t": 0
+          },
+          {
+            "title": "Chlorine — Elements, Alkalies & Bleaching Powder",
+            "t": 45
+          },
+          {
+            "title": "Chlorine — Oxidation, Bleaching & Uses",
+            "t": 90
+          },
+          {
+            "title": "7.20 Hydrogen Chloride — Prep & Properties",
+            "t": 135
+          },
+          {
+            "title": "Aqua Regia, Salt Decomposition & Ex. 7.18",
+            "t": 180
+          },
+          {
+            "title": "Uses of HCl & Key Exam Traps Recap",
+            "t": 225
+          }
+        ],
+        "file": "../lectures/p12/lecture-13.js",
+        "duration": 270,
+        "audio": null,
+        "n": 13,
+        "title": "Chlorine and Hydrogen Chloride"
+      },
+      {
+        "sections": [
+          {
+            "title": "7.21 Oxoacids of Halogens (Table 7.10)",
+            "t": 0
+          },
+          {
+            "title": "Fig. 7.8: Structures of Oxoacids of Chlorine",
+            "t": 40
+          },
+          {
+            "title": "7.22 Interhalogen Compounds — Types & Prep",
+            "t": 80
+          },
+          {
+            "title": "Table 7.11: Properties of Interhalogens",
+            "t": 125
+          },
+          {
+            "title": "Reactivity, Hydrolysis & Intext 7.31",
+            "t": 170
+          },
+          {
+            "title": "VSEPR Shape of BrF3 (Ex. 7.19) & Uses",
+            "t": 210
+          }
+        ],
+        "file": "../lectures/p12/lecture-14.js",
+        "duration": 255,
+        "audio": null,
+        "n": 14,
+        "title": "Oxoacids of Halogens and Interhalogen Compounds"
+      },
+      {
+        "sections": [
+          {
+            "title": "7.23 Group 18 — Occurrence, Rn & Og",
+            "t": 0
+          },
+          {
+            "title": "Table 7.12 & Trends (7.23.2–7.23.5)",
+            "t": 45
+          },
+          {
+            "title": "Chemical Inertness & Bartlett's Discovery",
+            "t": 90
+          },
+          {
+            "title": "Xenon–Fluorine Compounds & Reactions",
+            "t": 130
+          },
+          {
+            "title": "Xenon–Oxygen Compounds & Fig. 7.9 Shapes",
+            "t": 175
+          },
+          {
+            "title": "Uses of Noble Gases (Intext 7.32)",
+            "t": 225
+          }
+        ],
+        "file": "../lectures/p12/lecture-15.js",
+        "duration": 275,
+        "audio": null,
+        "n": 15,
+        "title": "Group 18 Elements and Xenon Compounds"
       }
     ]
   },
