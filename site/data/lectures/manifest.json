@@ -323,6 +323,253 @@
       }
     ]
   },
+  "p12": {
+    "title": "The p-Block Elements",
+    "unit": "Unit 7",
+    "cls": 12,
+    "lectures": [
+      {
+        "n": 1,
+        "title": "Group 15 and Nitrogen",
+        "file": "../lectures/p12/lecture-1.js",
+        "duration": 260,
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "Group 15: Trends"
+          },
+          {
+            "t": 42,
+            "title": "Nitrogen: Anomaly"
+          },
+          {
+            "t": 84,
+            "title": "Nitrogen Oxides"
+          },
+          {
+            "t": 126,
+            "title": "Ammonia: Structure"
+          },
+          {
+            "t": 168,
+            "title": "Haber Process"
+          },
+          {
+            "t": 210,
+            "title": "Group 15 Hydrides"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Nitric Acid",
+        "file": "../lectures/p12/lecture-2.js",
+        "duration": 260,
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "Nitric Acid: Preparation"
+          },
+          {
+            "t": 42,
+            "title": "Oxidising Acid"
+          },
+          {
+            "t": 84,
+            "title": "Non-metal Oxidation"
+          },
+          {
+            "t": 126,
+            "title": "Brown Ring Test"
+          },
+          {
+            "t": 168,
+            "title": "Nitric Acid: Recall"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Phosphorus and Its Compounds",
+        "file": "../lectures/p12/lecture-3.js",
+        "duration": 260,
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "Phosphorus Allotropes"
+          },
+          {
+            "t": 42,
+            "title": "Phosphine: PH₃"
+          },
+          {
+            "t": 84,
+            "title": "Phosphorus Halides"
+          },
+          {
+            "t": 126,
+            "title": "Phosphorus Oxoacids"
+          },
+          {
+            "t": 168,
+            "title": "PCl₅: Oxidation States"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "title": "Group 16: Oxygen and Sulphur",
+        "file": "../lectures/p12/lecture-4.js",
+        "duration": 260,
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "Group 16: Trends"
+          },
+          {
+            "t": 42,
+            "title": "Oxygen and Ozone"
+          },
+          {
+            "t": 84,
+            "title": "Sulphur Allotropy"
+          },
+          {
+            "t": 126,
+            "title": "Group 16 Hydrides"
+          },
+          {
+            "t": 168,
+            "title": "Sulphur Oxides"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "title": "Sulphuric Acid and Industrial Chemistry",
+        "file": "../lectures/p12/lecture-5.js",
+        "duration": 260,
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "Sulphuric Acid: Contact Process"
+          },
+          {
+            "t": 42,
+            "title": "Sulphuric Acid: Properties"
+          },
+          {
+            "t": 84,
+            "title": "Sulphur Oxoacids"
+          },
+          {
+            "t": 126,
+            "title": "Sulphur Dioxide: Reactions"
+          },
+          {
+            "t": 168,
+            "title": "Industrial Recall"
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "title": "Halogens and Hydrogen Halides",
+        "file": "../lectures/p12/lecture-6.js",
+        "duration": 260,
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "Group 17: Trends"
+          },
+          {
+            "t": 42,
+            "title": "Fluorine Anomaly"
+          },
+          {
+            "t": 84,
+            "title": "Hydrogen Halides"
+          },
+          {
+            "t": 126,
+            "title": "Hydrogen Chloride"
+          },
+          {
+            "t": 168,
+            "title": "Halogen Displacement"
+          }
+        ]
+      },
+      {
+        "n": 7,
+        "title": "Halogen Oxoacids and Interhalogens",
+        "file": "../lectures/p12/lecture-7.js",
+        "duration": 260,
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "Halogen Oxoacids"
+          },
+          {
+            "t": 42,
+            "title": "Oxoacid Strength"
+          },
+          {
+            "t": 84,
+            "title": "Interhalogen Formulas"
+          },
+          {
+            "t": 126,
+            "title": "Interhalogen Shapes"
+          },
+          {
+            "t": 168,
+            "title": "Halogen Review"
+          }
+        ]
+      },
+      {
+        "n": 8,
+        "title": "Noble Gases and Xenon",
+        "file": "../lectures/p12/lecture-8.js",
+        "duration": 260,
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "Group 18: Trends"
+          },
+          {
+            "t": 42,
+            "title": "Xenon Forms Compounds"
+          },
+          {
+            "t": 84,
+            "title": "Xenon Fluoride Shapes"
+          },
+          {
+            "t": 126,
+            "title": "Xenon Oxyfluorides"
+          },
+          {
+            "t": 168,
+            "title": "Xenon Oxygen Compounds"
+          },
+          {
+            "t": 210,
+            "title": "Noble Gas Review"
+          }
+        ]
+      }
+    ]
+  },
   "amn": {
     "title": "Amines",
     "unit": "Unit 9",

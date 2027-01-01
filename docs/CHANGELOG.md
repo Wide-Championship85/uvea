@@ -1,3 +1,7 @@
+## 2027-01-01 — p-Block lecture series
+
+* Added eight silent Class 12 Unit 7 whiteboard lecture scripts with 42 timed sections and narration text in comments. Added p-Block lecture links and section titles to the lecture manifest. Voice tracks are not recorded yet.
+
 ## 2026-12-30 — Map laboratory supplements across public readers
 
 * Merge NCERT Lab Manual sections and image mappings into the 14 supplemented chapters in Highlights and Memory Book, while retaining other published notes. Colloids and All Organic Tests at One Place use the repository chapters. Concept Search follows Highlights; Ultimate uses the generated files.
