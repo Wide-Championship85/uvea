@@ -1,3 +1,7 @@
+## 2027-01-02 — Update Hinglish translation model
+
+* Switched the temporary narration translator to Gemini 3.5 Flash-Lite after the previous model became unavailable to new users.
+
 ## 2027-01-02 — Temporary Kore Hinglish voice
 
 * Added an opt-in &live=1 player mode for per-request Gemini translation and Kore TTS. API keys are not persisted; generated audio is temporary to the current page session.
