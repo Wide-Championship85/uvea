@@ -1,3 +1,7 @@
+## 2027-01-01 — Add p-Block Lecture 2 cue audio
+
+* Added the supplied recordings for Lecture 2 cues 1–3 and linked all three in the lecture manifest. Kept the audio at its original 24 kHz mono WAV rate to reduce repository size.
+
 ## 2027-01-01 — Retry lecture manifest updates safely
 
 * The Kore cue uploader now refetches the latest manifest and retries SHA conflicts, preserving other cue links and avoiding a stop after a concurrent repository update.
