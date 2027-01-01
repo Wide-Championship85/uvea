@@ -1,3 +1,7 @@
+## 2027-01-01 — Retry lecture manifest updates safely
+
+* The Kore cue uploader now refetches the latest manifest and retries SHA conflicts, preserving other cue links and avoiding a stop after a concurrent repository update.
+
 ## 2027-01-01 — Save and play lecture audio cue by cue
 
 * Kore TTS now uploads and maps each completed cue immediately. The player can load a partial set of cue WAVs and retimes the corresponding board sections; complete lectures still get a stitched WAV for fast playback. Added the first five p-Block Lecture 1 cue recordings; cue 6 is still pending.
