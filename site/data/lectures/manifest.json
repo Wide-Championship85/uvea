@@ -591,6 +591,39 @@
             "title": "Shapes of SF6 & SF4 + Exam Traps Recap"
           }
         ]
+      },
+      {
+        "duration": 260,
+        "file": "../lectures/p12/lecture-9.js",
+        "n": 9,
+        "title": "Dioxygen, Simple Oxides and Ozone",
+        "sections": [
+          {
+            "t": 0,
+            "title": "7.11 Dioxygen — Laboratory & Industrial Prep"
+          },
+          {
+            "t": 45,
+            "title": "Dioxygen — Properties, Reactions & Uses"
+          },
+          {
+            "t": 90,
+            "title": "7.12 Simple Oxides — Classification"
+          },
+          {
+            "t": 135,
+            "title": "7.13 Ozone — Preparation & Instability"
+          },
+          {
+            "t": 175,
+            "title": "Ozone — Oxidising Power & Estimation"
+          },
+          {
+            "t": 220,
+            "title": "Ozone — Structure, Depletion & Uses"
+          }
+        ],
+        "audio": null
       }
     ]
   },
