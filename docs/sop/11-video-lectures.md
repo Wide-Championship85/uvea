@@ -5,7 +5,7 @@ A video lecture is a handwritten whiteboard that draws itself while a human voic
 ## Where things live
 | Thing | Path |
 |---|---|
-| Player page (logo, opening animation, controls, lecture list, end card) | `site/pages/lecture.html` (`?ch=<chapter id>&n=<lecture number>`) |
+| Player page (YouTube-style overlay controls, skip/double-tap, focus camera on phones, lecture list, end card) | `site/pages/lecture.html` (`?ch=<chapter id>&n=<lecture number>`) |
 | Lecture script, one file per lecture | `site/lectures/<chapter id>/lecture-N.js` |
 | List of lectures + voice file for each | `site/data/lectures/manifest.json` |
 | Voice files | `site/assets/lectures/<chapter id>/lecture-N.mp3` |
