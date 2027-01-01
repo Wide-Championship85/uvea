@@ -9,63 +9,317 @@
         "title": "Introduction & Classification",
         "file": "../lectures/hal/lecture-1.js",
         "duration": 245,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "Unit 6: Haloalkanes & Haloarenes"
+          },
+          {
+            "t": 10,
+            "title": "Haloalkanes and haloarenes"
+          },
+          {
+            "t": 24,
+            "title": "Uses of halogen compounds"
+          },
+          {
+            "t": 33,
+            "title": "Clinical drugs"
+          },
+          {
+            "t": 52,
+            "title": "Trap: chloroquine vs chloramphenicol"
+          },
+          {
+            "t": 65,
+            "title": "6.1.1 By Number of Halogen Atoms"
+          },
+          {
+            "t": 76,
+            "title": "Mono-, di- and trihalo compounds"
+          },
+          {
+            "t": 87,
+            "title": "6.1.2 sp3 C—X: (a) Alkyl Halides (CnH2n+1X)"
+          },
+          {
+            "t": 115,
+            "title": "(b) Allylic Halides (sp3 C ADJACENT to C=C)"
+          },
+          {
+            "t": 139,
+            "title": "(c) Benzylic Halides (sp3 C attached to ring)"
+          },
+          {
+            "t": 167,
+            "title": "6.1.3 sp2 C—X: (a) Vinylic (Direct on C=C)"
+          },
+          {
+            "t": 191,
+            "title": "(b) Aryl Halides (Direct on sp2 aromatic C)"
+          },
+          {
+            "t": 213,
+            "title": "Zero-Confusion Mnemonics"
+          }
+        ]
       },
       {
         "n": 2,
         "title": "Nomenclature (Common, IUPAC, gem/vic & Isomers)",
         "file": "../lectures/hal/lecture-2.js",
         "duration": 270,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "6.2 Nomenclature of Halo Compounds"
+          },
+          {
+            "t": 24,
+            "title": "Benzene derivatives"
+          },
+          {
+            "t": 46,
+            "title": "Geminal (gem) vs Vicinal (vic) Dihalides"
+          },
+          {
+            "t": 74,
+            "title": "Table 6.1: High-Yield Common vs IUPAC Names"
+          },
+          {
+            "t": 106,
+            "title": "Table 6.1 (part 2): common vs IUPAC"
+          },
+          {
+            "t": 138,
+            "title": "Example 6.1: All 8 Isomers of C5H11Br"
+          },
+          {
+            "t": 184,
+            "title": "Example 6.2: Alkene Bromides (C=C Beats Br!)"
+          },
+          {
+            "t": 226,
+            "title": "Intext 6.1: Names → Structures"
+          }
+        ]
       },
       {
         "n": 3,
         "title": "Nature of C–X Bond & Methods of Preparation",
         "file": "../lectures/hal/lecture-3.js",
         "duration": 300,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "6.3 Nature of C—X Bond"
+          },
+          {
+            "t": 38,
+            "title": "6.4.1 Preparation from Alcohols (Best Route!)"
+          },
+          {
+            "t": 84,
+            "title": "Trap: why phenols cannot be used"
+          },
+          {
+            "t": 104,
+            "title": "6.4.2 From Hydrocarbons"
+          },
+          {
+            "t": 152,
+            "title": "6.4.3 Halogen Exchange (Named Reactions!)"
+          },
+          {
+            "t": 192,
+            "title": "6.5 Preparation of Haloarenes"
+          },
+          {
+            "t": 244,
+            "title": "Example 6.4 & Intext 6.2–6.5 Quick Hits"
+          }
+        ]
       },
       {
         "n": 4,
         "title": "Physical Properties (B.P., M.P., Density, Solubility)",
         "file": "../lectures/hal/lecture-4.js",
         "duration": 225,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "6.6 Physical Properties"
+          },
+          {
+            "t": 36,
+            "title": "Boiling Point Order (Same Alkyl Group)"
+          },
+          {
+            "t": 82,
+            "title": "Branching & Isomeric Dihalobenzenes"
+          },
+          {
+            "t": 136,
+            "title": "Density (Table 6.3)"
+          },
+          {
+            "t": 178,
+            "title": "Solubility & Intext 6.6"
+          }
+        ]
       },
       {
         "n": 5,
         "title": "Nucleophilic Substitution (SN2 vs SN1)",
         "file": "../lectures/hal/lecture-5.js",
         "duration": 315,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "6.7.1(1) Nucleophilic Substitution"
+          },
+          {
+            "t": 48,
+            "title": "Ambident Nucleophiles (2 Attacking Centres!)"
+          },
+          {
+            "t": 98,
+            "title": "SN2: Substitution Nucleophilic Bimolecular"
+          },
+          {
+            "t": 152,
+            "title": "SN2 reactivity: steric hindrance"
+          },
+          {
+            "t": 178,
+            "title": "SN1: Substitution Nucleophilic Unimolecular"
+          },
+          {
+            "t": 235,
+            "title": "Leaving Group & Examples 6.6 – 6.7"
+          }
+        ]
       },
       {
         "n": 6,
         "title": "Stereochemical Aspects of SN1 & SN2",
         "file": "../lectures/hal/lecture-6.js",
         "duration": 280,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "Stereochemistry: (i) Optical Activity"
+          },
+          {
+            "t": 48,
+            "title": "(ii) Molecular Asymmetry & Chirality"
+          },
+          {
+            "t": 102,
+            "title": "Enantiomers, Racemic Mixture & Ex 6.8"
+          },
+          {
+            "t": 168,
+            "title": "(iii) Retention of Configuration"
+          },
+          {
+            "t": 222,
+            "title": "SN2 = Inversion | SN1 = Racemisation"
+          }
+        ]
       },
       {
         "n": 7,
         "title": "Elimination, Zaitsev Rule, Grignard & Wurtz",
         "file": "../lectures/hal/lecture-7.js",
         "duration": 240,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "2. Elimination Reactions (β-Elimination)"
+          },
+          {
+            "t": 48,
+            "title": "Zaitsev (Saytzeff) Rule (1875)"
+          },
+          {
+            "t": 96,
+            "title": "Elimination vs Substitution (Competition!)"
+          },
+          {
+            "t": 146,
+            "title": "3. Reaction with Metals: Grignard Reagents"
+          },
+          {
+            "t": 196,
+            "title": "Wurtz Reaction (Chain Doubling!)"
+          }
+        ]
       },
       {
         "n": 8,
         "title": "Reactions of Haloarenes (SN, Electrophilic & Metals)",
         "file": "../lectures/hal/lecture-8.js",
         "duration": 310,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "6.7.2(1) Why Haloarenes Are Unreactive in SN"
+          },
+          {
+            "t": 62,
+            "title": "Replacement by –OH (Dow's Process & –NO2 Effect)"
+          },
+          {
+            "t": 124,
+            "title": "2. Electrophilic Substitution (Example 6.9)"
+          },
+          {
+            "t": 178,
+            "title": "4 Reactions of Chlorobenzene (para = MAJOR)"
+          },
+          {
+            "t": 230,
+            "title": "3. Metals (Wurtz-Fittig & Fittig) + Intext 6.7–6.9"
+          }
+        ]
       },
       {
         "n": 9,
         "title": "Polyhalogen Compounds & NCERT Exercise Traps",
         "file": "../lectures/hal/lecture-9.js",
         "duration": 300,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "6.8 Polyhalogen Compounds: DCM & Chloroform"
+          },
+          {
+            "t": 62,
+            "title": "6.8.3 Iodoform & 6.8.4 Carbon Tetrachloride"
+          },
+          {
+            "t": 120,
+            "title": "6.8.5 Freons & 6.8.6 DDT"
+          },
+          {
+            "t": 184,
+            "title": "NCERT Exercise High-Yield Questions (6.4–6.13)"
+          },
+          {
+            "t": 240,
+            "title": "Key Conversions & Exercise 6.21 Puzzle"
+          }
+        ]
       }
     ]
   },
@@ -79,7 +333,29 @@
         "title": "Structure, Classification & Nomenclature of Amines",
         "file": "../lectures/amn/lecture-1.js",
         "duration": 208,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "9. Amines"
+          },
+          {
+            "t": 51,
+            "title": "9.2 Classification"
+          },
+          {
+            "t": 95,
+            "title": "9.3 Nomenclature"
+          },
+          {
+            "t": 145,
+            "title": "Arylamines & diamines"
+          },
+          {
+            "t": 175,
+            "title": "Intext 9.1 and 9.2"
+          }
+        ]
       }
     ]
   },
@@ -93,42 +369,162 @@
         "title": "Carbohydrates I — Classification, Glucose Structure & Proofs",
         "file": "../lectures/bm/lecture-1.js",
         "duration": 187,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "Unit 10: Biomolecules & 10.1 Carbohydrates"
+          },
+          {
+            "t": 44,
+            "title": "10.1.1 Classification & Table 10.1"
+          },
+          {
+            "t": 90,
+            "title": "10.1.2.1 Glucose: Prep & Proofs (1–4)"
+          },
+          {
+            "t": 136,
+            "title": "Glucose Proofs (5–6), Fischer & D/L Trap"
+          }
+        ]
       },
       {
         "n": 2,
         "title": "Carbohydrates II — Cyclic Forms, Fructose, Disaccharides & Polysaccharides",
         "file": "../lectures/bm/lecture-2.js",
         "duration": 259,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "Cyclic Structure of Glucose (Pyranose)"
+          },
+          {
+            "t": 48,
+            "title": "10.1.2.2 Fructose (Ketohexose)"
+          },
+          {
+            "t": 90,
+            "title": "10.1.3 Disaccharides & Glycosidic Link"
+          },
+          {
+            "t": 99,
+            "title": "Sucrose (α-1,2 link)"
+          },
+          {
+            "t": 114,
+            "title": "Maltose (α-1,4 link)"
+          },
+          {
+            "t": 126,
+            "title": "Lactose (β-1,4 link)"
+          },
+          {
+            "t": 138,
+            "title": "10.1.4 Polysaccharides"
+          },
+          {
+            "t": 186,
+            "title": "10.1.5 Importance & Intext 10.1–10.3"
+          },
+          {
+            "t": 226,
+            "title": "Lab test: Benedict's test for reducing sugars"
+          }
+        ]
       },
       {
         "n": 3,
         "title": "Proteins — Amino Acids, Peptide Bond & Protein Structure",
         "file": "../lectures/bm/lecture-3.js",
         "duration": 238,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "10.2 Proteins & 10.2.1 Amino Acids"
+          },
+          {
+            "t": 48,
+            "title": "Table 10.2: the 20 natural amino acids"
+          },
+          {
+            "t": 96,
+            "title": "Zwitter Ion, Chirality & Peptide Bond"
+          },
+          {
+            "t": 144,
+            "title": "Amino acid and zwitter ion"
+          },
+          {
+            "t": 187,
+            "title": "Shape & 4 Levels of Protein Structure"
+          }
+        ]
       },
       {
         "n": 4,
         "title": "Denaturation, Enzymes & Vitamins",
         "file": "../lectures/bm/lecture-4.js",
         "duration": 139,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "10.2.4 Denaturation & 10.3 Enzymes"
+          },
+          {
+            "t": 46,
+            "title": "10.4 Vitamins & Classification"
+          },
+          {
+            "t": 88,
+            "title": "Table 10.3: Vitamins & Deficiency Diseases"
+          }
+        ]
       },
       {
         "n": 5,
         "title": "Nucleic Acids — DNA, RNA & Their Functions",
         "file": "../lectures/bm/lecture-5.js",
         "duration": 175,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "10.5 Nucleic Acids & 10.5.1 Composition"
+          },
+          {
+            "t": 44,
+            "title": "10.5.2 Structure of Nucleic Acids"
+          },
+          {
+            "t": 92,
+            "title": "Ribose and deoxyribose"
+          },
+          {
+            "t": 132,
+            "title": "10.5.3 Functions & Intext 10.6–10.8"
+          }
+        ]
       },
       {
         "n": 6,
         "title": "Hormones & Exercise Highlights",
         "file": "../lectures/bm/lecture-6.js",
         "duration": 96,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "10.6 Hormones (Part 1)"
+          },
+          {
+            "t": 46,
+            "title": "Hormones (Part 2) & Exercise Recap"
+          }
+        ]
       }
     ]
   },
@@ -142,42 +538,206 @@
         "title": "Purification I",
         "file": "../lectures/pur/lecture-1.js",
         "duration": 252,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "8.8 Purification of Organic Compounds"
+          },
+          {
+            "t": 40,
+            "title": "8.8.1 Sublimation"
+          },
+          {
+            "t": 80,
+            "title": "8.8.2 Crystallisation: Principle & Steps"
+          },
+          {
+            "t": 122,
+            "title": "8.8.2 Crystallisation: Refinements"
+          },
+          {
+            "t": 158,
+            "title": "8.8.3 Simple Distillation"
+          },
+          {
+            "t": 202,
+            "title": "Fig. 8.5: Simple Distillation"
+          }
+        ]
       },
       {
         "n": 2,
         "title": "Purification II",
         "file": "../lectures/pur/lecture-2.js",
         "duration": 268,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "8.8.3 Fractional Distillation"
+          },
+          {
+            "t": 42,
+            "title": "Figs. 8.6 & 8.7: Columns & Set-up"
+          },
+          {
+            "t": 86,
+            "title": "8.8.3 Reduced Pressure Distillation"
+          },
+          {
+            "t": 132,
+            "title": "8.8.3 Steam Distillation"
+          },
+          {
+            "t": 180,
+            "title": "8.8.4 Differential Extraction"
+          },
+          {
+            "t": 224,
+            "title": "When to Choose Which Method"
+          }
+        ]
       },
       {
         "n": 3,
         "title": "Chromatography",
         "file": "../lectures/pur/lecture-3.js",
         "duration": 266,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "8.8.5 Chromatography"
+          },
+          {
+            "t": 42,
+            "title": "Column Chromatography (Fig. 8.11)"
+          },
+          {
+            "t": 86,
+            "title": "Thin Layer Chromatography (TLC)"
+          },
+          {
+            "t": 136,
+            "title": "Paper Chromatography (Fig. 8.13)"
+          },
+          {
+            "t": 180,
+            "title": "NCERT Exercises 8.18, 8.24 & 8.39"
+          },
+          {
+            "t": 222,
+            "title": "Chromatography Summary & Traps"
+          }
+        ]
       },
       {
         "n": 4,
         "title": "Qualitative Analysis",
         "file": "../lectures/pur/lecture-4.js",
         "duration": 274,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "8.9.1 Detection of C and H"
+          },
+          {
+            "t": 44,
+            "title": "8.9.2 Lassaigne's Test"
+          },
+          {
+            "t": 88,
+            "title": "8.9.2(A) Test for Nitrogen"
+          },
+          {
+            "t": 136,
+            "title": "8.9.2(B) Test for Sulphur"
+          },
+          {
+            "t": 184,
+            "title": "Halogens (C) and Phosphorus (D)"
+          },
+          {
+            "t": 230,
+            "title": "All Qualitative Tests (Ex. 8.21)"
+          }
+        ]
       },
       {
         "n": 5,
         "title": "Quantitative Analysis I",
         "file": "../lectures/pur/lecture-5.js",
         "duration": 266,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "8.10 Quantitative Analysis"
+          },
+          {
+            "t": 40,
+            "title": "Fig. 8.14: C and H Apparatus"
+          },
+          {
+            "t": 84,
+            "title": "Problem 8.20: % of C and H"
+          },
+          {
+            "t": 126,
+            "title": "8.10.2 Nitrogen: Dumas Method"
+          },
+          {
+            "t": 172,
+            "title": "Fig. 8.15: Dumas Apparatus"
+          },
+          {
+            "t": 220,
+            "title": "Problem 8.21: % of Nitrogen"
+          }
+        ]
       },
       {
         "n": 6,
         "title": "Quantitative Analysis II",
         "file": "../lectures/pur/lecture-6.js",
         "duration": 344,
-        "audio": null
+        "audio": null,
+        "sections": [
+          {
+            "t": 0,
+            "title": "8.10.2 Kjeldahl's Method"
+          },
+          {
+            "t": 46,
+            "title": "Fig. 8.16 Kjeldahl & Problem 8.22"
+          },
+          {
+            "t": 90,
+            "title": "8.10.3 Carius Halogens & Prob. 8.23"
+          },
+          {
+            "t": 136,
+            "title": "8.10.4 Sulphur & Problem 8.24"
+          },
+          {
+            "t": 176,
+            "title": "8.10.5 Estimation of Phosphorus"
+          },
+          {
+            "t": 218,
+            "title": "8.10.6 Oxygen & CHN Analyser"
+          },
+          {
+            "t": 260,
+            "title": "Dumas vs Kjeldahl & Methods Table"
+          },
+          {
+            "t": 302,
+            "title": "Unit 8 Summary Wrap-Up"
+          }
+        ]
       }
     ]
   }

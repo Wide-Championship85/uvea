@@ -31,9 +31,21 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--paper);font-fa
 #top .where strong{color:var(--navy);font-weight:700}
 .tbtn{flex:none;border:1px solid rgba(22,20,74,.2);background:#fff;color:var(--navy);padding:7px 12px;border-radius:999px;font:600 12.5px/1 Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
 .tbtn:hover,.tbtn:focus-visible{border-color:var(--navy2);outline:none}
-body.fs-hide #top{opacity:0;pointer-events:none}
+body.fs-hide #top,body.fs-hide #secbar{opacity:0;pointer-events:none}
 #top{transition:opacity .3s}
 
+/* outline bar: where am I in this lecture and in the chapter */
+#secbar{position:fixed;left:0;right:0;top:50px;z-index:24;display:flex;align-items:center;gap:12px;padding:6px 14px;background:rgba(252,249,240,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid rgba(22,20,74,.08);font:12px/1.2 Inter,system-ui,sans-serif;color:var(--muted);transition:opacity .3s}
+#sec-label{flex:none;max-width:36%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--navy)}
+#sec-label b{font-weight:700}
+#sec-segs{flex:1;display:flex;gap:3px;min-width:60px}
+#sec-segs button{flex:1 1 0;min-width:4px;height:18px;padding:6px 0;border:0;background:transparent;cursor:pointer;position:relative}
+#sec-segs button::before{content:"";position:absolute;left:0;right:0;top:6px;height:6px;border-radius:3px;background:rgba(22,20,74,.14)}
+#sec-segs button i{position:absolute;left:0;top:6px;height:6px;border-radius:3px;background:var(--navy2);width:0}
+#sec-segs button.cur::before{background:rgba(22,20,74,.28);box-shadow:0 0 0 1.5px var(--gold)}
+#sec-segs button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+#sec-pct{flex:none;white-space:nowrap}
+#sec-pct b{color:var(--navy);font-weight:700}
 /* watermark (always on the board, like a channel logo) */
 #mark{position:fixed;right:14px;bottom:70px;z-index:6;display:flex;align-items:center;gap:6px;opacity:.5;pointer-events:none;font:700 20px/1 Caveat,cursive;color:var(--navy)}
 #mark svg{width:28px;height:21px}
@@ -53,12 +65,23 @@ body.ui-active #controls,#controls:hover,#controls:focus-within,body.paused #con
 #time-readout{font-variant-numeric:tabular-nums;color:var(--muted);min-width:78px;text-align:center}
 
 /* lecture drawer */
-#drawer{position:fixed;top:0;right:0;bottom:0;width:min(340px,92vw);z-index:45;background:#fffdf5;border-left:1px solid rgba(22,20,74,.18);box-shadow:-14px 0 40px -20px #000a;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(390px,94vw);z-index:45;background:#fffdf5;border-left:1px solid rgba(22,20,74,.18);box-shadow:-14px 0 40px -20px #000a;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif}
 #drawer.open{transform:none}
 #drawer header{padding:16px 16px 10px;border-bottom:1px solid #e8e4d3}
 #drawer header h2{font:700 30px/1 Caveat,cursive;color:var(--navy2)}
 #drawer header p{font-size:12.5px;color:var(--muted);margin-top:4px}
 #dlist{overflow:auto;padding:8px;flex:1}
+#dsub b{color:var(--navy)}
+.cbar{height:6px;border-radius:3px;background:#e8e4d3;margin-top:8px;overflow:hidden}.cbar i{display:block;height:100%;background:var(--green);width:0}
+.lec{margin-bottom:2px}.lec .row{display:flex;align-items:flex-start;gap:2px}.lec .row .lh{flex:1}
+#dlist button.car{flex:none;width:34px;padding:10px 0;justify-content:center;color:var(--muted);font:700 14px Inter,sans-serif}
+#dlist button.car::before{content:"▸";transition:transform .15s}.lec.open button.car::before{transform:rotate(90deg)}
+.secs{list-style:none;margin:0 0 6px 24px;padding:0 0 0 14px;border-left:2px solid #e8e4d3;display:none}.lec.open .secs{display:block}
+#dlist .secs button{padding:6px 8px;border-radius:8px;gap:8px;align-items:center;border-width:1px}
+#dlist .secs button.past .sn{background:var(--green);color:#fff}
+#dlist .secs button.cur{border-color:var(--navy2);background:#fff}
+#dlist .sn{flex:none;min-width:24px;height:20px;border-radius:10px;background:#ece7d2;color:var(--navy);display:grid;place-items:center;font:700 11px Inter,sans-serif;padding:0 5px}
+#dlist .secs b{font:500 13px/1.3 Inter,sans-serif;flex:1}#dlist .secs small{flex:none}
 #dlist button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:2px solid transparent;background:transparent;border-radius:12px;padding:10px;cursor:pointer;font:inherit;color:var(--ink)}
 #dlist button:hover,#dlist button:focus-visible{background:#f4efdb;outline:none}
 #dlist button.cur{border-color:var(--navy2);background:#fff}
@@ -102,6 +125,7 @@ body.ui-active #controls,#controls:hover,#controls:focus-within,body.paused #con
 #sync-panel.open{display:block}
 #sync-log{width:100%;height:110px;font:11px monospace;padding:6px;margin-top:8px;border:1px solid #ccc;border-radius:6px}
 
+@media (max-width:640px){#secbar{flex-wrap:wrap;gap:4px 10px;padding:5px 10px}#sec-label{max-width:100%;flex:1 1 100%}#sec-segs{order:3;flex:1 1 100%}#sec-pct{flex:1 1 100%;order:2}}
 @media (max-width:640px) and (orientation:portrait){#start .rot{display:block}}
 @media (max-width:640px){#controls{border-radius:18px;gap:6px;padding:8px 10px;width:96vw}#scrubber{flex:1 1 100%;width:100%;order:5;margin:2px 0}#time-readout{order:6;flex:1}#btn-speed,#btn-captions,#btn-fs{order:7}#mark,#novoice{bottom:158px}#captions{bottom:154px}#top{padding:6px 10px;gap:8px}#top .brand b{font-size:22px}#top .where{font-size:12px}#mark{bottom:112px}#novoice{bottom:112px}#captions{bottom:108px}#scrubber{width:46vw}#start .wm{font-size:60px}#start .ttl{font-size:28px}}
 @media (prefers-reduced-motion:reduce){#start *{animation-duration:.01s!important;animation-delay:0s!important}#world{transition:none}}
@@ -126,6 +150,7 @@ body.ui-active #controls,#controls:hover,#controls:focus-within,body.paused #con
     <a class="tbtn" id="btn-chapter" href="highlights.html">Notes</a>
   </header>
 
+  <div id="secbar" aria-label="Where you are"><div id="sec-label"></div><div id="sec-segs" role="group" aria-label="Sections of this lecture"></div><div id="sec-pct"></div></div>
   <div id="mark" aria-hidden="true"><svg viewBox="0 0 64 48"><use href="#uvlogo"/></svg>Uvea</div>
   <div id="novoice">Voice not added yet</div>
   <div id="captions" aria-live="polite"></div>
@@ -153,7 +178,7 @@ body.ui-active #controls,#controls:hover,#controls:focus-within,body.paused #con
   </div>
 
   <div id="veil"></div>
-  <aside id="drawer" aria-label="Lectures in this chapter"><header><h2 id="dtitle">Lectures</h2><p id="dsub"></p></header><div id="dlist"></div></aside>
+  <aside id="drawer" aria-label="Lectures in this chapter"><header><h2 id="dtitle">Lectures</h2><p id="dsub"></p><div class="cbar"><i id="cbar-i"></i></div></header><div id="dlist"></div></aside>
 
   <div id="end"><div class="box"><h2 id="end-t">Lecture finished</h2><p id="end-p"></p><div class="row" id="end-row"></div></div></div>
 
@@ -217,19 +242,19 @@ var API={handLine:handLine,handDoubleLine:handDoubleLine,handArrow:handArrow,han
 
 /* ---------- player state ---------- */
 var t=0,playing=false,hasAudio=false,speed=1,lastTs=null,lastCue=-1,uiTimer=null,markIdx=0,marked=[];
-var MAN=null,CH=null,LIST=[],CUR=null,ended=false,loadTok=0;
+var MAN=null,CH=null,LIST=[],CUR=null,ended=false,loadTok=0,PENDING=0,LOADED=0;
 function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
-function applyCamera(c){if(!c)return;var vw=innerWidth,vh=innerHeight,sc=Math.min(vw*.9/c.w,(vh-130)*.96/c.h);world.style.transform="translate("+(vw/2-c.cx*sc).toFixed(1)+"px,"+((vh+56)/2-c.cy*sc-14).toFixed(1)+"px) scale("+sc.toFixed(4)+")"}
+function applyCamera(c){if(!c)return;var vw=innerWidth,vh=innerHeight,tb=Math.max(56,Math.ceil($("secbar").getBoundingClientRect().bottom)),sc=Math.min(vw*.9/c.w,(vh-tb-74)*.96/c.h);world.style.transform="translate("+(vw/2-c.cx*sc).toFixed(1)+"px,"+((vh+tb)/2-c.cy*sc-14).toFixed(1)+"px) scale("+sc.toFixed(4)+")"}
 function dur(){return hasAudio&&audio.duration&&isFinite(audio.duration)?audio.duration:TOTAL}
 function render(ts){
  if(!CAM_CUES.length)return;var ai=0;for(var i=0;i<CAM_CUES.length;i++)if(ts>=CAM_CUES[i].t)ai=i;
  if(ai!==lastCue){lastCue=ai;applyCamera(CAM_CUES[ai]);captions.textContent=CAM_CUES[ai].caption}
  var nib=null;
  for(var k=0;k<drawables.length;k++){var d=drawables[k],p=Math.max(0,Math.min(1,(ts-d.start)/d.dur));
-  if(d.type==="svg"){d.el.style.strokeDashoffset=(d.total*(1-p)).toFixed(2);if(p>0&&p<1)nib=d.el.getPointAtLength(p*d.total)}
+  if(d.type==="svg"){d.el.style.visibility=p>0?"visible":"hidden";d.el.style.strokeDashoffset=(d.total*(1-p)).toFixed(2);if(p>0&&p<1)nib=d.el.getPointAtLength(p*d.total)}
   else{d.el.style.clipPath="inset(0 "+((1-p)*100).toFixed(2)+"% 0 0)";if(p>0&&p<1)nib={x:(d.align==="center"?d.x-d.w/2:d.x)+d.w*p,y:d.y+d.h*.65}}}
  if(nib&&playing){penNib.style.opacity="1";penNib.style.left=nib.x+"px";penNib.style.top=nib.y+"px"}else penNib.style.opacity="0";
- var D=dur();scrubber.max=D;scrubber.value=ts;timeReadout.textContent=fmt(ts)+" / "+fmt(D)}
+ var D=dur();scrubber.max=D;scrubber.value=ts;timeReadout.textContent=fmt(ts)+" / "+fmt(D);updateOutline(ts)}
 function tick(now){
  if(lastTs===null)lastTs=now;var dt=(now-lastTs)/1000;lastTs=now;
  if(playing){
@@ -245,25 +270,51 @@ function wake(){document.body.classList.add("ui-active");clearTimeout(uiTimer);u
 /* ---------- lectures ---------- */
 function doneSet(){try{return JSON.parse(store("uvea-lectures")||"{}")}catch(e){return{}}}
 function markDone(n){var s=doneSet();s[CH+":"+n]=1;store("uvea-lectures",JSON.stringify(s))}
+var EXP={},secUpd=-9,secCur=-2;
+function secTitle(i){var c=CAM_CUES[i],m=CUR&&CUR.sections&&CUR.sections[i];return(c&&c.title)||(m&&m.title)||(c?c.caption.split(/[.;:]/)[0]:"")}
+function chapterPct(ts){var tot=0,got=0,done=doneSet();LIST.forEach(function(L){tot+=L.duration;if(done[CH+":"+L.n])got+=L.duration;else if(CUR&&L.n===CUR.n)got+=Math.min(ts,L.duration)});return tot?Math.round(got/tot*100):0}
+function buildSegs(){var h="";CAM_CUES.forEach(function(c,i){h+='<button type="button" data-i="'+i+'" title="'+esc(secTitle(i))+'" aria-label="Section '+(i+1)+': '+esc(secTitle(i))+'"><i></i></button>'});$("sec-segs").innerHTML=h;secCur=-2;secUpd=-9}
+function updateOutline(ts){
+ if(!CAM_CUES.length||!CUR||LOADED!==CUR.n)return;
+ var cur=Math.max(0,lastCue);
+ if(cur!==secCur){secCur=cur;$("sec-label").innerHTML="Section <b>"+(cur+1)+" of "+CAM_CUES.length+"</b> · "+esc(secTitle(cur));
+  var b=$("sec-segs").children;for(var i=0;i<b.length;i++)b[i].classList.toggle("cur",i===cur);
+  if(drawer.classList.contains("open"))renderList()}
+ if(Math.abs(ts-secUpd)<.25&&ts>=secUpd)return;secUpd=ts;
+ var segs=$("sec-segs").children;for(var j=0;j<segs.length;j++){var a=CAM_CUES[j].t,e=j+1<CAM_CUES.length?CAM_CUES[j+1].t:TOTAL;segs[j].firstChild.style.width=Math.max(0,Math.min(1,(ts-a)/(e-a)))*100+"%"}
+ var lp=Math.round(Math.min(1,ts/TOTAL)*100);$("sec-pct").innerHTML="Lecture <b>"+lp+"%</b> · Chapter <b>"+chapterPct(ts)+"%</b> covered";
+ var ci=$("cbar-i");if(ci)ci.style.width=chapterPct(ts)+"%"}
+$("sec-segs").onclick=function(e){var b=e.target.closest("button[data-i]");if(!b)return;if(!startEl.classList.contains("hidden"))begin();seek(CAM_CUES[+b.dataset.i].t)};
 function renderList(){
- var done=doneSet(),h="";
- LIST.forEach(function(L){h+='<button type="button" data-n="'+L.n+'" class="'+(CUR&&CUR.n===L.n?"cur ":"")+(done[CH+":"+L.n]?"done":"")+'"><span class="num">'+(done[CH+":"+L.n]?"✓":L.n)+'</span><span><b>'+esc(L.title)+'</b><small>'+fmt(L.duration)+(L.audio?"":"")+'</small></span></button>'});
- $("dlist").innerHTML=h}
+ var done=doneSet(),h="",nsec=0;
+ LIST.forEach(function(L){
+  var isCur=CUR&&CUR.n===L.n,isDone=!!done[CH+":"+L.n],secs=isCur&&LOADED===L.n&&CAM_CUES.length?CAM_CUES.map(function(c,i){return{t:c.t,title:secTitle(i)}}):(L.sections||[]);nsec+=secs.length;
+  var open=EXP[L.n]===undefined?isCur:EXP[L.n];
+  h+='<div class="lec'+(open?" open":"")+'"><div class="row"><button type="button" data-n="'+L.n+'" class="lh '+(isCur?"cur ":"")+(isDone?"done":"")+'"><span class="num">'+(isDone?"✓":L.n)+'</span><span><b>'+esc(L.title)+'</b><small>'+fmt(L.duration)+' · '+secs.length+' sections'+'</small></span></button>'+
+   '<button type="button" class="car" data-tog="'+L.n+'" aria-expanded="'+open+'" aria-label="Show sections of lecture '+L.n+'"></button></div><ol class="secs">';
+  secs.forEach(function(S,i){var past=isDone||(isCur&&i<secCur),on=isCur&&i===secCur;
+   h+='<li><button type="button" data-n="'+L.n+'" data-t="'+S.t+'" class="'+(on?"cur ":"")+(past?"past":"")+'"><span class="sn">'+(past?"✓":(L.n+"."+(i+1)))+'</span><b>'+esc(S.title)+'</b><small>'+fmt(S.t)+'</small></button></li>'});
+  h+='</ol></div>'});
+ $("dlist").innerHTML=h;
+ $("dsub").innerHTML=esc(MAN.unit)+" · "+LIST.length+" lectures · "+nsec+" sections · <b>"+chapterPct(t)+"% covered</b>"}
 function openDrawer(o){drawer.classList.toggle("open",o);veil.classList.toggle("open",o);if(o)renderList()}
 $("btn-list").onclick=function(){openDrawer(!drawer.classList.contains("open"))};
 veil.onclick=function(){openDrawer(false)};
-$("dlist").onclick=function(e){var b=e.target.closest("button[data-n]");if(b){openDrawer(false);loadLecture(+b.dataset.n,true)}};
+$("dlist").onclick=function(e){
+ var tg=e.target.closest("button[data-tog]");if(tg){var n=+tg.dataset.tog,o=tg.closest(".lec").classList.contains("open");EXP[n]=!o;renderList();return}
+ var b=e.target.closest("button[data-n]");if(!b)return;var n2=+b.dataset.n,at=b.dataset.t!==undefined?+b.dataset.t:0;openDrawer(false);
+ if(CUR&&n2===CUR.n&&b.dataset.t!==undefined){if(!startEl.classList.contains("hidden"))begin();seek(at)}else loadLecture(n2,true,at)};
 
 window.registerLecture=function(lec){
  svgLayer.innerHTML="";textLayer.innerHTML="";drawables=[];seed=1337;lastCue=-1;t=0;markIdx=0;marked.length=0;syncLog.value="";ended=false;
- CAM_CUES=lec.camCues;TOTAL=lec.totalDuration;
+ CAM_CUES=lec.camCues;TOTAL=lec.totalDuration;LOADED=CUR?CUR.n:0;
  var a=CUR&&CUR.audio;
  if(a){audio.src=a;hasAudio=true}else if(lec.audioSrc){audio.src=lec.audioSrc;hasAudio=true}else{audio.removeAttribute("src");hasAudio=false}
  $("novoice").classList.toggle("on",!hasAudio);
- var go=function(){lec.build(API);applyCamera(CAM_CUES[0]);render(0)};
+ var go=function(){lec.build(API);buildSegs();applyCamera(CAM_CUES[0]);render(0);if(PENDING>0){var q=PENDING;PENDING=0;seek(q)}};
  if(document.fonts&&document.fonts.ready){var done=false,fin=function(){if(!done){done=true;go()}};document.fonts.ready.then(fin);setTimeout(fin,1800)}else go()};
 
-function loadLecture(n,autoplay){
+function loadLecture(n,autoplay,at){PENDING=at||0;
  var L=LIST.filter(function(x){return x.n===n})[0];if(!L)L=LIST[0];if(!L)return;
  CUR=L;var tok=++loadTok;setPlaying(false);endEl.classList.remove("open");
  history.replaceState(null,"","?ch="+encodeURIComponent(CH)+"&n="+L.n+(SYNC?"&sync=1":""));
@@ -319,8 +370,8 @@ addEventListener("resize",function(){if(lastCue>=0)applyCamera(CAM_CUES[lastCue]
 CH=Q.get("ch")||"hal";
 $("btn-chapter").href="highlights.html#"+encodeURIComponent(CH);$("homeLink").href="highlights.html#"+encodeURIComponent(CH);
 fetch("../data/lectures/manifest.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){
- MAN=m[CH];if(!MAN)throw 0;LIST=MAN.lectures.map(function(L){return{n:L.n,title:L.title,file:L.file,duration:L.duration,audio:L.audio?"../"+L.audio.replace(/^\.\.\//,"").replace(/^\//,""):null}});
- $("dtitle").textContent=MAN.title;$("dsub").textContent=MAN.unit+" · "+LIST.length+" video lectures";
+ MAN=m[CH];if(!MAN)throw 0;LIST=MAN.lectures.map(function(L){return{n:L.n,title:L.title,file:L.file,duration:L.duration,sections:L.sections||[],audio:L.audio?"../"+L.audio.replace(/^\.\.\//,"").replace(/^\//,""):null}});
+ $("dtitle").textContent=MAN.title;
  var n=+Q.get("n")||+store("uvea-lecture-last:"+CH)||1;loadLecture(n,false)
 }).catch(function(){overlayTitle.textContent="No video lectures found for this chapter.";$("s-go").style.display="none";$("s-tag").textContent="Video lecture"});
 requestAnimationFrame(tick);

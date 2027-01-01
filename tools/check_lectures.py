@@ -23,7 +23,7 @@ if(c.length&&c[0].t!==0)out.errors.push('first camera cue must start at 0');
 if(c.length&&c[c.length-1].t>=lec.totalDuration)out.errors.push('last camera cue is after the end');
 if(late)out.errors.push(late+' drawings finish after totalDuration');
 if(!c.every(x=>x.caption&&x.w>0&&x.h>0))out.errors.push('a camera cue has no caption or size');
-out.title=lec.title;out.total=lec.totalDuration;out.calls=calls;console.log(JSON.stringify(out));
+out.cues=c.map(x=>x.t);out.title=lec.title;out.total=lec.totalDuration;out.calls=calls;console.log(JSON.stringify(out));
 '''
 def main():
     bad = []
@@ -46,6 +46,9 @@ def main():
             for e in o["errors"]: bad.append(f"{ch} lecture {L['n']}: {e}")
             if not o["errors"]:
                 if f"Lecture {L['n']}:" not in o["title"]: bad.append(f"{ch} lecture {L['n']}: title in the file says '{o['title']}'")
+                sec = L.get("sections")
+                if not sec: bad.append(f"{ch} lecture {L['n']}: no sections in the manifest (run python3 tools/lecture_sections.py)")
+                elif [x["t"] for x in sec] != o["cues"] or not all(x.get("title") for x in sec): bad.append(f"{ch} lecture {L['n']}: sections in the manifest do not match the camera cues (run python3 tools/lecture_sections.py)")
                 if o["total"] != L["duration"]: bad.append(f"{ch} lecture {L['n']}: duration in manifest ({L['duration']}) differs from the file ({o['total']})")
                 n_ok += 1
             if L.get("audio") and not os.path.exists(R + "site/" + L["audio"].lstrip("./")): bad.append(f"{ch} lecture {L['n']}: voice file missing {L['audio']}")

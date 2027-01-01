@@ -44,6 +44,8 @@ Colours: blue "#185a94" for names and definitions, red "#b8252a" for exceptions 
 
 TIMING RULE: this lecture will be read aloud at about 2.3 words a second. Draw each item while the sentence that explains it is spoken, one idea at a time, about 4 to 8 seconds per idea. Do not draw everything at the start. End the last drawing at least 3 s before totalDuration.
 
+SECTIONS: every camera cue is one SECTION of the lecture and the learner sees a section list and progress bar, so every cue must start with a short, specific heading (handText with title:true, 3 to 7 words, e.g. "Fig. 8.5: Simple Distillation"). That heading is the section name. Do not reuse the same heading for two cues.
+
 STYLE: a scene starts with a highlighted heading, then short lines, not paragraphs. Show structures with lines, arrows and the ring functions; label atoms with handText. Write chemical formulas with <sub>. Put the key exam trap of each scene in red.
 
 ALSO OUTPUT, as a JavaScript comment block at the very top of the file, the narration: for each camera cue, the exact words to be spoken (plain sentences, no symbols that are hard to read aloud, say "C H 3" style words in full).

@@ -35,3 +35,6 @@ Give it the NCERT text of ONE topic block and ask for a `registerLecture({...})`
 * The player's drawing functions are fixed. A lecture file may only use `handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText`; the checker fails anything else.
 * Changing a lecture script changes what the voice must say: re-record or re-time the voice afterwards.
 * Do not label the feature new or beta on the site.
+
+## Sections (outline and progress)
+Every camera cue of a lecture is one **section**. The player shows "Section 3 of 6 · name", a segmented progress bar (click a segment to jump), "Lecture 38% · Chapter 6% covered", and in the Lectures drawer each lecture with its sections (tick marks for sections already seen, tap a section to jump, also into another lecture). Section names come from `sections` in `site/data/lectures/manifest.json`, which is generated: after adding or changing any lecture run `python3 tools/lecture_sections.py` (name = optional `title` on the cue, else the first `title:true` heading of the scene, else the caption; weak names are fixed in `OVERRIDES` inside the tool). `check_lectures.py` fails if the sections do not match the camera cues.
