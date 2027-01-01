@@ -365,19 +365,28 @@ $("btn-live-voice").onclick=async function(){
   var parts=[],rx=/\[Cue\s+\d+\s*\|[^\]]+\]\s*([\s\S]*?)(?=\n\s*\[Cue\s+\d+\s*\||\n\s*COVERAGE:|\*\/)/g,m;
   while((m=rx.exec(comment))!==null){var text=m[1].trim();if(text)parts.push(text)}
   if(!parts.length)throw new Error("Could not read narration cues from this lecture.");
-  b.textContent="Translating…";
-  var tr=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:"Translate the following chemistry lecture narration into natural conversational Hinglish written in Roman script. Mix Hindi and English naturally. Preserve every chemistry fact, formula, name, number, equation, and meaning exactly. Do not summarise, add explanations, or include cue labels. Return only the spoken narration text.\n\n"+parts.join("\n\n")}]}],generationConfig:{temperature:0.2}})});
+  b.textContent="Translating cues…";
+  var tr=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:"Translate each lecture cue into natural conversational Hinglish written in Roman script. Preserve the chemistry and all facts, numbers, names, formulas, and meaning. Keep each cue separate and in order. Return only a JSON array of strings with exactly one translated string for each input cue.\n\n"+JSON.stringify(parts)}]}],generationConfig:{temperature:0.2}})});
   var tj=await tr.json();if(!tr.ok)throw new Error(tj.error&&tj.error.message||"Hinglish translation failed.");
-  var hinglish=(tj.candidates||[]).map(function(c){return(c.content&&c.content.parts||[]).map(function(p){return p.text||""}).join("")}).join("\n").trim();
-  if(!hinglish)throw new Error("Gemini returned no Hinglish narration.");
-  b.textContent="Generating Kore voice…";
-  var sr=await fetch("https://generativelanguage.googleapis.com/v1beta/interactions",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({model:"gemini-3.8-flash-tts",input:[{type:"user_input",content:[{type:"text",text:hinglish,annotations:[{type:"speech_metadata",style:"Warm, clear classroom-teacher narration. Speak naturally in Hinglish, at a measured pace, pronouncing chemistry terms clearly."}]}]}],response_format:{type:"audio"},generation_config:{speech_config:[{voice:"Kore"}]}})});
-  var sj=await sr.json();if(!sr.ok)throw new Error(sj.error&&sj.error.message||"Kore voice generation failed.");
-  var audio64="";for(var step of (sj.steps||[])){if(step.type==="model_output")for(var block of(step.content||[]))if(block.type==="audio"&&block.data)audio64=block.data}
-  if(!audio64)throw new Error("Gemini returned no audio data.");
-  var raw=atob(audio64),bytes=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
-  if(window.liveVoiceUrl)URL.revokeObjectURL(window.liveVoiceUrl);window.liveVoiceUrl=URL.createObjectURL(new Blob([bytes],{type:"audio/wav"}));
-  audio.onloadedmetadata=function(){var scale=audio.duration/TOTAL;if(isFinite(scale)&&scale>0){CAM_CUES=CAM_CUES.map(function(c){var x={};for(var k in c)x[k]=c[k];x.t=c.t*scale;return x});drawables.forEach(function(d){d.start*=scale;d.dur*=scale});TOTAL=audio.duration;buildSegs();render(0)}};
+  var translation=(tj.candidates||[]).map(function(c){return(c.content&&c.content.parts||[]).map(function(p){return p.text||""}).join("")}).join("").trim().replace(/^```(?:json)?\s*|\s*```$/g,"");
+  var hinglish=JSON.parse(translation);if(!Array.isArray(hinglish)||hinglish.length!==parts.length)throw new Error("Gemini did not return one translation per cue.");
+  var audioCtx=new(window.AudioContext||window.webkitAudioContext)(),cueBuffers=[];
+  for(var cueIndex=0;cueIndex<hinglish.length;cueIndex++){
+   b.textContent="Generating cue "+(cueIndex+1)+"/"+hinglish.length+"…";
+   var sr=await fetch("https://generativelanguage.googleapis.com/v1beta/interactions",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({model:"gemini-3.8-flash-tts",input:[{type:"user_input",content:[{type:"text",text:hinglish[cueIndex],annotations:[{type:"speech_metadata",style:"Warm, clear classroom-teacher narration. Speak naturally in Hinglish, at a measured pace, pronouncing chemistry terms clearly."}]}]}],response_format:{type:"audio"},generation_config:{speech_config:[{voice:"Kore"}]}})});
+   var sj=await sr.json();if(!sr.ok)throw new Error(sj.error&&sj.error.message||"Kore voice generation failed on cue "+(cueIndex+1)+".");
+   var audio64="";for(var step of(sj.steps||[])){if(step.type==="model_output")for(var block of(step.content||[]))if(block.type==="audio"&&block.data)audio64=block.data}
+   if(!audio64)throw new Error("Gemini returned no audio for cue "+(cueIndex+1)+".");
+   var raw=atob(audio64),bytes=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);cueBuffers.push(await audioCtx.decodeAudioData(bytes.buffer.slice(0)));
+  }
+  var sampleRate=cueBuffers[0].sampleRate,totalSamples=cueBuffers.reduce(function(n,x){return n+x.length},0),wav=new ArrayBuffer(44+totalSamples*2),view=new DataView(wav),offset=0;
+  function ascii(at,str){for(var j=0;j<str.length;j++)view.setUint8(at+j,str.charCodeAt(j))}
+  ascii(0,"RIFF");view.setUint32(4,36+totalSamples*2,true);ascii(8,"WAVE");ascii(12,"fmt ");view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,sampleRate,true);view.setUint32(28,sampleRate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);ascii(36,"data");view.setUint32(40,totalSamples*2,true);
+  cueBuffers.forEach(function(buf){var ch=buf.getChannelData(0);for(var j=0;j<ch.length;j++){var v=Math.max(-1,Math.min(1,ch[j]));view.setInt16(44+(offset++)*2,v<0?v*32768:v*32767,true)}});
+  window.liveCueDurations=cueBuffers.map(function(x){return x.duration});await audioCtx.close();
+  if(window.liveVoiceUrl)URL.revokeObjectURL(window.liveVoiceUrl);window.liveVoiceUrl=URL.createObjectURL(new Blob([wav],{type:"audio/wav"}));
+  var originalCues=CAM_CUES.map(function(c){var x={};for(var k in c)x[k]=c[k];return x}),originalTotal=TOTAL;
+  audio.onloadedmetadata=function(){var actualStarts=[],sum=0;window.liveCueDurations.forEach(function(d){actualStarts.push(sum);sum+=d});CAM_CUES=originalCues.map(function(c,i){var x={};for(var k in c)x[k]=c[k];x.t=actualStarts[i]||0;return x});drawables.forEach(function(d){var i=0;while(i+1<originalCues.length&&originalCues[i+1].t<=d.start)i++;var base=originalCues[i].t,end=i+1<originalCues.length?originalCues[i+1].t:originalTotal,scale=window.liveCueDurations[i]/(end-base);d.start=(actualStarts[i]||0)+(d.start-base)*scale;d.dur*=scale});TOTAL=sum;buildSegs();render(0)};
   audio.src=window.liveVoiceUrl;audio.load();hasAudio=true;$("novoice").classList.remove("on");audio.currentTime=0;seek(0);b.textContent="Kore voice ready · Start";
  }catch(err){alert(err.message||String(err));b.textContent="Kore Hinglish"}
  finally{b.disabled=false}

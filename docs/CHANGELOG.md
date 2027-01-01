@@ -1,3 +1,7 @@
+## 2027-01-02 — Align temporary voice by cue
+
+* Generate Kore audio cue by cue and retime each board section to its matching Hinglish clip.
+
 ## 2027-01-02 — Update Hinglish translation model
 
 * Switched the temporary narration translator to Gemini 3.5 Flash-Lite after the previous model became unavailable to new users.
