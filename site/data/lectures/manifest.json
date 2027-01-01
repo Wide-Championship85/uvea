@@ -401,7 +401,8 @@
           }
         ],
         "cueAudio": [
-          "assets/lectures/p12/lecture-2-cue-1.wav"
+          "assets/lectures/p12/lecture-2-cue-1.wav",
+          "assets/lectures/p12/lecture-2-cue-2.wav"
         ]
       },
       {
