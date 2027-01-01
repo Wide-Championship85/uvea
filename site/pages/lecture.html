@@ -165,6 +165,7 @@ body.ui-active #controls,#controls:hover,#controls:focus-within,body.paused #con
     <span id="time-readout">0:00 / 0:00</span>
     <button id="btn-speed" class="cb ghost" title="Speed">1x</button>
     <button id="btn-captions" class="cb ghost" title="Show what is being said">Script</button>
+    <button id="btn-live-voice" class="cb ghost" title="Generate temporary Kore Hinglish narration" style="display:none">Kore Hinglish</button>
     <button id="btn-fs" class="cb ghost" title="Full screen">Full screen</button>
     <button id="btn-sync" class="cb ghost" style="display:none">Add audio</button>
   </div>
@@ -211,6 +212,8 @@ var svgLayer=$("svg-layer"),textLayer=$("text-layer"),penNib=$("pen-nib"),world=
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var Q=new URLSearchParams(location.search);
 var SYNC=Q.get("sync")==="1";
+var LIVE_VOICE=Q.get("live")==="1";
+if(LIVE_VOICE)$("btn-live-voice").style.display="";
 if(SYNC)$("btn-sync").style.display="";
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -317,7 +320,7 @@ window.registerLecture=function(lec){
 function loadLecture(n,autoplay,at){PENDING=at||0;
  var L=LIST.filter(function(x){return x.n===n})[0];if(!L)L=LIST[0];if(!L)return;
  CUR=L;var tok=++loadTok;setPlaying(false);endEl.classList.remove("open");
- history.replaceState(null,"","?ch="+encodeURIComponent(CH)+"&n="+L.n+(SYNC?"&sync=1":""));
+ history.replaceState(null,"","?ch="+encodeURIComponent(CH)+"&n="+L.n+(SYNC?"&sync=1":"")+(LIVE_VOICE?"&live=1":""));
  store("uvea-lecture-last:"+CH,String(L.n));
  $("where").innerHTML="<strong>"+esc(MAN.title)+"</strong> · Lecture "+L.n+" of "+LIST.length+" · "+esc(L.title);
  document.title="Lecture "+L.n+": "+L.title+" | UVEA";
@@ -352,6 +355,33 @@ $("btn-nl").onclick=function(){loadLecture(CUR.n+1,true)};
 scrubber.addEventListener("input",function(e){seek(parseFloat(e.target.value))});
 $("btn-speed").onclick=function(){var sp=[1,1.25,1.5,.75];speed=sp[(sp.indexOf(speed)+1)%sp.length];btnSpeed.textContent=speed+"x";audio.playbackRate=speed};
 $("btn-captions").onclick=function(){captions.classList.toggle("visible")};
+$("btn-live-voice").onclick=async function(){
+ var b=$("btn-live-voice"),key=window.prompt("Gemini API key (used for this page session only):");if(!key)return;
+ b.disabled=true;b.textContent="Preparing…";
+ try{
+  var scriptResponse=await fetch(CUR.file,{cache:"no-cache"});if(!scriptResponse.ok)throw new Error("Could not load this lecture script.");
+  var source=await scriptResponse.text(),comment=(source.match(/\/\*[\s\S]*?NARRATION:[\s\S]*?\*\//)||[])[0];
+  if(!comment)throw new Error("This lecture has no narration comment.");
+  var parts=[],rx=/\[Cue\s+\d+\s*\|[^\]]+\]\s*([\s\S]*?)(?=\n\s*\[Cue\s+\d+\s*\||\n\s*COVERAGE:|\*\/)/g,m;
+  while((m=rx.exec(comment))!==null){var text=m[1].trim();if(text)parts.push(text)}
+  if(!parts.length)throw new Error("Could not read narration cues from this lecture.");
+  b.textContent="Translating…";
+  var tr=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:"Translate the following chemistry lecture narration into natural conversational Hinglish written in Roman script. Mix Hindi and English naturally. Preserve every chemistry fact, formula, name, number, equation, and meaning exactly. Do not summarise, add explanations, or include cue labels. Return only the spoken narration text.\n\n"+parts.join("\n\n")}]}],generationConfig:{temperature:0.2}})});
+  var tj=await tr.json();if(!tr.ok)throw new Error(tj.error&&tj.error.message||"Hinglish translation failed.");
+  var hinglish=(tj.candidates||[]).map(function(c){return(c.content&&c.content.parts||[]).map(function(p){return p.text||""}).join("")}).join("\n").trim();
+  if(!hinglish)throw new Error("Gemini returned no Hinglish narration.");
+  b.textContent="Generating Kore voice…";
+  var sr=await fetch("https://generativelanguage.googleapis.com/v1beta/interactions",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({model:"gemini-3.8-flash-tts",input:[{type:"user_input",content:[{type:"text",text:hinglish,annotations:[{type:"speech_metadata",style:"Warm, clear classroom-teacher narration. Speak naturally in Hinglish, at a measured pace, pronouncing chemistry terms clearly."}]}]}],response_format:{type:"audio"},generation_config:{speech_config:[{voice:"Kore"}]}})});
+  var sj=await sr.json();if(!sr.ok)throw new Error(sj.error&&sj.error.message||"Kore voice generation failed.");
+  var audio64="";for(var step of (sj.steps||[])){if(step.type==="model_output")for(var block of(step.content||[]))if(block.type==="audio"&&block.data)audio64=block.data}
+  if(!audio64)throw new Error("Gemini returned no audio data.");
+  var raw=atob(audio64),bytes=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  if(window.liveVoiceUrl)URL.revokeObjectURL(window.liveVoiceUrl);window.liveVoiceUrl=URL.createObjectURL(new Blob([bytes],{type:"audio/wav"}));
+  audio.onloadedmetadata=function(){var scale=audio.duration/TOTAL;if(isFinite(scale)&&scale>0){CAM_CUES=CAM_CUES.map(function(c){var x={};for(var k in c)x[k]=c[k];x.t=c.t*scale;return x});drawables.forEach(function(d){d.start*=scale;d.dur*=scale});TOTAL=audio.duration;buildSegs();render(0)}};
+  audio.src=window.liveVoiceUrl;audio.load();hasAudio=true;$("novoice").classList.remove("on");audio.currentTime=0;seek(0);b.textContent="Kore voice ready · Start";
+ }catch(err){alert(err.message||String(err));b.textContent="Kore Hinglish"}
+ finally{b.disabled=false}
+};
 $("btn-fs").onclick=function(){var d=document,e=d.documentElement;if(d.fullscreenElement)d.exitFullscreen();else if(e.requestFullscreen)e.requestFullscreen().catch(function(){})};
 $("btn-sync").onclick=function(){syncPanel.classList.toggle("open")};
 $("audio-file").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;audio.src=URL.createObjectURL(f);hasAudio=true;$("novoice").classList.remove("on");seek(0);setPlaying(true)});

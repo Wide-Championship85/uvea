@@ -1,3 +1,7 @@
+## 2027-01-02 — Temporary Kore Hinglish voice
+
+* Added an opt-in &live=1 player mode for per-request Gemini translation and Kore TTS. API keys are not persisted; generated audio is temporary to the current page session.
+
 ## 2027-01-01 — p-Block lecture series
 
 * Added the fifteen supplied Class 12 Unit 7 whiteboard lecture scripts, with 90 timed sections. Updated p-Block lecture titles and section markers in the manifest. Voice tracks are not recorded yet.

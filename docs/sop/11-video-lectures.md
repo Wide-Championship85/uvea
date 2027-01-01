@@ -23,6 +23,9 @@ First chapter: `hal` (Unit 6, Haloalkanes and Haloarenes), 9 lectures. Content s
 
 Until a voice file is set the lecture plays silently on a timer and the player shows "Voice not added yet".
 
+## Temporary personal Kore Hinglish voice
+Open the player with `&live=1` to show **Kore Hinglish**. Enter a Gemini API key when prompted; it is used in memory for that request and is not saved to the site or browser storage. The player reads the current lecture's narration comment, asks Gemini to translate it into Roman-script Hinglish, and generates temporary audio with the Kore voice. The generated audio stays in the current page session and is not added to the manifest or repository. This is for personal playback; recorded audio remains the launch path.
+
 ## Make a lecture with AI Studio
 Give it the NCERT text of ONE topic block and ask for a `registerLecture({...})` script in the same format as `site/lectures/hal/lecture-1.js` (use that file as the sample): `title: "Unit N - Lecture K: ..."`, `totalDuration`, `camCues` (time, centre, size, caption) and `build({handLine, ...})` with the whiteboard drawing calls. Rules for the prompt: NCERT content only, nothing added; exam traps shown in red; each camera cue 20-50 seconds; draw structures with the helper functions, never leave text off the board. Then:
 1. Put the file at `site/lectures/<ch>/lecture-K.js` and add it to `manifest.json` (`n`, `title` without the "Unit - Lecture" prefix, `file`, `duration`, `audio: null`).
@@ -31,7 +34,7 @@ Give it the NCERT text of ONE topic block and ask for a `registerLecture({...})`
 4. A new chapter id in the manifest automatically gets the Cards / Video choice after Interactive.
 
 ## Rules
-* Never call an AI API from the site; never commit a key. The saved script and voice are the product.
+* Never commit an API key. The optional personal Kore Hinglish mode is only exposed with `&live=1`; its key is entered per request and kept in page memory. Do not save that key or generated voice in the repo. Recorded audio remains the published voice path.
 * The player's drawing functions are fixed. A lecture file may only use `handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText`; the checker fails anything else.
 * Changing a lecture script changes what the voice must say: re-record or re-time the voice afterwards.
 * Do not label the feature new or beta on the site.
