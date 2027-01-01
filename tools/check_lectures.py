@@ -52,6 +52,8 @@ def main():
                 if o["total"] != L["duration"]: bad.append(f"{ch} lecture {L['n']}: duration in manifest ({L['duration']}) differs from the file ({o['total']})")
                 n_ok += 1
             if L.get("audio") and not os.path.exists(R + "site/" + L["audio"].lstrip("./")): bad.append(f"{ch} lecture {L['n']}: voice file missing {L['audio']}")
+            for cue_i, cue_path in enumerate(L.get("cueAudio", []), 1):
+                if cue_path and not os.path.exists(R + "site/" + cue_path.lstrip("./")): bad.append(f"{ch} lecture {L['n']}: cue {cue_i} voice file missing {cue_path}")
     os.unlink(tf.name)
     for b in bad: print("PROBLEM:", b)
     print(f"{n_ok} lectures checked")

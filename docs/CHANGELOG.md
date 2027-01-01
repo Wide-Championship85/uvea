@@ -1,3 +1,7 @@
+## 2027-01-01 — Save and play lecture audio cue by cue
+
+* Kore TTS now uploads and maps each completed cue immediately. The player can load a partial set of cue WAVs and retimes the corresponding board sections; complete lectures still get a stitched WAV for fast playback. Added the first five p-Block Lecture 1 cue recordings; cue 6 is still pending.
+
 ## 2027-01-02 — Save generated lecture voices to GitHub
 
 * After cue-by-cue Kore TTS generation, upload the finished WAV to the p-Block lecture assets and map it in the manifest using a page-session GitHub token. Future loads use the committed audio.

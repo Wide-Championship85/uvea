@@ -334,6 +334,13 @@
         "file": "../lectures/p12/lecture-1.js",
         "duration": 260,
         "audio": null,
+        "cueAudio": [
+          "assets/lectures/p12/lecture-1-cue-1.wav",
+          "assets/lectures/p12/lecture-1-cue-2.wav",
+          "assets/lectures/p12/lecture-1-cue-3.wav",
+          "assets/lectures/p12/lecture-1-cue-4.wav",
+          "assets/lectures/p12/lecture-1-cue-5.wav"
+        ],
         "sections": [
           {
             "t": 0,
