@@ -9,7 +9,7 @@
         "title": "Introduction & Classification",
         "file": "../lectures/hal/lecture-1.js",
         "duration": 245,
-        "audio": null,
+        "audio": "assets/lectures/hal/lecture-1.4294bf63.mp3",
         "sections": [
           {
             "t": 0,
@@ -63,6 +63,21 @@
             "t": 213,
             "title": "Zero-Confusion Mnemonics"
           }
+        ],
+        "cueDur": [
+          24.232,
+          20.632,
+          14.792,
+          24.802,
+          22.042,
+          26.702,
+          20.032,
+          32.722,
+          21.412,
+          23.022,
+          23.132,
+          17.392,
+          25.572
         ]
       },
       {
@@ -70,7 +85,7 @@
         "title": "Nomenclature (Common, IUPAC, gem/vic & Isomers)",
         "file": "../lectures/hal/lecture-2.js",
         "duration": 270,
-        "audio": null,
+        "audio": "assets/lectures/hal/lecture-2.dfd7835c.mp3",
         "sections": [
           {
             "t": 0,
@@ -104,6 +119,16 @@
             "t": 226,
             "title": "Intext 6.1: Names → Structures"
           }
+        ],
+        "cueDur": [
+          39.742,
+          32.562,
+          35.972,
+          36.312,
+          40.992,
+          44.052,
+          36.312,
+          41.202
         ]
       },
       {
@@ -111,7 +136,7 @@
         "title": "Nature of C–X Bond & Methods of Preparation",
         "file": "../lectures/hal/lecture-3.js",
         "duration": 300,
-        "audio": null,
+        "audio": "assets/lectures/hal/lecture-3.34c67d4e.mp3",
         "sections": [
           {
             "t": 0,
@@ -141,6 +166,15 @@
             "t": 244,
             "title": "Example 6.4 & Intext 6.2–6.5 Quick Hits"
           }
+        ],
+        "cueDur": [
+          27.132,
+          31.112,
+          21.902,
+          25.322,
+          30.212,
+          30.752,
+          30.222
         ]
       },
       {

@@ -1,0 +1,44 @@
+{
+  "cues": [
+    {
+      "src": "a36053325f05e5a6",
+      "text": "Ab section 6.2 mein nomenclature of halo compounds dekhte hain. Common system mein alkyl plus halide likhte hain, jabki IUPAC mein halo plus hydrocarbon. Jaise CH3 CH2 CH2 Br hai n-Propyl bromide ya IUPAC mein 1-Bromopropane. CH3 CH Cl CH3 ko Isopropyl chloride ya 2-Chloropropane bolte hain. Isobutyl chloride hai 1-Chloro-2-methylpropane, aur H3C C(CH3)2 CH2Cl ka IUPAC name hai 1-Chloro-2,2-dimethylpropane.",
+      "clip": "ed466daaf0be4aa1"
+    },
+    {
+      "src": "a7ef35c4b7e5b6d2",
+      "text": "Benzene halides ke case mein monohalo derivative dono systems mein same rehta hai, jaise Bromobenzene. Lekin dihalo derivatives ke liye common system mein ortho, meta, aur para use hota hai, jabki IUPAC mein 1,2 ya 1,3 ya 1,4 numbers use hote hain. Jaise yeh structure hai m-Dibromobenzene, jise IUPAC mein 1,3-Dibromobenzene kehte hain. Aur sym-Tribromobenzene ka IUPAC name banta hai 1,3,5-Tribromobenzene.",
+      "clip": "5bb08cfe47899ba6"
+    },
+    {
+      "src": "6cb6ce0e356a872c",
+      "text": "Dihaloalkanes do type ke hote hain, geminal ya gem, aur vicinal ya vic. H3C CH Cl2 mein dono halogens same carbon par hain, ise bolte hain Ethylidene chloride ya 1,1-Dichloroethane. Cl CH2 CH2 Cl mein halogens adjacent carbons par hain, yeh hai Ethylene dichloride ya 1,2-Dichloroethane. Mnemonic yaad rakhiye, GEM matlab Gemini twins ya same carbon, aur VIC matlab vicinity ya adjacent carbons. -ylidene matlab gem, aur -ylene matlab vic.",
+      "clip": "167fed5af3840eb0"
+    },
+    {
+      "src": "40d5fcb2f663689c",
+      "text": "Table 6.1 ke high-yield names dhyan se dekhiye. CH3 CH2 CH Cl CH3 hai sec-Butyl chloride, yaani 2-Chlorobutane. neo-Pentyl bromide banta hai 1-Bromo-2,2-dimethylpropane, aur tert-Butyl bromide hai 2-Bromo-2-methylpropane. CH2 double bond CH Cl ko Vinyl chloride ya Chloroethene bolte hain. Aur Allyl bromide mein ek trap hai, carbon double bond carbon ko C-1 milega, isliye CH2 double bond CH CH2 Br ka IUPAC name hai 3-Bromopropene.",
+      "clip": "b3675203ff18dfb0"
+    },
+    {
+      "src": "af3cbc6658a9b49f",
+      "text": "Agle examples dekhte hain. o-Chlorotoluene ka IUPAC name hai 1-Chloro-2-methylbenzene ya 2-Chlorotoluene. Benzyl chloride, C6H5 CH2 Cl, exam favourite hai, ise IUPAC mein Chlorophenylmethane bolte hain. CH2 Cl2 hai Methylene chloride yaani Dichloromethane. CHCl3 Chloroform yaani Trichloromethane hai, aur CHBr3 Bromoform hai. CCl4 hai Carbon tetrachloride yaani Tetrachloromethane, aur CH3 CH2 CH2 F ko n-Propyl fluoride yaani 1-Fluoropropane kehte hain.",
+      "clip": "9f8ff1edee545bad"
+    },
+    {
+      "src": "3606c3a7f4be13b9",
+      "text": "Example 6.1 mein C5 H11 Br ke saare 8 structural isomers banate hain skeleton method se. 5-carbon chain se milte hain teen isomers: 1-Bromopentane jo primary hai, 2-Bromopentane jo secondary hai, aur 3-Bromopentane jo bhi secondary hai. 4-carbon chain aur ek methyl se milte hain char isomers: 1-Bromo-3-methylbutane, 2-Bromo-3-methylbutane, 2-Bromo-2-methylbutane jo akela tertiary isomer hai, aur 1-Bromo-2-methylbutane. Finally, 3-carbon chain plus do methyls se banta hai 1-Bromo-2,2-dimethylpropane.",
+      "clip": "25cc3b91868bb02d"
+    },
+    {
+      "src": "7474f0eed8c6402e",
+      "text": "Example 6.2 mein golden rule yaad rakhiye, double bond beats bromine, use lowest locant chahiye. Pehla hai 4-Bromopent-2-ene. Doosra hai 3-Bromo-2-methylbut-1-ene. Teesra structure banta hai 4-Bromo-3-methylpent-2-ene. Chauthe mein tie-break rule lagta hai, substituents ko 1, 2 milta hai na ki 3, 4, isliye yeh hai 1-Bromo-2-methylbut-2-ene. Paanchva hai 1-Bromobut-2-ene, aur chatha structure hai 3-Bromo-2-methylpropene.",
+      "clip": "a37f989e73e60551"
+    },
+    {
+      "src": "0693e52d606db24d",
+      "text": "Intext 6.1 mein hume structures draw karne hain. Pehla hai 2-Chloro-3-methylpentane, jisme CH3 CH Cl CH CH3 CH2 CH3 banta hai. Doosra cyclohexane ring par 1 par Cl aur 4 par C2H5 hai. Teesra hai 4-tert-Butyl-3-iodoheptane. Chautha banta hai 1,4-Dibromobut-2-ene, BrCH2 CH double bond CH CH2Br. Paanchve mein ring par position 1 par Br, 2 par CH3, aur 4 par sec-butyl group hai. Yahan trap yaad rakhiye: sec-butyl, tert-butyl, aur isobutyl ke groups mein confuse nahi hona hai!",
+      "clip": "6831f8b153008208"
+    }
+  ]
+}
