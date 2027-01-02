@@ -1,3 +1,7 @@
+## 2027-01-02 — Generate and persist lecture voice cue by cue
+
+* Expanded the opt-in ?live=1 flow to generate Kore audio in clean Roman-script Hinglish and commit each completed cue WAV plus its cueAudio manifest mapping directly to the selected lecture on GitHub. The player maps each saved cue as soon as it is linked, shows the saved prefix if a later cue hits an error or quota limit, and offers playback with the remaining board sections silent. After every cue succeeds, it also saves a stitched lecture WAV with per-cue timing. Gemini and GitHub credentials stay in page memory only. Updated the lecture player and audio procedure; no live credentials or repository writes were used for verification.
+
 ## 2027-01-01 — Keep lecture sections visible while audio is partial
 
 * Partial voice playback now retains the complete whiteboard and section list. Sections without a saved clip play silently and are labeled “Voice not added yet.”
