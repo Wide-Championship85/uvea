@@ -40,13 +40,33 @@ registerLecture({
     handText(4180, 270, "Branching ↑  →  Surface area ↓  →  Boiling Point ↓:", 84.5, 3.0, { size: 28, weight: 700 });
     handText(4200, 320, "CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>Br (375 K) > CH<sub>3</sub>CH<sub>2</sub>CH(Br)CH<sub>3</sub> (364 K) > (CH<sub>3</sub>)<sub>3</sub>CBr (346 K)", 88.0, 4.4, { size: 24, color: "#5c6370" });
 
-    handText(4180, 395, "Dichlorobenzenes (b.p. nearly same, HUGE m.p. jump at para!):", 94.0, 3.2, { size: 28, color: "#185a94", weight: 700 });
-    handBenzene(4320, 515, 38, 98.0, 1.4); handText(4320, 570, "o- : b.p. 453 K | m.p. 256 K", 99.6, 1.8, { size: 23, align: "center" });
-    handBenzene(4600, 515, 38, 102.0, 1.4); handText(4600, 570, "m- : b.p. 446 K | m.p. 249 K", 103.6, 1.8, { size: 23, align: "center" });
-    handBenzene(4880, 515, 38, 106.0, 1.4);
-    handHighlight(4750, 600, 270, 107.6, 0.7, "#fde047");
-    handText(4880, 570, "p- : b.p. 448 K | m.p. 323 K!", 108.2, 2.0, { size: 24, color: "#b8252a", align: "center", weight: 700 });
-    handText(4600, 635, "Why p-isomer? High SYMMETRY fits tightly into crystal lattice!", 112.0, 3.8, { size: 27, color: "#1d6f42", align: "center", weight: 700 });
+    handText(4180, 395, "Dichlorobenzenes: similar b.p.; p-isomer higher m.p.", 94.0, 3.0, { size: 27, color: "#185a94", weight: 700 });
+    function addChlorine(cx, cy, r, vertex, start) {
+      var angle = -Math.PI / 2 + vertex * Math.PI / 3;
+      var ux = Math.cos(angle), uy = Math.sin(angle);
+      var x1 = cx + r * ux, y1 = cy + r * uy;
+      var x2 = x1 + 24 * ux, y2 = y1 + 24 * uy;
+      handLine(x1, y1, x2, y2, start, 0.5, { color: "#1e2430", width: 3 });
+      handText(x2 + 15 * ux, y2 + 15 * uy - 11, "Cl", start + 0.5, 0.65, { size: 19, color: "#1d6f42", weight: 700, align: "center" });
+    }
+    handBenzene(4320, 518, 36, 98.0, 1.4);
+    addChlorine(4320, 518, 36, 0, 99.4); addChlorine(4320, 518, 36, 1, 99.5);
+    handBenzene(4600, 518, 36, 102.0, 1.4);
+    addChlorine(4600, 518, 36, 0, 103.4); addChlorine(4600, 518, 36, 2, 103.5);
+    handBenzene(4880, 518, 36, 106.0, 1.4);
+    addChlorine(4880, 518, 36, 0, 107.4); addChlorine(4880, 518, 36, 3, 107.5);
+
+    handText(4320, 608, "o-Dichlorobenzene (1,2)", 109.0, 1.2, { size: 19, color: "#185a94", align: "center", weight: 700 });
+    handText(4600, 608, "m-Dichlorobenzene (1,3)", 109.0, 1.2, { size: 19, color: "#185a94", align: "center", weight: 700 });
+    handText(4880, 608, "p-Dichlorobenzene (1,4)", 109.0, 1.2, { size: 19, color: "#185a94", align: "center", weight: 700 });
+    handText(4320, 634, "b.p. 453 K", 110.2, 1.0, { size: 19, align: "center" });
+    handText(4600, 634, "b.p. 446 K", 110.2, 1.0, { size: 19, align: "center" });
+    handText(4880, 634, "b.p. 448 K", 110.2, 1.0, { size: 19, align: "center" });
+    handText(4320, 658, "m.p. 256 K", 111.2, 1.0, { size: 19, align: "center" });
+    handText(4600, 658, "m.p. 249 K", 111.2, 1.0, { size: 19, align: "center" });
+    handHighlight(4788, 676, 184, 111.5, 0.7, "#fde047");
+    handText(4880, 658, "m.p. 323 K", 112.2, 1.0, { size: 19, color: "#b8252a", align: "center", weight: 700 });
+    handText(4600, 691, "Para symmetry allows more efficient crystal-lattice packing.", 116.0, 3.2, { size: 21, color: "#1d6f42", align: "center", weight: 700 });
 
     // === SCENE 4: Density (Table 6.3) ===
     handText(800, 1870, "Density (Table 6.3)", 136.2, 1.8, { size: 42, title: true, color: "#185a94", align: "center" });

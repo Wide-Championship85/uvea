@@ -1,6 +1,7 @@
 ## 2027-01-02 — Generate and persist lecture voice cue by cue
 
 * Expanded the opt-in ?live=1 flow to generate Kore audio in clean Roman-script Hinglish and commit each completed cue WAV plus its cueAudio manifest mapping directly to the selected lecture on GitHub. The player maps each saved cue as soon as it is linked, shows the saved prefix if a later cue hits an error or quota limit, and offers playback with the remaining board sections silent. After every cue succeeds, it also saves a stitched lecture WAV with per-cue timing. Gemini and GitHub credentials stay in page memory only. Updated the lecture player and audio procedure; no live credentials or repository writes were used for verification.
+* Fixed the dichlorobenzene comparison in Haloalkanes and Haloarenes Lecture 4: the ortho, meta, and para rings now show chlorine at positions 1,2; 1,3; and 1,4, respectively. Kept the NCERT boiling/melting-point data and clarified the spoken Hinglish cue.
 
 ## 2027-01-01 — Keep lecture sections visible while audio is partial
 
