@@ -1,0 +1,56 @@
+{
+  "cues": [
+    {
+      "src": "6b35f3851a597fdc",
+      "text": "Aaj hum start kar rahe hain Unit 6, Haloalkanes and Haloarenes. Dekhiye, jab kisi aliphatic hydrocarbon R H ya aromatic hydrocarbon Ar H mein se hum hydrogen ko replace karke halogen jodte hain, minus H plus X karte hain, toh humein R X ya Ar X milta hai. Inhein hi hum haloalkanes aur haloarenes kehte hain."
+    },
+    {
+      "src": "0b12433d68f1a2dd",
+      "text": "Ab inka basic difference samajhte hain. Haloalkanes ya alkyl halides mein halogen atom ek sp3 hybridized carbon se juda hota hai. Wahi doosri taraf, haloarenes ya aryl halides mein halogen directly aromatic ring ke sp2 hybridized carbon se attached rehta hai. Yeh hybridization ka difference yaad rakhna bahut zaroori hai."
+    },
+    {
+      "src": "4ab2277206aa3c55",
+      "text": "Inke practical applications dekhte hain. Yeh compounds non-polar compounds ke liye bahut acche solvents ki tarah use hote hain. Saath hi saath, organic synthesis mein inka use starting materials ke roop mein kiya jata hai jisse naye compounds banaye ja sakein."
+    },
+    {
+      "src": "329c2a95af092590",
+      "text": "Ab kuch clinical examples yaad rakhiye. Chloramphenicol microbes se milta hai aur typhoid fever ke treatment mein kaam aata hai. Thyroxine ek iodine-containing hormone hai jiski deficiency se goiter hota hai. Chloroquine synthetic drug hai malaria ke liye. Halothane surgery mein anaesthetic ki tarah use hota hai aur fully fluorinated compounds blood substitutes ki tarah use hote hain."
+    },
+    {
+      "src": "f0c5ccbff854f540",
+      "text": "Yahan ek common trap hai jisme students confuse hote hain. Chloroquine malaria ke liye use hota hai, yaad rakhne ke liye Q se Queen mosquito connect kar lijiye, jabki Chloramphenicol typhoid ke liye hai. Ek aur baat note kijiye, yeh halogenated compounds persist karte hain environment mein kyunki soil bacteria inko break down nahi kar pate."
+    },
+    {
+      "src": "56495af1bfeffa59",
+      "text": "Section 6.1.1 mein dekhte hain classification based on number of halogen atoms. Agar ek halogen present hai jaise C2H5X, toh yeh monohaloalkane hai. Agar do halogen atoms hain jaise CH2X CH2X, toh dihaloalkane kehlayega. Aur CH2X CHX CH2X jaise cases mein teen halogens hone par trihaloalkane ya polyhalogen compound kehte hain."
+    },
+    {
+      "src": "20561f838310b227",
+      "text": "Isi tarah se aromatic ring ke case mein bhi classification hota hai. Jab ring par sirf ek halogen X laga ho, toh use Monohaloarene bolte hain. Agar do halogen atoms jude hon, toh Dihaloarene kehte hain. Aur agar teen halogen atoms lage hon jaise 1, 2, 3 positions par, toh use Trihaloarene kaha jata hai."
+    },
+    {
+      "src": "831f226d11e0be75",
+      "text": "Ab section 6.1.2 mein aate hain jahan halogen sp3 carbon se juda hota hai. Pehla category hai alkyl halides jinka formula C n H 2n plus 1 X hota hai. Isme R prime CH2 X primary yani 1 degree alkyl halide hai. R prime R double prime CH X secondary yani 2 degree hai. Aur R prime R double prime R triple prime C X tertiary yani 3 degree alkyl halide hota hai."
+    },
+    {
+      "src": "90ee89d02f6b1828",
+      "text": "Ab dekhte hain allylic halides. Yahan halogen atom ek sp3 hybridized carbon par juda hota hai jo carbon carbon double bond ke bilkul adjacent hota hai. Is carbon ko hum allylic carbon bolte hain. Yeh open chain structures mein bhi ho sakta hai aur cyclohexene ring mein bhi. Bas dhyan rakhiye ki halogen double bond ke bagal wale sp3 carbon par ho."
+    },
+    {
+      "src": "d7f9863b12c3d019",
+      "text": "Agla category hai benzylic halides. Isme halogen us sp3 carbon par laga hota hai jo directly ek aromatic ring se juda hai. Jaise C H two X primary benzylic halide hai. Yahan ek common trap yaad rakhiye. Benzylic halide hamesha primary nahi hota, yeh secondary ya tertiary bhi ho sakta hai jaise C R dash R double dash X mein."
+    },
+    {
+      "src": "c2392c2850aad096",
+      "text": "Ab aate hain classification six point one point three par jahan sp2 carbon halogen bond banta hai. Iska pehla type hai vinylic halides. Vinylic halides mein halogen directly carbon carbon double bond ke sp2 hybridized carbon se juda hota hai. Agar halogen seedhe double bond wale carbon par laga ho, toh use vinylic halide kehte hain."
+    },
+    {
+      "src": "3b45ad3f2bc18a9d",
+      "text": "Second type hai aryl halides. Yahan halogen atom directly aromatic ring ke sp2 hybridized carbon se juda hota hai. Chahe ring par simple halogen laga ho ya saath mein H three C group bhi juda ho, halogen directly aromatic ring ke carbon par hi hoga. Is direct attachment ko hum aryl halide bolte hain."
+    },
+    {
+      "src": "431c34930c24048b",
+      "text": "Confusion se bachne ke liye yeh mnemonics yaad rakhiye. Allylic versus vinylic mein A ka matlab adjacent, yaani double bond ke bagal wala sp3 carbon, aur V ka matlab very-on, yaani seedhe double bond ke sp2 carbon par. Waise hi benzylic mein sp3 carbon ek spacer hota hai jo primary, secondary ya tertiary ho sakta hai, jabki aryl mein halogen directly aromatic ring par hota hai."
+    }
+  ]
+}
