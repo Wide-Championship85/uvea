@@ -102,7 +102,7 @@ registerLecture({
   ],
   build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // Scene 1: Contact Process — Steps & Conditions (x: 230..1370, y: 110..650)
-    handHighlight(240, 118, 600, 42, 0.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 118, 600, 0.5, 0.8, "#fff3a8");
     handText(250, 125, "7.17 Sulphuric Acid — Contact Process", 0.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(250, 176, 1090, 184, 3.0, 1.4, { color: "#185a94" });
@@ -119,7 +119,7 @@ registerLecture({
     handText(285, 502, "• Practical Plant Conditions:  Pressure = 2 bar,  Temperature = 720 K,  Catalyst = V<sub>2</sub>O<sub>5</sub>", 39.0, 2.4, { color: "#1d6f42", size: 19 });
 
     // Scene 2: Fig. 7.7 Flow Diagram (x: 1630..2770, y: 110..650)
-    handHighlight(1640, 118, 600, 42, 45.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 118, 600, 45.5, 0.8, "#fff3a8");
     handText(1650, 125, "Fig. 7.7: Manufacture of H<sub>2</sub>SO<sub>4</sub>", 45.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(1650, 174, "Purification of SO<sub>2</sub> (dust & arsenic impurities removed) → Conversion → Absorption:", 48.0, 2.0, { color: "#185a94", size: 18 });
@@ -175,7 +175,7 @@ registerLecture({
     handText(1655, 534, "Flow: Burner → Dust Precipitator → Washing → Drying → As Purifier → Converter (V<sub>2</sub>O<sub>5</sub>) → Oleum", 80.5, 2.0, { color: "#222222", size: 16 });
 
     // Scene 3: Physical Properties & Ionisation (x: 3030..4170, y: 110..650)
-    handHighlight(3040, 118, 600, 42, 85.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 118, 600, 85.5, 0.8, "#fff3a8");
     handText(3050, 125, "Properties & Acid Ionisation", 85.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(3050, 176, "• Colourless, dense, oily liquid; specific gravity = 1.84 (298 K); f.p. = 283 K, b.p. = 611 K.", 88.0, 2.2, { color: "#222222", size: 18 });
@@ -193,7 +193,7 @@ registerLecture({
     handText(3088, 494, "further ionisation of HSO<sub>4</sub><sup>−</sup> is very small. Forms normal sulphates (Na<sub>2</sub>SO<sub>4</sub>) & acid sulphates (NaHSO<sub>4</sub>).", 121.5, 2.4, { color: "#222222", size: 17 });
 
     // Scene 4: Low Volatility & Dehydrating Action (x: 230..1370, y: 910..1450)
-    handHighlight(240, 918, 600, 42, 130.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 918, 600, 130.5, 0.8, "#fff3a8");
     handText(250, 925, "Low Volatility & Dehydration (Ex. 7.13)", 130.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(250, 978, 1090, 194, 133.0, 1.4, { color: "#185a94" });
@@ -210,7 +210,7 @@ registerLecture({
     handText(335, 1316, "C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>  —(H<sub>2</sub>SO<sub>4</sub>)→  12C + 11H<sub>2</sub>O", 165.0, 2.2, { color: "#b8252a", size: 20 });
 
     // Scene 5: Hot Conc. H2SO4 as Oxidising Agent (x: 1630..2770, y: 910..1450)
-    handHighlight(1640, 918, 600, 42, 170.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 918, 600, 170.5, 0.8, "#fff3a8");
     handText(1650, 925, "Hot Conc. H<sub>2</sub>SO<sub>4</sub> as Oxidising Agent", 170.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(1650, 982, "• Hot concentrated H<sub>2</sub>SO<sub>4</sub> is a moderately strong oxidising agent", 173.5, 2.0, { color: "#185a94", size: 19 });
@@ -223,7 +223,7 @@ registerLecture({
     handText(1680, 1266, "3. Carbon (non-metal):   C + 2H<sub>2</sub>SO<sub>4</sub>(conc.) → CO<sub>2</sub> + 2SO<sub>2</sub> + 2H<sub>2</sub>O", 200.5, 2.4, { color: "#1d6f42", size: 20 });
 
     // Scene 6: Uses of Sulphuric Acid (x: 3030..4170, y: 910..1450)
-    handHighlight(3040, 918, 560, 42, 210.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 918, 560, 210.5, 0.8, "#fff3a8");
     handText(3050, 925, "Uses of Sulphuric Acid (Intext 7.23)", 210.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(3050, 980, "A nation's industrial strength can be judged by the quantity of H<sub>2</sub>SO<sub>4</sub> it produces and consumes.", 213.5, 2.4, { color: "#185a94", size: 18 });

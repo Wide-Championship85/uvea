@@ -104,7 +104,7 @@ registerLecture({
   ],
   build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // Scene 1: 7.2 Dinitrogen — Preparation (x: 230..1370, y: 110..650)
-    handHighlight(240, 118, 490, 42, 0.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 118, 490, 0.5, 0.8, "#fff3a8");
     handText(250, 125, "7.2 Dinitrogen — Preparation", 0.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 178, "Commercial: Liquefaction & fractional distillation of air", 3.0, 1.8, { color: "#185a94", size: 20 });
@@ -122,7 +122,7 @@ registerLecture({
     handText(295, 530, "Example 7.3:   2NaN<sub>3</sub> → 2Na + 3N<sub>2</sub>", 32.5, 2.0, { color: "#1d6f42", size: 19 });
 
     // Scene 2: Dinitrogen — Properties & Uses (x: 1630..2770, y: 110..650)
-    handHighlight(1640, 118, 510, 42, 40.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 118, 510, 40.5, 0.8, "#fff3a8");
     handText(1650, 125, "Dinitrogen — Properties & Uses", 40.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(1650, 176, "• Colourless, odourless, tasteless, non-toxic gas; two stable isotopes: <sup>14</sup>N and <sup>15</sup>N", 43.0, 2.2, { color: "#222222", size: 18 });
@@ -143,7 +143,7 @@ registerLecture({
     handText(1670, 548, "• Liquid N<sub>2</sub>: refrigerant to preserve biological materials, food items & in cryosurgery", 78.0, 2.2, { color: "#222222", size: 17 });
 
     // Scene 3: 7.3 Ammonia — Prep & Haber's Process (x: 3030..4170, y: 110..650)
-    handHighlight(3040, 118, 560, 42, 85.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 118, 560, 85.5, 0.8, "#fff3a8");
     handText(3050, 125, "7.3 Ammonia — Prep & Haber's Process", 85.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(3050, 176, "• Decay of urea:  NH<sub>2</sub>CONH<sub>2</sub> + 2H<sub>2</sub>O → (NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub> ⇌ 2NH<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub>", 88.0, 2.2, { color: "#222222", size: 17 });
@@ -180,7 +180,7 @@ registerLecture({
     handText(3055, 568, "(Earlier catalyst: iron with molybdenum as a promoter)", 123.5, 1.2, { color: "#222222", size: 16 });
 
     // Scene 4: Ammonia — Structure & Physical Properties (x: 230..1370, y: 910..1450)
-    handHighlight(240, 918, 600, 42, 125.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 918, 600, 125.5, 0.8, "#fff3a8");
     handText(250, 925, "Ammonia — Structure & Properties", 125.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 985, "• Colourless gas with pungent odour; f.p. = 198.4 K, b.p. = 239.7 K", 128.5, 2.0, { color: "#222222", size: 18 });
@@ -194,7 +194,7 @@ registerLecture({
     handText(275, 1272, "– N–H length = 101.7 pm;  ∠HNH = 107.8°", 151.5, 1.8, { color: "#1d6f42", size: 18 });
 
     handBox(900, 995, 420, 340, 143.0, 1.4, { color: "#185a94" });
-    handCircle(1110, 1055, 28, 145.0, 1.2, { color: "#b8252a" });
+    handCircle(1110, 1055, 28, 28, 145.0, 1.2, { color: "#b8252a" });
     handText(1100, 1042, "..", 146.0, 0.8, { color: "#b8252a", size: 22 });
     handText(1100, 1108, "N", 147.0, 1.0, { color: "#185a94", size: 24 });
     handLine(1092, 1136, 995, 1222, 148.5, 1.0, { color: "#222222" });
@@ -208,7 +208,7 @@ registerLecture({
     handText(985, 1304, "Trigonal Pyramidal NH<sub>3</sub>", 157.0, 1.5, { color: "#185a94", size: 18 });
 
     // Scene 5: Ammonia — Salts & Hydroxide Precipitation (x: 1630..2770, y: 910..1450)
-    handHighlight(1640, 918, 620, 42, 165.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 918, 620, 165.5, 0.8, "#fff3a8");
     handText(1650, 925, "Ammonia — Salts & Precipitation", 165.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(1650, 985, "1. Forms ammonium salts with acids:  e.g., NH<sub>4</sub>Cl, (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>", 169.0, 2.2, { color: "#185a94", size: 20 });
@@ -224,7 +224,7 @@ registerLecture({
     handText(1680, 1322, "(Balanced from NCERT: FeCl<sub>3</sub> + NH<sub>4</sub>OH → Fe<sub>2</sub>O<sub>3</sub>·xH<sub>2</sub>O + NH<sub>4</sub>Cl)", 203.0, 1.8, { color: "#222222", size: 16 });
 
     // Scene 6: Ammonia — Lewis Base Complexes & Uses (x: 3030..4170, y: 910..1450)
-    handHighlight(3040, 918, 600, 42, 210.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 918, 600, 210.5, 0.8, "#fff3a8");
     handText(3050, 925, "Ammonia — Lewis Base & Uses", 210.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(3050, 976, 1090, 86, 213.0, 1.3, { color: "#185a94" });

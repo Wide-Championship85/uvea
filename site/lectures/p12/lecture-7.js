@@ -104,7 +104,7 @@ registerLecture({
   ],
   build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // Scene 1: 7.8.1 Phosphorus Trichloride (x: 230..1370, y: 110..650)
-    handHighlight(240, 118, 560, 42, 0.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 118, 560, 0.5, 0.8, "#fff3a8");
     handText(250, 125, "7.8.1 Phosphorus Trichloride (PCl<sub>3</sub>)", 0.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 174, "Phosphorus halides:  PX<sub>3</sub> (X = F, Cl, Br, I)  and  PX<sub>5</sub> (X = F, Cl, Br)", 2.8, 2.0, { color: "#185a94", size: 18 });
@@ -123,7 +123,7 @@ registerLecture({
 
     // Pyramidal PCl3 diagram (x: 980..1345, y: 205..540)
     handBox(980, 205, 365, 335, 32.0, 1.3, { color: "#185a94" });
-    handCircle(1162, 260, 26, 33.5, 1.0, { color: "#b8252a" });
+    handCircle(1162, 260, 26, 26, 33.5, 1.0, { color: "#b8252a" });
     handText(1152, 246, "..", 34.2, 0.6, { color: "#b8252a", size: 20 });
     handText(1154, 305, "P", 34.8, 0.6, { color: "#185a94", size: 22 });
     handLine(1144, 332, 1055, 420, 35.6, 0.7, { color: "#222222" });
@@ -135,7 +135,7 @@ registerLecture({
     handText(1038, 495, "Pyramidal PCl<sub>3</sub> (sp<sup>3</sup>)", 39.0, 0.9, { color: "#185a94", size: 17 });
 
     // Scene 2: 7.8.2 PCl5 — Prep, Hydrolysis & Heating (x: 1630..2770, y: 110..650)
-    handHighlight(1640, 118, 600, 42, 40.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 118, 600, 40.5, 0.8, "#fff3a8");
     handText(1650, 125, "7.8.2 PCl<sub>5</sub> — Prep, Hydrolysis & Reactions", 40.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(1650, 176, "Preparation (yellowish white powder):", 43.0, 1.5, { color: "#185a94", size: 19 });
@@ -155,7 +155,7 @@ registerLecture({
     handText(1650, 558, "Uses: Synthesis of organic compounds such as C<sub>2</sub>H<sub>5</sub>Cl and CH<sub>3</sub>COCl.", 79.5, 2.0, { color: "#222222", size: 17 });
 
     // Scene 3: Structure of PCl5 (x: 3030..4170, y: 110..650)
-    handHighlight(3040, 118, 530, 42, 85.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 118, 530, 85.5, 0.8, "#fff3a8");
     handText(3050, 125, "Structure of PCl<sub>5</sub> (Example 7.8)", 85.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(3050, 185, 560, 385, 88.0, 1.4, { color: "#b8252a" });
@@ -191,7 +191,7 @@ registerLecture({
     handText(3675, 528, "Axial (240 pm) > Equatorial (202 pm)", 115.5, 1.4, { color: "#185a94", size: 17 });
 
     // Scene 4: 7.9 Oxoacids of Phosphorus — Table 7.5 (x: 230..1370, y: 910..1450)
-    handHighlight(240, 918, 600, 42, 120.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 918, 600, 120.5, 0.8, "#fff3a8");
     handText(250, 925, "7.9 Oxoacids of Phosphorus (Table 7.5)", 120.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 972, "Tetrahedral P; all contain ≥1 P=O and ≥1 P–OH; lower ox. states (<+5) have either P–P or P–H, not both.", 123.0, 2.4, { color: "#185a94", size: 17 });
@@ -248,7 +248,7 @@ registerLecture({
     handText(265, 1356, "*Exists in polymeric forms only; characteristic bonds of (HPO<sub>3</sub>)<sub>3</sub> are given.", 156.0, 1.6, { color: "#b8252a", size: 14 });
 
     // Scene 5: Fig. 7.4 Structures of Oxoacids (x: 1630..2770, y: 910..1450)
-    handHighlight(1640, 918, 600, 42, 165.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 918, 600, 165.5, 0.8, "#fff3a8");
     handText(1650, 925, "Fig. 7.4: Structures of Oxoacids", 165.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     // 1. H3PO4 (x: 1650..1890, y: 978..1178)
@@ -336,7 +336,7 @@ registerLecture({
     handText(2235, 1318, "(Linear chain of alternating P and O atoms with =O and –OH on each P)", 208.5, 1.4, { color: "#222222", size: 14 });
 
     // Scene 6: Disproportionation, Reducing Power & Basicity (x: 3030..4170, y: 910..1450)
-    handHighlight(3040, 918, 630, 42, 210.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 918, 630, 210.5, 0.8, "#fff3a8");
     handText(3050, 925, "Disproportionation, Reducing Power & Basicity", 210.8, 1.5, { title: true, color: "#185a94", size: 26 });
 
     handBox(3050, 976, 1090, 94, 213.0, 1.3, { color: "#185a94" });

@@ -102,7 +102,7 @@ registerLecture({
   ],
   build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // Scene 1: Lab & Ostwald's Process (x: 230..1370, y: 110..650)
-    handHighlight(240, 118, 530, 42, 0.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 118, 530, 0.5, 0.8, "#fff3a8");
     handText(250, 125, "7.5 Nitric Acid — Preparation", 0.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 175, "Oxoacids of N:  H<sub>2</sub>N<sub>2</sub>O<sub>2</sub> (hyponitrous),  HNO<sub>2</sub> (nitrous),  HNO<sub>3</sub> (nitric — most important)", 3.0, 2.2, { color: "#185a94", size: 18 });
@@ -121,7 +121,7 @@ registerLecture({
     handText(270, 532, "• Further concentration to 98% achieved by dehydration with concentrated H<sub>2</sub>SO<sub>4</sub>.", 38.0, 2.4, { color: "#185a94", size: 18 });
 
     // Scene 2: Properties & Planar Structure of HNO3 (x: 1630..2770, y: 110..650)
-    handHighlight(1640, 118, 590, 42, 45.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 118, 590, 45.5, 0.8, "#fff3a8");
     handText(1650, 125, "Properties & Structure of HNO<sub>3</sub>", 45.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(1650, 185, "• Colourless liquid:  f.p. = 231.4 K,  b.p. = 355.6 K", 48.0, 2.0, { color: "#222222", size: 19 });
@@ -153,7 +153,7 @@ registerLecture({
     handText(2295, 518, "(Planar molecule in gas phase)", 80.0, 1.2, { color: "#222222", size: 16 });
 
     // Scene 3: Oxidising Action on Metals & Passivity (x: 3030..4170, y: 110..650)
-    handHighlight(3040, 118, 620, 42, 85.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 118, 620, 85.5, 0.8, "#fff3a8");
     handText(3050, 125, "Oxidising Action on Metals & Passivity", 85.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(3050, 176, "Conc. HNO<sub>3</sub> attacks most metals EXCEPT noble metals (e.g., Au, Pt). Products depend on concentration, T & metal.", 88.0, 2.5, { color: "#b8252a", size: 17 });
@@ -173,7 +173,7 @@ registerLecture({
     handText(3070, 520, "Some metals (e.g., Cr, Al) do not dissolve in concentrated HNO<sub>3</sub> due to formation of a passive oxide film.", 124.0, 2.4, { color: "#222222", size: 18 });
 
     // Scene 4: Oxidising Action on Non-Metals (x: 230..1370, y: 910..1450)
-    handHighlight(240, 918, 560, 42, 130.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 918, 560, 130.5, 0.8, "#fff3a8");
     handText(250, 925, "Oxidising Action on Non-Metals", 130.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 982, "Concentrated HNO<sub>3</sub> oxidises non-metals and their compounds (liberating NO<sub>2</sub> + H<sub>2</sub>O):", 133.5, 2.2, { color: "#185a94", size: 19 });
@@ -192,7 +192,7 @@ registerLecture({
     handText(540, 1278, "P<sub>4</sub> + 20HNO<sub>3</sub> → 4H<sub>3</sub>PO<sub>4</sub> + 20NO<sub>2</sub> + 4H<sub>2</sub>O", 162.0, 2.4, { color: "#1d6f42", size: 19 });
 
     // Scene 5: Brown Ring Test for Nitrates (x: 1630..2770, y: 910..1450)
-    handHighlight(1640, 918, 530, 42, 170.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 918, 530, 170.5, 0.8, "#fff3a8");
     handText(1650, 925, "Brown Ring Test for Nitrates", 170.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(1650, 982, "Principle: Fe<sup>2+</sup> reduces NO<sub>3</sub><sup>−</sup> to NO, which reacts with Fe<sup>2+</sup> to form a brown complex.", 173.5, 2.2, { color: "#185a94", size: 18 });
@@ -214,7 +214,7 @@ registerLecture({
     handLine(2495, 1315, 2595, 1315, 190.0, 0.8, { color: "#222222" });
     handText(2504, 1110, "NO<sub>3</sub><sup>−</sup> +", 192.0, 1.0, { color: "#185a94", size: 15 });
     handText(2504, 1134, "FeSO<sub>4</sub>", 193.0, 1.0, { color: "#185a94", size: 15 });
-    handHighlight(2497, 1178, 96, 22, 195.0, 0.8, { color: "#b86b35" });
+    handHighlight(2497, 1178, 96, 195.0, 0.8, "#b86b35");
     handArrow(2650, 1189, 2600, 1189, 197.0, 0.8, { color: "#b8252a" });
     handText(2654, 1174, "Brown", 198.0, 0.9, { color: "#b8252a", size: 15 });
     handText(2654, 1196, "ring", 198.8, 0.9, { color: "#b8252a", size: 15 });
@@ -222,7 +222,7 @@ registerLecture({
     handText(2504, 1268, "H<sub>2</sub>SO<sub>4</sub>", 202.0, 1.0, { color: "#222222", size: 15 });
 
     // Scene 6: Uses of Nitric Acid & Exam Summary (x: 3030..4170, y: 910..1450)
-    handHighlight(3040, 918, 560, 42, 215.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 918, 560, 215.5, 0.8, "#fff3a8");
     handText(3050, 925, "Uses of HNO<sub>3</sub> & Exam Summary", 215.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(3050, 980, 1090, 215, 218.0, 1.4, { color: "#185a94" });

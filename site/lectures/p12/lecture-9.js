@@ -101,7 +101,7 @@ registerLecture({
   ],
   build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // Scene 1: 7.11 Dioxygen — Preparation (x: 230..1370, y: 110..650)
-    handHighlight(240, 118, 560, 42, 0.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 118, 560, 0.5, 0.8, "#fff3a8");
     handText(250, 125, "7.11 Dioxygen — Preparation", 0.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 176, "Laboratory Methods:", 2.8, 1.4, { color: "#185a94", size: 19 });
@@ -121,7 +121,7 @@ registerLecture({
     handText(285, 544, "• From air: remove CO<sub>2</sub> & H<sub>2</sub>O vapour → liquefy & fractionally distil → N<sub>2</sub> and O<sub>2</sub>.", 38.0, 2.4, { color: "#1d6f42", size: 18 });
 
     // Scene 2: Dioxygen — Properties, Reactions & Uses (x: 1630..2770, y: 110..650)
-    handHighlight(1640, 118, 600, 42, 45.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 118, 600, 45.5, 0.8, "#fff3a8");
     handText(1650, 125, "Dioxygen — Properties, Reactions & Uses", 45.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(1650, 174, "• Colourless, odourless gas; solubility 3.08 cm<sup>3</sup>/100 cm<sup>3</sup> H<sub>2</sub>O (293 K); liquefies 90 K, freezes 55 K; isotopes: <sup>16</sup>O, <sup>17</sup>O, <sup>18</sup>O.", 48.0, 2.5, { color: "#222222", size: 16 });
@@ -139,7 +139,7 @@ registerLecture({
     handText(1710, 530, "cylinders, and combustion of fuels (e.g., hydrazines in liquid O<sub>2</sub>) for rocket thrust.", 84.5, 2.0, { color: "#222222", size: 16 });
 
     // Scene 3: 7.12 Simple Oxides — Classification (x: 3030..4170, y: 110..650)
-    handHighlight(3040, 118, 560, 42, 90.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 118, 560, 90.5, 0.8, "#fff3a8");
     handText(3050, 125, "7.12 Simple Oxides — Classification", 90.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(3050, 174, "Oxides: Simple (MgO, Al<sub>2</sub>O<sub>3</sub>)  or  Mixed (Pb<sub>3</sub>O<sub>4</sub>, Fe<sub>3</sub>O<sub>4</sub>)", 93.0, 2.0, { color: "#185a94", size: 18 });
@@ -160,7 +160,7 @@ registerLecture({
     handText(3070, 536, "4. Neutral Oxides (neither acidic nor basic):  CO,  NO,  and  N<sub>2</sub>O", 128.5, 2.0, { color: "#b8252a", size: 19 });
 
     // Scene 4: 7.13 Ozone — Preparation & Instability (x: 230..1370, y: 910..1450)
-    handHighlight(240, 918, 560, 42, 135.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 918, 560, 135.5, 0.8, "#fff3a8");
     handText(250, 925, "7.13 Ozone — Prep & Instability", 135.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 980, "• Allotrope of O; formed ~20 km up from O<sub>2</sub> in sunlight → ozone layer shields earth from UV radiations.", 138.0, 2.2, { color: "#185a94", size: 18 });
@@ -178,7 +178,7 @@ registerLecture({
     handText(270, 1298, "Both reinforce → large negative ΔG → high concentrations can be dangerously explosive!", 169.5, 2.2, { color: "#b8252a", size: 18 });
 
     // Scene 5: Ozone — Oxidising Power & Estimation (x: 1630..2770, y: 910..1450)
-    handHighlight(1640, 918, 590, 42, 175.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 918, 590, 175.5, 0.8, "#fff3a8");
     handText(1650, 925, "Ozone — Oxidising Power & Estimation", 175.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(1650, 982, 1090, 195, 178.0, 1.4, { color: "#1d6f42" });
@@ -193,7 +193,7 @@ registerLecture({
     handText(1670, 1288, "2. Liberated I<sub>2</sub> is titrated against a standard solution of sodium thiosulphate (Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>).", 209.0, 2.4, { color: "#1d6f42", size: 18 });
 
     // Scene 6: Ozone — Structure, Depletion & Uses (x: 3030..4170, y: 910..1450)
-    handHighlight(3040, 918, 560, 42, 220.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 918, 560, 220.5, 0.8, "#fff3a8");
     handText(3050, 925, "Ozone — Structure, Depletion & Uses", 220.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(3050, 978, 1090, 178, 222.5, 1.4, { color: "#185a94" });

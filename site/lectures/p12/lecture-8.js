@@ -104,7 +104,7 @@ registerLecture({
   ],
   build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // Scene 1: 7.10 Group 16 — Chalcogens & Occurrence (x: 230..1370, y: 110..650)
-    handHighlight(240, 118, 600, 42, 0.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 118, 600, 0.5, 0.8, "#fff3a8");
     handText(250, 125, "7.10 Group 16 — Chalcogens & Occurrence", 0.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 176, "Members: O, S, Se, Te, Po, Lv — called chalcogens (Greek: brass; Cu minerals contain O/S).", 3.0, 2.4, { color: "#185a94", size: 18 });
@@ -124,7 +124,7 @@ registerLecture({
     handText(270, 548, "Very small amount produced & half-life is a small fraction of 1 second (limits study).", 38.0, 2.2, { color: "#b8252a", size: 17 });
 
     // Scene 2: Table 7.6 & Periodic Trends (x: 1630..2770, y: 110..650)
-    handHighlight(1640, 118, 560, 42, 45.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 118, 560, 45.5, 0.8, "#fff3a8");
     handText(1650, 125, "Table 7.6 & Trends (7.10.2–7.10.7)", 45.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(1650, 174, 1090, 152, 48.0, 1.4, { color: "#185a94" });
@@ -176,7 +176,7 @@ registerLecture({
     handText(1650, 552, "• Large m.p./b.p. jump from O to S is due to atomicity: O<sub>2</sub> (diatomic) vs S<sub>8</sub> (polyatomic).", 81.5, 2.4, { color: "#1d6f42", size: 17 });
 
     // Scene 3: Oxidation States & Anomalous Oxygen (x: 3030..4170, y: 110..650)
-    handHighlight(3040, 118, 600, 42, 90.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 118, 600, 90.5, 0.8, "#fff3a8");
     handText(3050, 125, "Oxidation States & Anomalous Oxygen", 90.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(3050, 178, "• Stability of −2 state decreases down group (Po hardly shows −2).", 93.5, 2.0, { color: "#222222", size: 18 });
@@ -195,7 +195,7 @@ registerLecture({
     handText(3088, 532, "other elements expand valence shells beyond 4.", 126.5, 1.8, { color: "#222222", size: 17 });
 
     // Scene 4: Hydrides H2E & Table 7.7 (x: 230..1370, y: 910..1450)
-    handHighlight(240, 918, 490, 42, 130.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 918, 490, 130.5, 0.8, "#fff3a8");
     handText(250, 925, "7.10.8(i) Hydrides H<sub>2</sub>E & Table 7.7", 130.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(250, 976, 1090, 182, 133.0, 1.4, { color: "#185a94" });
@@ -239,7 +239,7 @@ registerLecture({
     handText(270, 1332, "Due to small size and high EN of O, H<sub>2</sub>O molecules associate via hydrogen bonding (absent in H<sub>2</sub>S).", 166.5, 2.4, { color: "#222222", size: 17 });
 
     // Scene 5: Reactivity with Oxygen & Halogens (x: 1630..2770, y: 910..1450)
-    handHighlight(1640, 918, 600, 42, 175.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 918, 600, 175.5, 0.8, "#fff3a8");
     handText(1650, 925, "Reactivity with Oxygen & Halogens", 175.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(1650, 976, 1090, 124, 178.0, 1.3, { color: "#185a94" });
@@ -256,7 +256,7 @@ registerLecture({
     handText(1690, 1312, "Disproportionation:   2Se<sub>2</sub>Cl<sub>2</sub> → SeCl<sub>4</sub> + 3Se", 211.5, 2.0, { color: "#1d6f42", size: 18 });
 
     // Scene 6: Shapes of SF6 & SF4 + Exam Traps Recap (x: 3030..4170, y: 910..1450)
-    handHighlight(3040, 918, 610, 42, 215.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 918, 610, 215.5, 0.8, "#fff3a8");
     handText(3050, 925, "Shapes of SF<sub>6</sub> & SF<sub>4</sub> + Traps Recap", 215.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     // SF6 Octahedral (x: 3050..3560, y: 980..1210)
@@ -285,7 +285,7 @@ registerLecture({
     handLine(3850, 1098, 3850, 1142, 233.3, 0.5, { color: "#222222" });
     handLine(3864, 1078, 3926, 1054, 233.8, 0.5, { color: "#222222" });
     handLine(3864, 1090, 3926, 1114, 234.3, 0.5, { color: "#222222" });
-    handCircle(3790, 1084, 22, 234.8, 0.8, { color: "#b8252a" });
+    handCircle(3790, 1084, 22, 22, 234.8, 0.8, { color: "#b8252a" });
     handText(3782, 1072, "..", 235.4, 0.4, { color: "#b8252a", size: 18 });
     handText(3844, 1004, "F", 235.8, 0.4, { color: "#1d6f42", size: 16 });
     handText(3844, 1144, "F", 236.1, 0.4, { color: "#1d6f42", size: 16 });

@@ -100,7 +100,7 @@ registerLecture({
   ],
   build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // Scene 1: 7.19 Chlorine — Discovery, Prep & Manufacture (x: 230..1370, y: 110..650)
-    handHighlight(240, 118, 600, 42, 0.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 118, 600, 0.5, 0.8, "#fff3a8");
     handText(250, 125, "7.19 Chlorine — Prep & Manufacture", 0.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 174, "Discovered by Scheele (1774: HCl + MnO<sub>2</sub>); Davy (1810) named it chlorine (Greek chloros = greenish yellow).", 3.0, 2.2, { color: "#185a94", size: 17 });
@@ -118,7 +118,7 @@ registerLecture({
     handText(285, 526, "(ii) Electrolytic Process: Electrolysis of brine (conc. NaCl) → Cl<sub>2</sub> is liberated at ANODE.", 36.5, 2.4, { color: "#b8252a", size: 18 });
 
     // Scene 2: Chlorine — Elements, Alkalies & Bleaching Powder (x: 1630..2770, y: 110..650)
-    handHighlight(1640, 118, 600, 42, 45.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 118, 600, 45.5, 0.8, "#fff3a8");
     handText(1650, 125, "Chlorine — Reactions & Alkalies (Ex. 7.17)", 45.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(1650, 172, "Greenish yellow gas, pungent suffocating odour, 2–5× heavier than air; liquid b.p. 239 K; soluble in H<sub>2</sub>O.", 47.5, 2.2, { color: "#222222", size: 16 });
@@ -137,7 +137,7 @@ registerLecture({
     handText(1685, 514, "• Saturated: CH<sub>4</sub> + Cl<sub>2</sub> —(UV)→ CH<sub>3</sub>Cl + HCl   |   Unsaturated: C<sub>2</sub>H<sub>4</sub> + Cl<sub>2</sub> —(Room T)→ C<sub>2</sub>H<sub>4</sub>Cl<sub>2</sub>", 83.5, 2.4, { color: "#222222", size: 16 });
 
     // Scene 3: Chlorine — Oxidation, Bleaching & Uses (x: 3030..4170, y: 110..650)
-    handHighlight(3040, 118, 600, 42, 90.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 118, 600, 90.5, 0.8, "#fff3a8");
     handText(3050, 125, "Chlorine — Oxidation, Bleaching & Uses", 90.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(3050, 174, "Cl<sub>2</sub> water loses yellow colour on standing (forms HCl + HOCl; HOCl gives nascent O → oxidising & bleaching).", 92.8, 2.4, { color: "#185a94", size: 16 });
@@ -157,7 +157,7 @@ registerLecture({
     handText(3070, 540, "• Intext 7.30 (Poisonous gases): Phosgene (COCl<sub>2</sub>), Tear gas (CCl<sub>3</sub>NO<sub>2</sub>), Mustard gas (ClCH<sub>2</sub>CH<sub>2</sub>SCH<sub>2</sub>CH<sub>2</sub>Cl).", 127.0, 2.4, { color: "#b8252a", size: 16 });
 
     // Scene 4: 7.20 Hydrogen Chloride — Prep & Properties (x: 230..1370, y: 910..1450)
-    handHighlight(240, 918, 600, 42, 135.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 918, 600, 135.5, 0.8, "#fff3a8");
     handText(250, 925, "7.20 Hydrogen Chloride — Prep & Properties", 135.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 978, "Prepared by Glauber (1648); Davy (1810) showed it is a compound of H and Cl.", 138.0, 2.0, { color: "#185a94", size: 18 });
@@ -174,7 +174,7 @@ registerLecture({
     handText(285, 1298, "• With ammonia (dense white fumes):   NH<sub>3</sub> + HCl → NH<sub>4</sub>Cl", 170.0, 2.2, { color: "#185a94", size: 19 });
 
     // Scene 5: Aqua Regia, Salt Decomposition & Ex. 7.18 (x: 1630..2770, y: 910..1450)
-    handHighlight(1640, 918, 600, 42, 180.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 918, 600, 180.5, 0.8, "#fff3a8");
     handText(1650, 925, "Aqua Regia, Salts & Example 7.18", 180.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(1650, 976, 1090, 132, 183.0, 1.3, { color: "#185a94" });
@@ -192,7 +192,7 @@ registerLecture({
     handText(1670, 1314, "Fe + 2HCl → FeCl<sub>2</sub> + H<sub>2</sub>.   Liberation of hydrogen prevents the formation of ferric chloride.", 215.5, 2.2, { color: "#222222", size: 18 });
 
     // Scene 6: Uses of HCl & Key Exam Traps Recap (x: 3030..4170, y: 910..1450)
-    handHighlight(3040, 918, 600, 42, 225.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 918, 600, 225.5, 0.8, "#fff3a8");
     handText(3050, 925, "Uses of HCl & Exam Traps Recap", 225.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(3050, 980, 1090, 165, 228.0, 1.4, { color: "#185a94" });

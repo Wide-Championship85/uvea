@@ -100,7 +100,7 @@ registerLecture({
   ],
   build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // Scene 1: Table 7.3 Lower Oxides (x: 230..1370, y: 110..650)
-    handHighlight(240, 118, 600, 42, 0.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 118, 600, 0.5, 0.8, "#fff3a8");
     handText(250, 125, "7.4 Oxides of Nitrogen — Lower Oxides", 0.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(250, 178, 1090, 126, 3.0, 1.3, { color: "#185a94" });
@@ -119,7 +119,7 @@ registerLecture({
     handText(290, 558, "Nature: Blue solid, acidic", 37.5, 1.8, { color: "#222222", size: 18 });
 
     // Scene 2: Table 7.3 Higher Oxides & Example 7.5 (x: 1630..2770, y: 110..650)
-    handHighlight(1640, 118, 600, 42, 45.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 118, 600, 45.5, 0.8, "#fff3a8");
     handText(1650, 125, "7.4 Higher Oxides & Dimerisation", 45.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(1650, 175, 1090, 100, 48.0, 1.2, { color: "#185a94" });
@@ -140,7 +140,7 @@ registerLecture({
     handText(1670, 580, "stable N<sub>2</sub>O<sub>4</sub> molecule with an even number of electrons.", 81.5, 2.0, { color: "#1d6f42", size: 17 });
 
     // Scene 3: Table 7.4 N2O & NO (x: 3030..4170, y: 110..650)
-    handHighlight(3040, 118, 560, 42, 90.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 118, 560, 90.5, 0.8, "#fff3a8");
     handText(3050, 125, "Table 7.4: Structures of N<sub>2</sub>O & NO", 90.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(3050, 178, 1090, 200, 93.0, 1.4, { color: "#185a94" });
@@ -161,7 +161,7 @@ registerLecture({
     handText(3260, 546, "115 pm", 124.5, 1.4, { color: "#1d6f42", size: 18 });
 
     // Scene 4: Table 7.4 N2O3 (x: 230..1370, y: 910..1450)
-    handHighlight(240, 918, 520, 42, 135.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 918, 520, 135.5, 0.8, "#fff3a8");
     handText(250, 925, "Table 7.4: Structure of N<sub>2</sub>O<sub>3</sub>", 135.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(250, 980, 530, 355, 138.0, 1.4, { color: "#185a94" });
@@ -211,7 +211,7 @@ registerLecture({
     handText(250, 1362, "Note: N<sub>2</sub>O<sub>3</sub> is planar with a long N–N bond (186 pm) between NO and NO<sub>2</sub> units.", 173.2, 1.4, { color: "#222222", size: 18 });
 
     // Scene 5: Table 7.4 NO2 & N2O4 (x: 1630..2770, y: 910..1450)
-    handHighlight(1640, 918, 560, 42, 175.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 918, 560, 175.5, 0.8, "#fff3a8");
     handText(1650, 925, "Table 7.4: Structures of NO<sub>2</sub> & N<sub>2</sub>O<sub>4</sub>", 175.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(1650, 980, 1090, 185, 178.0, 1.4, { color: "#185a94" });
@@ -243,7 +243,7 @@ registerLecture({
     handText(2180, 1342, "Shape: Planar", 212.5, 1.2, { color: "#222222", size: 18 });
 
     // Scene 6: Table 7.4 N2O5 & Covalence (x: 3030..4170, y: 910..1450)
-    handHighlight(3040, 918, 590, 42, 215.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 918, 590, 215.5, 0.8, "#fff3a8");
     handText(3050, 925, "Table 7.4: N<sub>2</sub>O<sub>5</sub> & Covalence of N", 215.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(3050, 978, 1090, 148, 218.0, 1.4, { color: "#185a94" });

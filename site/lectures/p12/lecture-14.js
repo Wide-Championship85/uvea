@@ -101,7 +101,7 @@ registerLecture({
   ],
   build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // Scene 1: 7.21 Oxoacids of Halogens (x: 230..1370, y: 110..650)
-    handHighlight(240, 118, 560, 42, 0.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 118, 560, 0.5, 0.8, "#fff3a8");
     handText(250, 125, "7.21 Oxoacids of Halogens (Table 7.10)", 0.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(250, 174, 1090, 72, 3.0, 1.2, { color: "#b8252a" });
@@ -145,7 +145,7 @@ registerLecture({
     handText(1090, 496, "HOIO<sub>3</sub> (periodic)", 29.0, 1.0, { color: "#1d6f42", size: 15 });
 
     // Scene 2: Fig. 7.8 Structures of Oxoacids of Chlorine (x: 1630..2770, y: 110..650)
-    handHighlight(1640, 118, 610, 42, 40.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 118, 610, 40.5, 0.8, "#fff3a8");
     handText(1650, 125, "Fig. 7.8: Oxoacids of Chlorine", 40.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     // 1. HOCl (top-left)
@@ -197,7 +197,7 @@ registerLecture({
     handText(2526, 542, "O", 74.0, 0.5, { color: "#b8252a", size: 17 });
 
     // Scene 3: 7.22 Interhalogen Compounds — Types & Prep (x: 3030..4170, y: 110..650)
-    handHighlight(3040, 118, 610, 42, 80.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 118, 610, 80.5, 0.8, "#fff3a8");
     handText(3050, 125, "7.22 Interhalogens — Types & Prep", 80.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(3050, 176, "General types:  XX′,  XX′<sub>3</sub>,  XX′<sub>5</sub>,  XX′<sub>7</sub>   (X = larger, more electropositive halogen; X′ = smaller halogen).", 83.0, 2.4, { color: "#185a94", size: 17 });
@@ -213,7 +213,7 @@ registerLecture({
     handText(3085, 506, "• Br<sub>2</sub> + 5F<sub>2</sub> (excess)      →  2BrF<sub>5</sub>", 116.5, 2.0, { color: "#1d6f42", size: 18 });
 
     // Scene 4: Table 7.11 Properties of Interhalogens (x: 230..1370, y: 910..1450)
-    handHighlight(240, 918, 600, 42, 125.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 918, 600, 125.5, 0.8, "#fff3a8");
     handText(250, 925, "Table 7.11: Properties of Interhalogens", 125.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 972, "All are covalent & diamagnetic; volatile solids/liquids at 298 K (except ClF gas); m.p./b.p. slightly higher than expected.", 128.0, 2.4, { color: "#185a94", size: 16 });
@@ -250,7 +250,7 @@ registerLecture({
     handText(268, 1318, "Notes: <sup>a</sup>Very unstable;  <sup>b</sup>Pure solid known at room T;  <sup>c</sup>Dimerises as Cl-bridged dimer (I<sub>2</sub>Cl<sub>6</sub>).", 165.5, 2.2, { color: "#b8252a", size: 15 });
 
     // Scene 5: Reactivity, Hydrolysis & Intext 7.31 (x: 1630..2770, y: 910..1450)
-    handHighlight(1640, 918, 570, 42, 170.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 918, 570, 170.5, 0.8, "#fff3a8");
     handText(1650, 925, "Reactivity, Hydrolysis & Intext 7.31", 170.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(1650, 980, 1090, 128, 173.0, 1.3, { color: "#b8252a" });
@@ -266,7 +266,7 @@ registerLecture({
     handText(1690, 1294, "XX′ → hypohalite (OX<sup>−</sup>)   |   XX′<sub>3</sub> → halite   |   XX′<sub>5</sub> → halate   |   XX′<sub>7</sub> → perhalate", 203.5, 2.4, { color: "#185a94", size: 17 });
 
     // Scene 6: VSEPR Shape of BrF3 & Uses (x: 3030..4170, y: 910..1450)
-    handHighlight(3040, 918, 560, 42, 210.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 918, 560, 210.5, 0.8, "#fff3a8");
     handText(3050, 925, "VSEPR Shape of BrF<sub>3</sub> (Ex. 7.19) & Uses", 210.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(3050, 976, 680, 260, 213.0, 1.4, { color: "#185a94" });
@@ -287,9 +287,9 @@ registerLecture({
     handText(3915, 1188, "F", 229.2, 0.5, { color: "#1d6f42", size: 20 });
     handLine(3954, 1104, 4050, 1104, 230.0, 0.6, { color: "#222222" });
     handText(4058, 1094, "F", 230.8, 0.5, { color: "#1d6f42", size: 20 });
-    handCircle(3848, 1068, 22, 231.6, 0.7, { color: "#b8252a" });
+    handCircle(3848, 1068, 22, 22, 231.6, 0.7, { color: "#b8252a" });
     handText(3840, 1056, "..", 232.2, 0.4, { color: "#b8252a", size: 18 });
-    handCircle(3848, 1140, 22, 232.8, 0.7, { color: "#b8252a" });
+    handCircle(3848, 1140, 22, 22, 232.8, 0.7, { color: "#b8252a" });
     handText(3840, 1128, "..", 233.4, 0.4, { color: "#b8252a", size: 18 });
 
     handBox(3050, 1252, 1090, 124, 236.5, 1.4, { color: "#1d6f42" });

@@ -103,7 +103,7 @@ registerLecture({
   ],
   build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // Scene 1: 7.14 Sulphur — Rhombic (α) & Monoclinic (β) (x: 230..1370, y: 110..650)
-    handHighlight(240, 118, 600, 42, 0.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 118, 600, 0.5, 0.8, "#fff3a8");
     handText(250, 125, "7.14 Sulphur — Rhombic (α) & Monoclinic (β)", 0.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(250, 178, 1090, 136, 3.0, 1.3, { color: "#185a94" });
@@ -121,7 +121,7 @@ registerLecture({
     handText(350, 542, "α-Sulphur (Rhombic, < 369 K)   ⇌(369 K)   β-Sulphur (Monoclinic, > 369 K)", 35.0, 2.4, { color: "#185a94", size: 19 });
 
     // Scene 2: Fig. 7.5 S8 Crown, S6 Chair & S2 (x: 1630..2770, y: 110..650)
-    handHighlight(1640, 118, 600, 42, 45.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 118, 600, 45.5, 0.8, "#fff3a8");
     handText(1650, 125, "Fig. 7.5: S<sub>8</sub> Crown, S<sub>6</sub> Chair & S<sub>2</sub>", 45.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     // Fig. 7.5(a) Crown S8 (x: 1650..2175, y: 178..435)
@@ -168,7 +168,7 @@ registerLecture({
     handText(1670, 534, "like O<sub>2</sub>, and hence exhibits paramagnetism.", 79.0, 2.0, { color: "#1d6f42", size: 18 });
 
     // Scene 3: 7.15 Sulphur Dioxide — Prep & Alkali Reactions (x: 3030..4170, y: 110..650)
-    handHighlight(3040, 118, 590, 42, 85.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 118, 590, 85.5, 0.8, "#fff3a8");
     handText(3050, 125, "7.15 Sulphur Dioxide — Prep & Reactions", 85.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(3050, 174, "Preparation:", 87.8, 1.2, { color: "#185a94", size: 19 });
@@ -185,7 +185,7 @@ registerLecture({
     handText(3070, 516, "• Catalytic oxidation:   2SO<sub>2</sub>(g) + O<sub>2</sub>(g) —(V<sub>2</sub>O<sub>5</sub>)→ 2SO<sub>3</sub>(g)", 120.0, 2.0, { color: "#1d6f42", size: 18 });
 
     // Scene 4: SO2 — Reducing Action, Structure & Uses (x: 230..1370, y: 910..1450)
-    handHighlight(240, 918, 600, 42, 125.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 918, 600, 125.5, 0.8, "#fff3a8");
     handText(250, 925, "SO<sub>2</sub> — Reducing Action, Structure & Uses", 125.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(250, 976, 1090, 148, 128.0, 1.4, { color: "#1d6f42" });
@@ -203,7 +203,7 @@ registerLecture({
     handText(250, 1318, "preservative; manufacturing H<sub>2</sub>SO<sub>4</sub>, NaHSO<sub>3</sub>, Ca(HSO<sub>3</sub>)<sub>2</sub>; liquid SO<sub>2</sub> as solvent.", 163.5, 2.4, { color: "#222222", size: 17 });
 
     // Scene 5: 7.16 Oxoacids of Sulphur — H2SO3 & H2SO4 (x: 1630..2770, y: 910..1450)
-    handHighlight(1640, 918, 600, 42, 170.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 918, 600, 170.5, 0.8, "#fff3a8");
     handText(1650, 925, "7.16 Oxoacids of Sulphur (H<sub>2</sub>SO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>)", 170.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(1650, 976, "Examples: H<sub>2</sub>SO<sub>3</sub>, H<sub>2</sub>S<sub>2</sub>O<sub>3</sub>, H<sub>2</sub>S<sub>2</sub>O<sub>4</sub>, H<sub>2</sub>S<sub>2</sub>O<sub>5</sub>, H<sub>2</sub>S<sub>x</sub>O<sub>6</sub> (x = 2 to 5), H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>S<sub>2</sub>O<sub>7</sub>, H<sub>2</sub>SO<sub>5</sub>, H<sub>2</sub>S<sub>2</sub>O<sub>8</sub>.", 173.0, 2.4, { color: "#185a94", size: 17 });
@@ -212,7 +212,7 @@ registerLecture({
     // Fig. 7.6(a) H2SO3 (x: 1650..2175, y: 1052..1375)
     handBox(1650, 1052, 525, 323, 182.0, 1.4, { color: "#185a94" });
     handText(1670, 1068, "Fig. 7.6: Sulphurous Acid (H<sub>2</sub>SO<sub>3</sub>)", 183.5, 1.6, { color: "#185a94", size: 18 });
-    handCircle(1912, 1132, 24, 185.8, 0.9, { color: "#b8252a" });
+    handCircle(1912, 1132, 24, 24, 185.8, 0.9, { color: "#b8252a" });
     handText(1902, 1118, "..", 186.5, 0.6, { color: "#b8252a", size: 20 });
     handText(1902, 1172, "S", 187.2, 0.6, { color: "#185a94", size: 22 });
     handLine(1894, 1196, 1822, 1246, 188.0, 0.7, { color: "#222222" });
@@ -238,7 +238,7 @@ registerLecture({
     handText(2240, 1330, "Tetrahedral S:  2 S=O  and  2 S–OH", 205.0, 1.6, { color: "#222222", size: 17 });
 
     // Scene 6: Fig. 7.6 H2S2O8 & H2S2O7 (x: 3030..4170, y: 910..1450)
-    handHighlight(3040, 918, 630, 42, 215.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 918, 630, 215.5, 0.8, "#fff3a8");
     handText(3050, 925, "Fig. 7.6: H<sub>2</sub>S<sub>2</sub>O<sub>8</sub> & H<sub>2</sub>S<sub>2</sub>O<sub>7</sub> (Oleum)", 215.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     // Peroxodisulphuric acid H2S2O8 (x: 3050..3600, y: 980..1290)

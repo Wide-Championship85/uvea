@@ -104,7 +104,7 @@ registerLecture({
   ],
   build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // Scene 1: Group 15 Overview & Character (x: 230..1370, y: 110..650)
-    handHighlight(240, 118, 530, 42, 0.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 118, 530, 0.5, 0.8, "#fff3a8");
     handText(250, 125, "7.1 Group 15 Elements — Overview", 0.8, 1.5, { title: true, color: "#185a94", size: 28 });
     handText(250, 185, "Members: N (Nitrogen), P (Phosphorus), As (Arsenic), Sb (Antimony), Bi (Bismuth), Mc (Moscovium)", 3.0, 2.5, { color: "#222222", size: 19 });
 
@@ -121,7 +121,7 @@ registerLecture({
     handText(280, 548, "• Increase in atomic size", 32.0, 1.8, { color: "#222222", size: 20 });
 
     // Scene 2: Occurrence & Moscovium (x: 1630..2770, y: 110..650)
-    handHighlight(1640, 118, 490, 42, 40.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 118, 490, 40.5, 0.8, "#fff3a8");
     handText(1650, 125, "7.1.1 Occurrence & Moscovium", 40.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(1650, 185, "Nitrogen (N):", 43.0, 1.2, { color: "#185a94", size: 21 });
@@ -141,7 +141,7 @@ registerLecture({
     handText(1670, 568, "Chemistry yet to be established (very short half-life & available in very little amount)", 75.5, 2.4, { color: "#b8252a", size: 18 });
 
     // Scene 3: Electronic Configuration & Radii (x: 3030..4170, y: 110..650)
-    handHighlight(3040, 118, 590, 42, 85.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 118, 590, 85.5, 0.8, "#fff3a8");
     handText(3050, 125, "7.1.2 Electronic Config & 7.1.3 Radii", 85.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(3050, 185, "7.1.2 Valence Configuration: ns<sup>2</sup>np<sup>3</sup>", 88.0, 2.0, { color: "#185a94", size: 21 });
@@ -161,7 +161,7 @@ registerLecture({
     handText(3075, 568, "(Table 7.1 lists E<sup>3−</sup> for N, P, As and E<sup>3+</sup> for Sb, Bi)", 118.5, 2.0, { color: "#222222", size: 18 });
 
     // Scene 4: Ionisation Enthalpy & Electronegativity (x: 230..1370, y: 910..1450)
-    handHighlight(240, 918, 630, 42, 125.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 918, 630, 125.5, 0.8, "#fff3a8");
     handText(250, 925, "7.1.4 Ionisation Enthalpy & 7.1.5 EN", 125.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 985, "7.1.4 Ionisation Enthalpy (Δ<sub>i</sub>H):", 128.0, 1.8, { color: "#185a94", size: 21 });
@@ -180,7 +180,7 @@ registerLecture({
     handText(275, 1380, "• Amongst heavier elements, the difference is not that much pronounced", 162.0, 2.0, { color: "#222222", size: 19 });
 
     // Scene 5: Physical Properties & Allotropy (x: 1630..2770, y: 910..1450)
-    handHighlight(1640, 918, 560, 42, 170.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 918, 560, 170.5, 0.8, "#fff3a8");
     handText(1650, 925, "7.1.6 Physical Properties & Allotropy", 170.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(1650, 985, "• All elements of Group 15 are polyatomic.", 173.0, 1.8, { color: "#222222", size: 20 });
@@ -198,7 +198,7 @@ registerLecture({
     handText(1670, 1344, "(*N<sub>2</sub>; d: white P; e: grey α-As at 38.6 atm; f: sublimation; g: at 63 K; h: grey α-As)", 205.0, 2.2, { color: "#222222", size: 16 });
 
     // Scene 6: Table 7.1 Summary & Key Exam Traps (x: 3030..4170, y: 910..1450)
-    handHighlight(3040, 918, 590, 42, 215.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 918, 590, 215.5, 0.8, "#fff3a8");
     handText(3050, 925, "Table 7.1 Summary & Key Takeaways", 215.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(3050, 978, 1080, 260, 218.0, 1.5, { color: "#185a94" });

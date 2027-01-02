@@ -102,7 +102,7 @@ registerLecture({
   ],
   build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // Scene 1: White Phosphorus & Fig. 7.2 (x: 230..1370, y: 110..650)
-    handHighlight(240, 118, 560, 42, 0.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 118, 560, 0.5, 0.8, "#fff3a8");
     handText(250, 125, "7.6 White Phosphorus & Fig. 7.2", 0.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 178, "Important allotropes: White, Red, and Black phosphorus.", 3.0, 1.8, { color: "#185a94", size: 19 });
@@ -132,7 +132,7 @@ registerLecture({
     handText(1126, 300, "60°", 40.5, 0.9, { color: "#b8252a", size: 17 });
 
     // Scene 2: Red & Black Phosphorus (x: 1630..2770, y: 110..650)
-    handHighlight(1640, 118, 570, 42, 45.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 118, 570, 45.5, 0.8, "#fff3a8");
     handText(1650, 125, "Red & Black Phosphorus (Fig. 7.3)", 45.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(1650, 175, 1090, 240, 48.0, 1.4, { color: "#185a94" });
@@ -172,7 +172,7 @@ registerLecture({
     handText(1670, 542, "• β-Black: White P heated at 473 K under high pressure; does not burn in air up to 673 K.", 78.0, 2.4, { color: "#222222", size: 17 });
 
     // Scene 3: 7.7 Phosphine — Preparation & Purification (x: 3030..4170, y: 110..650)
-    handHighlight(3040, 118, 600, 42, 85.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 118, 600, 85.5, 0.8, "#fff3a8");
     handText(3050, 125, "7.7 Phosphine — Prep & Purification", 85.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(3050, 178, "1. From Calcium Phosphide (Ca<sub>3</sub>P<sub>2</sub>) with water or dilute HCl:", 88.0, 1.8, { color: "#185a94", size: 19 });
@@ -189,7 +189,7 @@ registerLecture({
     handText(3095, 508, "PH<sub>4</sub>I + KOH → KI + H<sub>2</sub>O + PH<sub>3</sub>", 119.0, 2.2, { color: "#1d6f42", size: 20 });
 
     // Scene 4: Phosphine — Properties & Metal Phosphides (x: 230..1370, y: 910..1450)
-    handHighlight(240, 918, 620, 42, 130.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 918, 620, 130.5, 0.8, "#fff3a8");
     handText(250, 925, "Phosphine — Properties & Phosphides", 130.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 985, "• Colourless gas with rotten fish smell; highly poisonous.", 133.5, 2.0, { color: "#222222", size: 19 });
@@ -202,7 +202,7 @@ registerLecture({
     handText(295, 1250, "3HgCl<sub>2</sub> + 2PH<sub>3</sub> → Hg<sub>3</sub>P<sub>2</sub> + 6HCl", 159.0, 2.4, { color: "#1d6f42", size: 21 });
 
     // Scene 5: Phosphine — Basicity & Bond Angle (x: 1630..2770, y: 910..1450)
-    handHighlight(1640, 918, 590, 42, 170.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 918, 590, 170.5, 0.8, "#fff3a8");
     handText(1650, 925, "Phosphine — Basicity & Bond Angle", 170.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(1650, 982, "Weakly basic: Like ammonia, gives phosphonium compounds with acids (Intext 7.7b):", 173.5, 2.2, { color: "#185a94", size: 19 });
@@ -220,7 +220,7 @@ registerLecture({
     handText(1670, 1320, "• In PH<sub>3</sub>, 1 lone pair on P causes lone pair–bond pair repulsion → angle < 109° 28′ (93.6°).", 208.0, 2.2, { color: "#222222", size: 18 });
 
     // Scene 6: Uses of Phosphine & Allotrope Recap (x: 3030..4170, y: 910..1450)
-    handHighlight(3040, 918, 600, 42, 215.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 918, 600, 215.5, 0.8, "#fff3a8");
     handText(3050, 925, "Uses of PH<sub>3</sub> & Allotrope Comparison", 215.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(3050, 980, 1090, 155, 218.0, 1.4, { color: "#185a94" });

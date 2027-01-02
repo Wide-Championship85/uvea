@@ -103,7 +103,7 @@ registerLecture({
   ],
   build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // Scene 1: Oxidation States & Inert Pair Effect (x: 230..1370, y: 110..650)
-    handHighlight(240, 118, 560, 42, 0.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 118, 560, 0.5, 0.8, "#fff3a8");
     handText(250, 125, "7.1.7 Oxidation States & Reactivity Trends", 0.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 178, "Common oxidation states:  −3,  +3,  +5", 3.0, 1.8, { color: "#185a94", size: 21 });
@@ -121,7 +121,7 @@ registerLecture({
     handText(270, 514, "• As, Sb, Bi: +3 oxidation state becomes increasingly stable w.r.t. disproportionation", 35.0, 2.4, { color: "#222222", size: 18 });
 
     // Scene 2: Anomalous Properties of Nitrogen (x: 1630..2770, y: 110..650)
-    handHighlight(1640, 118, 530, 42, 40.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 118, 530, 40.5, 0.8, "#fff3a8");
     handText(1650, 125, "Anomalous Properties of Nitrogen", 40.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(1650, 178, "Causes: Small size, high electronegativity, high Δ<sub>i</sub>H, non-availability of d orbitals", 43.0, 2.2, { color: "#185a94", size: 19 });
@@ -138,7 +138,7 @@ registerLecture({
     handText(1675, 516, "– P & As form dπ–dπ bonds with transition metals via P(C<sub>2</sub>H<sub>5</sub>)<sub>3</sub> & As(C<sub>6</sub>H<sub>5</sub>)<sub>3</sub> ligands", 74.5, 2.6, { color: "#222222", size: 19 });
 
     // Scene 3: Reactivity Towards Hydrogen & Table 7.2 (x: 3030..4170, y: 110..650)
-    handHighlight(3040, 118, 600, 42, 85.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 118, 600, 85.5, 0.8, "#fff3a8");
     handText(3050, 125, "7.1.7(i) Hydrides (EH<sub>3</sub>) & Table 7.2", 85.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(3050, 175, 1090, 185, 88.0, 1.4, { color: "#185a94" });
@@ -194,7 +194,7 @@ registerLecture({
     handText(3070, 546, "Hence, NH<sub>3</sub> (238.5 K) has higher b.p. and m.p. (195.2 K) than PH<sub>3</sub> (185.5 K, 139.5 K).", 121.0, 2.2, { color: "#222222", size: 17 });
 
     // Scene 4: Reactivity Towards Oxygen (x: 230..1370, y: 910..1450)
-    handHighlight(240, 918, 520, 42, 130.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 918, 520, 130.5, 0.8, "#fff3a8");
     handText(250, 925, "7.1.7(ii) Reactivity Towards Oxygen", 130.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 990, "All Group 15 elements form two types of oxides:   E<sub>2</sub>O<sub>3</sub>  and  E<sub>2</sub>O<sub>5</sub>", 134.0, 2.2, { color: "#1d6f42", size: 22 });
@@ -210,7 +210,7 @@ registerLecture({
     handText(250, 1340, "Summary Trend:  Acidic (N, P)  →  Amphoteric (As, Sb)  →  Predominantly basic (Bi)", 160.5, 2.2, { color: "#1d6f42", size: 19 });
 
     // Scene 5: Reactivity Towards Halogens (x: 1630..2770, y: 910..1450)
-    handHighlight(1640, 918, 540, 42, 165.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 918, 540, 165.5, 0.8, "#fff3a8");
     handText(1650, 925, "7.1.7(iii) Reactivity Towards Halogens", 165.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(1650, 982, "Elements react to form two series of halides:   EX<sub>3</sub>  and  EX<sub>5</sub>", 168.5, 2.0, { color: "#1d6f42", size: 21 });
@@ -228,7 +228,7 @@ registerLecture({
     handText(1670, 1326, "TRAP: Trihalides except BiF<sub>3</sub> are predominantly covalent in nature.", 200.5, 2.4, { color: "#b8252a", size: 20 });
 
     // Scene 6: Reactivity Towards Metals (x: 3030..4170, y: 910..1450)
-    handHighlight(3040, 918, 530, 42, 210.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 918, 530, 210.5, 0.8, "#fff3a8");
     handText(3050, 925, "7.1.7(iv) Reactivity Towards Metals", 210.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(3050, 982, "All Group 15 elements react with metals to form binary compounds in −3 oxidation state:", 213.0, 2.2, { color: "#185a94", size: 19 });

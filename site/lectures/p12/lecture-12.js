@@ -105,7 +105,7 @@ registerLecture({
   ],
   build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // Scene 1: 7.18 Group 17 — Halogens, Occurrence & Ts (x: 230..1370, y: 110..650)
-    handHighlight(240, 118, 600, 42, 0.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 118, 600, 0.5, 0.8, "#fff3a8");
     handText(250, 125, "7.18 Group 17 — Halogens & Occurrence", 0.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 174, "Members: F, Cl, Br, I, At, Ts — Halogens (Greek halo = salt, genes = born; At & Ts radioactive).", 3.0, 2.2, { color: "#185a94", size: 17 });
@@ -124,7 +124,7 @@ registerLecture({
     handText(270, 538, "Very small amount prepared & half-life in milliseconds only → chemistry could not be established.", 39.0, 2.2, { color: "#b8252a", size: 17 });
 
     // Scene 2: Table 7.8 & Periodic Trends (x: 1630..2770, y: 110..650)
-    handHighlight(1640, 118, 600, 42, 45.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 118, 600, 45.5, 0.8, "#fff3a8");
     handText(1650, 125, "Table 7.8 & Trends (7.18.2–7.18.7)", 45.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(1650, 174, 1090, 166, 48.0, 1.4, { color: "#185a94" });
@@ -170,7 +170,7 @@ registerLecture({
     handText(1650, 548, "(Note: At has EN = 2.2; m.p. and b.p. steadily increase from F<sub>2</sub> to I<sub>2</sub>.)", 83.0, 2.0, { color: "#222222", size: 16 });
 
     // Scene 3: Oxidising Power & Oxidation States (x: 3030..4170, y: 110..650)
-    handHighlight(3040, 118, 620, 42, 90.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 118, 620, 90.5, 0.8, "#fff3a8");
     handText(3050, 125, "Oxidising Power & Oxidation States", 90.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(3050, 174, 1090, 96, 93.0, 1.3, { color: "#1d6f42" });
@@ -187,7 +187,7 @@ registerLecture({
     handText(3070, 492, "• +4 and +6 oxidation states also occur in oxides and oxoacids of Cl and Br.", 128.0, 2.2, { color: "#185a94", size: 18 });
 
     // Scene 4: Anomalous Fluorine & Hydrides (x: 230..1370, y: 910..1450)
-    handHighlight(240, 918, 600, 42, 135.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 918, 600, 135.5, 0.8, "#fff3a8");
     handText(250, 925, "Anomalous F & Hydrides (Table 7.9)", 135.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(250, 976, 1090, 128, 138.0, 1.3, { color: "#185a94" });
@@ -230,7 +230,7 @@ registerLecture({
     handText(250, 1312, "• Thermal stability:  HF > HCl > HBr > HI     |     Acidic strength:  HF < HCl < HBr < HI", 166.5, 2.4, { color: "#1d6f42", size: 19 });
 
     // Scene 5: 7.18.8(ii) Reactivity Towards Oxygen (x: 1630..2770, y: 910..1450)
-    handHighlight(1640, 918, 560, 42, 180.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 918, 560, 180.5, 0.8, "#fff3a8");
     handText(1650, 925, "7.18.8(ii) Reactivity Towards Oxygen", 180.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(1650, 976, 1090, 96, 183.0, 1.3, { color: "#185a94" });
@@ -248,7 +248,7 @@ registerLecture({
     handText(1670, 1318, "• Iodine oxides (I<sub>2</sub>O<sub>4</sub>, I<sub>2</sub>O<sub>5</sub>, I<sub>2</sub>O<sub>7</sub>): insoluble solids; I<sub>2</sub>O<sub>5</sub> used in estimation of CO.", 216.0, 2.2, { color: "#185a94", size: 17 });
 
     // Scene 6: Reactivity with Metals & Other Halogens (x: 3030..4170, y: 910..1450)
-    handHighlight(3040, 918, 600, 42, 225.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 918, 600, 225.5, 0.8, "#fff3a8");
     handText(3050, 925, "Reactivity with Metals & Halogens", 225.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(3050, 980, 1090, 152, 228.0, 1.4, { color: "#185a94" });

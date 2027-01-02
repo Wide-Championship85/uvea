@@ -104,7 +104,7 @@ registerLecture({
   ],
   build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // Scene 1: 7.23 Group 18 — Occurrence, Rn & Og (x: 230..1370, y: 110..650)
-    handHighlight(240, 118, 560, 42, 0.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 118, 560, 0.5, 0.8, "#fff3a8");
     handText(250, 125, "7.23 Group 18 — Occurrence, Rn & Og", 0.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(250, 174, "Members: He, Ne, Ar, Kr, Xe, Rn, Og (all gases, chemically unreactive → noble gases).", 3.0, 2.0, { color: "#185a94", size: 18 });
@@ -124,7 +124,7 @@ registerLecture({
     handText(270, 532, "Very small amount produced & half-life = 0.7 ms → mainly predictions about its chemistry made.", 39.5, 2.2, { color: "#222222", size: 17 });
 
     // Scene 2: Table 7.12 & Trends (x: 1630..2770, y: 110..650)
-    handHighlight(1640, 118, 600, 42, 45.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 118, 600, 45.5, 0.8, "#fff3a8");
     handText(1650, 125, "Table 7.12 & Trends (7.23.2–7.23.5)", 45.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(1650, 174, 1090, 168, 48.0, 1.4, { color: "#185a94" });
@@ -185,7 +185,7 @@ registerLecture({
     handText(1670, 480, "He has lowest b.p. (4.2 K) of any known substance; diffuses through rubber, glass & plastics.", 78.0, 2.2, { color: "#b8252a", size: 17 });
 
     // Scene 3: Chemical Inertness & Bartlett's Discovery (x: 3030..4170, y: 110..650)
-    handHighlight(3040, 118, 610, 42, 90.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 118, 610, 90.5, 0.8, "#fff3a8");
     handText(3050, 125, "Inertness & Bartlett's Discovery (1962)", 90.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handText(3050, 176, "Reasons for Chemical Inertness:", 93.0, 1.4, { color: "#185a94", size: 19 });
@@ -203,7 +203,7 @@ registerLecture({
     handText(3085, 534, "• Intext 7.34: Rn chemistry is difficult (radioactive, very short half-life); RnF<sub>2</sub> only via radiotracer.", 124.5, 2.4, { color: "#b8252a", size: 17 });
 
     // Scene 4: Xenon–Fluorine Compounds & Reactions (x: 230..1370, y: 910..1450)
-    handHighlight(240, 918, 600, 42, 130.5, 0.8, { color: "#fff3a8" });
+    handHighlight(240, 918, 600, 130.5, 0.8, "#fff3a8");
     handText(250, 925, "(a) Xenon–Fluorine Compounds", 130.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(250, 976, 1090, 174, 133.0, 1.4, { color: "#1d6f42" });
@@ -220,7 +220,7 @@ registerLecture({
     handText(290, 1314, "• With F<sup>−</sup> donors (fluoroanions):    XeF<sub>6</sub> + MF → M<sup>+</sup>[XeF<sub>7</sub>]<sup>−</sup>   (M = Na, K, Rb or Cs)", 168.0, 2.4, { color: "#1d6f42", size: 17 });
 
     // Scene 5: Xenon–Oxygen Compounds & Fig. 7.9 Shapes (x: 1630..2770, y: 910..1450)
-    handHighlight(1640, 918, 620, 42, 175.5, 0.8, { color: "#fff3a8" });
+    handHighlight(1640, 918, 620, 175.5, 0.8, "#fff3a8");
     handText(1650, 925, "(b) Xenon–Oxygen Compounds & Fig. 7.9", 175.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(1650, 972, 1090, 178, 178.0, 1.4, { color: "#185a94" });
@@ -303,7 +303,7 @@ registerLecture({
     handText(2555, 1348, "3 BP + 1 LP", 224.8, 0.4, { color: "#b8252a", size: 13 });
 
     // Scene 6: Uses of Noble Gases (x: 3030..4170, y: 910..1450)
-    handHighlight(3040, 918, 600, 42, 225.5, 0.8, { color: "#fff3a8" });
+    handHighlight(3040, 918, 600, 225.5, 0.8, "#fff3a8");
     handText(3050, 925, "Uses of Noble Gases (Intext 7.32)", 225.8, 1.5, { title: true, color: "#185a94", size: 28 });
 
     handBox(3050, 976, 1090, 182, 228.0, 1.4, { color: "#185a94" });
