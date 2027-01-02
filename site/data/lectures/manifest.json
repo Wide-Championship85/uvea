@@ -182,7 +182,7 @@
         "title": "Physical Properties (B.P., M.P., Density, Solubility)",
         "file": "../lectures/hal/lecture-4.js",
         "duration": 225,
-        "audio": "assets/lectures/hal/lecture-4.67106bc7.mp3",
+        "audio": "assets/lectures/hal/lecture-4.40b636b3.mp3",
         "sections": [
           {
             "t": 0,
@@ -208,7 +208,7 @@
         "cueDur": [
           25.502,
           21.952,
-          20.762,
+          29.382,
           25.242,
           21.252
         ]
@@ -331,7 +331,7 @@
         "title": "Reactions of Haloarenes (SN, Electrophilic & Metals)",
         "file": "../lectures/hal/lecture-8.js",
         "duration": 310,
-        "audio": null,
+        "audio": "assets/lectures/hal/lecture-8.e3408bf6.mp3",
         "sections": [
           {
             "t": 0,
@@ -353,6 +353,13 @@
             "t": 230,
             "title": "3. Metals (Wurtz-Fittig & Fittig) + Intext 6.7–6.9"
           }
+        ],
+        "cueDur": [
+          32.902,
+          29.222,
+          27.142,
+          39.102,
+          45.742
         ]
       },
       {
