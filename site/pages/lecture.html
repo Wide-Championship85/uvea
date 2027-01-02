@@ -337,7 +337,7 @@ var API={handLine:handLine,handDoubleLine:handDoubleLine,handArrow:handArrow,han
 
 /* ---------- player state ---------- */
 var t=0,playing=false,hasAudio=false,speed=1,lastTs=null,lastCue=-1,uiTimer=null,markIdx=0,marked=[];
-var MAN=null,CH=null,LIST=[],CUR=null,ended=false,loadTok=0,PENDING=0,LOADED=0,READY=false,PARTIAL_AUDIO=false;
+var MAN=null,CH=null,LIST=[],CUR=null,ended=false,loadTok=0,PENDING=0,LOADED=0,READY=false,PARTIAL_AUDIO=false,AUDIO_COVERAGE=0,AUDIO_CUE_COUNT=0;
 var player=$("player"),stage=$("stage"),pbar=$("pbar"),segsEl=$("sec-segs"),thumb=$("thumb"),ptip=$("ptip"),dlist=$("dlist"),skipfb=$("skipfb"),skipchip=$("skipchip"),spmenu=$("spmenu");
 var PQ=window.matchMedia("(orientation:portrait) and (max-width:820px)");
 var dragging=false,seeking=false,VIEW="auto",lastSave=0,savedPos=0;
@@ -370,12 +370,12 @@ function applyCamera(c,ts){
 function refreshFit(){var nf=CAM_CUES.length&&needFollow();player.classList.toggle("no-follow",!nf);
  var b=$("btn-fit");b.classList.toggle("on",VIEW==="fit");b.setAttribute("aria-pressed",VIEW==="fit");
  b.textContent=VIEW==="fit"?"Focus":"Fit";b.title=VIEW==="fit"?"Follow the pen (zoomed in)":"Show the whole board"}
-function dur(){return hasAudio&&audio.duration&&isFinite(audio.duration)?audio.duration:TOTAL}
+function dur(){return PARTIAL_AUDIO?TOTAL:(hasAudio&&audio.duration&&isFinite(audio.duration)?audio.duration:TOTAL)}
 function cueAt(ts){var ai=0;for(var i=0;i<CAM_CUES.length;i++)if(ts>=CAM_CUES[i].t)ai=i;return ai}
 function hasCompleteVoice(L){return !!(L&&(L.audio||(L.cueAudio&&L.sections&&L.cueAudio.length>=L.sections.length)))}
 function encodeWav(buffers){var rate=buffers[0].sampleRate,count=buffers.reduce(function(n,x){return n+x.length},0),out=new ArrayBuffer(44+count*2),v=new DataView(out),at=0;function put(p,s){for(var i=0;i<s.length;i++)v.setUint8(p+i,s.charCodeAt(i))}put(0,"RIFF");v.setUint32(4,36+count*2,true);put(8,"WAVE");put(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);put(36,"data");v.setUint32(40,count*2,true);buffers.forEach(function(b){var c=b.getChannelData(0);for(var i=0;i<c.length;i++){var x=Math.max(-1,Math.min(1,c[i]));v.setInt16(44+(at++)*2,x<0?x*32768:x*32767,true)}});return out}
-function mapCueTimings(buffers,fullCueList,fullDuration){var starts=[],sum=0;buffers.forEach(function(b){starts.push(sum);sum+=b.duration});CAM_CUES=fullCueList.slice(0,buffers.length).map(function(c,i){var x={};for(var k in c)x[k]=c[k];x.t=starts[i];return x});drawables.forEach(function(d){var i=0;while(i+1<fullCueList.length&&fullCueList[i+1].t<=d.start)i++;if(i>=buffers.length){d.start=sum+1;return}var base=fullCueList[i].t,end=i+1<fullCueList.length?fullCueList[i+1].t:fullDuration,scale=buffers[i].duration/(end-base);d.start=starts[i]+(d.start-base)*scale;d.dur*=scale});TOTAL=sum;buildSegs();lastCue=-1;render(0);return sum}
-async function loadCueVoices(paths,fullCueList,fullDuration){var ctx=new(window.AudioContext||window.webkitAudioContext)(),buffers=[];for(var i=0;i<paths.length;i++){var res=await fetch(paths[i],{cache:"force-cache"});if(!res.ok)throw new Error("Could not load saved audio for cue "+(i+1)+".");buffers.push(await ctx.decodeAudioData(await res.arrayBuffer()))}var wav=encodeWav(buffers);if(window.liveVoiceUrl)URL.revokeObjectURL(window.liveVoiceUrl);window.liveVoiceUrl=URL.createObjectURL(new Blob([wav],{type:"audio/wav"}));mapCueTimings(buffers,fullCueList,fullDuration);await ctx.close();audio.src=window.liveVoiceUrl;audio.load();hasAudio=true;PARTIAL_AUDIO=paths.length<fullCueList.length;$("novoice").classList.remove("on")}
+function mapCueTimings(buffers,fullCueList,fullDuration){var starts=[],sum=0,count=buffers.length,firstMissing=count<fullCueList.length?fullCueList[count].t:fullDuration;buffers.forEach(function(b){starts.push(sum);sum+=b.duration});AUDIO_CUE_COUNT=count;AUDIO_COVERAGE=sum;CAM_CUES=fullCueList.map(function(c,i){var x={};for(var k in c)x[k]=c[k];x.t=i<count?starts[i]:sum+(c.t-firstMissing);return x});drawables.forEach(function(d){var i=0;while(i+1<fullCueList.length&&fullCueList[i+1].t<=d.start)i++;if(i>=count){d.start=sum+(d.start-firstMissing);return}var base=fullCueList[i].t,end=i+1<fullCueList.length?fullCueList[i+1].t:fullDuration,scale=buffers[i].duration/(end-base);d.start=starts[i]+(d.start-base)*scale;d.dur*=scale});TOTAL=sum+(fullDuration-firstMissing);buildSegs();refreshFit();lastCue=-1;render(0);return sum}
+async function loadCueVoices(paths,fullCueList,fullDuration){var ctx=new(window.AudioContext||window.webkitAudioContext)(),buffers=[];for(var i=0;i<paths.length;i++){var res=await fetch(paths[i],{cache:"force-cache"});if(!res.ok)throw new Error("Could not load saved audio for cue "+(i+1)+".");buffers.push(await ctx.decodeAudioData(await res.arrayBuffer()))}var wav=encodeWav(buffers);if(window.liveVoiceUrl)URL.revokeObjectURL(window.liveVoiceUrl);window.liveVoiceUrl=URL.createObjectURL(new Blob([wav],{type:"audio/wav"}));PARTIAL_AUDIO=paths.length<fullCueList.length;mapCueTimings(buffers,fullCueList,fullDuration);await ctx.close();audio.src=window.liveVoiceUrl;audio.load();hasAudio=true;$("novoice").classList.remove("on");if(playing&&t<AUDIO_COVERAGE){audio.currentTime=t;audio.playbackRate=speed;audio.play().catch(function(){})}}
 function render(ts){
  if(!CAM_CUES.length)return;var ai=cueAt(ts);
  if(ai!==lastCue){lastCue=ai;applyCamera(CAM_CUES[ai],ts);captions.textContent=CAM_CUES[ai].caption}
@@ -391,15 +391,17 @@ function render(ts){
 function tick(now){
  if(lastTs===null)lastTs=now;var dt=(now-lastTs)/1000;lastTs=now;
  if(playing){
-  if(hasAudio){if(!audio.paused)t=audio.currentTime}
-  else{t+=dt*speed;if(t>=TOTAL){t=TOTAL;finish()}}
+  if(PARTIAL_AUDIO){if(t<AUDIO_COVERAGE){if(!audio.paused)t=audio.currentTime}else{if(!audio.paused)audio.pause();t+=dt*speed}}
+  else if(hasAudio){if(!audio.paused)t=audio.currentTime}
+  else{t+=dt*speed}
+  if(t>=TOTAL){t=TOTAL;finish()}
   render(t);if(now-lastSave>2500){lastSave=now;savePos()}}
  requestAnimationFrame(tick)}
 function savePos(){if(CUR&&READY&&!ended&&t>1)store("uvea-pos:"+CH+":"+CUR.n,String(Math.floor(t)))}
 function setPlaying(v){playing=v;btnPlay.innerHTML=ended?ICO_REPLAY:(v?ICO_PAUSE:ICO_PLAY);btnPlay.setAttribute("aria-label",v?"Pause":"Play");btnPlay.title=(v?"Pause":"Play")+" (Space)";
- if(hasAudio){if(v){audio.playbackRate=speed;audio.play().catch(function(){})}else audio.pause()}
+ if(hasAudio){if(v&&(!PARTIAL_AUDIO||t<AUDIO_COVERAGE)){audio.currentTime=PARTIAL_AUDIO?Math.min(t,AUDIO_COVERAGE):t;audio.playbackRate=speed;audio.play().catch(function(){})}else audio.pause()}
  showUI();if(!v)savePos()}
-function seek(s){t=Math.max(0,Math.min(s,dur()));if(hasAudio)audio.currentTime=t;lastCue=-1;secUpd=-9;
+function seek(s){t=Math.max(0,Math.min(s,dur()));if(hasAudio){if(!PARTIAL_AUDIO||t<AUDIO_COVERAGE){audio.currentTime=PARTIAL_AUDIO?Math.min(t,AUDIO_COVERAGE):t;if(playing)audio.play().catch(function(){})}else audio.pause()}lastCue=-1;secUpd=-9;
  if(ended){ended=false;btnPlay.innerHTML=playing?ICO_PAUSE:ICO_PLAY}endEl.classList.remove("open");render(t)}
 function skipBy(d){if(!begun())return;seek(t+d)}
 function begun(){if(startEl.classList.contains("hidden"))return true;begin();return false}
@@ -428,7 +430,7 @@ function timeAtX(clientX){var segs=segsEl.children,n=segs.length,D=TOTAL;if(!n)r
 function updateOutline(ts){
  if(!CAM_CUES.length||!CUR||LOADED!==CUR.n)return;
  var cur=Math.max(0,lastCue),segs=segsEl.children;
- if(cur!==secCur){secCur=cur;$("sec-label").innerHTML="Section <b>"+(cur+1)+" of "+CAM_CUES.length+"</b> · "+esc(secTitle(cur));
+ if(cur!==secCur){secCur=cur;$("sec-label").innerHTML="Section <b>"+(cur+1)+" of "+CAM_CUES.length+"</b> · "+esc(secTitle(cur))+(PARTIAL_AUDIO&&cur>=AUDIO_CUE_COUNT?" · Voice not added yet":"");
   for(var i=0;i<segs.length;i++)segs[i].classList.toggle("cur",i===cur);
   if(drawer.classList.contains("open")||portrait()){renderList();revealCur()}}
  if(Math.abs(ts-secUpd)<.2&&ts>=secUpd)return;secUpd=ts;
@@ -454,8 +456,8 @@ function renderList(){
   var open=EXP[L.n]===undefined?isCur:EXP[L.n];
   h+='<div class="lec'+(open?" open":"")+'"><div class="row"><button type="button" data-n="'+L.n+'" class="lh '+(isCur?"cur ":"")+(isDone?"done":"")+'"><span class="num">'+(isDone?"✓":L.n)+'</span><span><b>'+esc(L.title)+'</b><small>'+fmt(L.duration)+' · '+secs.length+' sections'+'</small></span></button>'+
    '<button type="button" class="car" data-tog="'+L.n+'" aria-expanded="'+open+'" aria-label="Show sections of lecture '+L.n+'"></button></div><ol class="secs">';
-  secs.forEach(function(S,i){var past=isDone||(isCur&&i<secCur),on=isCur&&i===secCur;
-   h+='<li><button type="button" data-n="'+L.n+'" data-t="'+S.t+'" class="'+(on?"cur ":"")+(past?"past":"")+'"><span class="sn">'+(past?"✓":(L.n+"."+(i+1)))+'</span><b>'+esc(S.title)+'</b><small>'+fmt(S.t)+'</small></button></li>'});
+  secs.forEach(function(S,i){var past=isDone||(isCur&&i<secCur),on=isCur&&i===secCur,voiceMissing=isCur&&PARTIAL_AUDIO&&i>=AUDIO_CUE_COUNT;
+   h+='<li><button type="button" data-n="'+L.n+'" data-t="'+S.t+'" class="'+(on?"cur ":"")+(past?"past":"")+'"><span class="sn">'+(past?"✓":(L.n+"."+(i+1)))+'</span><b>'+esc(S.title)+'</b><small>'+fmt(S.t)+(voiceMissing?" · Voice not added yet":"")+'</small></button></li>'});
   h+='</ol></div>'});
  dlist.innerHTML=h;dlist.scrollTop=st;
  $("dsub").innerHTML=esc(MAN.unit)+" · "+LIST.length+" lectures · "+nsec+" sections · <b>"+chapterPct(t)+"% covered</b>";
@@ -475,7 +477,7 @@ dlist.onclick=function(e){
 /* ---------- loading lectures ---------- */
 window.registerLecture=function(lec){
  svgLayer.innerHTML="";textLayer.innerHTML="";drawables=[];seed=1337;lastCue=-1;t=0;markIdx=0;marked.length=0;syncLog.value="";ended=false;READY=false;
- CAM_CUES=lec.camCues;TOTAL=lec.totalDuration;LOADED=CUR?CUR.n:0;PARTIAL_AUDIO=false;
+ CAM_CUES=lec.camCues;TOTAL=lec.totalDuration;LOADED=CUR?CUR.n:0;PARTIAL_AUDIO=false;AUDIO_COVERAGE=0;AUDIO_CUE_COUNT=0;
  var a=CUR&&CUR.audio;
  if(a){audio.src=a;hasAudio=true}else if(CUR&&CUR.cueAudio&&CUR.cueAudio.length){audio.removeAttribute("src");hasAudio=false}else if(lec.audioSrc){audio.src=lec.audioSrc;hasAudio=true}else{audio.removeAttribute("src");hasAudio=false}
  $("novoice").classList.toggle("on",!hasAudio);
@@ -502,16 +504,16 @@ function loadLecture(n,autoplay,at){PENDING=at||0;
  if(autoplay){setTimeout(begin,350)}
  renderList()}
 function begin(){startEl.classList.add("hidden");setPlaying(true)}
-function finish(){if(ended)return;ended=true;setPlaying(false);btnPlay.innerHTML=ICO_REPLAY;if(!PARTIAL_AUDIO)markDone(CUR.n);store("uvea-pos:"+CH+":"+CUR.n,"0");renderList();skipchip.classList.remove("on");
+function finish(){if(ended)return;ended=true;setPlaying(false);btnPlay.innerHTML=ICO_REPLAY;markDone(CUR.n);store("uvea-pos:"+CH+":"+CUR.n,"0");renderList();skipchip.classList.remove("on");
  var next=LIST.filter(function(x){return x.n===CUR.n+1})[0];
  $("end-t").textContent=next?"Lecture "+CUR.n+" finished":"Last lecture finished";
- $("end-p").textContent=PARTIAL_AUDIO?"Audio is ready through section "+CAM_CUES.length+". More cues can be added when you are ready.":(next?"Next: "+next.title:"You have covered every lecture in this chapter.");
+ $("end-p").textContent=PARTIAL_AUDIO?"Voice not added yet for sections "+(AUDIO_CUE_COUNT+1)+"–"+CAM_CUES.length+".":(next?"Next: "+next.title:"You have covered every lecture in this chapter.");
  var h="";if(next)h+='<button class="cb" data-a="next" type="button">Next lecture</button>';
  h+='<button class="cb ghost" data-a="replay" type="button">Watch again</button><a class="cb ghost" style="text-decoration:none" href="highlights.html#'+encodeURIComponent(CH)+'">Back to notes</a>';
  $("end-row").innerHTML=h;endEl.classList.add("open")}
 $("end-row").onclick=function(e){var b=e.target.closest("[data-a]");if(!b)return;endEl.classList.remove("open");
  if(b.dataset.a==="next")loadLecture(CUR.n+1,true);else{seek(0);setPlaying(true)}};
-audio.addEventListener("ended",finish);
+audio.addEventListener("ended",function(){if(PARTIAL_AUDIO){t=Math.max(t,AUDIO_COVERAGE);return}finish()});
 
 /* ---------- buttons ---------- */
 startEl.addEventListener("click",begin);
@@ -585,7 +587,7 @@ $("btn-live-voice").onclick=async function(){
   window.liveCueDurations=cueBuffers.map(function(x){return x.duration});await audioCtx.close();
   if(window.liveVoiceUrl)URL.revokeObjectURL(window.liveVoiceUrl);window.liveVoiceUrl=URL.createObjectURL(new Blob([wav],{type:"audio/wav"}));
   var originalCues=CAM_CUES.map(function(c){var x={};for(var k in c)x[k]=c[k];return x}),originalTotal=TOTAL;
-  audio.onloadedmetadata=function(){var actualStarts=[],sum=0;window.liveCueDurations.forEach(function(d){actualStarts.push(sum);sum+=d});CAM_CUES=originalCues.map(function(c,i){var x={};for(var k in c)x[k]=c[k];x.t=actualStarts[i]||0;return x});drawables.forEach(function(d){var i=0;while(i+1<originalCues.length&&originalCues[i+1].t<=d.start)i++;var base=originalCues[i].t,end=i+1<originalCues.length?originalCues[i+1].t:originalTotal,scale=window.liveCueDurations[i]/(end-base);d.start=(actualStarts[i]||0)+(d.start-base)*scale;d.dur*=scale});TOTAL=sum;buildSegs();render(0)};
+  audio.onloadedmetadata=function(){var actualStarts=[],sum=0;window.liveCueDurations.forEach(function(d){actualStarts.push(sum);sum+=d});CAM_CUES=originalCues.map(function(c,i){var x={};for(var k in c)x[k]=c[k];x.t=actualStarts[i]||0;return x});drawables.forEach(function(d){var i=0;while(i+1<originalCues.length&&originalCues[i+1].t<=d.start)i++;var base=originalCues[i].t,end=i+1<originalCues.length?originalCues[i+1].t:originalTotal,scale=window.liveCueDurations[i]/(end-base);d.start=(actualStarts[i]||0)+(d.start-base)*scale;d.dur*=scale});TOTAL=sum;PARTIAL_AUDIO=false;AUDIO_CUE_COUNT=window.liveCueDurations.length;AUDIO_COVERAGE=sum;buildSegs();refreshFit();render(0)};
   b.textContent="Saving WAV to GitHub…";
   var audioFilePath="assets/lectures/p12/lecture-"+CUR.n+".wav";await putLatest("site/"+audioFilePath,base64Bytes(wav),"Add Kore Hinglish audio for p-Block lecture "+CUR.n);
   var repoManifest=await updateManifest("Link Kore Hinglish audio to p-Block lecture "+CUR.n,function(data){var entry=data.p12&&data.p12.lectures.find(function(x){return x.n===CUR.n});if(!entry)throw new Error("Audio uploaded, but the p-Block lecture entry was not found in the manifest.");entry.audio=audioFilePath;entry.cueAudio=entry.cueAudio||[]}),lecture=repoManifest.p12.lectures.find(function(x){return x.n===CUR.n});
