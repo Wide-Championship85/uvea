@@ -451,7 +451,7 @@
         "title": "Group 15 — Chemical Properties & Anomalous Nitrogen",
         "file": "../lectures/p12/lecture-2.js",
         "duration": 245,
-        "audio": "assets/lectures/p12/lecture-2.4aa4219e.mp3",
+        "audio": "assets/lectures/p12/lecture-2.836d9e9f.mp3",
         "sections": [
           {
             "t": 0,
@@ -481,7 +481,10 @@
         "cueDur": [
           96.57,
           90.77,
-          73.71
+          73.71,
+          35.912,
+          60.072,
+          36.192
         ]
       },
       {
