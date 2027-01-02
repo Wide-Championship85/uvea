@@ -1,0 +1,29 @@
+{
+  "cues": [
+    {
+      "src": "ff9476718724e5cc",
+      "text": "Jab ordinary light Nicol prism se pass hoti hai, toh hume plane polarised light milti hai. Is light ka rotation hum polarimeter se measure karte hain. Agar rotation clockwise right side ho, toh usse dextrorotatory ya d form aur plus bolte hain, aur anticlockwise left ho toh laevorotatory ya l form aur minus bolte hain. Louis Pasteur ne 1848 mein dikhaya tha ki mirror image crystals light ko equally rotate karte hain par opposite sign ke saath.",
+      "clip": "fc7527d46edaff09"
+    },
+    {
+      "src": "9d1e1febf80adaaf",
+      "text": "Van't Hoff aur Le Bel ne 1874 mein bataya ki agar tetrahedral carbon par four different groups jude hon, toh use asymmetric carbon ya stereocentre kehte hain. Hands ki tarah agar mirror images non-superimposable hon, toh compound chiral aur optically active hota hai. Sphere ya cube ki tarah superimposable mirror images wale achiral aur optically inactive hote hain. Chiral examples hain Butan-2-ol, 2-chlorobutane, 2,3-dihydroxypropanal, BrClCHI, aur 2-bromopropanoic acid.",
+      "clip": "8516bd03767d68b1"
+    },
+    {
+      "src": "be06a5de016871ac",
+      "text": "Propan-2-ol mein two identical C H 3 groups hain, jo 180 degree rotation par superimpose ho jate hain, isliye yeh achiral hai. Par Butan-2-ol mein four different groups H, O H, C H 3, aur C 2 H 5 hone se yeh chiral hai. Non-superimposable mirror images ko enantiomers kehte hain, jinke melting point, boiling point aur refractive index same hote hain par light rotation opposite hota hai. Inka fifty fifty racemic mixture zero degree rotation deta hai external cancellation ki wajah se.",
+      "clip": "7b2f938e40c6c799"
+    },
+    {
+      "src": "dd731f6ed992b8d9",
+      "text": "Retention of configuration tab hota hai jab stereocentre ka koi bhi bond break nahi hota, jisse spatial arrangement preserved rehta hai. Example dekhiye, minus 2-methylbutan-1-ol jab H Cl ke saath heat hota hai, toh plus 1-chloro-2-methylbutane aur H 2 O banta hai. Yahan exam trap yaad rakhiye ki configuration retention ke sath same rahi, par rotation minus se plus flip ho gaya. Different compounds ke signs different ho sakte hain.",
+      "clip": "c74a77956509b017"
+    },
+    {
+      "src": "cea61bda5730fc3f",
+      "text": "S N 2 reaction optically active halide ke saath hundred percent inversion deti hai backside attack ki wajah se. Jaise minus 2-bromooctane O H minus ke sath react karke plus octan-2-ol aur B r minus deta hai. Wahi optically active halide ki S N 1 reaction mein racemisation hota hai. 2-bromobutane pehle ek planar s p 2 carbocation banata hai jo achiral hai, fir O H minus front ya back se judkar plus minus butan-2-ol deta hai.",
+      "clip": "27f35d3a7eeb44b2"
+    }
+  ]
+}

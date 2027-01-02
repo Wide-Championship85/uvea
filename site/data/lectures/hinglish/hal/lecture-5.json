@@ -1,0 +1,34 @@
+{
+  "cues": [
+    {
+      "src": "96d9e11c60fc4688",
+      "text": "Nucleophilic substitution mein nucleophile delta positive carbon par attack karta hai aur X minus leaving group ban kar nikal jata hai. Table 6.4 ke hisaab se, N a O H ya H 2 O se alcohol banta hai aur N a O R dash se ether. N H 3 primary amine deta hai, jabki LiAlH4 hydrocarbon banata hai. R dash C O O Ag ester deta hai, N a I se R I, aur organometallic reagent R dash M plus se alkane milta hai.",
+      "clip": "a6534ff0206d1a24"
+    },
+    {
+      "src": "c31d2bfb9a67b6ec",
+      "text": "Ambident nucleophiles ke paas do attacking centres hote hain, jaise C N minus aur N O 2 minus. R X jab ionic K C N se react karta hai, tab carbon attack karta hai kyunki C C bond C N se stronger hai, aur alkyl cyanide banta hai. Covalent Ag C N mein nitrogen attack karke isocyanide banata hai. Exactly same logic se ionic K N O 2 alkyl nitrite deta hai aur covalent Ag N O 2 nitroalkane banata hai.",
+      "clip": "0ea99dcd5276affb"
+    },
+    {
+      "src": "e0d3b8cdcbd08db7",
+      "text": "Hughes aur Ingold ne 1937 mein S N 2 mechanism diya tha. Yeh ek single step process hai jiska rate haloalkane aur nucleophile dono par depend karta hai, isliye yeh second order hai. Isme koi intermediate nahi banta, balki transition state mein carbon paanch atoms se bonded rehta hai. Final result umbrella turning inside out jaisa hota hai, jise hum inversion of configuration kehte hain.",
+      "clip": "80c05f22f59e80b4"
+    },
+    {
+      "src": "be982fceaa610c23",
+      "text": "S N 2 reaction ki reactivity steric hindrance par depend karti hai. Less hindered alkyl group par nucleophile ka backside attack sabse aasan hota hai. Relative rates dekhein toh methyl halide ka rate thirty hai, one degree ethyl ka one, two degree isopropyl ka zero point zero two, aur bulky three degree tert butyl ka zero hota hai. Isliye steric order methyl greater than one degree, greater than two degree, greater than three degree rehta hai.",
+      "clip": "8a58e97e02d96843"
+    },
+    {
+      "src": "38aa8d309d73091e",
+      "text": "S N 1 reaction polar protic solvents jaise H 2 O, R O H ya C H 3 C O O H mein hoti hai aur first order kinetics follow karti hai. First slow step mein planar s p 2 carbocation banta hai, aur second fast step mein nucleophile attack karta hai. Reactivity carbocation stability par depend karti hai, isliye order three degree, two degree, one degree, fir methyl hota hai. Allylic aur benzylic halides resonance ki wajah se S N 1 mein fast react karte hain.",
+      "clip": "947fd1ca424f9c77"
+    },
+    {
+      "src": "5f0f711a393d30a1",
+      "text": "Dono S N 1 aur S N 2 ke liye leaving group order R I greater than R Br greater than R Cl greater than R F hota hai kyunki I minus best leaving group hai. Example 6.6 mein primary halide secondary se fast S N 2 deta hai, aur R I faster hai R Cl se. Example 6.7 mein bromobutanes ka S N 1 order tert-butyl greater than sec-butyl greater than isobutyl greater than n-butyl bromide hai, aur S N 2 iska exactly reverse hota hai.",
+      "clip": "80a43d716dc9fb9e"
+    }
+  ]
+}

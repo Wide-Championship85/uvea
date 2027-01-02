@@ -182,7 +182,7 @@
         "title": "Physical Properties (B.P., M.P., Density, Solubility)",
         "file": "../lectures/hal/lecture-4.js",
         "duration": 225,
-        "audio": null,
+        "audio": "assets/lectures/hal/lecture-4.67106bc7.mp3",
         "sections": [
           {
             "t": 0,
@@ -204,6 +204,13 @@
             "t": 178,
             "title": "Solubility & Intext 6.6"
           }
+        ],
+        "cueDur": [
+          25.502,
+          21.952,
+          20.762,
+          25.242,
+          21.252
         ]
       },
       {
@@ -211,7 +218,7 @@
         "title": "Nucleophilic Substitution (SN2 vs SN1)",
         "file": "../lectures/hal/lecture-5.js",
         "duration": 315,
-        "audio": null,
+        "audio": "assets/lectures/hal/lecture-5.91ccbcdf.mp3",
         "sections": [
           {
             "t": 0,
@@ -237,6 +244,14 @@
             "t": 235,
             "title": "Leaving Group & Examples 6.6 – 6.7"
           }
+        ],
+        "cueDur": [
+          32.832,
+          24.952,
+          25.472,
+          26.932,
+          30.702,
+          36.782
         ]
       },
       {
@@ -244,7 +259,7 @@
         "title": "Stereochemical Aspects of SN1 & SN2",
         "file": "../lectures/hal/lecture-6.js",
         "duration": 280,
-        "audio": null,
+        "audio": "assets/lectures/hal/lecture-6.9d112ae8.mp3",
         "sections": [
           {
             "t": 0,
@@ -266,6 +281,13 @@
             "t": 222,
             "title": "SN2 = Inversion | SN1 = Racemisation"
           }
+        ],
+        "cueDur": [
+          28.432,
+          35.492,
+          33.432,
+          29.672,
+          29.782
         ]
       },
       {
@@ -273,7 +295,7 @@
         "title": "Elimination, Zaitsev Rule, Grignard & Wurtz",
         "file": "../lectures/hal/lecture-7.js",
         "duration": 240,
-        "audio": null,
+        "audio": "assets/lectures/hal/lecture-7.0c656d39.mp3",
         "sections": [
           {
             "t": 0,
@@ -295,6 +317,13 @@
             "t": 196,
             "title": "Wurtz Reaction (Chain Doubling!)"
           }
+        ],
+        "cueDur": [
+          23.242,
+          29.852,
+          26.032,
+          28.442,
+          27.872
         ]
       },
       {

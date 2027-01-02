@@ -1,0 +1,24 @@
+{
+  "cues": [
+    {
+      "src": "a622f7be5ab0a8f9",
+      "text": "Haloarenes nucleophilic substitution ke prati unreactive kyon hote hain, iske chaar reasons hain. Pehla, resonance ki wajah se C Cl bond mein partial double bond character aa jata hai jise todna mushkil hai. Doosra, sp2 carbon zyada electronegative hota hai, isliye bond length 169 picometer hai jo haloalkane ke 177 picometer se choti aur stronger hai. Teesra, phenyl cation resonance se stabilise nahi hota toh SN1 possible nahi hai. Chautha, electron-rich nucleophile ko electron-rich benzene ring repel karti hai."
+    },
+    {
+      "src": "eae5dec1da9ceb29",
+      "text": "Chlorobenzene ko phenol mein badalne ke liye N a O H ke saath 623 Kelvin aur 300 atmosphere chahiye. Lekin ortho ya para par N O 2 lagane se reaction aasan ho jati hai: pehle 443 Kelvin, phir 368 Kelvin, aur 2,4,6-trinitrochlorobenzene mein sirf warm water chahiye. Exam trap yaad rakhiye, meta N O 2 ka koi effect nahi hota kyunki negative charge sirf ortho aur para carbons par aata hai, meta par kabhi nahi."
+    },
+    {
+      "src": "aac28c8ef371e8f7",
+      "text": "Electrophilic substitution mein halogen slightly deactivating hota hai, lekin ortho para directing hota hai. Halogen ka minus I effect electron withdraw karta hai aur reactivity ko control karta hai kyunki yeh resonance se stronger hota hai. Doosri taraf, iska plus R resonance effect intermediate carbocation ko ortho aur para positions par stabilise karta hai, jo incoming group ki orientation control karta hai."
+    },
+    {
+      "src": "727d4a7c8e6de73d",
+      "text": "Chlorobenzene ki char electrophilic substitution reactions mein para isomer major product hota hai. Chlorine aur anhydrous F e C l 3 ke saath halogenation se 1,4-dichlorobenzene major banta hai. Nitric acid aur concentrated H 2 S O 4 se nitration par 1-chloro-4-nitrobenzene major milta hai. Concentrated H 2 S O 4 ke saath sulphonation se 4-chlorobenzenesulfonic acid major banta hai. Aur anhydrous A l C l 3 ke presence mein Friedel-Crafts alkylation se 1-chloro-4-methylbenzene aur acylation se 4-chloroacetophenone major bante hain."
+    },
+    {
+      "src": "83060435ae2d32d6",
+      "text": "Dry ether mein sodium ke saath haloarene aur haloalkane milkar Wurtz-Fittig reaction se alkylarene banate hain, jabki do haloarenes Fittig reaction se diphenyl dete hain. Intext 6.7 mein faster SN2 ke answers 1-bromobutane, 2-bromobutane aur 1-bromo-3-methylbutane hain. Intext 6.8 mein faster SN1 ke liye 2-chloro-2-methylpropane aur 2-chloroheptane aayenge. Intext 6.9 mein A cyclohexylmagnesium bromide, B cyclohexane, C isopropylmagnesium bromide, R isopropyl, R1 tert-butyl, D tert-butylmagnesium halide aur E 2-methylpropane hai."
+    }
+  ]
+}
