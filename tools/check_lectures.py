@@ -10,10 +10,10 @@ const fs=require('fs');const file=process.argv[2];let lec=null;global.registerLe
 eval(fs.readFileSync(file,'utf8'));
 const out={errors:[],warn:[]};
 if(!lec){out.errors.push('registerLecture was not called');console.log(JSON.stringify(out));process.exit(0)}
-const names=['handLine','handDoubleLine','handArrow','handBenzene','handCyclohexane','handCyclohexene','handCircle','handHighlight','handBox','handText'];
+const names=['handCurve','handLine','handDoubleLine','handArrow','handBenzene','handCyclohexane','handCyclohexene','handCircle','handHighlight','handBox','handText'];
 let calls=0,late=0,last=0;const api={};
 names.forEach(n=>api[n]=function(){calls++;const a=[...arguments];let s,d;
- if(n==='handText'){s=a[3];d=a[4]}else if(n==='handHighlight'){s=a[3];d=a[4]}else if(n==='handBenzene'||n==='handCyclohexane'){s=a[3];d=a[4]}else if(n==='handCyclohexene'){s=a[4];d=a[5]}else if(n==='handCircle'){s=a[4];d=a[5]}else if(n==='handBox'){s=a[4];d=a[5]}else{s=a[4];d=a[5]}
+ if(n==='handText'){s=a[3];d=a[4]}else if(n==='handHighlight'){s=a[3];d=a[4]}else if(n==='handBenzene'||n==='handCyclohexane'){s=a[3];d=a[4]}else if(n==='handCyclohexene'){s=a[4];d=a[5]}else if(n==='handCircle'){s=a[4];d=a[5]}else if(n==='handCurve'){s=a[6];d=a[7]}else if(n==='handBox'){s=a[4];d=a[5]}else{s=a[4];d=a[5]}
  if(typeof s!=='number'||typeof d!=='number'||!(d>0))out.errors.push(n+' has a bad start or duration');else{last=Math.max(last,s+d);if(s+d>lec.totalDuration+1)late++}});
 try{lec.build(api)}catch(e){out.errors.push('build() failed: '+e.message)}
 const c=lec.camCues||[];

@@ -600,3 +600,9 @@
 ## p-Block lectures: drawing calls fixed; lecture list shows voice status
 - `site/lectures/p12/*`: 91 `handHighlight` calls had an extra height argument (start and duration were read wrongly, so highlights drew far too slowly / late) and 6 `handCircle` calls used the wrong argument order. Fixed; `check_lectures.py` now passes for all 37 lectures.
 - `lecture.html`: every lecture is always listed. Lectures without voice show "Voice not added yet", partly voiced ones "Voice partly added"; nothing is hidden.
+
+## Lectures: NCERT figures, camera framing, sharper text, mechanism arrows
+- `tools/lecture_figures.py` -> `site/data/lectures/figures.json` (73 parts in 23 lectures): the NCERT figure, table, example or scheme for a part is shown first (large for about 5 s, then a small tappable card at the top right). Found from "Fig./Table/Example/Problem x.y" in the narration, caption or board text, plus a hand list for mechanisms (SN1, SN2, elimination, Grignard, aryl substitution and so on).
+- Camera: each part is framed to the planned area plus everything actually drawn in it, so nothing is cut at the corners (14 of 219 parts were clipped before).
+- Sharpness: removed `will-change: transform` from the board layer (it froze the raster size, so text went soft after zooming or full screen) and set `text-rendering: geometricPrecision`.
+- New drawing function `handCurve` (curved electron-flow arrow) for mechanisms; `check_lectures.py`, the AI Studio prompt (MECHANISM RULES M1-M4) and SOP 11 updated.

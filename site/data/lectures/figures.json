@@ -1,0 +1,610 @@
+{
+ "hal:1": {
+  "2": [
+   {
+    "img": "hal-hybrid",
+    "cap": "sp³ vs sp² carbon"
+   }
+  ],
+  "6": [
+   {
+    "img": "hal-class-num",
+    "cap": "Mono, di, poly halo compounds"
+   }
+  ],
+  "8": [
+   {
+    "img": "hal-class-sp3",
+    "cap": "1°, 2°, 3° alkyl halides"
+   }
+  ],
+  "9": [
+   {
+    "img": "hal-allyl",
+    "cap": "Allylic halide"
+   }
+  ],
+  "10": [
+   {
+    "img": "hal-benzyl",
+    "cap": "Benzylic halides"
+   }
+  ],
+  "11": [
+   {
+    "img": "hal-vinyl",
+    "cap": "Vinylic halide"
+   }
+  ],
+  "12": [
+   {
+    "img": "hal-aryl",
+    "cap": "Aryl halide"
+   }
+  ]
+ },
+ "hal:2": {
+  "1": [
+   {
+    "img": "hal-nomen-eg",
+    "cap": "Naming examples"
+   }
+  ],
+  "3": [
+   {
+    "img": "hal-gem-vic",
+    "cap": "gem and vic dihalides"
+   }
+  ],
+  "4": [
+   {
+    "img": "hal-t61",
+    "cap": "NCERT Table 6.1"
+   }
+  ],
+  "5": [
+   {
+    "img": "hal-t61",
+    "cap": "NCERT Table 6.1"
+   }
+  ],
+  "7": [
+   {
+    "img": "hal-ex62",
+    "cap": "NCERT Example 6.2"
+   }
+  ]
+ },
+ "hal:3": {
+  "1": [
+   {
+    "img": "hal-cx-polar",
+    "cap": "Polar C–X bond"
+   },
+   {
+    "img": "hal-t62",
+    "cap": "NCERT Table 6.2"
+   }
+  ],
+  "2": [
+   {
+    "img": "hal-prep-alc",
+    "cap": "From alcohols"
+   }
+  ],
+  "4": [
+   {
+    "img": "hal-radical",
+    "cap": "Free radical halogenation"
+   },
+   {
+    "img": "hal-alkene-hx",
+    "cap": "Alkene + HX"
+   },
+   {
+    "img": "hal-propene-hi",
+    "cap": "Markovnikov addition"
+   },
+   {
+    "img": "hal-alkene-x2",
+    "cap": "Alkene + X₂"
+   }
+  ],
+  "5": [
+   {
+    "img": "hal-finkelstein",
+    "cap": "Finkelstein reaction"
+   },
+   {
+    "img": "hal-swarts",
+    "cap": "Swarts reaction"
+   }
+  ],
+  "6": [
+   {
+    "img": "hal-ar-halogen",
+    "cap": "Halogenation of arene"
+   },
+   {
+    "img": "hal-ar-iodo",
+    "cap": "Iodoarene from diazonium"
+   },
+   {
+    "img": "hal-sandmeyer",
+    "cap": "Sandmeyer reaction"
+   }
+  ],
+  "7": [
+   {
+    "img": "hal-ex64",
+    "cap": "NCERT Example 6.4"
+   },
+   {
+    "img": "hal-iq65",
+    "cap": "NCERT Intext 6.5"
+   }
+  ]
+ },
+ "hal:4": {
+  "3": [
+   {
+    "img": "hal-bp-isomers",
+    "cap": "Branching and b.p."
+   },
+   {
+    "img": "hal-dihalo-bp",
+    "cap": "Dihalobenzene b.p. and m.p."
+   }
+  ],
+  "4": [
+   {
+    "img": "hal-t63",
+    "cap": "NCERT Table 6.3"
+   }
+  ]
+ },
+ "hal:5": {
+  "1": [
+   {
+    "img": "hal-t64",
+    "cap": "NCERT Table 6.4"
+   },
+   {
+    "img": "hal-nu",
+    "cap": "Nucleophilic substitution"
+   }
+  ],
+  "2": [
+   {
+    "img": "hal-t64",
+    "cap": "NCERT Table 6.4"
+   }
+  ],
+  "3": [
+   {
+    "img": "hal-sn2-mech",
+    "cap": "SN2 mechanism"
+   },
+   {
+    "img": "hal-fig62",
+    "cap": "NCERT Fig. 6.2"
+   }
+  ],
+  "5": [
+   {
+    "img": "hal-sn1-mech",
+    "cap": "SN1 mechanism"
+   },
+   {
+    "img": "hal-order",
+    "cap": "SN1 and SN2 reactivity order"
+   }
+  ],
+  "6": [
+   {
+    "img": "hal-ex66",
+    "cap": "NCERT Example 6.6"
+   }
+  ]
+ },
+ "hal:6": {
+  "2": [
+   {
+    "img": "hal-fig64",
+    "cap": "NCERT Fig. 6.4"
+   },
+   {
+    "img": "hal-fig67",
+    "cap": "NCERT Fig. 6.7"
+   }
+  ],
+  "3": [
+   {
+    "img": "hal-fig65",
+    "cap": "NCERT Fig. 6.5"
+   },
+   {
+    "img": "hal-fig66",
+    "cap": "NCERT Fig. 6.6"
+   }
+  ],
+  "4": [
+   {
+    "img": "hal-retention",
+    "cap": "Retention of configuration"
+   }
+  ],
+  "5": [
+   {
+    "img": "hal-sn2-octane",
+    "cap": "SN2: inversion"
+   },
+   {
+    "img": "hal-sn1-race",
+    "cap": "SN1: racemisation"
+   },
+   {
+    "img": "hal-three-outcomes",
+    "cap": "Three possible outcomes"
+   }
+  ]
+ },
+ "hal:7": {
+  "1": [
+   {
+    "img": "hal-elim",
+    "cap": "β-elimination"
+   }
+  ],
+  "2": [
+   {
+    "img": "hal-zaitsev",
+    "cap": "Zaitsev rule"
+   }
+  ],
+  "3": [
+   {
+    "img": "hal-elim-vs-sub",
+    "cap": "Elimination vs substitution"
+   }
+  ],
+  "4": [
+   {
+    "img": "hal-grignard",
+    "cap": "Grignard reagent"
+   },
+   {
+    "img": "hal-grignard-bond",
+    "cap": "Polarity of R–Mg–X"
+   },
+   {
+    "img": "hal-grignard-water",
+    "cap": "Grignard + water"
+   }
+  ],
+  "5": [
+   {
+    "img": "hal-wurtz",
+    "cap": "Wurtz reaction"
+   }
+  ]
+ },
+ "hal:8": {
+  "1": [
+   {
+    "img": "hal-ar-es-res",
+    "cap": "Resonance in chlorobenzene"
+   },
+   {
+    "img": "hal-ar-resonance",
+    "cap": "Resonance structures"
+   }
+  ],
+  "2": [
+   {
+    "img": "hal-dow",
+    "cap": "Dow process"
+   },
+   {
+    "img": "hal-nitro-eg",
+    "cap": "–NO₂ makes substitution easier"
+   },
+   {
+    "img": "hal-tnt-cl",
+    "cap": "2,4,6-trinitrochlorobenzene"
+   },
+   {
+    "img": "hal-snar-mech",
+    "cap": "Addition–elimination mechanism"
+   }
+  ],
+  "3": [
+   {
+    "img": "hal-ex69",
+    "cap": "NCERT Example 6.9"
+   }
+  ],
+  "4": [
+   {
+    "img": "hal-halogenation",
+    "cap": "Halogenation"
+   },
+   {
+    "img": "hal-nitration",
+    "cap": "Nitration"
+   },
+   {
+    "img": "hal-sulph",
+    "cap": "Sulphonation"
+   },
+   {
+    "img": "hal-fc",
+    "cap": "Friedel–Crafts"
+   }
+  ],
+  "5": [
+   {
+    "img": "hal-wf",
+    "cap": "Wurtz–Fittig reaction"
+   },
+   {
+    "img": "hal-fittig",
+    "cap": "Fittig reaction"
+   }
+  ]
+ },
+ "hal:9": {
+  "1": [
+   {
+    "img": "hal-chloroform-ox",
+    "cap": "Chloroform + air and light → phosgene"
+   }
+  ],
+  "3": [
+   {
+    "img": "hal-ddt",
+    "cap": "DDT"
+   }
+  ]
+ },
+ "p12:3": {
+  "3": [
+   {
+    "img": "p12-f1",
+    "cap": "NCERT Fig. 7.1"
+   }
+  ]
+ },
+ "p12:6": {
+  "1": [
+   {
+    "img": "p12-f2",
+    "cap": "NCERT Fig. 7.2"
+   }
+  ],
+  "2": [
+   {
+    "img": "p12-f3",
+    "cap": "NCERT Fig. 7.3"
+   }
+  ]
+ },
+ "p12:7": {
+  "5": [
+   {
+    "img": "p12-f4",
+    "cap": "NCERT Fig. 7.4"
+   }
+  ]
+ },
+ "p12:10": {
+  "2": [
+   {
+    "img": "p12-f5",
+    "cap": "NCERT Fig. 7.5"
+   }
+  ],
+  "5": [
+   {
+    "img": "p12-f6",
+    "cap": "NCERT Fig. 7.6"
+   }
+  ],
+  "6": [
+   {
+    "img": "p12-f6",
+    "cap": "NCERT Fig. 7.6"
+   }
+  ]
+ },
+ "p12:11": {
+  "2": [
+   {
+    "img": "p12-f7",
+    "cap": "NCERT Fig. 7.7"
+   }
+  ]
+ },
+ "p12:14": {
+  "2": [
+   {
+    "img": "p12-f8",
+    "cap": "NCERT Fig. 7.8"
+   }
+  ]
+ },
+ "p12:15": {
+  "5": [
+   {
+    "img": "p12-f9",
+    "cap": "NCERT Fig. 7.9"
+   }
+  ]
+ },
+ "amn:1": {
+  "1": [
+   {
+    "img": "amn-fig91",
+    "cap": "NCERT Fig. 9.1"
+   }
+  ],
+  "2": [
+   {
+    "img": "amn-classif",
+    "cap": "1°, 2°, 3° amines"
+   }
+  ],
+  "3": [
+   {
+    "img": "amn-table91",
+    "cap": "NCERT Table 9.1"
+   }
+  ]
+ },
+ "pur:1": {
+  "6": [
+   {
+    "img": "pur-fig85",
+    "cap": "NCERT Fig. 8.5"
+   }
+  ]
+ },
+ "pur:2": {
+  "2": [
+   {
+    "img": "pur-fig86",
+    "cap": "NCERT Fig. 8.6"
+   },
+   {
+    "img": "pur-fig87",
+    "cap": "NCERT Fig. 8.7"
+   }
+  ],
+  "3": [
+   {
+    "img": "pur-fig88",
+    "cap": "NCERT Fig. 8.8"
+   }
+  ],
+  "4": [
+   {
+    "img": "pur-fig89",
+    "cap": "NCERT Fig. 8.9"
+   }
+  ],
+  "5": [
+   {
+    "img": "pur-fig810",
+    "cap": "NCERT Fig. 8.10"
+   }
+  ]
+ },
+ "pur:3": {
+  "2": [
+   {
+    "img": "pur-fig811",
+    "cap": "NCERT Fig. 8.11"
+   }
+  ],
+  "3": [
+   {
+    "img": "pur-fig812a",
+    "cap": "NCERT Fig. 8.12 (a)"
+   },
+   {
+    "img": "pur-fig812b",
+    "cap": "NCERT Fig. 8.12 (b)"
+   },
+   {
+    "img": "pur-rf",
+    "cap": "Rf value"
+   }
+  ],
+  "4": [
+   {
+    "img": "pur-fig813",
+    "cap": "NCERT Fig. 8.13"
+   }
+  ]
+ },
+ "pur:4": {
+  "1": [
+   {
+    "img": "pur-rxn_ch",
+    "cap": "Tests for C and H"
+   }
+  ],
+  "2": [
+   {
+    "img": "pur-rxn_fusion",
+    "cap": "Sodium fusion"
+   }
+  ],
+  "3": [
+   {
+    "img": "pur-rxn_n",
+    "cap": "Prussian blue test"
+   }
+  ],
+  "5": [
+   {
+    "img": "pur-rxn_p",
+    "cap": "Phosphorus test"
+   }
+  ]
+ },
+ "pur:5": {
+  "2": [
+   {
+    "img": "pur-fig814",
+    "cap": "NCERT Fig. 8.14"
+   }
+  ],
+  "3": [
+   {
+    "img": "pur-ex820",
+    "cap": "NCERT Problem 8.20"
+   }
+  ],
+  "5": [
+   {
+    "img": "pur-fig815",
+    "cap": "NCERT Fig. 8.15"
+   }
+  ],
+  "6": [
+   {
+    "img": "pur-ex821",
+    "cap": "NCERT Problem 8.21"
+   }
+  ]
+ },
+ "pur:6": {
+  "2": [
+   {
+    "img": "pur-fig816",
+    "cap": "NCERT Fig. 8.16"
+   },
+   {
+    "img": "pur-ex822",
+    "cap": "NCERT Problem 8.22"
+   }
+  ],
+  "3": [
+   {
+    "img": "pur-fig817",
+    "cap": "NCERT Fig. 8.17"
+   },
+   {
+    "img": "pur-ex823",
+    "cap": "NCERT Problem 8.23"
+   }
+  ],
+  "4": [
+   {
+    "img": "pur-ex824",
+    "cap": "NCERT Problem 8.24"
+   }
+  ]
+ }
+}

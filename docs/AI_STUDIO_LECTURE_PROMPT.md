@@ -22,7 +22,7 @@ registerLecture({
     { t: 0, cx: 800, cy: 340, w: 920, h: 440, caption: "what is being explained here, as a full sentence" },
     ...                                    // t in seconds, strictly increasing, first cue t = 0, one cue every 20 to 50 s
   ],
-  build({ handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
+  build({ handCurve, handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText }) {
     // every drawing call has a start time and duration in seconds
   }
 });
@@ -34,6 +34,7 @@ DRAWING FUNCTIONS (use only these, with these arguments; start and dur are in se
 - handLine(x1, y1, x2, y2, start, dur, { color, width, opacity })
 - handDoubleLine(x1, y1, x2, y2, start, dur, { color, width })
 - handArrow(x1, y1, x2, y2, start, dur, { color, width, head })
+- handCurve(x1, y1, cx, cy, x2, y2, start, dur, { color, width, head, half })   // curved electron-flow arrow from (x1,y1) to (x2,y2) bending through control point (cx,cy); half:true gives a single-barbed fish-hook arrow
 - handBenzene(cx, cy, r, start, dur)  ring with the circle-style double bonds, r about 44 to 55
 - handCyclohexane(cx, cy, r, start, dur)
 - handCyclohexene(cx, cy, r, doubleBondIndex, start, dur)
@@ -51,3 +52,9 @@ STYLE: a scene starts with a highlighted heading, then short lines, not paragrap
 ALSO OUTPUT, as a JavaScript comment block at the very top of the file, the narration: for each camera cue, the exact words to be spoken (plain sentences, no symbols that are hard to read aloud, say "C H 3" style words in full).
 
 Self-check before answering (write the result of each check as one line at the end of the comment block, e.g. "CHECK 3: PASS"): (0) every fact and structure follows the ACCURACY RULES and every NCERT point is in COVERAGE; (1) camCues start at 0 and increase; (2) the last cue starts before totalDuration; (3) every item lies inside its camera box; (4) only the listed functions are used; (5) title contains "Lecture K:".
+
+MECHANISM RULES (every mechanism, in every chapter from now on)
+M1. Draw each mechanism exactly as the NCERT figure or scheme shows it: same species, same order of steps, same charges, lone pairs and partial charges (δ+ / δ−), same labels ("slow step", "fast step", "transition state" in square brackets with ‡).
+M2. Draw every step as its own reaction scheme on the board, left to right, with the electron flow shown by handCurve arrows (tail on the bond or lone pair that moves, head on the atom or bond that receives it). Never replace a mechanism by a sentence or a straight arrow.
+M3. Give every step its own short heading (for example "Step 1: slow, forms carbocation") and write the rate law or stereochemical outcome under the last step.
+M4. In the narration and in the caption of the cue that teaches a mechanism or any NCERT figure, table or example, name the NCERT item exactly ("Fig. 6.2", "Table 6.4", "Example 6.6"). The website then shows that NCERT picture first, automatically. Do not redraw a figure that is only a photograph or a graph: name it and explain it.

@@ -40,7 +40,7 @@ Give it the NCERT text of ONE topic block and ask for a `registerLecture({...})`
 
 ## Rules
 * Never commit an API key. The optional Kore Hinglish mode is only exposed with ?live=1; never commit either API token. Generated cue and stitched WAV files are intentionally committed under site/assets/lectures/CH/ and linked in the manifest after the owner enters a repository-scoped GitHub token.
-* The player's drawing functions are fixed. A lecture file may only use `handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText`; the checker fails anything else.
+* The player's drawing functions are fixed. A lecture file may only use `handCurve, handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText`; the checker fails anything else.
 * Changing a lecture script changes what the voice must say: re-record or re-time the voice afterwards.
 * Do not label the feature new or beta on the site.
 
@@ -58,3 +58,14 @@ Every lecture gets its voice by itself. You do nothing per lecture.
 - **Settings:** voice, models, skipped chapters in `site/data/lectures/audio-settings.json`.
 - **Local run:** `python3 tools/make_lecture_audio.py <chapter|all> [--lecture N] [--dry-run|--offline]` with the key in the environment variable.
 - **Player:** the voice file starts loading as soon as the lecture opens; the lecture starts by itself when the browser allows sound without a tap, otherwise the first tap on Start begins it at once. Switching lectures stops the old voice and clears the old board.
+
+
+## NCERT figures in a lecture
+- `tools/lecture_figures.py` writes `site/data/lectures/figures.json`: for every part of a lecture, the NCERT crops to show. A crop is attached when the part's narration, caption or board text says "Fig. 6.1", "Table 6.3", "Example 6.2" or "Problem 8.20" and the crop exists in `site/assets/images/ncert-images/`, or when it is listed by hand in `MANUAL` in that tool (mechanisms and schemes without a figure number).
+- The player opens the first figure of a part large for about 5 seconds before the part is taught, then keeps all of them as small cards at the top right (tap one to open it, tap again to close).
+- Run `python3 tools/lecture_figures.py` after adding or changing a lecture, and commit `figures.json`. Lectures written from the AI Studio prompt get figures automatically as long as they name the NCERT item (rule M4).
+- Mechanisms: use `handCurve` for electron-flow arrows; see MECHANISM RULES in `docs/AI_STUDIO_LECTURE_PROMPT.md`.
+
+## Picture quality and camera
+- The camera frames the union of the planned area and everything actually drawn in that part, so nothing is cut at the corners (`cueBounds`).
+- The board layer is never pinned to one raster size (no `will-change: transform`), so text stays sharp after zooming or entering full screen.
