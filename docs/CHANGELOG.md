@@ -1,3 +1,6 @@
+## 2027-01-01 — Keep lecture sections visible while audio is partial
+
+* Partial voice playback now retains the complete whiteboard and section list. Sections without a saved clip play silently and are labeled “Voice not added yet.”
 ## 2027-01-01 — Add p-Block Lecture 2 cue audio
 
 * Added the supplied recordings for Lecture 2 cues 1–3 and linked all three in the lecture manifest. Kept the audio at its original 24 kHz mono WAV rate to reduce repository size.
