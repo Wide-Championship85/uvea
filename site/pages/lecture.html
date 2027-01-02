@@ -152,6 +152,22 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--paper);font-fa
 #start{position:absolute;z-index:50}
 #start .resume{margin-top:10px;display:none;padding:9px 18px;border-radius:999px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);font:700 13px Inter,sans-serif;cursor:pointer}
 #start .resume.on{display:inline-block}
+#start.live-mode{cursor:default}
+#start.live-mode #s-go{display:none}
+#live-panel{display:none;width:min(540px,92vw);margin-top:15px;padding:14px 16px;border:1px solid rgba(22,20,74,.14);border-radius:18px;background:rgba(255,255,255,.9);box-shadow:0 16px 50px rgba(22,20,74,.11);text-align:left}
+#start.live-mode #live-panel{display:block}
+#live-panel .lp-title{font:700 16px/1.25 Inter,system-ui,sans-serif;color:var(--navy);margin-bottom:5px}
+#live-panel .lp-copy,#live-status{font:12px/1.45 Inter,system-ui,sans-serif;color:var(--muted)}
+#live-panel label{display:block;margin-top:10px;font:600 11px/1.35 Inter,system-ui,sans-serif;color:var(--navy)}
+#live-panel input{display:block;width:100%;margin-top:5px;padding:9px 11px;border:1px solid #cbc7ba;border-radius:10px;background:#fff;color:#1e2430;font:13px Inter,system-ui,sans-serif;user-select:text;-webkit-user-select:text}
+#live-panel input:focus{outline:2px solid #7770d6;outline-offset:1px}
+#live-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+#live-actions button{border:0;border-radius:999px;padding:10px 14px;background:var(--navy);color:#fff;font:700 12px Inter,system-ui,sans-serif;cursor:pointer}
+#live-actions #live-silent{border:1px solid #d2cfdf;background:#fff;color:var(--navy)}
+#live-actions button:disabled{opacity:.55;cursor:wait}
+#live-status{min-height:18px;margin-top:10px}
+#live-progress{display:none;width:100%;height:5px;margin-top:7px;border:0;border-radius:5px;overflow:hidden;accent-color:var(--navy2)}
+#live-progress.on{display:block}
 /* end card */
 #end{position:fixed;inset:0;z-index:48;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(18,20,67,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #end.open{display:flex}
@@ -269,6 +285,14 @@ body.fsim #drawer,body.fsim #veil{display:none!important}
     <div class="tag" id="s-tag">Video lecture</div>
     <div class="ttl" id="overlay-title">Loading lecture...</div>
     <div class="sub" id="s-sub"></div>
+    <div id="live-panel" aria-live="polite">
+      <div class="lp-title">Generate and save cue audio</div>
+      <div class="lp-copy">Each finished cue is saved and linked in the UVEA repository before playback. Your keys stay in this page session. If generation or saving fails, you can continue with the saved voice or without audio.</div>
+      <label for="live-gemini-key">Gemini API key<input id="live-gemini-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste Gemini API key"></label>
+      <label for="live-github-token">GitHub fine-grained token<input id="live-github-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Contents read and write for Wide-Championship85/uvea"></label>
+      <div id="live-actions"><button id="live-generate" type="button">Generate missing cue audio</button><button id="live-silent" type="button">Watch without waiting</button></div>
+      <div id="live-status" role="status"></div><progress id="live-progress" max="100" value="0"></progress>
+    </div>
     <div class="go" id="s-go"><i></i>Start lecture</div>
     <button class="resume" id="s-resume" type="button"></button>
   </div>
@@ -303,6 +327,8 @@ var svgLayer=$("svg-layer"),textLayer=$("text-layer"),penNib=$("pen-nib"),world=
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var Q=new URLSearchParams(location.search);
 var SYNC=Q.get("sync")==="1";
+var LIVE_VOICE=Q.get("live")==="1",LIVE_GEMINI_KEY="",LIVE_GITHUB_TOKEN="",LIVE_BUSY=false,LIVE_CANCEL=false,LIVE_CONTROLLER=null,LIVE_RUN=0,LIVE_READY=false,LIVE_START_AFTER=false,VOICE_LOADING=false;
+if(LIVE_VOICE)startEl.classList.add("live-mode");
 if(SYNC)$("btn-sync").style.display="";
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -334,7 +360,7 @@ var API={handLine:handLine,handDoubleLine:handDoubleLine,handArrow:handArrow,han
 
 /* ---------- player state ---------- */
 var t=0,playing=false,hasAudio=false,speed=1,lastTs=null,lastCue=-1,uiTimer=null,markIdx=0,marked=[];
-var MAN=null,CH=null,LIST=[],CUR=null,ended=false,loadTok=0,PENDING=0,LOADED=0,READY=false,PARTIAL_AUDIO=false,WANT=false,AUDIO_COVERAGE=0,AUDIO_CUE_COUNT=0;
+var MAN=null,CH=null,LIST=[],CUR=null,ended=false,loadTok=0,PENDING=0,LOADED=0,READY=false,PARTIAL_AUDIO=false,VOICE_MISSING=false,WANT=false,AUDIO_COVERAGE=0,AUDIO_CUE_COUNT=0,CUE_AUDIO_MASK=[],ORIGINAL_CAM_CUES=[],ORIGINAL_DRAWABLE_TIMES=[],ORIGINAL_TOTAL=0;
 var FONTS=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load("32px Kalam"),document.fonts.load("700 32px Caveat")]).catch(function(){}):Promise.resolve();
 var player=$("player"),stage=$("stage"),pbar=$("pbar"),segsEl=$("sec-segs"),thumb=$("thumb"),ptip=$("ptip"),dlist=$("dlist"),skipfb=$("skipfb"),skipchip=$("skipchip"),spmenu=$("spmenu");
 var PQ=window.matchMedia("(orientation:portrait) and (max-width:820px)");
@@ -374,7 +400,94 @@ function mapCueTimings(durs,full,fullDuration){var starts=[],sum=0,count=durs.le
  durs.forEach(function(d){starts.push(sum);sum+=d});AUDIO_CUE_COUNT=count;AUDIO_COVERAGE=sum;
  CAM_CUES=full.map(function(c,i){var x={};for(var k in c)x[k]=c[k];x.t=i<count?starts[i]:sum+(c.t-firstMissing);return x});
  drawables.forEach(function(d){var i=0;while(i+1<full.length&&full[i+1].t<=d.start)i++;if(i>=count){d.start=sum+(d.start-firstMissing);return}var base=full[i].t,end=i+1<full.length?full[i+1].t:fullDuration,scale=durs[i]/(end-base);d.start=starts[i]+(d.start-base)*scale;d.dur*=scale});
- TOTAL=sum+(fullDuration-firstMissing);PARTIAL_AUDIO=count<full.length;if(!PARTIAL_AUDIO)TOTAL=sum}
+ TOTAL=sum+(fullDuration-firstMissing);PARTIAL_AUDIO=count<full.length;if(!PARTIAL_AUDIO)TOTAL=sum;CUE_AUDIO_MASK=full.map(function(_,i){return i<count});VOICE_MISSING=PARTIAL_AUDIO}
+function resetCueSchedule(){CAM_CUES=ORIGINAL_CAM_CUES.map(function(c){var x={};for(var k in c)x[k]=c[k];return x});TOTAL=ORIGINAL_TOTAL;PARTIAL_AUDIO=false;VOICE_MISSING=false;AUDIO_COVERAGE=0;AUDIO_CUE_COUNT=0;CUE_AUDIO_MASK=ORIGINAL_CAM_CUES.map(function(){return false});drawables.forEach(function(d,i){var x=ORIGINAL_DRAWABLE_TIMES[i];if(x){d.start=x.start;d.dur=x.dur}})}
+function voiceCueCount(L){if(!L)return 0;var total=(L.sections||[]).length;if(L.audio&&(!L.cueDur||L.cueDur.length>=total))return total;var n=L.audio&&L.cueDur?Math.min(total,L.cueDur.length):0;for(var i=n;i<total;i++){if(L.cueAudio&&L.cueAudio[i])n++;else break}return n}
+function hasCompleteVoice(L){return !!L&&voiceCueCount(L)>=(L.sections||[]).length}
+function monoBuffer(src,ctx,offset,duration,addGap){var rate=24000,gap=addGap?0.3:0,frames=Math.max(1,Math.round((duration+gap)*rate)),out=ctx.createBuffer(1,frames,rate),dst=out.getChannelData(0),chs=src.numberOfChannels||1,srcRate=src.sampleRate||rate,srcLen=src.length||0,usable=Math.max(0,Math.min(duration,src.duration-offset));for(var i=0;i<Math.min(frames,Math.ceil(usable*rate));i++){var pos=(offset+i/rate)*srcRate,j=Math.floor(pos),f=pos-j,a=0,b=0;for(var c=0;c<chs;c++){var d=src.getChannelData(c);a+=d[Math.min(srcLen-1,j)]||0;b+=d[Math.min(srcLen-1,j+1)]||0}dst[i]=(a/chs)*(1-f)+(b/chs)*f}return out}
+function encodeWav(buffers){var rate=buffers[0].sampleRate,count=buffers.reduce(function(n,b){return n+b.length},0),out=new ArrayBuffer(44+count*2),v=new DataView(out),at=0;function put(p,s){for(var i=0;i<s.length;i++)v.setUint8(p+i,s.charCodeAt(i))}put(0,"RIFF");v.setUint32(4,36+count*2,true);put(8,"WAVE");put(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);put(36,"data");v.setUint32(40,count*2,true);buffers.forEach(function(b){var c=b.getChannelData(0);for(var i=0;i<c.length;i++){var x=Math.max(-1,Math.min(1,c[i]));v.setInt16(44+(at++)*2,x<0?x*32768:x*32767,true)}});return out}
+async function loadCuePrefix(full,token,lecture){var C=window.AudioContext||window.webkitAudioContext;if(!C)throw new Error("This browser cannot prepare cue audio.");var L=lecture||CUR,ctx=new C(),buffers=[],baseCount=L&&L.audio&&L.cueDur?Math.min(L.cueDur.length,full.length):0,base=null,offset=0,paths=L&&L.cueAudio||[];try{if(baseCount){var r=await fetch(L.audio,{cache:"no-cache"});if(!r.ok)throw new Error("Saved lecture audio could not be loaded.");base=await ctx.decodeAudioData(await r.arrayBuffer())}
+ for(var i=0;i<full.length;i++){if(token!==loadTok)throw new Error("Lecture changed while audio was loading.");if(i<baseCount){var d=+L.cueDur[i]||0.3;buffers.push(monoBuffer(base,ctx,offset,d,false));offset+=d;continue}if(!paths[i])break;var p=await fetch(paths[i],{cache:"no-cache"});if(!p.ok)throw new Error("Could not load saved audio for cue "+(i+1)+".");var b=await ctx.decodeAudioData(await p.arrayBuffer());buffers.push(monoBuffer(b,ctx,0,b.duration,true))}if(token!==loadTok)throw new Error("Lecture changed while audio was loading.");return{ctx:ctx,buffers:buffers}
+ }catch(e){try{await ctx.close()}catch(x){}throw e}}
+function applyCueBuffers(buffers,full,fullDuration){if(!buffers.length)return false;resetCueSchedule();var durations=buffers.map(function(b){return b.duration});mapCueTimings(durations,full,fullDuration);PARTIAL_AUDIO=buffers.length<full.length;VOICE_MISSING=PARTIAL_AUDIO;CUE_AUDIO_MASK=full.map(function(_,i){return i<buffers.length});var wav=encodeWav(buffers);if(window.liveVoiceUrl)URL.revokeObjectURL(window.liveVoiceUrl);window.liveVoiceUrl=URL.createObjectURL(new Blob([wav],{type:"audio/wav"}));audio.pause();audio.src=window.liveVoiceUrl;audio.load();hasAudio=true;$("novoice").classList.remove("on");buildSegs();refreshFit();lastCue=-1;render(0);return true}
+function liveState(message,percent,busy){$("live-status").textContent=message||"";var p=$("live-progress");p.value=Math.max(0,Math.min(100,percent||0));p.classList.toggle("on",!!busy);$("live-generate").disabled=!!busy;$("live-generate").textContent=LIVE_READY&&!VOICE_MISSING?"Start lecture":"Generate missing cue audio";$("live-silent").textContent=busy?"Continue without waiting":(LIVE_READY?(VOICE_MISSING?"Start with saved cues":"Start silently instead"):"Watch without waiting")}
+function livePanel(){startEl.classList.add("live-mode");if(LIVE_GEMINI_KEY&&LIVE_GITHUB_TOKEN){$("live-gemini-key").placeholder="Key entered for this page session";$("live-github-token").placeholder="Token entered for this page session"}if(!LIVE_BUSY&&!LIVE_READY)liveState("Generate missing cue audio, or continue with what is already saved.",0,false)}
+function cancelLiveQueue(){LIVE_RUN++;if(LIVE_CONTROLLER)try{LIVE_CONTROLLER.abort()}catch(e){}LIVE_CONTROLLER=null;LIVE_BUSY=false;LIVE_CANCEL=false;LIVE_START_AFTER=false}
+function b64Bytes(bytes){var u=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes),s="";for(var i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,Math.min(i+32768,u.length)));return btoa(s)}
+function utf8FromB64(s){var b=atob(String(s||"").replace(/\s/g,"")),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder("utf-8").decode(u)}
+function pathForApi(p){return p.split("/").map(encodeURIComponent).join("/")}
+var GH_API="https://api.github.com/repos/Wide-Championship85/uvea/contents/";
+function ghHeaders(){return{"Accept":"application/vnd.github+json","Authorization":"Bearer "+LIVE_GITHUB_TOKEN,"X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"}}
+async function ghFile(path){var r=await fetch(GH_API+pathForApi(path)+"?ref=main&cb="+Date.now(),{headers:ghHeaders(),cache:"no-store"});if(r.status===404)return null;var j=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(j.message||("GitHub read failed ("+r.status+")."));return j}
+async function ghPut(path,content,message,sha){var body={message:message,content:content,branch:"main"};if(sha)body.sha=sha;var r=await fetch(GH_API+pathForApi(path),{method:"PUT",headers:ghHeaders(),body:JSON.stringify(body)}),j=await r.json().catch(function(){return{}});if(!r.ok){var e=new Error(j.message||("GitHub save failed ("+r.status+")."));e.status=r.status;throw e}return j}
+function ghConflict(e){return!!e&&(e.status===409||(e.status===422&&/sha|match|conflict/i.test(e.message||"")))}
+async function putLatest(path,content,message){for(var i=0;i<5;i++){var f=await ghFile(path);try{var saved=await ghPut(path,content,message,f&&f.sha);return saved}catch(e){if(!ghConflict(e)||i===4)throw e;await new Promise(function(r){setTimeout(r,350*(i+1))})}}}
+async function updateRepoManifest(message,change){var path="site/data/lectures/manifest.json";for(var i=0;i<5;i++){var f=await ghFile(path);if(!f)throw new Error("The lecture manifest could not be found on GitHub.");var data=JSON.parse(utf8FromB64(f.content));change(data);try{await ghPut(path,b64Bytes(new TextEncoder().encode(JSON.stringify(data,null,2)+"\n")),message,f.sha);return data}catch(e){if(!ghConflict(e)||i===4)throw e;await new Promise(function(r){setTimeout(r,350*(i+1))})}}}
+function repoEntry(data,chapter,number){var ch=data[chapter||CH];return ch&&Array.isArray(ch.lectures)?ch.lectures.find(function(x){return x.n===(number===undefined?CUR.n:number)}):null}
+function localCuePath(p){return p?"../"+String(p).replace(/^\.\.\//,"").replace(/^\//,""):null}
+function updateLocalVoice(entry,chapter,number){if(!entry)return;var audioPath=entry.audio?localCuePath(entry.audio):null,durs=Array.isArray(entry.cueDur)?entry.cueDur:null,cues=(entry.cueAudio||[]).map(localCuePath),original=MAN&&MAN.lectures.find(function(x){return x.n===number}),nv=voiceCueCount({audio:audioPath,cueDur:durs,cueAudio:cues,sections:original&&original.sections||[]});if(original){original.audio=entry.audio;original.cueDur=entry.cueDur;original.cueAudio=entry.cueAudio;original.nv=nv}var list=LIST.find(function(x){return x.n===number});if(list){list.audio=audioPath;list.cueDur=durs;list.cueAudio=cues;list.nv=nv}if(CH===chapter&&CUR&&CUR.n===number){CUR.audio=audioPath;CUR.cueDur=durs;CUR.cueAudio=cues;CUR.nv=nv}}
+async function saveCueToGitHub(index,bytes,chapter,number){var rel="assets/lectures/"+chapter+"/lecture-"+number+"-cue-"+(index+1)+".wav",full="site/"+rel,msg="Save cue "+(index+1)+" voice for "+chapter+" lecture "+number;await putLatest(full,b64Bytes(bytes),msg);if(!await ghFile(full))throw new Error("Cue "+(index+1)+" audio was uploaded but could not be verified on GitHub.");var data=await updateRepoManifest("Link cue "+(index+1)+" voice for "+chapter+" lecture "+number,function(m){var e=repoEntry(m,chapter,number);if(!e)throw new Error("Lecture entry was not found in the repository manifest.");e.cueAudio=e.cueAudio||[];e.cueAudio[index]=rel});updateLocalVoice(repoEntry(data,chapter,number),chapter,number);return rel}
+async function saveFullLectureToGitHub(buffers,chapter,number){var wav=encodeWav(buffers),rel="assets/lectures/"+chapter+"/lecture-"+number+".wav",full="site/"+rel;await putLatest(full,b64Bytes(wav),"Save complete voice for "+chapter+" lecture "+number);if(!await ghFile(full))throw new Error("The complete lecture audio was uploaded but could not be verified.");var durs=buffers.map(function(b){return Math.round(b.duration*1000)/1000}),data=await updateRepoManifest("Link complete voice for "+chapter+" lecture "+number,function(m){var e=repoEntry(m,chapter,number);if(!e)throw new Error("Lecture entry was not found in the repository manifest.");e.audio=rel;e.cueDur=durs});updateLocalVoice(repoEntry(data,chapter,number),chapter,number);return durs}
+async function geminiPost(path,body,key,signal){for(var attempt=0;attempt<2;attempt++){var r,j;try{r=await fetch("https://generativelanguage.googleapis.com"+path,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body),signal:signal});j=await r.json().catch(function(){return{}})}catch(e){if(signal.aborted)throw e;if(attempt===0){await new Promise(function(resolve){setTimeout(resolve,1200)});continue}throw new Error("Gemini connection failed after retry.")}if(r.ok)return j;var er=new Error(j.error&&j.error.message||("Gemini request failed ("+r.status+")."));er.status=r.status;if(attempt===0&&(r.status===502||r.status===503||r.status===504)){await new Promise(function(resolve){setTimeout(resolve,1200)});continue}throw er}throw new Error("Gemini request failed.")}
+function parseCueNarration(src){var comments=src.match(/\/\*[\s\S]*?\*\//g)||[],c=comments.find(function(x){return/NARRATION\s*:/i.test(x)});if(!c)return[];var body=c.slice(c.indexOf("NARRATION:")+10),rx=/\[Cue\s+\d+\s*\|[^\]]+\]\s*([\s\S]*?)(?=\n\s*\[Cue\s+\d+\s*\||\n\s*COVERAGE:|\n\s*SELF-CHECK:|\*\/)/g,out=[],m;while((m=rx.exec(body))!==null){var x=m[1].replace(/\s+/g," ").trim();if(x)out.push(x)}return out}
+async function liveCueSources(lecture,chapter,cues,boards){var src="",narr=[],saved=[];try{var r=await fetch(new URL(lecture.file,location.href).href,{cache:"no-cache"});if(r.ok){src=await r.text();narr=parseCueNarration(src)}}catch(e){}try{var sr=await fetch("../data/lectures/hinglish/"+encodeURIComponent(chapter)+"/lecture-"+lecture.n+".json",{cache:"no-cache"});if(sr.ok){var j=await sr.json();saved=Array.isArray(j.cues)?j.cues:[]}}catch(e){}return cues.map(function(c,i){var old=saved[i]&&typeof saved[i].text==="string"?saved[i].text.trim():"";if(old&&!saved[i].legacy)return{mode:"spoken",text:old,board:""};if(narr[i])return{mode:"translate",text:narr[i],board:""};return{mode:"expand",text:(c.title||"")+". "+(c.caption||""),board:boards[i]||""}})}
+var CLEAN_HINGLISH_RULES="Write one faithful spoken cue for a clear Indian chemistry teacher. Use natural, clean Hinglish in Roman script: keep scientific terms, names and equations in English; use simple Hindi connectors only where they sound natural. Preserve every fact, number, formula, condition and exception. Add nothing and omit nothing. Do not use Devanagari, American slang, American idioms, filler, speaker labels or markup. For translate mode, translate the complete narration. For expand mode, explain only the supplied caption and board text in 3 to 5 short sentences. Return exactly one JSON string.";
+async function spokenCue(c,key,settings,signal){if(c.mode==="spoken"){var saved=String(c.text||"").trim();if(!saved||/[\u0900-\u097f<>]/.test(saved))throw new Error("The saved Hinglish script for this cue did not pass the Roman-script language check.");return saved}var body={systemInstruction:{parts:[{text:CLEAN_HINGLISH_RULES}]},contents:[{role:"user",parts:[{text:JSON.stringify({mode:c.mode,cue:c.text,board:c.board||""})}]}],generationConfig:{temperature:.2,responseMimeType:"application/json",responseSchema:{type:"STRING"}}},j=await geminiPost("/v1beta/models/"+encodeURIComponent(settings.textModel)+":generateContent",body,key,signal),txt=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(function(p){return p.text||""}).join("").trim();try{var x=JSON.parse(txt);if(typeof x==="string")txt=x;else if(x&&typeof x.spoken==="string")txt=x.spoken}catch(e){}if(!txt||/[\u0900-\u097f<>]/.test(txt))throw new Error("The Hinglish script for this cue did not pass the Roman-script language check.");return txt}
+function bytesFromB64(s){var b=atob(String(s||"").replace(/^data:[^,]*,/,"")),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function wavBytes(bytes,mime){if(bytes.length>44&&String.fromCharCode(bytes[0],bytes[1],bytes[2],bytes[3])==="RIFF")return bytes;var rate=+(String(mime||"").match(/rate=(\d+)/i)||[])[1]||24000,channels=1,head=new ArrayBuffer(44),v=new DataView(head);function put(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}put(0,"RIFF");v.setUint32(4,36+bytes.length,true);put(8,"WAVE");put(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,channels,true);v.setUint32(24,rate,true);v.setUint32(28,rate*channels*2,true);v.setUint16(32,channels*2,true);v.setUint16(34,16,true);put(36,"data");v.setUint32(40,bytes.length,true);var out=new Uint8Array(44+bytes.length);out.set(new Uint8Array(head));out.set(bytes,44);return out}
+async function makeCueWav(c,key,settings,ctx,signal){var text=await spokenCue(c,key,settings,signal),body={contents:[{role:"user",parts:[{text:text,speechMetadata:{style:"One consistent, clear Indian classroom-teacher voice. Natural Hinglish with Indian English pronunciation, measured pace, no American idioms or accent switching. Speak only the supplied text, with no extra words or second speaker."}}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:settings.voice||"Kore"}}}}};if(settings.lang)body.generationConfig.speechConfig.languageCode=settings.lang;var j=await geminiPost("/v1beta/models/"+encodeURIComponent(settings.ttsModel)+":generateContent",body,key,signal),p=null;((j.candidates||[])[0]||{}).content&&((j.candidates||[])[0].content.parts||[]).some(function(x){p=x.inlineData||x.inline_data;return!!p});if(!p||!p.data)throw new Error("Gemini returned no audio for this cue.");var bytes=wavBytes(bytesFromB64(p.data),p.mimeType||p.mime_type),buf=await ctx.decodeAudioData(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));return{bytes:bytes,buffer:monoBuffer(buf,ctx,0,buf.duration,true)}}
+async function runLiveQueue(){
+ if(LIVE_BUSY||!CUR||!READY)return;
+ var g=$("live-gemini-key").value.trim()||LIVE_GEMINI_KEY,h=$("live-github-token").value.trim()||LIVE_GITHUB_TOKEN;
+ if(!g){livePanel();liveState("Enter your Gemini API key to generate cue voice.",0,false);$("live-gemini-key").focus();return}
+ if(!h){livePanel();liveState("Enter your repository-scoped GitHub token to save and map each cue.",0,false);$("live-github-token").focus();return}
+ LIVE_GEMINI_KEY=g;LIVE_GITHUB_TOKEN=h;$("live-gemini-key").value="";$("live-github-token").value="";
+ LIVE_BUSY=true;LIVE_CANCEL=false;LIVE_READY=false;LIVE_START_AFTER=false;
+ var run=++LIVE_RUN,token=loadTok,chapter=CH,lecture=CUR,number=CUR.n,cues=ORIGINAL_CAM_CUES.map(function(c){return Object.assign({},c)}),total=ORIGINAL_TOTAL;
+ var boards=cues.map(function(c,i){var end=i+1<cues.length?cues[i+1].t:total;return drawables.filter(function(d){return d.type==="text"&&d.start>=c.t&&d.start<end}).map(function(d){return d.el.textContent||""}).join("; ").slice(0,900)});
+ var controller=new AbortController();LIVE_CONTROLLER=controller;
+ var overall=setTimeout(function(){if(run===LIVE_RUN){LIVE_CANCEL=true;controller.abort()}},900000);
+ liveState("Loading saved cue audio…",0,true);var ctx=null,buffers=[];
+ try{
+  var settings={voice:"Kore",textModel:"gemini-3.8-flash",ttsModel:"gemini-3.8-flash-tts",lang:""};
+  try{var cfgR=await fetch("../data/lectures/audio-settings.json",{cache:"no-cache"});if(cfgR.ok){var cfg=await cfgR.json();if(cfg.enabled===false)throw new Error("Lecture audio generation is disabled in audio-settings.json.");settings.voice=cfg.voice||settings.voice;settings.textModel=cfg.textModel||settings.textModel;settings.ttsModel=cfg.ttsModel||settings.ttsModel;settings.lang=cfg.lang||""}}catch(e){if(/disabled/.test(e.message||""))throw e}
+  var loaded=await loadCuePrefix(cues,token,lecture);ctx=loaded.ctx;buffers=loaded.buffers;
+  var sources=await liveCueSources(lecture,chapter,cues,boards);
+  if(run!==LIVE_RUN||token!==loadTok)return;
+  var existing=buffers.length;
+  if(existing>=sources.length){if(buffers.length)applyCueBuffers(buffers,cues,total);LIVE_READY=true;liveState("All cue audio is already saved. Press Start lecture.",100,false)}
+  else{
+   for(var i=existing;i<sources.length;i++){
+    if(run!==LIVE_RUN||token!==loadTok||LIVE_CANCEL)break;
+    liveState("Generating cue "+(i+1)+" of "+sources.length+" · then saving it to GitHub…",Math.round((i-existing)/Math.max(1,sources.length-existing)*100),true);
+    var made=await makeCueWav(sources[i],LIVE_GEMINI_KEY,settings,ctx,controller.signal);
+    if(run!==LIVE_RUN||token!==loadTok)break;
+    await saveCueToGitHub(i,made.bytes,chapter,number);
+    if(run!==LIVE_RUN||token!==loadTok)break;
+    buffers.push(made.buffer);applyCueBuffers(buffers,cues,total);renderList();
+    liveState("Cue "+(i+1)+" saved and linked · "+(i+1)+" of "+sources.length+".",Math.round((i+1)/sources.length*100),true)
+   }
+   if(run!==LIVE_RUN||token!==loadTok)return;
+   if(buffers.length===sources.length){try{await saveFullLectureToGitHub(buffers,chapter,number)}catch(e){liveState("Every cue is saved and linked. The stitched file could not be saved, so this session will play the saved cue audio.",100,false)}}
+   LIVE_READY=true;var msg=LIVE_CANCEL?"Stopped waiting. ":"";msg+="Saved and linked "+buffers.length+" of "+sources.length+" cues."+(buffers.length<sources.length?" The remaining cues will play silently.":"")+" Press Start lecture.";liveState(msg,100,false)
+  }
+ }catch(e){
+  if(run===LIVE_RUN&&token===loadTok){
+   if(buffers.length){try{applyCueBuffers(buffers,ORIGINAL_CAM_CUES,ORIGINAL_TOTAL);renderList()}catch(x){}}
+   else if(lecture&&lecture.audio&&lecture.cueDur){resetCueSchedule();mapCueTimings(lecture.cueDur.slice(0,ORIGINAL_CAM_CUES.length),ORIGINAL_CAM_CUES,ORIGINAL_TOTAL);audio.src=lecture.audio;hasAudio=true}
+   else{resetCueSchedule();hasAudio=false}
+   LIVE_READY=true;liveState("Audio generation or repository save stopped. Saved cues remain available; you can start with those or continue silently. "+String(e.message||e).slice(0,120),0,false)
+  }
+ }finally{
+  clearTimeout(overall);if(ctx)try{await ctx.close()}catch(e){}
+  if(run===LIVE_RUN){LIVE_BUSY=false;LIVE_CONTROLLER=null;$("live-generate").disabled=false;$("live-progress").classList.remove("on");if(LIVE_START_AFTER){LIVE_START_AFTER=false;startLiveNow()}}
+ }
+}
+function startLiveNow(){if(!LIVE_READY)return;startEl.classList.add("hidden");if(READY){var at=PENDING||0;PENDING=0;seek(at);setPlaying(true)}else WANT=true}
+async function startWithSavedVoice(){if(LIVE_BUSY){LIVE_CANCEL=true;LIVE_START_AFTER=true;if(LIVE_CONTROLLER)LIVE_CONTROLLER.abort();liveState("Finishing the current save, then starting playback…",0,true);return}var token=loadTok,lecture=CUR;try{var loaded=await loadCuePrefix(ORIGINAL_CAM_CUES,token,lecture);if(token!==loadTok){await loaded.ctx.close();return}if(loaded.buffers.length)applyCueBuffers(loaded.buffers,ORIGINAL_CAM_CUES,ORIGINAL_TOTAL);else if(lecture&&lecture.audio&&lecture.cueDur){resetCueSchedule();mapCueTimings(lecture.cueDur.slice(0,ORIGINAL_CAM_CUES.length),ORIGINAL_CAM_CUES,ORIGINAL_TOTAL);audio.src=lecture.audio;hasAudio=true}else{resetCueSchedule();hasAudio=false;audio.pause();audio.removeAttribute("src");audio.load()}await loaded.ctx.close()}catch(e){if(token===loadTok){resetCueSchedule();hasAudio=false;audio.pause();audio.removeAttribute("src");audio.load()}}if(token!==loadTok)return;LIVE_READY=true;startLiveNow()}
+$("live-generate").addEventListener("click",function(e){e.stopPropagation();if(LIVE_READY&&!VOICE_MISSING){startLiveNow();return}runLiveQueue()});
+$("live-silent").addEventListener("click",function(e){e.stopPropagation();startWithSavedVoice()});
+$("live-gemini-key").addEventListener("click",function(e){e.stopPropagation()});$("live-github-token").addEventListener("click",function(e){e.stopPropagation()});["live-gemini-key","live-github-token"].forEach(function(id){$(id).addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Enter")runLiveQueue()})});
 function render(ts){
  if(!CAM_CUES.length)return;var ai=cueAt(ts);
  if(ai!==lastCue){lastCue=ai;applyCamera(CAM_CUES[ai],ts);captions.textContent=CAM_CUES[ai].caption}
@@ -429,7 +542,7 @@ function timeAtX(clientX){var segs=segsEl.children,n=segs.length,D=TOTAL;if(!n)r
 function updateOutline(ts){
  if(!CAM_CUES.length||!CUR||LOADED!==CUR.n)return;
  var cur=Math.max(0,lastCue),segs=segsEl.children;
- if(cur!==secCur){secCur=cur;$("sec-label").innerHTML="Section <b>"+(cur+1)+" of "+CAM_CUES.length+"</b> · "+esc(secTitle(cur))+(PARTIAL_AUDIO&&cur>=AUDIO_CUE_COUNT?" · Voice not added yet":"");
+ if(cur!==secCur){secCur=cur;$("sec-label").innerHTML="Section <b>"+(cur+1)+" of "+CAM_CUES.length+"</b> · "+esc(secTitle(cur))+((PARTIAL_AUDIO&&cur>=AUDIO_CUE_COUNT)||(CUR&&CUR.nv>=0&&cur>=CUR.nv)?" · Voice not added yet":"");
   for(var i=0;i<segs.length;i++)segs[i].classList.toggle("cur",i===cur);
   if(drawer.classList.contains("open")||portrait()){renderList();revealCur()}}
  if(Math.abs(ts-secUpd)<.2&&ts>=secUpd)return;secUpd=ts;
@@ -455,7 +568,7 @@ function renderList(){
   var open=EXP[L.n]===undefined?isCur:EXP[L.n];
   h+='<div class="lec'+(open?" open":"")+'"><div class="row"><button type="button" data-n="'+L.n+'" class="lh '+(isCur?"cur ":"")+(isDone?"done":"")+'"><span class="num">'+(isDone?"✓":L.n)+'</span><span><b>'+esc(L.title)+'</b><small>'+fmt(L.duration)+' · '+secs.length+' sections'+(L.nv===0?' · Voice not added yet':(L.nv>0&&L.nv<secs.length?' · Voice partly added':''))+'</small></span></button>'+
    '<button type="button" class="car" data-tog="'+L.n+'" aria-expanded="'+open+'" aria-label="Show sections of lecture '+L.n+'"></button></div><ol class="secs">';
-  secs.forEach(function(S,i){var past=isDone||(isCur&&i<secCur),on=isCur&&i===secCur,voiceMissing=isCur&&PARTIAL_AUDIO&&i>=AUDIO_CUE_COUNT;
+  secs.forEach(function(S,i){var past=isDone||(isCur&&i<secCur),on=isCur&&i===secCur,voiceMissing=(L.nv>=0&&i>=L.nv)||(isCur&&PARTIAL_AUDIO&&i>=AUDIO_CUE_COUNT);
    h+='<li><button type="button" data-n="'+L.n+'" data-t="'+S.t+'" class="'+(on?"cur ":"")+(past?"past":"")+'"><span class="sn">'+(past?"✓":(L.n+"."+(i+1)))+'</span><b>'+esc(S.title)+'</b><small>'+fmt(S.t)+(voiceMissing?" · Voice not added yet":"")+'</small></button></li>'});
   h+='</ol></div>'});
  dlist.innerHTML=h;dlist.scrollTop=st;
@@ -471,29 +584,27 @@ $("dnow").onclick=function(e){var b=e.target.closest("[data-a]");if(b&&CUR)loadL
 dlist.onclick=function(e){
  var tg=e.target.closest("button[data-tog]");if(tg){var n=+tg.dataset.tog,o=tg.closest(".lec").classList.contains("open");EXP[n]=!o;renderList();return}
  var b=e.target.closest("button[data-n]");if(!b)return;var n2=+b.dataset.n,at=b.dataset.t!==undefined?+b.dataset.t:0;openDrawer(false);
- if(CUR&&n2===CUR.n&&b.dataset.t!==undefined){begun();seek(at);if(!playing)setPlaying(true)}else loadLecture(n2,true,at)};
+ if(CUR&&n2===CUR.n&&b.dataset.t!==undefined){if(LIVE_VOICE&&!startEl.classList.contains("hidden")){PENDING=at;if(LIVE_READY)startLiveNow();else livePanel();return}begun();seek(at);if(!playing)setPlaying(true)}else loadLecture(n2,true,at)};
 
 /* ---------- loading lectures ---------- */
 window.registerLecture=function(lec){
  svgLayer.innerHTML="";textLayer.innerHTML="";drawables=[];seed=1337;lastCue=-1;t=0;markIdx=0;marked.length=0;syncLog.value="";ended=false;READY=false;
- CAM_CUES=lec.camCues;TOTAL=lec.totalDuration;LOADED=CUR?CUR.n:0;PARTIAL_AUDIO=false;AUDIO_COVERAGE=0;AUDIO_CUE_COUNT=0;
+ CAM_CUES=lec.camCues;TOTAL=lec.totalDuration;LOADED=CUR?CUR.n:0;PARTIAL_AUDIO=false;VOICE_MISSING=!!(CUR&&CUR.nv>=0&&CUR.nv<CAM_CUES.length);AUDIO_COVERAGE=0;AUDIO_CUE_COUNT=0;CUE_AUDIO_MASK=CAM_CUES.map(function(){return false});
  var a=CUR&&CUR.audio;
  if(a){if(audio.getAttribute("src")!==a)audio.src=a;hasAudio=true}else if(lec.audioSrc){audio.src=lec.audioSrc;hasAudio=true}else{audio.removeAttribute("src");hasAudio=false}
  $("novoice").classList.toggle("on",!hasAudio);
- var go=function(){lec.build(API);if(a&&CUR.cueDur&&CUR.cueDur.length)mapCueTimings(CUR.cueDur,lec.camCues,lec.totalDuration);buildSegs();measure();refreshFit();applyCamera(CAM_CUES[0],0);render(0);READY=true;
-  if(PENDING>0){var q=PENDING;PENDING=0;seek(q)}
-  else{savedPos=+store("uvea-pos:"+CH+":"+CUR.n)||0;var rb=$("s-resume");
-   if(savedPos>=8&&savedPos<=TOTAL-8&&!startEl.classList.contains("hidden")){rb.textContent="Resume from "+fmt(savedPos);rb.classList.add("on")}else rb.classList.remove("on")}
-  if(WANT){WANT=false;setPlaying(true)}else autoStart()};
+ var token=loadTok,lecture=CUR,go=function(){if(token!==loadTok)return;lec.build(API);ORIGINAL_CAM_CUES=lec.camCues.map(function(c){return Object.assign({},c)});ORIGINAL_TOTAL=lec.totalDuration;ORIGINAL_DRAWABLE_TIMES=drawables.map(function(d){return{start:d.start,dur:d.dur}});if(a&&CUR.cueDur&&CUR.cueDur.length)mapCueTimings(CUR.cueDur,ORIGINAL_CAM_CUES,ORIGINAL_TOTAL);buildSegs();measure();refreshFit();applyCamera(CAM_CUES[0],0);render(0);READY=true;
+  var finishLoad=function(){if(token!==loadTok)return;VOICE_LOADING=false;if(PENDING>0){var q=PENDING;PENDING=0;seek(q)}else{savedPos=+store("uvea-pos:"+CH+":"+CUR.n)||0;var rb=$("s-resume");if(!LIVE_VOICE&&savedPos>=8&&savedPos<=TOTAL-8&&!startEl.classList.contains("hidden")){rb.textContent="Resume from "+fmt(savedPos);rb.classList.add("on")}else rb.classList.remove("on")}if(LIVE_VOICE&&hasCompleteVoice(lecture)){LIVE_READY=true;liveState("Complete voice is already saved for this lecture. Press Start lecture.",100,false)}if(WANT){WANT=false;setPlaying(true)}else autoStart()};
+  if(lecture&&lecture.cueAudio&&lecture.cueAudio.some(Boolean)){VOICE_LOADING=true;if(LIVE_VOICE)$("live-status").textContent="Loading cue audio already saved for this lecture…";loadCuePrefix(ORIGINAL_CAM_CUES,token,lecture).then(function(result){if(token===loadTok&&result.buffers.length)applyCueBuffers(result.buffers,ORIGINAL_CAM_CUES,ORIGINAL_TOTAL);return result.ctx.close()}).catch(function(){return null}).then(finishLoad)}else finishLoad()};
  Promise.race([FONTS,new Promise(function(r){setTimeout(r,1200)})]).then(go,go)};
 
-function loadLecture(n,autoplay,at){PENDING=at||0;
+function loadLecture(n,autoplay,at){PENDING=at||0;cancelLiveQueue();LIVE_READY=false;VOICE_LOADING=false;var staleLiveUrl=window.liveVoiceUrl||null;window.liveVoiceUrl=null;if(LIVE_VOICE)livePanel();
  var L=LIST.filter(function(x){return x.n===n})[0];if(!L)L=LIST[0];if(!L)return;
  savePos();CUR=L;READY=false;WANT=false;var tok=++loadTok;setPlaying(false);
- audio.pause();audio.removeAttribute("src");audio.load();hasAudio=false;
+ audio.pause();audio.removeAttribute("src");audio.load();hasAudio=false;if(staleLiveUrl)URL.revokeObjectURL(staleLiveUrl);
  svgLayer.innerHTML="";textLayer.innerHTML="";drawables=[];CAM_CUES=[];lastCue=-1;t=0;buildSegs();if(L.audio){audio.preload="auto";audio.src=L.audio}
 endEl.classList.remove("open");skipchip.classList.remove("on");$("s-resume").classList.remove("on");
- history.replaceState(null,"","?ch="+encodeURIComponent(CH)+"&n="+L.n+(SYNC?"&sync=1":""));
+ history.replaceState(null,"","?ch="+encodeURIComponent(CH)+"&n="+L.n+(SYNC?"&sync=1":"")+(LIVE_VOICE?"&live=1":""));
  store("uvea-lecture-last:"+CH,String(L.n));
  $("ptitle").innerHTML="Lecture "+L.n+": "+esc(L.title)+"<small>"+esc(MAN.title)+" · "+L.n+" of "+LIST.length+"</small>";
  document.title="Lecture "+L.n+": "+L.title+" | UVEA";
@@ -503,16 +614,16 @@ endEl.classList.remove("open");skipchip.classList.remove("on");$("s-resume").cla
  var s=document.createElement("script");s.id="lecture-script";s.src=L.file+"?v="+(MAN.v||1);
  s.onerror=function(){if(tok===loadTok)overlayTitle.textContent="This lecture could not load. Check your connection."};
  document.body.appendChild(s);
- if(autoplay){setTimeout(begin,350)}
+ if(autoplay&&!LIVE_VOICE){setTimeout(begin,350)}
  renderList()}
-function begin(){startEl.classList.add("hidden");if(READY)setPlaying(true);else WANT=true}
-function autoStart(){if(!hasAudio||SYNC||Q.get("noauto")==="1"||!startEl||startEl.classList.contains("hidden"))return;var tok=loadTok,p;
+function begin(){if(LIVE_VOICE&&!startEl.classList.contains("hidden")){if(LIVE_READY)startLiveNow();else livePanel();return}startEl.classList.add("hidden");if(VOICE_LOADING){WANT=true;return}if(READY)setPlaying(true);else WANT=true}
+function autoStart(){if(VOICE_LOADING||LIVE_VOICE||!hasAudio||SYNC||Q.get("noauto")==="1"||!startEl||startEl.classList.contains("hidden"))return;var tok=loadTok,p;
  try{p=audio.play()}catch(e){return}
  if(p&&p.then)p.then(function(){if(tok!==loadTok)return;var q=savedPos>=8&&savedPos<=TOTAL-8?savedPos:0;startEl.classList.add("hidden");seek(q);setPlaying(true)}).catch(function(){})}
 function finish(){if(ended)return;ended=true;setPlaying(false);btnPlay.innerHTML=ICO_REPLAY;markDone(CUR.n);store("uvea-pos:"+CH+":"+CUR.n,"0");renderList();skipchip.classList.remove("on");
  var next=LIST.filter(function(x){return x.n===CUR.n+1})[0];
  $("end-t").textContent=next?"Lecture "+CUR.n+" finished":"Last lecture finished";
- $("end-p").textContent=PARTIAL_AUDIO?"Voice not added yet for sections "+(AUDIO_CUE_COUNT+1)+"–"+CAM_CUES.length+".":(next?"Next: "+next.title:"You have covered every lecture in this chapter.");
+ $("end-p").textContent=VOICE_MISSING?"Voice not added yet for sections "+(AUDIO_CUE_COUNT+1)+"–"+CAM_CUES.length+".":(next?"Next: "+next.title:"You have covered every lecture in this chapter.");
  var h="";if(next)h+='<button class="cb" data-a="next" type="button">Next lecture</button>';
  h+='<button class="cb ghost" data-a="replay" type="button">Watch again</button><a class="cb ghost" style="text-decoration:none" href="highlights.html#'+encodeURIComponent(CH)+'">Back to notes</a>';
  $("end-row").innerHTML=h;endEl.classList.add("open")}
@@ -521,8 +632,8 @@ $("end-row").onclick=function(e){var b=e.target.closest("[data-a]");if(!b)return
 audio.addEventListener("ended",function(){if(PARTIAL_AUDIO){t=Math.max(t,AUDIO_COVERAGE);return}finish()});
 
 /* ---------- buttons ---------- */
-startEl.addEventListener("click",begin);
-startEl.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();begin()}});
+startEl.addEventListener("click",function(e){if(e.target.closest("#live-panel"))return;begin()});
+startEl.addEventListener("keydown",function(e){if(e.target.closest&&e.target.closest("#live-panel"))return;if(e.key==="Enter"||e.key===" "){e.preventDefault();begin()}});
 $("s-resume").addEventListener("click",function(e){e.stopPropagation();var q=savedPos;begin();seek(q)});
 function togglePlay(){if(!begun())return;if(ended)seek(0);setPlaying(!playing)}
 btnPlay.onclick=togglePlay;
@@ -604,7 +715,7 @@ $("btn-chapter").href="highlights.html#"+encodeURIComponent(CH);$("homeLink").hr
 setPlaying(false);
 if(Q.get("test")==="1")window.__uv={seek:function(s){begun();seek(s)},pause:function(){setPlaying(false)},t:function(){return t},state:function(){return{follow:FOLLOW,sc:SC,W:W,H:H,cue:lastCue,playing:playing,view:VIEW}}};
 fetch("../data/lectures/manifest.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){
- MAN=m[CH];if(!MAN)throw 0;LIST=MAN.lectures.map(function(L){return{n:L.n,title:L.title,file:L.file,duration:L.duration,sections:L.sections||[],audio:L.audio?"../"+L.audio.replace(/^\.\.\//,"").replace(/^\//,""):null,cueDur:L.audio&&L.cueDur?L.cueDur:null,nv:L.audio?(L.cueDur?L.cueDur.length:-1):0}}).map(voiced);
+ MAN=m[CH];if(!MAN)throw 0;LIST=MAN.lectures.map(function(L){var audioPath=L.audio?localCuePath(L.audio):null,cueDur=L.audio&&L.cueDur?L.cueDur:null,cueAudio=(L.cueAudio||[]).map(localCuePath);return{n:L.n,title:L.title,file:L.file,duration:L.duration,sections:L.sections||[],audio:audioPath,cueDur:cueDur,cueAudio:cueAudio,nv:voiceCueCount({audio:audioPath,cueDur:cueDur,cueAudio:cueAudio,sections:L.sections||[]})}}).map(voiced);
  $("dtitle").textContent=MAN.title;
  var n=+Q.get("n")||+store("uvea-lecture-last:"+CH)||1;loadLecture(n,false)
 }).catch(function(){overlayTitle.textContent="No video lectures found for this chapter.";$("s-go").style.display="none";$("s-tag").textContent="Video lecture"});

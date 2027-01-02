@@ -24,7 +24,12 @@ First chapter: `hal` (Unit 6, Haloalkanes and Haloarenes), 9 lectures. Content s
 Until a voice file is set the lecture plays silently on a timer and the player shows "Voice not added yet".
 
 ## Temporary personal Kore Hinglish voice
-Open the player with `&live=1` to show **Kore Hinglish**. Enter a Gemini API key when prompted; it is used in memory for that request and is not saved to the site or browser storage. The player reads the current lecture's narration comment, asks Gemini to translate each cue into Roman-script Hinglish, generates a Kore clip per cue, and retimes each cue's board animation to its clip. The player prompts for a fine-grained GitHub token, uploads each finished cue immediately as `site/assets/lectures/p12/lecture-N-cue-K.wav`, and adds its path to the lecture's `cueAudio` array in the manifest. All board sections remain visible with partial cue lists; sections without audio play silently and show “Voice not added yet.” After all cue clips finish, it also writes the stitched `lecture-N.wav` and sets the lecture's `audio` path. Gemini and GitHub tokens are kept only in page memory. Once the repository deployment updates, later visits load saved cue audio without calling Gemini; incomplete lectures keep Kore Hinglish available for remaining cues.
+Open any chapter lecture with ?ch=CH&n=N&live=1 to show **Kore Hinglish**. Enter a Gemini API key and a fine-grained GitHub token with Contents read/write access to this repository. Both credentials stay in page memory only; neither is written to site files or browser storage.
+
+The player loads any voice already saved for the lecture, then reads its narration comment (or the saved Hinglish script when one exists). Gemini prepares one faithful, clean Roman-script Hinglish cue at a time, and Kore generates its audio. The player uploads that WAV under site/assets/lectures/CH/lecture-N-cue-K.wav, verifies it on GitHub, then adds its path to that lecture's cueAudio array in the manifest. Only after the link is saved does the current player expose and retime that cue. The active page keeps a temporary stitched buffer for playback; it does not cache generated audio in browser storage.
+
+After every cue succeeds, the player also writes site/assets/lectures/CH/lecture-N.wav and records per-cue timing in cueDur. If generation, quota, or the final stitched-file save fails, completed cue files and mappings remain saved; playback offers the saved prefix with the remaining board sections silent, or a fully silent watch. Every board section remains visible and sections without voice show “Voice not added yet.” Switching lectures cancels further generation for the old lecture so its voice cannot attach to the new one.
+
 
 ## Make a lecture with AI Studio
 Give it the NCERT text of ONE topic block and ask for a `registerLecture({...})` script in the same format as `site/lectures/hal/lecture-1.js` (use that file as the sample): `title: "Unit N - Lecture K: ..."`, `totalDuration`, `camCues` (time, centre, size, caption) and `build({handLine, ...})` with the whiteboard drawing calls. Rules for the prompt: NCERT content only, nothing added; exam traps shown in red; each camera cue 20-50 seconds; draw structures with the helper functions, never leave text off the board. Then:
@@ -34,7 +39,7 @@ Give it the NCERT text of ONE topic block and ask for a `registerLecture({...})`
 4. A new chapter id in the manifest automatically gets the Cards / Video choice after Interactive.
 
 ## Rules
-* Never commit an API key. The optional Kore Hinglish mode is only exposed with `&live=1`; never commit either API token. The generated WAV is intentionally committed to `site/assets/lectures/p12/` and linked in the manifest after the owner enters a repository-scoped GitHub token.
+* Never commit an API key. The optional Kore Hinglish mode is only exposed with ?live=1; never commit either API token. Generated cue and stitched WAV files are intentionally committed under site/assets/lectures/CH/ and linked in the manifest after the owner enters a repository-scoped GitHub token.
 * The player's drawing functions are fixed. A lecture file may only use `handLine, handDoubleLine, handArrow, handBenzene, handCyclohexane, handCyclohexene, handCircle, handHighlight, handBox, handText`; the checker fails anything else.
 * Changing a lecture script changes what the voice must say: re-record or re-time the voice afterwards.
 * Do not label the feature new or beta on the site.
