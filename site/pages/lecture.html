@@ -453,7 +453,7 @@ function renderList(){
  LIST.forEach(function(L){
   var isCur=CUR&&CUR.n===L.n,isDone=!!done[CH+":"+L.n],secs=isCur&&LOADED===L.n&&CAM_CUES.length?CAM_CUES.map(function(c,i){return{t:c.t,title:secTitle(i)}}):(L.sections||[]);nsec+=secs.length;
   var open=EXP[L.n]===undefined?isCur:EXP[L.n];
-  h+='<div class="lec'+(open?" open":"")+'"><div class="row"><button type="button" data-n="'+L.n+'" class="lh '+(isCur?"cur ":"")+(isDone?"done":"")+'"><span class="num">'+(isDone?"✓":L.n)+'</span><span><b>'+esc(L.title)+'</b><small>'+fmt(L.duration)+' · '+secs.length+' sections'+'</small></span></button>'+
+  h+='<div class="lec'+(open?" open":"")+'"><div class="row"><button type="button" data-n="'+L.n+'" class="lh '+(isCur?"cur ":"")+(isDone?"done":"")+'"><span class="num">'+(isDone?"✓":L.n)+'</span><span><b>'+esc(L.title)+'</b><small>'+fmt(L.duration)+' · '+secs.length+' sections'+(L.nv===0?' · Voice not added yet':(L.nv>0&&L.nv<secs.length?' · Voice partly added':''))+'</small></span></button>'+
    '<button type="button" class="car" data-tog="'+L.n+'" aria-expanded="'+open+'" aria-label="Show sections of lecture '+L.n+'"></button></div><ol class="secs">';
   secs.forEach(function(S,i){var past=isDone||(isCur&&i<secCur),on=isCur&&i===secCur,voiceMissing=isCur&&PARTIAL_AUDIO&&i>=AUDIO_CUE_COUNT;
    h+='<li><button type="button" data-n="'+L.n+'" data-t="'+S.t+'" class="'+(on?"cur ":"")+(past?"past":"")+'"><span class="sn">'+(past?"✓":(L.n+"."+(i+1)))+'</span><b>'+esc(S.title)+'</b><small>'+fmt(S.t)+(voiceMissing?" · Voice not added yet":"")+'</small></button></li>'});
@@ -604,7 +604,7 @@ $("btn-chapter").href="highlights.html#"+encodeURIComponent(CH);$("homeLink").hr
 setPlaying(false);
 if(Q.get("test")==="1")window.__uv={seek:function(s){begun();seek(s)},pause:function(){setPlaying(false)},t:function(){return t},state:function(){return{follow:FOLLOW,sc:SC,W:W,H:H,cue:lastCue,playing:playing,view:VIEW}}};
 fetch("../data/lectures/manifest.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){
- MAN=m[CH];if(!MAN)throw 0;LIST=MAN.lectures.map(function(L){return{n:L.n,title:L.title,file:L.file,duration:L.duration,sections:L.sections||[],audio:L.audio?"../"+L.audio.replace(/^\.\.\//,"").replace(/^\//,""):null,cueDur:L.audio&&L.cueDur?L.cueDur:null}}).map(voiced);
+ MAN=m[CH];if(!MAN)throw 0;LIST=MAN.lectures.map(function(L){return{n:L.n,title:L.title,file:L.file,duration:L.duration,sections:L.sections||[],audio:L.audio?"../"+L.audio.replace(/^\.\.\//,"").replace(/^\//,""):null,cueDur:L.audio&&L.cueDur?L.cueDur:null,nv:L.audio?(L.cueDur?L.cueDur.length:-1):0}}).map(voiced);
  $("dtitle").textContent=MAN.title;
  var n=+Q.get("n")||+store("uvea-lecture-last:"+CH)||1;loadLecture(n,false)
 }).catch(function(){overlayTitle.textContent="No video lectures found for this chapter.";$("s-go").style.display="none";$("s-tag").textContent="Video lecture"});
