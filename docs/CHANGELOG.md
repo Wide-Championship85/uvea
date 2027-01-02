@@ -586,3 +586,8 @@
 - Focus camera: on small screens, when a whole scene would be too small to read, the camera zooms to a readable size and follows the pen (Fit button shows the whole board instead). Big screens still fit the whole scene.
 - Full screen targets the video frame (iPhone fallback: CSS full screen; tries to lock landscape).
 - `?test=1` exposes `window.__uv` (seek/state) for Playwright only.
+
+## Automatic lecture voice for every chapter; player loads instantly
+- `tools/make_lecture_audio.py` + `.github/workflows/lecture-audio.yml`: writes Hinglish wording, makes one voice clip per cue (Gemini), joins them into one small mp3 per lecture and records `audio` + `cueDur` in the manifest. Runs on push of a lecture, daily, or by one click in GitHub Actions. Uses GitHub secrets only (several Gemini keys used in turn, no GitHub token). Cached by fingerprint, so finished cues are never redone and the Hinglish text can be edited in `site/data/lectures/hinglish/`. Settings: `site/data/lectures/audio-settings.json`.
+- The earlier in-browser voice maker (asked for a Gemini key and a GitHub token on the page) is removed. Its p-Block cue WAVs were converted to the new format (`tools/make_lecture_audio.py p12 --offline`).
+- `lecture.html`: the player gets the real cue lengths from the manifest (no decoding or re-encoding in the browser), starts loading the voice at once, clears the old board and stops the old voice when another lecture opens (this was the "Lecture 1 audio plays in Lecture 2" bug), tries to start by itself, and a tap on Start before the board is ready now starts it as soon as it is ready. Section list times and lecture length use the voiced lengths.

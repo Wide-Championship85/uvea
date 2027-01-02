@@ -333,14 +333,7 @@
         "title": "Group 15 Elements — Occurrence, Atomic & Physical Trends",
         "file": "../lectures/p12/lecture-1.js",
         "duration": 260,
-        "audio": null,
-        "cueAudio": [
-          "assets/lectures/p12/lecture-1-cue-1.wav",
-          "assets/lectures/p12/lecture-1-cue-2.wav",
-          "assets/lectures/p12/lecture-1-cue-3.wav",
-          "assets/lectures/p12/lecture-1-cue-4.wav",
-          "assets/lectures/p12/lecture-1-cue-5.wav"
-        ],
+        "audio": "assets/lectures/p12/lecture-1.6859696e.mp3",
         "sections": [
           {
             "t": 0,
@@ -366,6 +359,13 @@
             "t": 215,
             "title": "Table 7.1 Summary & Key Exam Traps"
           }
+        ],
+        "cueDur": [
+          53.21,
+          76.15,
+          71.08,
+          72.91,
+          56.46
         ]
       },
       {
@@ -373,7 +373,7 @@
         "title": "Group 15 — Chemical Properties & Anomalous Nitrogen",
         "file": "../lectures/p12/lecture-2.js",
         "duration": 245,
-        "audio": null,
+        "audio": "assets/lectures/p12/lecture-2.4aa4219e.mp3",
         "sections": [
           {
             "t": 0,
@@ -400,10 +400,10 @@
             "title": "Reactivity Towards Metals"
           }
         ],
-        "cueAudio": [
-          "assets/lectures/p12/lecture-2-cue-1.wav",
-          "assets/lectures/p12/lecture-2-cue-2.wav",
-          "assets/lectures/p12/lecture-2-cue-3.wav"
+        "cueDur": [
+          96.57,
+          90.77,
+          73.71
         ]
       },
       {

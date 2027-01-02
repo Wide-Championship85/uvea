@@ -108,3 +108,4 @@ Concept Search reads the resulting Highlights chapter data. Ultimate reads its
 generated static chapter and concept files. Studio keeps its existing draft and
 publishing behavior.
 
+**Lecture voice (automatic):** `tools/make_lecture_audio.py` (run by `.github/workflows/lecture-audio.yml`) fills `audio` and `cueDur` for each lecture in `site/data/lectures/manifest.json`; `lecture.html` maps the drawing times to `cueDur` in `mapCueTimings`. Details: `docs/sop/11-video-lectures.md`, section "Voice".

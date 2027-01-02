@@ -1,0 +1,72 @@
+# Makes the Hinglish voice for every video lecture, by itself.  No token, nothing to paste: GitHub gives this job its own write permission.
+# Runs: (1) whenever a lecture file or a Hinglish script is pushed, (2) every day at 08:00 IST to continue after Gemini's daily limit,
+#       (3) by hand: GitHub > Actions > "Make lecture audio" > Run workflow.
+# Keys (Settings > Secrets and variables > Actions), any of these names, each may hold one key or several separated by commas:
+#       GEMINI_API_KEY, GEMINI_API_KEYS, GEMINI_API_KEY_2, GEMINI_API_KEY_3, GEMINI_API_KEY_4, GEMINI_API_KEY_5
+# Safe to run again and again: finished cues are skipped. Voice and model: site/data/lectures/audio-settings.json
+name: Make lecture audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      chapter:
+        description: "Chapter id (for example pur) or all"
+        default: "all"
+      lecture:
+        description: "Lecture number (leave empty for every lecture)"
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - "site/lectures/**"
+      - "site/data/lectures/hinglish/**"
+      - "site/data/lectures/audio-settings.json"
+  schedule:
+    - cron: "30 2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lecture-audio
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Make audio
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          CHAPTER: ${{ inputs.chapter || 'all' }}
+          LECTURE: ${{ inputs.lecture }}
+        run: |
+          args=("$CHAPTER")
+          if [ -n "$LECTURE" ]; then args+=(--lecture "$LECTURE"); fi
+          python3 tools/make_lecture_audio.py "${args[@]}" || { rc=$?; if [ $rc -eq 3 ]; then echo "All keys reached the daily limit. The next run continues."; else exit $rc; fi; }
+      - name: Save the new audio to the repo
+        if: always()
+        run: |
+          git config user.name "uvea-audio"
+          git config user.email "uvea-audio@users.noreply.github.com"
+          git add site/assets/lectures site/data/lectures
+          if git diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi
+          git commit -m "Add lecture voice (made by the Make lecture audio workflow)"
+          for i in 1 2 3 4; do
+            if git pull --rebase origin main; then git push origin HEAD:main && exit 0; fi
+            # someone changed the manifest at the same time: keep their version, then add our audio lines again from the saved clips
+            git checkout --ours site/data/lectures/manifest.json 2>/dev/null || true
+            python3 tools/make_lecture_audio.py all --offline || true
+            git add site/data/lectures/manifest.json && GIT_EDITOR=true git rebase --continue || git rebase --abort
+            sleep 5
+          done
+          echo "Could not save after 4 tries; run the workflow again."; exit 1

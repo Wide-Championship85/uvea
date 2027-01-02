@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "voice": "Kore",
+  "lang": "",
+  "ttsModel": "gemini-3.8-flash-tts",
+  "textModel": "gemini-3.8-flash",
+  "skipChapters": [],
+  "delay": 3.0
+}

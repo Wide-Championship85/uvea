@@ -41,3 +41,15 @@ Give it the NCERT text of ONE topic block and ask for a `registerLecture({...})`
 
 ## Sections (outline and progress)
 Every camera cue of a lecture is one **section**. The player shows "Section 3 of 6 · name", a segmented progress bar (click a segment to jump), "Lecture 38% · Chapter 6% covered", and in the Lectures drawer each lecture with its sections (tick marks for sections already seen, tap a section to jump, also into another lecture). Section names come from `sections` in `site/data/lectures/manifest.json`, which is generated: after adding or changing any lecture run `python3 tools/lecture_sections.py` (name = optional `title` on the cue, else the first `title:true` heading of the scene, else the caption; weak names are fixed in `OVERRIDES` inside the tool). `check_lectures.py` fails if the sections do not match the camera cues.
+
+
+## Voice (automatic, Hinglish)
+Every lecture gets its voice by itself. You do nothing per lecture.
+- **What runs:** `.github/workflows/lecture-audio.yml` ("Make lecture audio") runs `tools/make_lecture_audio.py`. It starts when a lecture file or a Hinglish script is pushed, every day at 08:00 IST (to continue after Gemini's daily limit), and by hand (GitHub > Actions > Make lecture audio > Run workflow; optional chapter and lecture number).
+- **Keys:** only GitHub secrets, never in the site, chat or repo. Add them at Settings > Secrets and variables > Actions. Names: `GEMINI_API_KEY`, `GEMINI_API_KEYS` (several keys separated by commas or new lines), `GEMINI_API_KEY_2` ... `_5`. Calls are spread over all keys; a key that hits its daily limit is skipped. No GitHub token is needed: the job uses its own write permission.
+- **Steps per lecture:** narration cues (top comment of the lecture file; lectures without one use the cue captions plus the words on the board) -> Hinglish wording `site/data/lectures/hinglish/<ch>/lecture-N.json` -> one voice clip per cue `site/assets/lectures/<ch>/clips/<key>.mp3` -> one joined file `lecture-N.<id>.mp3` -> `audio` and `cueDur` (length of every cue) in the manifest.
+- **Cache:** a cue is only sent to Gemini if it is new or its wording changed. Edit any Hinglish line in the JSON to change what is said (only that cue is re-voiced); add `"locked": true` to keep your wording even if the English narration changes. A lecture with only some cues done plays up to the last finished cue; the next run continues.
+- **Sync:** the player redraws the board to the real length of each cue (`cueDur`), so the drawing follows the voice with no manual timing. `?sync=1` is only for a voice you recorded yourself.
+- **Settings:** voice, models, skipped chapters in `site/data/lectures/audio-settings.json`.
+- **Local run:** `python3 tools/make_lecture_audio.py <chapter|all> [--lecture N] [--dry-run|--offline]` with the key in the environment variable.
+- **Player:** the voice file starts loading as soon as the lecture opens; the lecture starts by itself when the browser allows sound without a tap, otherwise the first tap on Start begins it at once. Switching lectures stops the old voice and clears the old board.

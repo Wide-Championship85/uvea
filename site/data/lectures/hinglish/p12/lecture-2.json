@@ -1,0 +1,22 @@
+{
+  "cues": [
+    {
+      "legacy": true,
+      "clip": "legacy-p12-2-1",
+      "text": "",
+      "src": ""
+    },
+    {
+      "legacy": true,
+      "clip": "legacy-p12-2-2",
+      "text": "",
+      "src": ""
+    },
+    {
+      "legacy": true,
+      "clip": "legacy-p12-2-3",
+      "text": "",
+      "src": ""
+    }
+  ]
+}
