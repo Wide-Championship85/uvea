@@ -533,7 +533,7 @@
         "title": "Oxides of Nitrogen",
         "file": "../lectures/p12/lecture-4.js",
         "duration": 260,
-        "audio": null,
+        "audio": "assets/lectures/p12/lecture-4.ec26b8c8.mp3",
         "sections": [
           {
             "t": 0,
@@ -559,6 +559,14 @@
             "t": 215,
             "title": "Table 7.4: Structure of N2O5 & Covalence"
           }
+        ],
+        "cueDur": [
+          65.882,
+          63.912,
+          49.382,
+          46.292,
+          46.522,
+          50.282
         ]
       },
       {
