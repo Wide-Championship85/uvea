@@ -492,7 +492,7 @@
         "title": "Dinitrogen and Ammonia",
         "file": "../lectures/p12/lecture-3.js",
         "duration": 255,
-        "audio": null,
+        "audio": "assets/lectures/p12/lecture-3.b574edbf.mp3",
         "sections": [
           {
             "t": 0,
@@ -518,6 +518,14 @@
             "t": 210,
             "title": "Ammonia — Lewis Base Complexes & Uses"
           }
+        ],
+        "cueDur": [
+          78.472,
+          83.132,
+          83.222,
+          53.382,
+          37.022,
+          55.982
         ]
       },
       {
