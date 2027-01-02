@@ -367,7 +367,7 @@
         "title": "Polyhalogen Compounds & NCERT Exercise Traps",
         "file": "../lectures/hal/lecture-9.js",
         "duration": 300,
-        "audio": null,
+        "audio": "assets/lectures/hal/lecture-9.8d3b090a.mp3",
         "sections": [
           {
             "t": 0,
@@ -389,6 +389,13 @@
             "t": 240,
             "title": "Key Conversions & Exercise 6.21 Puzzle"
           }
+        ],
+        "cueDur": [
+          29.472,
+          27.222,
+          32.172,
+          41.422,
+          31.212
         ]
       }
     ]
@@ -403,7 +410,7 @@
         "title": "Group 15 Elements — Occurrence, Atomic & Physical Trends",
         "file": "../lectures/p12/lecture-1.js",
         "duration": 260,
-        "audio": "assets/lectures/p12/lecture-1.6859696e.mp3",
+        "audio": "assets/lectures/p12/lecture-1.a0eabe48.mp3",
         "sections": [
           {
             "t": 0,
@@ -435,7 +442,8 @@
           76.15,
           71.08,
           72.91,
-          56.46
+          56.46,
+          43.372
         ]
       },
       {
